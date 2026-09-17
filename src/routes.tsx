@@ -2,6 +2,10 @@ import { createRootRoute, createRoute, createRouter, Link, Outlet } from '@tanst
 import { DocsLayout } from '@/pages/docs'
 import { DocsHome } from '@/pages/docs-home'
 import { ButtonPage } from '@/pages/components/button'
+import { SelectPage } from '@/pages/components/select'
+import { CheckboxPage } from '@/pages/components/checkbox'
+import { TablePage } from '@/pages/components/table'
+import { PopoverPage } from '@/pages/components/popover'
 
 const rootRoute = createRootRoute({
   component: () => <Outlet />,
@@ -38,9 +42,40 @@ const buttonRoute = createRoute({
   component: ButtonPage,
 })
 
+const selectRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/select',
+  component: SelectPage,
+})
+
+const checkboxRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/checkbox',
+  component: CheckboxPage,
+})
+
+const tableRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/table',
+  component: TablePage,
+})
+
+const popoverRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/popover',
+  component: PopoverPage,
+})
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
-  docsRoute.addChildren([docsIndexRoute, buttonRoute]),
+  docsRoute.addChildren([
+    docsIndexRoute,
+    buttonRoute,
+    selectRoute,
+    checkboxRoute,
+    tableRoute,
+    popoverRoute,
+  ]),
 ])
 
 export const router = createRouter({ routeTree })

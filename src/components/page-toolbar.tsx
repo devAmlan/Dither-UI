@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion"
 import {
   CheckIcon,
   ChevronsUpDownIcon,
@@ -100,157 +100,159 @@ export function PageToolbar({
   const command = `${installPrefix[pm]} ${component}`
 
   return (
-    <div className="flex items-center gap-2">
-      <AnimatePresence mode="popLayout" initial={false}>
-        {installOpen ? (
-          <motion.div
-            key="expanded"
-            layoutId="install-toolbar"
-            transition={boxTransition}
-            className="flex h-9 items-center gap-2 overflow-hidden rounded-lg bg-muted px-3"
-          >
+    <LayoutGroup id={component}>
+      <div className="flex items-center gap-2">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {installOpen ? (
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={contentFade}
-              className="flex items-center gap-2"
+              key="expanded"
+              layoutId="install-toolbar"
+              transition={boxTransition}
+              className="flex h-9 items-center gap-2 overflow-hidden rounded-lg bg-muted px-3"
             >
-              <ToolbarIconButton label="Close" onClick={() => setInstallOpen(false)}>
-                <XIcon className="size-3.5" />
-              </ToolbarIconButton>
-
-              <DropdownMenu>
-                <DropdownMenuTrigger className="flex shrink-0 items-center gap-1 text-sm font-medium outline-none">
-                  {pm}
-                  <ChevronsUpDownIcon className="size-3 text-muted-foreground" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="min-w-24">
-                  <DropdownMenuRadioGroup
-                    value={pm}
-                    onValueChange={(value) => setPm(value as PackageManager)}
-                  >
-                    {packageManagers.map((p) => (
-                      <DropdownMenuRadioItem key={p} value={p} className="py-2 pl-2.5">
-                        {p}
-                      </DropdownMenuRadioItem>
-                    ))}
-                  </DropdownMenuRadioGroup>
-                </DropdownMenuContent>
-              </DropdownMenu>
-
-              <span className="h-4 w-px shrink-0 bg-border" />
-
-              <code className="whitespace-nowrap text-sm text-muted-foreground">
-                {installPrefix[pm]} <span className="text-primary">{component}</span>
-              </code>
-
-              <ToolbarIconButton
-                label="Copy install command"
-                onClick={async () => {
-                  await navigator.clipboard.writeText(command)
-                  setCopied(true)
-                  setTimeout(() => setCopied(false), 1500)
-                }}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={contentFade}
+                className="flex items-center gap-2"
               >
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={copied ? "check" : "copy"}
-                    initial={{ opacity: 0, scale: 0.6 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.6 }}
-                    transition={{ duration: 0.15 }}
-                    className="inline-flex"
-                  >
-                    {copied ? (
-                      <CheckIcon className="size-3.5 text-green-500" />
-                    ) : (
-                      <CopyIcon className="size-3.5" />
-                    )}
-                  </motion.span>
-                </AnimatePresence>
-              </ToolbarIconButton>
-            </motion.div>
-          </motion.div>
-        ) : (
-          <motion.button
-            key="collapsed"
-            layoutId="install-toolbar"
-            transition={boxTransition}
-            onClick={() => setInstallOpen(true)}
-            className="flex h-9 items-center gap-1.5 overflow-hidden rounded-lg bg-muted px-4 text-sm font-medium hover:bg-muted/70"
-          >
-            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={contentFade}>
-              Install
-            </motion.span>
-          </motion.button>
-        )}
-      </AnimatePresence>
+                <ToolbarIconButton label="Close" onClick={() => setInstallOpen(false)}>
+                  <XIcon className="size-3.5" />
+                </ToolbarIconButton>
 
-      <div className="flex h-9 items-center rounded-lg bg-muted p-1.5">
-        {tabs.map(({ id, label }, i) => (
-          <React.Fragment key={id}>
-            {i > 0 && <span className="mx-0.5 h-4 w-px bg-border" />}
-            <button
-              onClick={() => setTab(id)}
-              className="relative flex h-6 items-center justify-center rounded-md px-2.5"
-            >
-              {activeTab === id && (
-                <motion.span
-                  layoutId="page-toolbar-active"
-                  className="absolute inset-0 rounded-md bg-background shadow-sm"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
-              <span
-                className={cn(
-                  "relative z-10 text-sm font-medium transition-colors",
-                  activeTab === id ? "text-foreground" : "text-muted-foreground"
-                )}
-              >
-                {label}
-              </span>
-            </button>
-          </React.Fragment>
-        ))}
-      </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="flex shrink-0 items-center gap-1 text-sm font-medium outline-none">
+                    {pm}
+                    <ChevronsUpDownIcon className="size-3 text-muted-foreground" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="min-w-24">
+                    <DropdownMenuRadioGroup
+                      value={pm}
+                      onValueChange={(value) => setPm(value as PackageManager)}
+                    >
+                      {packageManagers.map((p) => (
+                        <DropdownMenuRadioItem key={p} value={p} className="py-2 pl-2.5">
+                          {p}
+                        </DropdownMenuRadioItem>
+                      ))}
+                    </DropdownMenuRadioGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
 
-      <AnimatePresence initial={false}>
-        {activeTab === "preview" && (
-          <motion.div
-            key="device-toggle"
-            initial={{ opacity: 0, scale: 0.9, width: 0 }}
-            animate={{ opacity: 1, scale: 1, width: "auto" }}
-            exit={{ opacity: 0, scale: 0.9, width: 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 32 }}
-            className="flex h-9 items-center overflow-hidden rounded-lg bg-muted p-1.5"
-          >
-            {devices.map(({ id, label, icon: Icon }, i) => (
-              <React.Fragment key={id}>
-                {i > 0 && <span className="mx-0.5 h-4 w-px bg-border" />}
-                <button
-                  aria-label={label}
-                  onClick={() => setDevice(id)}
-                  className="relative flex size-6 items-center justify-center rounded-md"
+                <span className="h-4 w-px shrink-0 bg-border" />
+
+                <code className="whitespace-nowrap text-sm text-muted-foreground">
+                  {installPrefix[pm]} <span className="text-primary">{component}</span>
+                </code>
+
+                <ToolbarIconButton
+                  label="Copy install command"
+                  onClick={async () => {
+                    await navigator.clipboard.writeText(command)
+                    setCopied(true)
+                    setTimeout(() => setCopied(false), 1500)
+                  }}
                 >
-                  {activeDevice === id && (
+                  <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span
-                      layoutId="page-toolbar-device-active"
-                      className="absolute inset-0 rounded-md bg-background shadow-sm"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <Icon
-                    className={cn(
-                      "relative z-10 size-3.5 transition-colors",
-                      activeDevice === id ? "text-foreground" : "text-muted-foreground"
-                    )}
+                      key={copied ? "check" : "copy"}
+                      initial={{ opacity: 0, scale: 0.6 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.6 }}
+                      transition={{ duration: 0.15 }}
+                      className="inline-flex"
+                    >
+                      {copied ? (
+                        <CheckIcon className="size-3.5 text-green-500" />
+                      ) : (
+                        <CopyIcon className="size-3.5" />
+                      )}
+                    </motion.span>
+                  </AnimatePresence>
+                </ToolbarIconButton>
+              </motion.div>
+            </motion.div>
+          ) : (
+            <motion.button
+              key="collapsed"
+              layoutId="install-toolbar"
+              transition={boxTransition}
+              onClick={() => setInstallOpen(true)}
+              className="flex h-9 items-center gap-1.5 overflow-hidden rounded-lg bg-muted px-4 text-sm font-medium hover:bg-muted/70"
+            >
+              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={contentFade}>
+                Install
+              </motion.span>
+            </motion.button>
+          )}
+        </AnimatePresence>
+
+        <div className="flex h-9 items-center rounded-lg bg-muted p-1.5">
+          {tabs.map(({ id, label }, i) => (
+            <React.Fragment key={id}>
+              {i > 0 && <span className="mx-0.5 h-4 w-px bg-border" />}
+              <button
+                onClick={() => setTab(id)}
+                className="relative flex h-6 items-center justify-center rounded-md px-2.5"
+              >
+                {activeTab === id && (
+                  <motion.span
+                    layoutId="page-toolbar-active"
+                    className="absolute inset-0 rounded-md bg-background shadow-sm"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
-                </button>
-              </React.Fragment>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+                )}
+                <span
+                  className={cn(
+                    "relative z-10 text-sm font-medium transition-colors",
+                    activeTab === id ? "text-foreground" : "text-muted-foreground"
+                  )}
+                >
+                  {label}
+                </span>
+              </button>
+            </React.Fragment>
+          ))}
+        </div>
+
+        <AnimatePresence initial={false}>
+          {activeTab === "preview" && (
+            <motion.div
+              key="device-toggle"
+              initial={{ opacity: 0, scale: 0.9, width: 0 }}
+              animate={{ opacity: 1, scale: 1, width: "auto" }}
+              exit={{ opacity: 0, scale: 0.9, width: 0 }}
+              transition={{ type: "spring", stiffness: 400, damping: 32 }}
+              className="flex h-9 items-center overflow-hidden rounded-lg bg-muted p-1.5"
+            >
+              {devices.map(({ id, label, icon: Icon }, i) => (
+                <React.Fragment key={id}>
+                  {i > 0 && <span className="mx-0.5 h-4 w-px bg-border" />}
+                  <button
+                    aria-label={label}
+                    onClick={() => setDevice(id)}
+                    className="relative flex size-6 items-center justify-center rounded-md"
+                  >
+                    {activeDevice === id && (
+                      <motion.span
+                        layoutId="page-toolbar-device-active"
+                        className="absolute inset-0 rounded-md bg-background shadow-sm"
+                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                      />
+                    )}
+                    <Icon
+                      className={cn(
+                        "relative z-10 size-3.5 transition-colors",
+                        activeDevice === id ? "text-foreground" : "text-muted-foreground"
+                      )}
+                    />
+                  </button>
+                </React.Fragment>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </LayoutGroup>
   )
 }

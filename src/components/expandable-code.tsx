@@ -8,6 +8,12 @@ export function ExpandableCode({ children }: { children: React.ReactNode }) {
   const [overflows, setOverflows] = React.useState(false)
   const contentRef = React.useRef<HTMLDivElement>(null)
 
+  React.useLayoutEffect(() => {
+    const el = contentRef.current
+    if (!el) return
+    setOverflows(el.scrollHeight > COLLAPSED_HEIGHT)
+  }, [])
+
   React.useEffect(() => {
     const el = contentRef.current
     if (!el) return
