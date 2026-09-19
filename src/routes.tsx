@@ -2,10 +2,16 @@ import { createRootRoute, createRoute, createRouter, Link, Outlet } from '@tanst
 import { DocsLayout } from '@/pages/docs'
 import { DocsHome } from '@/pages/docs-home'
 import { ButtonPage } from '@/pages/components/button'
-import { SelectPage } from '@/pages/components/select'
 import { CheckboxPage } from '@/pages/components/checkbox'
+import { RadioGroupPage } from '@/pages/components/radio-group'
+import { SwitchPage } from '@/pages/components/switch'
+import { AccordionPage } from '@/pages/components/accordion'
+import { DialogPage } from '@/pages/components/dialog'
 import { TablePage } from '@/pages/components/table'
 import { PopoverPage } from '@/pages/components/popover'
+import { TabsPage } from '@/pages/components/tabs'
+import { AgentTaskListPage } from '@/pages/components/agent-task-list'
+import { PromptInputPage } from '@/pages/components/prompt-input'
 
 const rootRoute = createRootRoute({
   component: () => <Outlet />,
@@ -42,16 +48,22 @@ const buttonRoute = createRoute({
   component: ButtonPage,
 })
 
-const selectRoute = createRoute({
-  getParentRoute: () => docsRoute,
-  path: '/components/select',
-  component: SelectPage,
-})
-
 const checkboxRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/checkbox',
   component: CheckboxPage,
+})
+
+const radioGroupRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/radio-group',
+  component: RadioGroupPage,
+})
+
+const switchRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/switch',
+  component: SwitchPage,
 })
 
 const tableRoute = createRoute({
@@ -66,15 +78,51 @@ const popoverRoute = createRoute({
   component: PopoverPage,
 })
 
+const tabsRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/tabs',
+  component: TabsPage,
+})
+
+const accordionRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/accordion',
+  component: AccordionPage,
+})
+
+const dialogRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/dialog',
+  component: DialogPage,
+})
+
+const agentTaskListRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/agent-task-list',
+  component: AgentTaskListPage,
+})
+
+const promptInputRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/prompt-input',
+  component: PromptInputPage,
+})
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   docsRoute.addChildren([
     docsIndexRoute,
     buttonRoute,
-    selectRoute,
     checkboxRoute,
+    radioGroupRoute,
+    switchRoute,
     tableRoute,
     popoverRoute,
+    tabsRoute,
+    accordionRoute,
+    dialogRoute,
+    agentTaskListRoute,
+    promptInputRoute,
   ]),
 ])
 

@@ -14,6 +14,17 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { MotionButton } from "@/components/motion-button"
 import { GradientButton } from "@/components/gradient-button"
+import { ActionSwapButton } from "@/components/action-swap-button"
+import {
+  BookmarkIcon,
+  CopyIcon,
+  HeartIcon,
+  MoonIcon,
+  ShoppingCartIcon,
+  SunIcon,
+  UserCheckIcon,
+  UserPlusIcon,
+} from "lucide-react"
 // import { GlassButton } from "@/components/glass-button" // WIP, revisit later
 
 const buttonCode = `import * as React from "react"
@@ -217,6 +228,120 @@ const gradientProps = [
   { name: "size", type: '"default" | "sm" | "lg"', default: '"default"' },
   { name: "from", type: "string", default: '"#f97316"' },
   { name: "to", type: "string", default: '"#ec4899"' },
+]
+
+const actionSwapCode = `import * as React from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { CheckIcon } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { MotionButton, type MotionButtonProps } from "@/components/motion-button"
+
+export type ActionSwapButtonProps = Omit<MotionButtonProps, "onClick"> & {
+  /**
+   * "pulse" swaps to the active state on click, then reverts on its own —
+   * for confirmations like "Copied!". "toggle" flips between the two states
+   * on every click and stays there — for persistent states like light/dark.
+   */
+  mode?: "pulse" | "toggle"
+  idleLabel: React.ReactNode
+  activeLabel: React.ReactNode
+  idleIcon?: React.ReactNode
+  activeIcon?: React.ReactNode
+  /** Milliseconds to hold the active state before reverting to idle. Only used in "pulse" mode. */
+  resetAfter?: number
+  /** Extra classes applied only in the active state — e.g. a colored bg/border/text for a liked/saved look. */
+  activeClassName?: string
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
+}
+
+function ActionSwapButton({
+  mode = "pulse",
+  idleLabel,
+  activeLabel,
+  idleIcon,
+  activeIcon = <CheckIcon className="size-4" />,
+  resetAfter = 1600,
+  activeClassName,
+  onClick,
+  className,
+  ...props
+}: ActionSwapButtonProps) {
+  const [active, setActive] = React.useState(false)
+
+  React.useEffect(() => {
+    if (mode !== "pulse" || !active) return
+    const timer = setTimeout(() => setActive(false), resetAfter)
+    return () => clearTimeout(timer)
+  }, [mode, active, resetAfter])
+
+  function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
+    setActive((prev) => (mode === "toggle" ? !prev : true))
+    onClick?.(event)
+  }
+
+  return (
+    <MotionButton
+      onClick={handleClick}
+      className={cn("overflow-hidden", className, active && activeClassName)}
+      {...props}
+    >
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={active ? "active" : "idle"}
+          initial={{ y: 12, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -12, opacity: 0 }}
+          transition={{ type: "spring", stiffness: 500, damping: 32 }}
+          className="inline-flex items-center gap-1.5"
+        >
+          {active ? activeIcon : idleIcon}
+          {active ? activeLabel : idleLabel}
+        </motion.span>
+      </AnimatePresence>
+    </MotionButton>
+  )
+}
+
+export { ActionSwapButton }`
+
+const actionSwapUsageCode = `import { CopyIcon, HeartIcon } from "lucide-react"
+import { ActionSwapButton } from "@/components/action-swap-button"
+
+export function Example() {
+  return (
+    <>
+      {/* Pulse: reverts back to idle on its own */}
+      <ActionSwapButton
+        mode="pulse"
+        variant="outline"
+        idleIcon={<CopyIcon className="size-4" />}
+        idleLabel="Copy link"
+        activeLabel="Copied!"
+      />
+
+      {/* Colored: toggle mode + activeClassName for a liked look */}
+      <ActionSwapButton
+        mode="toggle"
+        variant="outline"
+        idleIcon={<HeartIcon className="size-4" />}
+        idleLabel="Like"
+        activeIcon={<HeartIcon className="size-4 fill-current" />}
+        activeLabel="Liked"
+        activeClassName="border-red-200 bg-red-50 text-red-600 hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/15"
+      />
+    </>
+  )
+}`
+
+const actionSwapProps = [
+  { name: "mode", type: '"pulse" | "toggle"', default: '"pulse"' },
+  { name: "idleLabel", type: "React.ReactNode", default: "—" },
+  { name: "activeLabel", type: "React.ReactNode", default: "—" },
+  { name: "idleIcon", type: "React.ReactNode", default: "—" },
+  { name: "activeIcon", type: "React.ReactNode", default: "<CheckIcon />" },
+  { name: "resetAfter", type: "number", default: "1600" },
+  { name: "activeClassName", type: "string", default: "—" },
 ]
 
 /* Glassmorphism Button — WIP, revisit later
@@ -460,6 +585,85 @@ export function ButtonPage() {
               </motion.div>
             </AnimatePresence>
           </>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Action Swap Button"
+        description="A button whose label and icon swap on click. Pulse mode reverts back on its own (a confirmation like 'Copied!'); toggle mode stays swapped until clicked again (a persistent state like light/dark) — switch between them with the mode prop."
+        component="action-swap-button"
+        code={actionSwapCode}
+        filename="components/action-swap-button.tsx"
+        usageCode={actionSwapUsageCode}
+        props={actionSwapProps}
+        renderPreview={() => (
+          <div className="flex flex-col flex-wrap items-start justify-center gap-x-12 gap-y-10 sm:flex-row">
+            <div className="space-y-4">
+              <p className="text-sm font-semibold text-foreground">Pulse — reverts on its own</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <ActionSwapButton
+                  mode="pulse"
+                  variant="outline"
+                  idleIcon={<CopyIcon className="size-4" />}
+                  idleLabel="Copy link"
+                  activeLabel="Copied!"
+                />
+                <ActionSwapButton
+                  mode="pulse"
+                  variant="secondary"
+                  idleIcon={<ShoppingCartIcon className="size-4" />}
+                  idleLabel="Add to cart"
+                  activeLabel="Added"
+                />
+              </div>
+            </div>
+            <div className="space-y-4">
+              <p className="text-sm font-semibold text-foreground">Toggle — stays until clicked again</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <ActionSwapButton
+                  mode="toggle"
+                  variant="outline"
+                  idleIcon={<SunIcon className="size-4" />}
+                  idleLabel="Light"
+                  activeIcon={<MoonIcon className="size-4" />}
+                  activeLabel="Dark"
+                />
+                <ActionSwapButton
+                  mode="toggle"
+                  variant="outline"
+                  idleIcon={<UserPlusIcon className="size-4" />}
+                  idleLabel="Follow"
+                  activeIcon={<UserCheckIcon className="size-4" />}
+                  activeLabel="Following"
+                />
+              </div>
+            </div>
+            <div className="space-y-4">
+              <p className="text-sm font-semibold text-foreground">Colored — toggle + activeClassName</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <ActionSwapButton
+                  mode="toggle"
+                  variant="outline"
+                  idleIcon={<HeartIcon className="size-4" />}
+                  idleLabel="Like"
+                  activeIcon={<HeartIcon className="size-4 fill-current" />}
+                  activeLabel="Liked"
+                  activeClassName="border-red-200 bg-red-50 text-red-600 hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/15"
+                />
+                <ActionSwapButton
+                  mode="toggle"
+                  variant="outline"
+                  idleIcon={<BookmarkIcon className="size-4" />}
+                  idleLabel="Save"
+                  activeIcon={<BookmarkIcon className="size-4 fill-current" />}
+                  activeLabel="Saved"
+                  activeClassName="border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/15"
+                />
+              </div>
+            </div>
+          </div>
         )}
       />
 
