@@ -20,6 +20,41 @@ export {
 
 const DropdownMenuOpenContext = React.createContext(false)
 
+const contentVariants = {
+  hidden: { opacity: 0, scale: 0.9, y: -6, filter: "blur(8px)" },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      type: "spring" as const,
+      stiffness: 420,
+      damping: 32,
+      mass: 0.7,
+      staggerChildren: 0.03,
+      delayChildren: 0.02,
+    },
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.95,
+    y: -4,
+    filter: "blur(4px)",
+    transition: { duration: 0.12, ease: [0.4, 0, 1, 1] as const },
+  },
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: -6, filter: "blur(3px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { type: "spring" as const, stiffness: 500, damping: 30 },
+  },
+}
+
 function DropdownMenu({
   open,
   defaultOpen,
@@ -70,12 +105,12 @@ function DropdownMenuContent({
           >
             <motion.div
               data-slot="dropdown-menu-content"
-              initial={{ opacity: 0, scale: 0.95, filter: "blur(8px)" }}
-              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, scale: 0.96, filter: "blur(6px)" }}
-              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              variants={contentVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
               className={cn(
-                "max-h-(--radix-dropdown-menu-content-available-height) overflow-x-hidden overflow-y-auto rounded-lg bg-popover/80 p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 supports-backdrop-filter:backdrop-blur-md",
+                "origin-(--radix-dropdown-menu-content-transform-origin) max-h-(--radix-dropdown-menu-content-available-height) overflow-x-hidden overflow-y-auto rounded-lg bg-popover/80 p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 supports-backdrop-filter:backdrop-blur-md",
                 className
               )}
             >
@@ -101,6 +136,7 @@ function DropdownMenuItem({
   return (
     <DropdownMenuPrimitive.Item asChild data-slot="dropdown-menu-item" data-inset={inset} data-variant={variant} {...props}>
       <motion.div
+        variants={itemVariants}
         whileHover={{ x: 2 }}
         whileTap={{ scale: 0.97 }}
         transition={{ type: "spring", stiffness: 500, damping: 30 }}

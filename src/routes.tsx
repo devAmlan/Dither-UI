@@ -12,6 +12,7 @@ import { PopoverPage } from '@/pages/components/popover'
 import { TabsPage } from '@/pages/components/tabs'
 import { AgentTaskListPage } from '@/pages/components/agent-task-list'
 import { PromptInputPage } from '@/pages/components/prompt-input'
+import { PromptComposerPage } from '@/pages/components/prompt-composer'
 
 const rootRoute = createRootRoute({
   component: () => <Outlet />,
@@ -108,6 +109,12 @@ const promptInputRoute = createRoute({
   component: PromptInputPage,
 })
 
+const promptComposerRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/prompt-composer',
+  component: PromptComposerPage,
+})
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   docsRoute.addChildren([
@@ -123,6 +130,7 @@ const routeTree = rootRoute.addChildren([
     dialogRoute,
     agentTaskListRoute,
     promptInputRoute,
+    promptComposerRoute,
   ]),
 ])
 

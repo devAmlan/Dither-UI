@@ -26,6 +26,7 @@ const data = {
         { title: "Message", url: "#" },
         { title: "Message Scroller", url: "#" },
         { title: "Prompt Input", url: "/docs/components/prompt-input" },
+        { title: "Prompt Composer", url: "/docs/components/prompt-composer" },
         { title: "Agent Task List", url: "/docs/components/agent-task-list" },
         { title: "Code Block", url: "#" },
         { title: "Approval Card", url: "#" },
