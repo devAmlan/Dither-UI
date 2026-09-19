@@ -10,6 +10,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
+import { Separator } from "@/components/ui/separator"
 import {
   Table,
   TableBody,
@@ -132,6 +133,56 @@ const tableProps = [
   { name: "TableRow layout", type: "boolean", default: "true" },
   { name: "TableRow initial / animate / exit", type: "framer-motion variants", default: "—" },
   { name: "TableBody / TableRow", type: "HTMLMotionProps<\"tbody\"> / HTMLMotionProps<\"tr\">", default: "—" },
+]
+
+const stripedTableUsageCode = `import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/motion-table"
+
+const members = [
+  { id: "1", name: "Ava Chen", email: "ava@morphui.dev", role: "Admin" },
+  { id: "2", name: "Liam Cole", email: "liam@morphui.dev", role: "Editor" },
+]
+
+export function Example() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow className="border-b-0 hover:bg-transparent">
+          <TableHead>Name</TableHead>
+          <TableHead>Email</TableHead>
+          <TableHead>Role</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {members.map((member, index) => (
+          <TableRow
+            key={member.id}
+            className="border-b-0 odd:bg-muted/40"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, delay: index * 0.06, ease: "easeOut" }}
+          >
+            <TableCell className="font-medium">{member.name}</TableCell>
+            <TableCell className="text-muted-foreground">{member.email}</TableCell>
+            <TableCell>{member.role}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}`
+
+const stripedTableProps = [
+  { name: "TableRow className", type: "string", default: "—" },
+  { name: "odd:bg-muted/40", type: "Tailwind utility for the zebra stripe", default: "—" },
+  { name: "TableRow initial / animate", type: "framer-motion variants", default: "—" },
+  { name: "TableRow transition delay", type: "number (per-row stagger)", default: "index * 0.06" },
 ]
 
 type Member = { id: string; name: string; email: string; role: string }
@@ -265,6 +316,46 @@ export function TablePage() {
                 </TableBody>
               </Table>
             </div>
+          </div>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Striped Table"
+        description="A borderless, zebra-striped style for dense data — no outer box, alternating row tint instead of dividers. Rows fade and slide in with a staggered delay on mount."
+        component="table-striped"
+        code={tableCode}
+        filename="components/motion-table.tsx"
+        usageCode={stripedTableUsageCode}
+        props={stripedTableProps}
+        renderPreview={() => (
+          <div className="w-full max-w-2xl overflow-hidden rounded-lg">
+            <Table>
+              <TableHeader>
+                <TableRow className="border-b-0 hover:bg-transparent">
+                  <TableHead>Name</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Role</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {initialMembers.map((member, index) => (
+                  <TableRow
+                    key={member.id}
+                    className="border-b-0 odd:bg-muted/40"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25, delay: index * 0.06, ease: "easeOut" }}
+                  >
+                    <TableCell className="font-medium">{member.name}</TableCell>
+                    <TableCell className="text-muted-foreground">{member.email}</TableCell>
+                    <TableCell>{member.role}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           </div>
         )}
       />

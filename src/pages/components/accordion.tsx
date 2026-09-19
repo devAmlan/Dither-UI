@@ -1,0 +1,244 @@
+import { Link } from "@tanstack/react-router"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { ComponentDocSection } from "@/components/component-doc-section"
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/motion-accordion"
+
+const accordionCode = `import * as React from "react"
+import { Accordion as AccordionPrimitive } from "radix-ui"
+import { motion, useReducedMotion } from "framer-motion"
+import { ChevronDownIcon } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+
+type AccordionValue = string | string[] | undefined
+
+const AccordionValueContext = React.createContext<AccordionValue>(undefined)
+const AccordionItemOpenContext = React.createContext(false)
+
+function Accordion({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Root>) {
+  const [mirroredValue, setMirroredValue] = React.useState<AccordionValue>(
+    (props.value ?? props.defaultValue) as AccordionValue
+  )
+  const activeValue = props.value ?? mirroredValue
+
+  return (
+    <AccordionPrimitive.Root
+      data-slot="accordion"
+      className={cn("w-full overflow-hidden rounded-2xl border", className)}
+      {...props}
+      onValueChange={(next: AccordionValue) => {
+        setMirroredValue(next)
+        ;(props.onValueChange as ((value: AccordionValue) => void) | undefined)?.(next)
+      }}
+    >
+      <AccordionValueContext.Provider value={activeValue}>{children}</AccordionValueContext.Provider>
+    </AccordionPrimitive.Root>
+  )
+}
+
+function AccordionItem({
+  className,
+  value,
+  children,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Item>) {
+  const activeValue = React.useContext(AccordionValueContext)
+  const isOpen = Array.isArray(activeValue) ? activeValue.includes(value) : activeValue === value
+
+  return (
+    <AccordionItemOpenContext.Provider value={isOpen}>
+      <AccordionPrimitive.Item
+        data-slot="accordion-item"
+        value={value}
+        className={cn("border-b border-border last:border-b-0", className)}
+        {...props}
+      >
+        {children}
+      </AccordionPrimitive.Item>
+    </AccordionItemOpenContext.Provider>
+  )
+}
+
+function AccordionTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+  const isOpen = React.useContext(AccordionItemOpenContext)
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <AccordionPrimitive.Header className="flex">
+      <AccordionPrimitive.Trigger
+        data-slot="accordion-trigger"
+        className={cn(
+          "flex min-h-13 flex-1 items-center gap-3 px-5 text-left text-sm font-medium outline-none transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-muted/60",
+          className
+        )}
+        {...props}
+      >
+        <span className="min-w-0 flex-1">{children}</span>
+        <motion.span
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 26 }}
+          className="flex size-5 shrink-0 items-center justify-center text-muted-foreground"
+        >
+          <ChevronDownIcon className="size-4" />
+        </motion.span>
+      </AccordionPrimitive.Trigger>
+    </AccordionPrimitive.Header>
+  )
+}
+
+function AccordionContent({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+  const isOpen = React.useContext(AccordionItemOpenContext)
+  const reduceMotion = useReducedMotion()
+  const innerRef = React.useRef<HTMLDivElement>(null)
+  const [height, setHeight] = React.useState(0)
+
+  React.useLayoutEffect(() => {
+    const node = innerRef.current
+    if (!node) return
+
+    const measure = () => setHeight(node.offsetHeight)
+    measure()
+
+    const observer = new ResizeObserver(measure)
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <AccordionPrimitive.Content data-slot="accordion-content" forceMount {...props}>
+      <motion.div
+        initial={false}
+        animate={{ height: isOpen ? height : 0 }}
+        transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 34 }}
+        className="overflow-hidden"
+      >
+        <motion.div
+          ref={innerRef}
+          animate={{ opacity: isOpen ? 1 : 0 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.18 }}
+          className={cn("px-5 pt-2 pb-5 text-sm text-muted-foreground", className)}
+        >
+          {children}
+        </motion.div>
+      </motion.div>
+    </AccordionPrimitive.Content>
+  )
+}
+
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }`
+
+const accordionUsageCode = `import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/motion-accordion"
+
+export function Example() {
+  return (
+    <Accordion type="single" collapsible defaultValue="item-1">
+      <AccordionItem value="item-1">
+        <AccordionTrigger>Is it accessible?</AccordionTrigger>
+        <AccordionContent>Yes. It's built on Radix UI's accordion primitive.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="item-2">
+        <AccordionTrigger>Can I open more than one at a time?</AccordionTrigger>
+        <AccordionContent>Pass type="multiple" instead of type="single".</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  )
+}`
+
+const accordionProps = [
+  { name: "type", type: '"single" | "multiple"', default: "—" },
+  { name: "collapsible", type: "boolean", default: "false" },
+  { name: "value", type: "string | string[]", default: "—" },
+  { name: "defaultValue", type: "string | string[]", default: "—" },
+  { name: "onValueChange", type: "(value: string | string[]) => void", default: "—" },
+]
+
+export function AccordionPage() {
+  return (
+    <div className="space-y-10">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link to="/docs">Components</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Accordion</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      <ComponentDocSection
+        title="Accordion"
+        description="One connected card with divider lines between rows instead of shadcn's underlined list — opening a row expands it in place rather than pushing a gap through the group. Content height animates to a measured pixel value rather than Framer Motion's built-in 'auto' interpolation, which is what makes the reveal feel exact instead of janky."
+        component="accordion"
+        code={accordionCode}
+        filename="components/motion-accordion.tsx"
+        usageCode={accordionUsageCode}
+        props={accordionProps}
+        renderPreview={() => (
+          <Accordion type="single" collapsible defaultValue="item-2" className="w-full max-w-md">
+            <AccordionItem value="item-1">
+              <AccordionTrigger>Is it accessible?</AccordionTrigger>
+              <AccordionContent>
+                Yes. It's built on Radix UI's accordion primitive, which handles focus and
+                keyboard navigation out of the box.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+              <AccordionTrigger>Can I open more than one at a time?</AccordionTrigger>
+              <AccordionContent>
+                Pass <code>type="multiple"</code> instead of <code>type="single"</code> and each
+                item opens independently.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+              <AccordionTrigger>How is the height animated?</AccordionTrigger>
+              <AccordionContent>
+                A ResizeObserver measures the content's real pixel height, and Framer Motion
+                springs to that exact number instead of interpolating to "auto".
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-4">
+              <AccordionTrigger>Can an item be disabled?</AccordionTrigger>
+              <AccordionContent>
+                Yes — pass <code>disabled</code> to an <code>AccordionItem</code> and it becomes
+                inert and dimmed.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        )}
+      />
+    </div>
+  )
+}
