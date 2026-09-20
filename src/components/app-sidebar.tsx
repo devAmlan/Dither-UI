@@ -49,7 +49,7 @@ const data = {
         { title: "Button", url: "/docs/components/button" },
         { title: "Input", url: "#" },
         { title: "Textarea", url: "#" },
-        { title: "Select", url: "#" },
+        { title: "Select", url: "/docs/components/select" },
         { title: "Checkbox", url: "/docs/components/checkbox" },
         { title: "Radio Group", url: "/docs/components/radio-group" },
         { title: "Switch", url: "/docs/components/switch" },

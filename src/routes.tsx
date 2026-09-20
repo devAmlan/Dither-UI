@@ -5,6 +5,7 @@ import { ButtonPage } from '@/pages/components/button'
 import { CheckboxPage } from '@/pages/components/checkbox'
 import { RadioGroupPage } from '@/pages/components/radio-group'
 import { SwitchPage } from '@/pages/components/switch'
+import { SelectPage } from '@/pages/components/select'
 import { AccordionPage } from '@/pages/components/accordion'
 import { DialogPage } from '@/pages/components/dialog'
 import { TablePage } from '@/pages/components/table'
@@ -67,6 +68,12 @@ const switchRoute = createRoute({
   component: SwitchPage,
 })
 
+const selectRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/select',
+  component: SelectPage,
+})
+
 const tableRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/table',
@@ -123,6 +130,7 @@ const routeTree = rootRoute.addChildren([
     checkboxRoute,
     radioGroupRoute,
     switchRoute,
+    selectRoute,
     tableRoute,
     popoverRoute,
     tabsRoute,
