@@ -13,7 +13,12 @@ import { PopoverPage } from '@/pages/components/popover'
 import { TabsPage } from '@/pages/components/tabs'
 import { AgentTaskListPage } from '@/pages/components/agent-task-list'
 import { PromptInputPage } from '@/pages/components/prompt-input'
-import { PromptComposerPage } from '@/pages/components/prompt-composer'
+import { AvatarPage } from '@/pages/components/avatar'
+import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
+import { ScheduleBlocksPage } from '@/pages/blocks/schedule-blocks'
+import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
+import { CardBlocksPage } from '@/pages/blocks/card-blocks'
+// v2: import { DockBlocksPage } from '@/pages/blocks/dock-blocks'
 
 const rootRoute = createRootRoute({
   component: () => <Outlet />,
@@ -116,11 +121,42 @@ const promptInputRoute = createRoute({
   component: PromptInputPage,
 })
 
-const promptComposerRoute = createRoute({
+const avatarRoute = createRoute({
   getParentRoute: () => docsRoute,
-  path: '/components/prompt-composer',
-  component: PromptComposerPage,
+  path: '/components/avatar',
+  component: AvatarPage,
 })
+
+const dialogBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/dialog-blocks',
+  component: DialogBlocksPage,
+})
+
+const scheduleBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/schedule-blocks',
+  component: ScheduleBlocksPage,
+})
+
+const authBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/auth-blocks',
+  component: AuthBlocksPage,
+})
+
+const cardBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/card-blocks',
+  component: CardBlocksPage,
+})
+
+// v2:
+// const dockBlocksRoute = createRoute({
+//   getParentRoute: () => docsRoute,
+//   path: '/blocks/dock-blocks',
+//   component: DockBlocksPage,
+// })
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
@@ -138,7 +174,12 @@ const routeTree = rootRoute.addChildren([
     dialogRoute,
     agentTaskListRoute,
     promptInputRoute,
-    promptComposerRoute,
+    avatarRoute,
+    dialogBlocksRoute,
+    scheduleBlocksRoute,
+    authBlocksRoute,
+    cardBlocksRoute,
+    // dockBlocksRoute, // v2
   ]),
 ])
 

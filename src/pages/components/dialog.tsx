@@ -1,12 +1,4 @@
-import * as React from "react"
 import { Link } from "@tanstack/react-router"
-import {
-  BarChart3Icon,
-  CheckIcon,
-  MegaphoneIcon,
-  ShieldCheckIcon,
-  SlidersHorizontalIcon,
-} from "lucide-react"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -32,8 +24,6 @@ import {
   FluidDialogFooter,
 } from "@/components/motion-dialog"
 import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Switch } from "@/components/motion-switch"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 
@@ -384,140 +374,7 @@ const fluidDialogProps = [
   { name: "FluidDialogFooter", type: "shrink-0, border-t — stays put", default: "—" },
 ]
 
-type CookieCategory = {
-  key: "analytics" | "marketing" | "functional"
-  label: string
-  description: string
-  icon: React.ReactNode
-}
-
-const cookieCategories: CookieCategory[] = [
-  {
-    key: "analytics",
-    label: "Analytics",
-    description: "Helps us understand how visitors use the site.",
-    icon: <BarChart3Icon className="size-4" />,
-  },
-  {
-    key: "marketing",
-    label: "Marketing",
-    description: "Used to show you relevant ads on other sites.",
-    icon: <MegaphoneIcon className="size-4" />,
-  },
-  {
-    key: "functional",
-    label: "Functional",
-    description: "Remembers choices you make, like language or region.",
-    icon: <SlidersHorizontalIcon className="size-4" />,
-  },
-]
-
-const cookieDialogCode = `import * as React from "react"
-import { BarChart3Icon, CheckIcon, MegaphoneIcon, ShieldCheckIcon, SlidersHorizontalIcon } from "lucide-react"
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-  DialogClose,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Switch } from "@/components/motion-switch"
-
-const categories = [
-  { key: "analytics", label: "Analytics", description: "Helps us understand how visitors use the site.", icon: <BarChart3Icon className="size-4" /> },
-  { key: "marketing", label: "Marketing", description: "Used to show you relevant ads on other sites.", icon: <MegaphoneIcon className="size-4" /> },
-  { key: "functional", label: "Functional", description: "Remembers choices you make, like language or region.", icon: <SlidersHorizontalIcon className="size-4" /> },
-]
-
-export function CookiePreferencesDialog() {
-  const [open, setOpen] = React.useState(false)
-  const [prefs, setPrefs] = React.useState({ analytics: true, marketing: false, functional: true })
-
-  return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <MotionButton variant="outline">Cookie preferences</MotionButton>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Cookie preferences</DialogTitle>
-          <DialogDescription>Manage how we use cookies on this device.</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex items-center justify-between gap-4 py-1">
-          <div className="flex items-center gap-3">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-              <ShieldCheckIcon className="size-4" />
-            </span>
-            <div>
-              <p className="text-sm font-medium">Necessary</p>
-              <p className="text-sm text-muted-foreground">Required for the site to function. Always on.</p>
-            </div>
-          </div>
-          <Switch checked disabled />
-        </div>
-
-        {categories.map((category) => (
-          <div key={category.key} className="flex items-center justify-between gap-4 py-1">
-            <div className="flex items-center gap-3">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                {category.icon}
-              </span>
-              <div>
-                <p className="text-sm font-medium">{category.label}</p>
-                <p className="text-sm text-muted-foreground">{category.description}</p>
-              </div>
-            </div>
-            <Switch
-              checked={prefs[category.key]}
-              onCheckedChange={(checked) => setPrefs((prev) => ({ ...prev, [category.key]: checked }))}
-            />
-          </div>
-        ))}
-
-        <DialogFooter>
-          <DialogClose asChild>
-            <MotionButton
-              variant="outline"
-              onClick={() => setPrefs({ analytics: false, marketing: false, functional: false })}
-            >
-              Reject all
-            </MotionButton>
-          </DialogClose>
-          <ActionSwapButton
-            mode="pulse"
-            idleLabel="Save preferences"
-            activeLabel="Saved!"
-            activeIcon={<CheckIcon className="size-4" />}
-            resetAfter={1100}
-            onClick={() => setTimeout(() => setOpen(false), 900)}
-          />
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  )
-}`
-
-const cookieDialogProps = [
-  { name: "Necessary", type: "Switch checked disabled, ShieldCheckIcon", default: "always on" },
-  { name: "Analytics / Marketing / Functional", type: "Switch + onCheckedChange, per-category icon", default: "per-category state" },
-  { name: "Reject all", type: "resets every optional category to off, closes immediately", default: "—" },
-  { name: "Save preferences", type: "ActionSwapButton — confirms \"Saved!\", then closes the dialog", default: "resetAfter: 1100ms" },
-]
-
 export function DialogPage() {
-  const [prefs, setPrefs] = React.useState<Record<CookieCategory["key"], boolean>>({
-    analytics: true,
-    marketing: false,
-    functional: true,
-  })
-  const [cookieDialogOpen, setCookieDialogOpen] = React.useState(false)
-
   return (
     <div className="space-y-10">
       <Breadcrumb>
@@ -613,87 +470,6 @@ export function DialogPage() {
                 <MotionButton>Done</MotionButton>
               </FluidDialogFooter>
             </FluidDialogContent>
-          </Dialog>
-        )}
-      />
-
-      <Separator />
-
-      <ComponentDocSection
-        title="Cookie Preference Dialog"
-        description="A real-world composition, not a new primitive — the compact Dialog, the Switch, per-category icons, and the ActionSwapButton for the save action, which confirms 'Saved!' before the dialog closes itself."
-        component="cookie-preferences-dialog"
-        code={cookieDialogCode}
-        filename="components/cookie-preferences-dialog.tsx"
-        usageCode={cookieDialogCode}
-        props={cookieDialogProps}
-        renderPreview={() => (
-          <Dialog open={cookieDialogOpen} onOpenChange={setCookieDialogOpen}>
-            <DialogTrigger asChild>
-              <MotionButton variant="outline">Cookie preferences</MotionButton>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Cookie preferences</DialogTitle>
-                <DialogDescription>Manage how we use cookies on this device.</DialogDescription>
-              </DialogHeader>
-
-              <div className="flex items-center justify-between gap-4 py-1">
-                <div className="flex items-center gap-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                    <ShieldCheckIcon className="size-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium">Necessary</p>
-                    <p className="text-sm text-muted-foreground">
-                      Required for the site to function. Always on.
-                    </p>
-                  </div>
-                </div>
-                <Switch checked disabled />
-              </div>
-
-              {cookieCategories.map((category) => (
-                <div key={category.key} className="flex items-center justify-between gap-4 py-1">
-                  <div className="flex items-center gap-3">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                      {category.icon}
-                    </span>
-                    <div>
-                      <p className="text-sm font-medium">{category.label}</p>
-                      <p className="text-sm text-muted-foreground">{category.description}</p>
-                    </div>
-                  </div>
-                  <Switch
-                    checked={prefs[category.key]}
-                    onCheckedChange={(checked) =>
-                      setPrefs((prev) => ({ ...prev, [category.key]: checked }))
-                    }
-                  />
-                </div>
-              ))}
-
-              <DialogFooter>
-                <DialogClose asChild>
-                  <MotionButton
-                    variant="outline"
-                    onClick={() =>
-                      setPrefs({ analytics: false, marketing: false, functional: false })
-                    }
-                  >
-                    Reject all
-                  </MotionButton>
-                </DialogClose>
-                <ActionSwapButton
-                  mode="pulse"
-                  idleLabel="Save preferences"
-                  activeLabel="Saved!"
-                  activeIcon={<CheckIcon className="size-4" />}
-                  resetAfter={1100}
-                  onClick={() => setTimeout(() => setCookieDialogOpen(false), 900)}
-                />
-              </DialogFooter>
-            </DialogContent>
           </Dialog>
         )}
       />
