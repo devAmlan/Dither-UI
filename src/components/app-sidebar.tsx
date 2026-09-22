@@ -42,6 +42,7 @@ const data = {
         { title: "Popover", url: "/docs/components/popover" },
         { title: "Accordion", url: "/docs/components/accordion" },
         { title: "Table", url: "/docs/components/table" },
+        { title: "Icon Transition", url: "/docs/components/icon-transition" },
       ],
     },
     {
@@ -52,6 +53,10 @@ const data = {
         { title: "Schedule Blocks", url: "/docs/blocks/schedule-blocks" },
         { title: "Auth Blocks", url: "/docs/blocks/auth-blocks" },
         { title: "Card Blocks", url: "/docs/blocks/card-blocks" },
+        { title: "List Blocks", url: "/docs/blocks/list-blocks" },
+        { title: "Calendar Blocks", url: "/docs/blocks/calendar-blocks" },
+        { title: "Text Blocks", url: "/docs/blocks/text-blocks" },
+        { title: "Profile Blocks", url: "/docs/blocks/profile-blocks" },
         // { title: "Dock Blocks", url: "/docs/blocks/dock-blocks" }, // v2
       ],
     },

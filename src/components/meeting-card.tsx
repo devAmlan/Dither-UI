@@ -51,14 +51,34 @@ function MeetingCard({ className, ...props }: MeetingCardProps) {
   return (
     <div
       data-slot="meeting-card"
-      className={cn("w-full max-w-sm overflow-hidden rounded-2xl border bg-background shadow-sm", className)}
+      className={cn(
+        "relative w-full max-w-sm overflow-hidden rounded-2xl border bg-background shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md",
+        className
+      )}
       {...props}
     >
-      <div className="h-1 bg-sky-500" />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-sky-500/15 to-transparent"
+        animate={{ opacity: isLive ? 0 : 1 }}
+        transition={{ duration: 0.4 }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-red-500/15 to-transparent"
+        animate={{ opacity: isLive ? 1 : 0 }}
+        transition={{ duration: 0.4 }}
+      />
 
-      <div className="p-5">
+      <div className="relative p-5">
         <div className="flex items-center justify-between">
-          <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+            <span
+              className={cn(
+                "size-1.5 rounded-full transition-colors duration-300",
+                isLive ? "bg-red-500" : "bg-sky-500"
+              )}
+            />
             Internal
           </span>
           <span className="text-xs text-muted-foreground">45 min</span>

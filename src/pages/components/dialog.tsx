@@ -22,6 +22,7 @@ import {
   FluidDialogHeader,
   FluidDialogBody,
   FluidDialogFooter,
+  CenterMorphDialogContent,
 } from "@/components/motion-dialog"
 import { MotionButton } from "@/components/motion-button"
 import { Label } from "@/components/ui/label"
@@ -374,6 +375,99 @@ const fluidDialogProps = [
   { name: "FluidDialogFooter", type: "shrink-0, border-t — stays put", default: "—" },
 ]
 
+const centerMorphDialogCode = `// Radius stays constant across both keyframes so framer-motion interpolates
+// clip-path as one continuous unfold instead of snapping between two
+// differently-shaped strings.
+const CENTER_MORPH_FOLDED_CLIP = "inset(50% round 28px)"
+const CENTER_MORPH_OPEN_CLIP = "inset(0% round 28px)"
+
+function CenterMorphDialogContent({
+  className,
+  children,
+  showCloseButton = true,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
+  const isOpen = React.useContext(DialogOpenContext)
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <DialogPrimitive.Portal forceMount>
+          <DialogPrimitive.Overlay asChild forceMount>
+            <motion.div
+              data-slot="dialog-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] } }}
+              exit={{ opacity: 0, transition: { duration: 0.15, ease: "easeIn" } }}
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md"
+            />
+          </DialogPrimitive.Overlay>
+          <DialogPrimitive.Content asChild forceMount {...props}>
+            <motion.div
+              data-slot="center-morph-dialog-content"
+              initial={{ clipPath: CENTER_MORPH_FOLDED_CLIP }}
+              animate={{ clipPath: CENTER_MORPH_OPEN_CLIP, transition: { duration: 0.42, ease: [0.2, 0, 0.2, 1] } }}
+              exit={{ clipPath: CENTER_MORPH_FOLDED_CLIP, transition: { duration: 0.3, ease: [0.2, 0, 0.2, 1] } }}
+              className={cn(
+                "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-hidden rounded-[28px] border border-border/60 bg-popover p-6 text-sm text-popover-foreground shadow-[0_24px_70px_-20px_rgba(0,0,0,0.45)] outline-none will-change-[clip-path] sm:max-w-sm",
+                className
+              )}
+            >
+              {children}
+              {showCloseButton && (
+                <DialogPrimitive.Close data-slot="dialog-close" asChild>
+                  <motion.button
+                    type="button"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1, transition: { delay: 0.18, duration: 0.2 } }}
+                    exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.1 } }}
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.92 }}
+                    className="absolute top-4 right-4 flex size-7 items-center justify-center rounded-full bg-foreground/5 text-muted-foreground outline-none transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    <XIcon className="size-4" />
+                    <span className="sr-only">Close</span>
+                  </motion.button>
+                </DialogPrimitive.Close>
+              )}
+            </motion.div>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      )}
+    </AnimatePresence>
+  )
+}`
+
+const centerMorphDialogUsageCode = `import {
+  Dialog,
+  DialogTrigger,
+  DialogTitle,
+  DialogDescription,
+  CenterMorphDialogContent,
+} from "@/components/motion-dialog"
+import { MotionButton } from "@/components/motion-button"
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <MotionButton variant="outline">Open center morph</MotionButton>
+      </DialogTrigger>
+      <CenterMorphDialogContent>
+        <DialogTitle>Center Morph Modal</DialogTitle>
+        <DialogDescription>
+          Unfolds from its exact center toward every edge, then folds back the same way.
+        </DialogDescription>
+      </CenterMorphDialogContent>
+    </Dialog>
+  )
+}`
+
+const centerMorphDialogProps = [
+  { name: "showCloseButton", type: "boolean", default: "true" },
+  { name: "className", type: "string", default: "—" },
+]
+
 export function DialogPage() {
   return (
     <div className="space-y-10">
@@ -470,6 +564,38 @@ export function DialogPage() {
                 <MotionButton>Done</MotionButton>
               </FluidDialogFooter>
             </FluidDialogContent>
+          </Dialog>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Center Morph Modal"
+        description="A composable modal whose full-size surface unfolds from its exact center toward every edge on open, then folds back the same way on close — via a clip-path inset instead of a scale/translate entrance."
+        component="center-morph-dialog"
+        code={centerMorphDialogCode}
+        filename="components/motion-dialog.tsx"
+        usageCode={centerMorphDialogUsageCode}
+        props={centerMorphDialogProps}
+        renderPreview={() => (
+          <Dialog>
+            <DialogTrigger asChild>
+              <MotionButton variant="outline">Open center morph</MotionButton>
+            </DialogTrigger>
+            <CenterMorphDialogContent>
+              <DialogHeader>
+                <DialogTitle>Center Morph Modal</DialogTitle>
+                <DialogDescription>
+                  Unfolds from its exact center toward every edge, then folds back the same way.
+                </DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose asChild>
+                  <MotionButton variant="outline">Close</MotionButton>
+                </DialogClose>
+              </DialogFooter>
+            </CenterMorphDialogContent>
           </Dialog>
         )}
       />

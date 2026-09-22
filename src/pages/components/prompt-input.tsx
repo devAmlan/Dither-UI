@@ -98,105 +98,128 @@ import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { AnimatePresence, motion } from "framer-motion"
 import {
   ArrowUpIcon,
+  Building2Icon,
   CheckIcon,
   ChevronDownIcon,
-  ImageIcon,
-  SparklesIcon,
+  FileIcon,
+  GhostIcon,
+  GlobeIcon,
+  LayersIcon,
+  MicIcon,
+  PaperclipIcon,
   SquareIcon,
+  TelescopeIcon,
   XIcon,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/motion-dropdown-menu"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { IconTransition } from "@/components/motion-icon-transition"
 
 const MODELS = ["Opus 4.8", "Sonnet 5", "Haiku 4.5"]
-const SKILLS = ["Web Search", "Code Interpreter", "Image Gen", "File Search"]
-const MAX_CONTEXT_CHARS = 4000
-const BASE_CONTEXT_PERCENT = 10
+const CARET_COLORS = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"]
+const CARET_BLINK_MS = 530
+const SOURCES = [
+  { label: "All sources", icon: LayersIcon },
+  { label: "Web", icon: GlobeIcon },
+  { label: "Workspace", icon: Building2Icon },
+  { label: "Files", icon: FileIcon },
+]
+const RECORD_MS = 1800
+const TRANSCRIPT = "How do micro-interactions make an interface feel alive?"
 
-const modelMenuVariants = {
-  hidden: { opacity: 0, rotateX: -35, y: -4 },
+const growMenuVariants = {
+  hidden: { opacity: 0, scaleX: 0.4, scaleY: 0.3 },
   visible: {
     opacity: 1,
-    rotateX: 0,
-    y: 0,
+    scaleX: 1,
+    scaleY: 1,
     transition: {
       type: "spring" as const,
-      stiffness: 280,
-      damping: 22,
-      staggerChildren: 0.035,
-      delayChildren: 0.03,
+      stiffness: 420,
+      damping: 28,
+      staggerChildren: 0.03,
+      delayChildren: 0.04,
     },
   },
   exit: {
     opacity: 0,
-    rotateX: -24,
-    y: -4,
+    scaleX: 0.5,
+    scaleY: 0.4,
     transition: { duration: 0.12, ease: [0.4, 0, 1, 1] as const },
   },
 }
 
-const modelMenuItemVariants = {
+const growMenuItemVariants = {
   hidden: { opacity: 0, x: -6 },
   visible: { opacity: 1, x: 0, transition: { type: "spring" as const, stiffness: 500, damping: 32 } },
 }
 
-function ModelMenu({ model, onSelect }: { model: string; onSelect: (model: string) => void }) {
+type GrowMenuItem = {
+  key: string
+  label: string
+  icon?: React.ComponentType<{ className?: string }>
+  selected: boolean
+}
+
+/** Shared dropdown used by both the model and source pickers — grows from the trigger corner instead of fading/blurring in. */
+function GrowMenu({
+  trigger,
+  items,
+  onSelect,
+  align = "start",
+  contentClassName,
+}: {
+  trigger: React.ReactNode
+  items: GrowMenuItem[]
+  onSelect: (key: string) => void
+  align?: "start" | "end"
+  contentClassName?: string
+}) {
   const [open, setOpen] = React.useState(false)
 
   return (
     <DropdownMenuPrimitive.Root open={open} onOpenChange={setOpen}>
-      <DropdownMenuPrimitive.Trigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="shrink-0 rounded-full text-muted-foreground"
-        >
-          {model}
-          <ChevronDownIcon />
-        </Button>
-      </DropdownMenuPrimitive.Trigger>
+      <DropdownMenuPrimitive.Trigger asChild>{trigger}</DropdownMenuPrimitive.Trigger>
       <AnimatePresence>
         {open && (
           <DropdownMenuPrimitive.Portal forceMount>
             <DropdownMenuPrimitive.Content
               forceMount
-              align="end"
+              align={align}
               sideOffset={6}
-              className="z-50 min-w-36 overflow-hidden rounded-lg"
-              style={{ perspective: 600 }}
+              className={cn("z-50 min-w-36 overflow-hidden rounded-lg", contentClassName)}
             >
               <motion.div
-                variants={modelMenuVariants}
+                variants={growMenuVariants}
                 initial="hidden"
                 animate="visible"
                 exit="exit"
-                style={{ transformOrigin: "top" }}
+                style={{ transformOrigin: align === "end" ? "top right" : "top left" }}
                 className="rounded-lg border bg-popover p-1 text-popover-foreground shadow-md"
               >
-                {MODELS.map((m) => (
-                  <DropdownMenuPrimitive.Item
-                    key={m}
-                    asChild
-                    onSelect={() => onSelect(m)}
-                  >
-                    <motion.div
-                      variants={modelMenuItemVariants}
-                      whileHover={{ x: 3 }}
-                      className="flex cursor-default items-center gap-1.5 rounded-md px-2 py-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground"
-                    >
-                      <CheckIcon className={cn("size-3.5", m === model ? "opacity-100" : "opacity-0")} />
-                      {m}
-                    </motion.div>
-                  </DropdownMenuPrimitive.Item>
-                ))}
+                {items.map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <DropdownMenuPrimitive.Item key={item.key} asChild onSelect={() => onSelect(item.key)}>
+                      <motion.div
+                        variants={growMenuItemVariants}
+                        whileHover={{ x: 3 }}
+                        className="flex cursor-default items-center gap-1.5 rounded-md px-2 py-1.5 text-sm whitespace-nowrap outline-hidden select-none focus:bg-accent focus:text-accent-foreground"
+                      >
+                        {Icon ? (
+                          <Icon className="size-3.5 text-muted-foreground" />
+                        ) : (
+                          <CheckIcon className={cn("size-3.5", item.selected ? "opacity-100" : "opacity-0")} />
+                        )}
+                        {item.label}
+                        {Icon && (
+                          <CheckIcon className={cn("ml-auto size-3.5", item.selected ? "opacity-100" : "opacity-0")} />
+                        )}
+                      </motion.div>
+                    </DropdownMenuPrimitive.Item>
+                  )
+                })}
               </motion.div>
             </DropdownMenuPrimitive.Content>
           </DropdownMenuPrimitive.Portal>
@@ -206,43 +229,52 @@ function ModelMenu({ model, onSelect }: { model: string; onSelect: (model: strin
   )
 }
 
-function ContextRing({ percent }: { percent: number }) {
-  const radius = 8
-  const circumference = 2 * Math.PI * radius
-
+function ModelMenu({ model, onSelect }: { model: string; onSelect: (model: string) => void }) {
   return (
-    <div
-      title={\`\${percent}% of context used\`}
-      className="flex size-6 shrink-0 items-center justify-center"
-    >
-      <svg viewBox="0 0 20 20" className="size-5 -rotate-90">
-        <circle cx="10" cy="10" r={radius} strokeWidth="2" fill="none" className="stroke-muted" />
-        <motion.circle
-          cx="10"
-          cy="10"
-          r={radius}
-          strokeWidth="2"
-          fill="none"
-          strokeLinecap="round"
-          className="stroke-primary"
-          strokeDasharray={circumference}
-          animate={{ strokeDashoffset: circumference - (percent / 100) * circumference }}
-          transition={{ type: "spring", stiffness: 120, damping: 20 }}
-        />
-      </svg>
-    </div>
+    <GrowMenu
+      align="end"
+      trigger={
+        <Button type="button" variant="ghost" size="sm" className="shrink-0 rounded-full text-muted-foreground">
+          {model}
+          <ChevronDownIcon className="size-4" />
+        </Button>
+      }
+      items={MODELS.map((m) => ({ key: m, label: m, selected: m === model }))}
+      onSelect={onSelect}
+    />
   )
 }
 
-function Chip({
-  icon,
-  label,
-  onRemove,
-}: {
-  icon: React.ReactNode
-  label: string
-  onRemove: () => void
-}) {
+/** Mimics Google AI search's caret: blinks on/off, cycling brand colors each time it blinks on. */
+function ColorCycleCaret() {
+  const [visible, setVisible] = React.useState(true)
+  const [colorIndex, setColorIndex] = React.useState(0)
+
+  React.useEffect(() => {
+    const id = setInterval(() => {
+      setVisible((prev) => {
+        const next = !prev
+        if (next) setColorIndex((i) => (i + 1) % CARET_COLORS.length)
+        return next
+      })
+    }, CARET_BLINK_MS)
+    return () => clearInterval(id)
+  }, [])
+
+  return (
+    <motion.span
+      aria-hidden
+      animate={{ opacity: visible ? 1 : 0 }}
+      transition={{ duration: 0.08 }}
+      style={{ backgroundColor: CARET_COLORS[colorIndex] }}
+      className="pointer-events-none absolute top-0.5 left-0 h-5 w-0.5 rounded-full"
+    />
+  )
+}
+
+type ContextItem = { id: number; label: string; icon: React.ReactNode }
+
+function Chip({ item, onRemove }: { item: ContextItem; onRemove: () => void }) {
   return (
     <motion.span
       layout
@@ -252,8 +284,8 @@ function Chip({
       transition={{ type: "spring", stiffness: 500, damping: 30 }}
       className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-xs text-muted-foreground"
     >
-      {icon}
-      {label}
+      {item.icon}
+      {item.label}
       <button
         type="button"
         onClick={onRemove}
@@ -269,13 +301,20 @@ export type PromptComposerProps = React.ComponentProps<"div">
 
 function PromptComposer({ className, ...props }: PromptComposerProps) {
   const [text, setText] = React.useState("")
+  const [focused, setFocused] = React.useState(false)
+  const [privateMode, setPrivateMode] = React.useState(false)
   const [model, setModel] = React.useState(MODELS[0])
-  const [skills, setSkills] = React.useState<string[]>([])
-  const [image, setImage] = React.useState<string | null>(null)
+  const [source, setSource] = React.useState(SOURCES[0].label)
+  const SourceIcon = SOURCES.find((s) => s.label === source)?.icon ?? LayersIcon
+  const [research, setResearch] = React.useState(false)
+  const [recording, setRecording] = React.useState(false)
+  const [contextItems, setContextItems] = React.useState<ContextItem[]>([])
   const [status, setStatus] = React.useState<"idle" | "streaming">("idle")
 
   const textareaRef = React.useRef<HTMLTextAreaElement>(null)
   const fileInputRef = React.useRef<HTMLInputElement>(null)
+  const nextId = React.useRef(0)
+  const recordTimeoutRef = React.useRef<ReturnType<typeof setTimeout>>(undefined)
 
   React.useEffect(() => {
     const el = textareaRef.current
@@ -284,8 +323,28 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
     el.style.height = \`\${Math.min(el.scrollHeight, 160)}px\`
   }, [text])
 
-  function toggleSkill(skill: string) {
-    setSkills((prev) => (prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill]))
+  React.useEffect(() => () => clearTimeout(recordTimeoutRef.current), [])
+
+  function addContextItem(label: string, icon: React.ReactNode) {
+    nextId.current += 1
+    setContextItems((prev) => [...prev, { id: nextId.current, label, icon }])
+  }
+
+  function removeContextItem(id: number) {
+    setContextItems((prev) => prev.filter((item) => item.id !== id))
+  }
+
+  function toggleRecording() {
+    if (recording) {
+      clearTimeout(recordTimeoutRef.current)
+      setRecording(false)
+      return
+    }
+    setRecording(true)
+    recordTimeoutRef.current = setTimeout(() => {
+      setRecording(false)
+      setText((prev) => (prev ? \`\${prev} \${TRANSCRIPT}\` : TRANSCRIPT))
+    }, RECORD_MS)
   }
 
   function handleSend() {
@@ -301,52 +360,77 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
     }, 1600)
   }
 
-  const contextPercent = Math.min(
-    100,
-    BASE_CONTEXT_PERCENT + Math.round((text.length / MAX_CONTEXT_CHARS) * 100)
-  )
-
   return (
     <div
       data-slot="prompt-composer"
-      className={cn("w-full rounded-2xl border bg-background p-3 shadow-sm", className)}
+      className={cn(
+        "w-full rounded-3xl border bg-popover p-4 shadow-sm transition-all duration-300 focus-within:shadow-md",
+        privateMode && "border-violet-500/30 ring-1 ring-violet-500/10",
+        className
+      )}
       {...props}
     >
+      <motion.button
+        type="button"
+        onClick={() => setPrivateMode((v) => !v)}
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+        className={cn(
+          buttonVariants({ variant: "ghost", size: "sm" }),
+          "rounded-full border transition-colors duration-300",
+          privateMode
+            ? "border-violet-500/40 bg-violet-500/10 text-violet-600 dark:text-violet-400"
+            : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
+        )}
+      >
+        <IconTransition
+          variant="blur-scale"
+          transitionKey={privateMode ? "on" : "off"}
+          duration={0.25}
+          icon={<GhostIcon className="size-4" />}
+        />
+        <span className="leading-none">Private mode</span>
+      </motion.button>
+
       <AnimatePresence initial={false}>
-        {(image || skills.length > 0) && (
-          <motion.div layout className="mb-2 flex flex-wrap gap-1.5">
-            {image && (
-              <Chip icon={<ImageIcon className="size-3" />} label={image} onRemove={() => setImage(null)} />
-            )}
-            {skills.map((skill) => (
-              <Chip
-                key={skill}
-                icon={<SparklesIcon className="size-3" />}
-                label={skill}
-                onRemove={() => toggleSkill(skill)}
-              />
+        {contextItems.length > 0 && (
+          <motion.div layout className="mt-2 flex flex-wrap gap-1.5">
+            {contextItems.map((item) => (
+              <Chip key={item.id} item={item} onRemove={() => removeContextItem(item.id)} />
             ))}
           </motion.div>
         )}
       </AnimatePresence>
 
-      <textarea
-        ref={textareaRef}
-        data-slot="prompt-composer-field"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        rows={1}
-        placeholder="Message..."
-        className="max-h-40 w-full resize-none bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-      />
+      <div className="relative mt-3">
+        {focused && !text && <ColorCycleCaret />}
+        <textarea
+          ref={textareaRef}
+          data-slot="prompt-composer-field"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          rows={1}
+          placeholder="Learn something new…"
+          className={cn(
+            "max-h-40 w-full resize-none bg-transparent text-base outline-none placeholder:text-muted-foreground",
+            !text && "caret-transparent"
+          )}
+        />
+      </div>
 
-      <div className="mt-2 flex items-center gap-1">
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
         <input
           ref={fileInputRef}
           type="file"
-          accept="image/*"
           className="hidden"
-          onChange={(e) => setImage(e.target.files?.[0]?.name ?? null)}
+          onChange={(e) => {
+            const file = e.target.files?.[0]
+            if (file) addContextItem(file.name, <PaperclipIcon className="size-3" />)
+            e.target.value = ""
+          }}
         />
         <Button
           type="button"
@@ -355,34 +439,98 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
           className="shrink-0 rounded-full"
           onClick={() => fileInputRef.current?.click()}
         >
-          <ImageIcon />
+          <PaperclipIcon />
         </Button>
 
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button type="button" variant="ghost" size="icon-sm" className="shrink-0 rounded-full">
-              <SparklesIcon />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start">
-            {SKILLS.map((skill) => (
-              <DropdownMenuItem
-                key={skill}
-                onSelect={(e) => {
-                  e.preventDefault()
-                  toggleSkill(skill)
-                }}
+        <motion.button
+          type="button"
+          onClick={() => setResearch((v) => !v)}
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 400, damping: 25 }}
+          className={cn(
+            buttonVariants({ variant: "ghost", size: "sm" }),
+            "shrink-0 rounded-full border transition-colors duration-300",
+            research
+              ? "border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400"
+              : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
+          )}
+        >
+          <IconTransition
+            variant="blur-scale"
+            transitionKey={research ? "on" : "off"}
+            duration={0.25}
+            icon={
+              <motion.span
+                animate={{ rotate: research ? -20 : 0 }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                className="inline-flex"
               >
-                <CheckIcon className={cn("size-3.5", skills.includes(skill) ? "opacity-100" : "opacity-0")} />
-                {skill}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+                <TelescopeIcon className="size-4" />
+              </motion.span>
+            }
+          />
+          <span className="leading-none">Research</span>
+        </motion.button>
+
+        <GrowMenu
+          align="start"
+          contentClassName="w-44"
+          trigger={
+            <Button type="button" variant="ghost" size="sm" className="shrink-0 rounded-full text-muted-foreground">
+              <SourceIcon className="size-4" />
+              {source}
+              <ChevronDownIcon className="size-4" />
+            </Button>
+          }
+          items={SOURCES.map((s) => ({ key: s.label, label: s.label, icon: s.icon, selected: s.label === source }))}
+          onSelect={setSource}
+        />
 
         <div className="ml-auto flex items-center gap-1.5">
-          <ContextRing percent={contextPercent} />
           <ModelMenu model={model} onSelect={setModel} />
+
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            className={cn("relative shrink-0 rounded-full", recording && "text-destructive")}
+            onClick={toggleRecording}
+          >
+            {recording && (
+              <motion.span
+                animate={{ scale: [1, 1.35, 1], opacity: [0.5, 0, 0.5] }}
+                transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute inset-0 rounded-full bg-destructive/20"
+              />
+            )}
+            <AnimatePresence mode="wait" initial={false}>
+              {recording ? (
+                <motion.span
+                  key="recording"
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.5 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  className="relative flex items-center justify-center"
+                >
+                  <span className="size-2.5 rounded-full bg-destructive" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="mic"
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.5 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  className="relative flex items-center justify-center"
+                >
+                  <MicIcon />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </Button>
+
           <Button
             type="button"
             size="icon-sm"
@@ -431,6 +579,14 @@ export function Example() {
 }`
 
 const promptComposerProps = [
+  { name: "Caret", type: "while empty and focused, a fake caret blinks and cycles through four brand colors each time it blinks on (Google AI search-style); reverts to the native caret once you start typing", default: "—" },
+  { name: "Private mode", type: "a toggleable pill — turns violet when active, the ghost icon blur-pops, and the whole card gets a matching violet ring; no explanatory copy needed", default: "—" },
+  { name: "Attach", type: "opens a file picker and files the chosen file in as a removable chip above the field", default: "—" },
+  { name: "Research", type: "a toggleable pill — turns sky blue when active, and the telescope icon blur-pops and tilts on every toggle", default: "—" },
+  { name: "All sources", type: "dropdown to scope the search source (All sources / Web / Workspace / Files) — each option has its own icon, the trigger's icon updates to match the selection, and it opens with the same corner-grow animation as the model menu", default: "—" },
+  { name: "Model menu", type: "dropdown that grows in from the trigger's corner (width and height scale up together, no blur) instead of a plain fade", default: "—" },
+  { name: "Mic", type: "tap to 'record' — a pulsing ring plays for ~1.8s, then a transcript is appended to the field", default: "—" },
+  { name: "Send / stop", type: "animated icon swap between the two states; simulates a brief streaming reply", default: "—" },
   { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
 ]
 
@@ -468,7 +624,7 @@ export function PromptInputPage() {
 
       <ComponentDocSection
         title="Prompt Composer"
-        description="A textarea-style AI chat composer: image attach, an add-skill menu, a model select with its own flip-open animation, a live context-usage ring, and an animated send/stop button."
+        description="A card-style AI chat composer — a Private mode toggle tints the card violet (no explanatory text, the color says it), an empty focused field blinks a caret that cycles through four brand colors, file attach drops a removable chip in above the field, a toggleable Research pill, and both the 'All sources' and model dropdowns share one menu that grows open from the trigger's corner (width and height together, no blur) rather than just fading in, a mic that 'records' with a pulsing ring and then appends a transcript, and an animated send/stop button."
         component="prompt-composer"
         code={promptComposerCode}
         filename="components/prompt-composer.tsx"
