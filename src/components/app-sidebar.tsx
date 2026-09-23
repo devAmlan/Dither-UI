@@ -1,5 +1,6 @@
 import * as React from "react"
-import { Link } from "@tanstack/react-router"
+import { Link, useLocation } from "@tanstack/react-router"
+import { animate, motion, useMotionValue } from "framer-motion"
 
 import {
   Sidebar,
@@ -22,23 +23,8 @@ const data = {
       title: "AI Agents",
       url: "#",
       items: [
-        { title: "Message Bubble", url: "#" },
-        { title: "Message", url: "#" },
-        { title: "Message Scroller", url: "#" },
         { title: "Prompt Input", url: "/docs/components/prompt-input" },
         { title: "Agent Task List", url: "/docs/components/agent-task-list" },
-        { title: "Code Block", url: "#" },
-        { title: "Approval Card", url: "#" },
-        { title: "File Diff", url: "#" },
-        { title: "Tool Result", url: "#" },
-        { title: "Streaming Response", url: "#" },
-        { title: "Image Generation", url: "#" },
-        { title: "Tool Approval", url: "#" },
-        { title: "Citations", url: "#" },
-        { title: "Agent Activity", url: "#" },
-        { title: "Agent Loading States", url: "#" },
-        { title: "AI Sidebar", url: "#" },
-        { title: "Chat App", url: "#" },
       ],
     },
     {
@@ -46,51 +32,143 @@ const data = {
       url: "#",
       items: [
         { title: "Button", url: "/docs/components/button" },
-        { title: "Input", url: "#" },
-        { title: "Textarea", url: "#" },
-        { title: "Select", url: "#" },
+        { title: "Avatar", url: "/docs/components/avatar" },
+        { title: "Select", url: "/docs/components/select" },
         { title: "Checkbox", url: "/docs/components/checkbox" },
         { title: "Radio Group", url: "/docs/components/radio-group" },
         { title: "Switch", url: "/docs/components/switch" },
-        { title: "Slider", url: "#" },
-        { title: "Avatar", url: "#" },
-        { title: "Card", url: "#" },
         { title: "Dialog", url: "/docs/components/dialog" },
-        { title: "Sheet", url: "#" },
         { title: "Tabs", url: "/docs/components/tabs" },
-        { title: "Tooltip", url: "#" },
         { title: "Popover", url: "/docs/components/popover" },
-        { title: "Dropdown Menu", url: "#" },
         { title: "Accordion", url: "/docs/components/accordion" },
-        { title: "Alert", url: "#" },
-        { title: "Breadcrumb", url: "#" },
-        { title: "Calendar", url: "#" },
-        { title: "Command", url: "#" },
         { title: "Table", url: "/docs/components/table" },
-        { title: "Toast", url: "#" },
+        { title: "Icon Transition", url: "/docs/components/icon-transition" },
       ],
     },
     {
       title: "Blocks",
       url: "#",
       items: [
-        { title: "Hero Section", url: "#" },
-        { title: "Pricing Table", url: "#" },
-        { title: "Login Form", url: "#" },
-        { title: "Signup Form", url: "#" },
-        { title: "Navbar", url: "#" },
-        { title: "Footer", url: "#" },
-        { title: "Dashboard Layout", url: "#" },
-        { title: "Feature Grid", url: "#" },
-        { title: "Testimonials", url: "#" },
-        { title: "CTA Section", url: "#" },
-        { title: "FAQ Accordion", url: "#" },
+        { title: "Dialog Blocks", url: "/docs/blocks/dialog-blocks" },
+        { title: "Schedule Blocks", url: "/docs/blocks/schedule-blocks" },
+        { title: "Auth Blocks", url: "/docs/blocks/auth-blocks" },
+        { title: "Card Blocks", url: "/docs/blocks/card-blocks" },
+        { title: "List Blocks", url: "/docs/blocks/list-blocks" },
+        { title: "Calendar Blocks", url: "/docs/blocks/calendar-blocks" },
+        { title: "Text Blocks", url: "/docs/blocks/text-blocks" },
+        { title: "Profile Blocks", url: "/docs/blocks/profile-blocks" },
+        // { title: "Dock Blocks", url: "/docs/blocks/dock-blocks" }, // v2
       ],
     },
   ],
 }
 
+// Two-phase indicator: phase one snaps the leading edge ahead and lets the
+// pill dilate to span both slots; phase two brings the trailing edge home
+// with a slight overshoot. Splitting the move like this (rather than easing
+// straight from A to B) is what makes it read as one continuous piece of
+// glass rather than a box that teleports.
+const STRETCH_DURATION = 0.13
+const STRETCH_EASE = [0.32, 0.72, 0.24, 1] as const
+const SETTLE_DURATION = 0.26
+const SETTLE_EASE_POSITION = [0.28, 1.28, 0.36, 1] as const
+const SETTLE_EASE_SIZE = [0.24, 1.34, 0.38, 1] as const
+
+function NavGroupIndicator({
+  items,
+  pathname,
+}: {
+  items: { title: string; url: string }[]
+  pathname: string
+}) {
+  const containerRef = React.useRef<HTMLUListElement>(null)
+  const top = useMotionValue(0)
+  const height = useMotionValue(0)
+  const opacity = useMotionValue(0)
+  const prevRect = React.useRef<{ top: number; height: number } | null>(null)
+
+  const activeUrl = items.find((item) => item.url === pathname)?.url ?? null
+
+  React.useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    if (!activeUrl) {
+      animate(opacity, 0, { duration: 0.15 })
+      prevRect.current = null
+      return
+    }
+
+    const target = container.querySelector<HTMLElement>(`[data-nav-url="${activeUrl}"]`)
+    if (!target) return
+
+    const containerRect = container.getBoundingClientRect()
+    const targetRect = target.getBoundingClientRect()
+    const nextRect = {
+      top: targetRect.top - containerRect.top + container.scrollTop,
+      height: targetRect.height,
+    }
+
+    if (!prevRect.current) {
+      top.set(nextRect.top)
+      height.set(nextRect.height)
+      animate(opacity, 1, { duration: 0.15 })
+    } else {
+      const prevActive = prevRect.current
+      const movingDown = nextRect.top >= prevActive.top
+      const stretch = movingDown
+        ? { top: prevActive.top, height: nextRect.top + nextRect.height - prevActive.top }
+        : { top: nextRect.top, height: prevActive.top + prevActive.height - nextRect.top }
+
+      opacity.set(1)
+      Promise.all([
+        animate(top, stretch.top, { duration: STRETCH_DURATION, ease: STRETCH_EASE }),
+        animate(height, stretch.height, { duration: STRETCH_DURATION, ease: STRETCH_EASE }),
+      ]).then(() => {
+        animate(top, nextRect.top, { duration: SETTLE_DURATION, ease: SETTLE_EASE_POSITION })
+        animate(height, nextRect.height, { duration: SETTLE_DURATION, ease: SETTLE_EASE_SIZE })
+      })
+    }
+
+    prevRect.current = nextRect
+  }, [activeUrl, items, opacity, top, height])
+
+  return (
+    <SidebarMenuSub ref={containerRef} className="relative">
+      <motion.span
+        aria-hidden
+        style={{ top, height, opacity }}
+        className="pointer-events-none absolute inset-x-2.5 z-0 rounded-md bg-sidebar-accent"
+      />
+      {items.map((item) => {
+        const isActive = item.url === pathname
+
+        return (
+          <SidebarMenuSubItem key={item.title}>
+            <SidebarMenuSubButton
+              asChild
+              isActive={isActive}
+              className="relative z-10 transition-colors duration-200 data-active:bg-transparent"
+            >
+              <Link to={item.url} data-nav-url={item.url}>
+                <motion.span
+                  whileHover={{ x: 3 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                >
+                  {item.title}
+                </motion.span>
+              </Link>
+            </SidebarMenuSubButton>
+          </SidebarMenuSubItem>
+        )
+      })}
+    </SidebarMenuSub>
+  )
+}
+
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { pathname } = useLocation()
+
   return (
     <Sidebar {...props}>
       <SidebarHeader>
@@ -121,19 +199,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   </a>
                 </SidebarMenuButton>
                 {item.items?.length ? (
-                  <SidebarMenuSub>
-                    {item.items.map((item) => (
-                      <SidebarMenuSubItem key={item.title}>
-                        <SidebarMenuSubButton asChild>
-                          {item.url.startsWith("/") ? (
-                            <Link to={item.url}>{item.title}</Link>
-                          ) : (
-                            <a href={item.url}>{item.title}</a>
-                          )}
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    ))}
-                  </SidebarMenuSub>
+                  <NavGroupIndicator items={item.items} pathname={pathname} />
                 ) : null}
               </SidebarMenuItem>
             ))}

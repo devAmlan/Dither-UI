@@ -1,12 +1,4 @@
-import * as React from "react"
 import { Link } from "@tanstack/react-router"
-import {
-  BarChart3Icon,
-  CheckIcon,
-  MegaphoneIcon,
-  ShieldCheckIcon,
-  SlidersHorizontalIcon,
-} from "lucide-react"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -30,10 +22,9 @@ import {
   FluidDialogHeader,
   FluidDialogBody,
   FluidDialogFooter,
+  CenterMorphDialogContent,
 } from "@/components/motion-dialog"
 import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Switch } from "@/components/motion-switch"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 
@@ -384,140 +375,100 @@ const fluidDialogProps = [
   { name: "FluidDialogFooter", type: "shrink-0, border-t — stays put", default: "—" },
 ]
 
-type CookieCategory = {
-  key: "analytics" | "marketing" | "functional"
-  label: string
-  description: string
-  icon: React.ReactNode
-}
+const centerMorphDialogCode = `// Radius stays constant across both keyframes so framer-motion interpolates
+// clip-path as one continuous unfold instead of snapping between two
+// differently-shaped strings.
+const CENTER_MORPH_FOLDED_CLIP = "inset(50% round 28px)"
+const CENTER_MORPH_OPEN_CLIP = "inset(0% round 28px)"
 
-const cookieCategories: CookieCategory[] = [
-  {
-    key: "analytics",
-    label: "Analytics",
-    description: "Helps us understand how visitors use the site.",
-    icon: <BarChart3Icon className="size-4" />,
-  },
-  {
-    key: "marketing",
-    label: "Marketing",
-    description: "Used to show you relevant ads on other sites.",
-    icon: <MegaphoneIcon className="size-4" />,
-  },
-  {
-    key: "functional",
-    label: "Functional",
-    description: "Remembers choices you make, like language or region.",
-    icon: <SlidersHorizontalIcon className="size-4" />,
-  },
-]
-
-const cookieDialogCode = `import * as React from "react"
-import { BarChart3Icon, CheckIcon, MegaphoneIcon, ShieldCheckIcon, SlidersHorizontalIcon } from "lucide-react"
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-  DialogClose,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Switch } from "@/components/motion-switch"
-
-const categories = [
-  { key: "analytics", label: "Analytics", description: "Helps us understand how visitors use the site.", icon: <BarChart3Icon className="size-4" /> },
-  { key: "marketing", label: "Marketing", description: "Used to show you relevant ads on other sites.", icon: <MegaphoneIcon className="size-4" /> },
-  { key: "functional", label: "Functional", description: "Remembers choices you make, like language or region.", icon: <SlidersHorizontalIcon className="size-4" /> },
-]
-
-export function CookiePreferencesDialog() {
-  const [open, setOpen] = React.useState(false)
-  const [prefs, setPrefs] = React.useState({ analytics: true, marketing: false, functional: true })
+function CenterMorphDialogContent({
+  className,
+  children,
+  showCloseButton = true,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
+  const isOpen = React.useContext(DialogOpenContext)
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <MotionButton variant="outline">Cookie preferences</MotionButton>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Cookie preferences</DialogTitle>
-          <DialogDescription>Manage how we use cookies on this device.</DialogDescription>
-        </DialogHeader>
-
-        <div className="flex items-center justify-between gap-4 py-1">
-          <div className="flex items-center gap-3">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-              <ShieldCheckIcon className="size-4" />
-            </span>
-            <div>
-              <p className="text-sm font-medium">Necessary</p>
-              <p className="text-sm text-muted-foreground">Required for the site to function. Always on.</p>
-            </div>
-          </div>
-          <Switch checked disabled />
-        </div>
-
-        {categories.map((category) => (
-          <div key={category.key} className="flex items-center justify-between gap-4 py-1">
-            <div className="flex items-center gap-3">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                {category.icon}
-              </span>
-              <div>
-                <p className="text-sm font-medium">{category.label}</p>
-                <p className="text-sm text-muted-foreground">{category.description}</p>
-              </div>
-            </div>
-            <Switch
-              checked={prefs[category.key]}
-              onCheckedChange={(checked) => setPrefs((prev) => ({ ...prev, [category.key]: checked }))}
+    <AnimatePresence>
+      {isOpen && (
+        <DialogPrimitive.Portal forceMount>
+          <DialogPrimitive.Overlay asChild forceMount>
+            <motion.div
+              data-slot="dialog-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] } }}
+              exit={{ opacity: 0, transition: { duration: 0.15, ease: "easeIn" } }}
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md"
             />
-          </div>
-        ))}
-
-        <DialogFooter>
-          <DialogClose asChild>
-            <MotionButton
-              variant="outline"
-              onClick={() => setPrefs({ analytics: false, marketing: false, functional: false })}
+          </DialogPrimitive.Overlay>
+          <DialogPrimitive.Content asChild forceMount {...props}>
+            <motion.div
+              data-slot="center-morph-dialog-content"
+              initial={{ clipPath: CENTER_MORPH_FOLDED_CLIP }}
+              animate={{ clipPath: CENTER_MORPH_OPEN_CLIP, transition: { duration: 0.42, ease: [0.2, 0, 0.2, 1] } }}
+              exit={{ clipPath: CENTER_MORPH_FOLDED_CLIP, transition: { duration: 0.3, ease: [0.2, 0, 0.2, 1] } }}
+              className={cn(
+                "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-hidden rounded-[28px] border border-border/60 bg-popover p-6 text-sm text-popover-foreground shadow-[0_24px_70px_-20px_rgba(0,0,0,0.45)] outline-none will-change-[clip-path] sm:max-w-sm",
+                className
+              )}
             >
-              Reject all
-            </MotionButton>
-          </DialogClose>
-          <ActionSwapButton
-            mode="pulse"
-            idleLabel="Save preferences"
-            activeLabel="Saved!"
-            activeIcon={<CheckIcon className="size-4" />}
-            resetAfter={1100}
-            onClick={() => setTimeout(() => setOpen(false), 900)}
-          />
-        </DialogFooter>
-      </DialogContent>
+              {children}
+              {showCloseButton && (
+                <DialogPrimitive.Close data-slot="dialog-close" asChild>
+                  <motion.button
+                    type="button"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1, transition: { delay: 0.18, duration: 0.2 } }}
+                    exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.1 } }}
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.92 }}
+                    className="absolute top-4 right-4 flex size-7 items-center justify-center rounded-full bg-foreground/5 text-muted-foreground outline-none transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    <XIcon className="size-4" />
+                    <span className="sr-only">Close</span>
+                  </motion.button>
+                </DialogPrimitive.Close>
+              )}
+            </motion.div>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      )}
+    </AnimatePresence>
+  )
+}`
+
+const centerMorphDialogUsageCode = `import {
+  Dialog,
+  DialogTrigger,
+  DialogTitle,
+  DialogDescription,
+  CenterMorphDialogContent,
+} from "@/components/motion-dialog"
+import { MotionButton } from "@/components/motion-button"
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <MotionButton variant="outline">Open center morph</MotionButton>
+      </DialogTrigger>
+      <CenterMorphDialogContent>
+        <DialogTitle>Center Morph Modal</DialogTitle>
+        <DialogDescription>
+          Unfolds from its exact center toward every edge, then folds back the same way.
+        </DialogDescription>
+      </CenterMorphDialogContent>
     </Dialog>
   )
 }`
 
-const cookieDialogProps = [
-  { name: "Necessary", type: "Switch checked disabled, ShieldCheckIcon", default: "always on" },
-  { name: "Analytics / Marketing / Functional", type: "Switch + onCheckedChange, per-category icon", default: "per-category state" },
-  { name: "Reject all", type: "resets every optional category to off, closes immediately", default: "—" },
-  { name: "Save preferences", type: "ActionSwapButton — confirms \"Saved!\", then closes the dialog", default: "resetAfter: 1100ms" },
+const centerMorphDialogProps = [
+  { name: "showCloseButton", type: "boolean", default: "true" },
+  { name: "className", type: "string", default: "—" },
 ]
 
 export function DialogPage() {
-  const [prefs, setPrefs] = React.useState<Record<CookieCategory["key"], boolean>>({
-    analytics: true,
-    marketing: false,
-    functional: true,
-  })
-  const [cookieDialogOpen, setCookieDialogOpen] = React.useState(false)
-
   return (
     <div className="space-y-10">
       <Breadcrumb>
@@ -620,80 +571,31 @@ export function DialogPage() {
       <Separator />
 
       <ComponentDocSection
-        title="Cookie Preference Dialog"
-        description="A real-world composition, not a new primitive — the compact Dialog, the Switch, per-category icons, and the ActionSwapButton for the save action, which confirms 'Saved!' before the dialog closes itself."
-        component="cookie-preferences-dialog"
-        code={cookieDialogCode}
-        filename="components/cookie-preferences-dialog.tsx"
-        usageCode={cookieDialogCode}
-        props={cookieDialogProps}
+        title="Center Morph Modal"
+        description="A composable modal whose full-size surface unfolds from its exact center toward every edge on open, then folds back the same way on close — via a clip-path inset instead of a scale/translate entrance."
+        component="center-morph-dialog"
+        code={centerMorphDialogCode}
+        filename="components/motion-dialog.tsx"
+        usageCode={centerMorphDialogUsageCode}
+        props={centerMorphDialogProps}
         renderPreview={() => (
-          <Dialog open={cookieDialogOpen} onOpenChange={setCookieDialogOpen}>
+          <Dialog>
             <DialogTrigger asChild>
-              <MotionButton variant="outline">Cookie preferences</MotionButton>
+              <MotionButton variant="outline">Open center morph</MotionButton>
             </DialogTrigger>
-            <DialogContent>
+            <CenterMorphDialogContent>
               <DialogHeader>
-                <DialogTitle>Cookie preferences</DialogTitle>
-                <DialogDescription>Manage how we use cookies on this device.</DialogDescription>
+                <DialogTitle>Center Morph Modal</DialogTitle>
+                <DialogDescription>
+                  Unfolds from its exact center toward every edge, then folds back the same way.
+                </DialogDescription>
               </DialogHeader>
-
-              <div className="flex items-center justify-between gap-4 py-1">
-                <div className="flex items-center gap-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                    <ShieldCheckIcon className="size-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium">Necessary</p>
-                    <p className="text-sm text-muted-foreground">
-                      Required for the site to function. Always on.
-                    </p>
-                  </div>
-                </div>
-                <Switch checked disabled />
-              </div>
-
-              {cookieCategories.map((category) => (
-                <div key={category.key} className="flex items-center justify-between gap-4 py-1">
-                  <div className="flex items-center gap-3">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                      {category.icon}
-                    </span>
-                    <div>
-                      <p className="text-sm font-medium">{category.label}</p>
-                      <p className="text-sm text-muted-foreground">{category.description}</p>
-                    </div>
-                  </div>
-                  <Switch
-                    checked={prefs[category.key]}
-                    onCheckedChange={(checked) =>
-                      setPrefs((prev) => ({ ...prev, [category.key]: checked }))
-                    }
-                  />
-                </div>
-              ))}
-
               <DialogFooter>
                 <DialogClose asChild>
-                  <MotionButton
-                    variant="outline"
-                    onClick={() =>
-                      setPrefs({ analytics: false, marketing: false, functional: false })
-                    }
-                  >
-                    Reject all
-                  </MotionButton>
+                  <MotionButton variant="outline">Close</MotionButton>
                 </DialogClose>
-                <ActionSwapButton
-                  mode="pulse"
-                  idleLabel="Save preferences"
-                  activeLabel="Saved!"
-                  activeIcon={<CheckIcon className="size-4" />}
-                  resetAfter={1100}
-                  onClick={() => setTimeout(() => setCookieDialogOpen(false), 900)}
-                />
               </DialogFooter>
-            </DialogContent>
+            </CenterMorphDialogContent>
           </Dialog>
         )}
       />

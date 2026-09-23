@@ -44,10 +44,10 @@ function Checkbox({
             {resolvedChecked !== false && (
               <motion.span
                 key={resolvedChecked === "indeterminate" ? "indeterminate" : "checked"}
-                initial={{ scale: 0.4, opacity: 0 }}
+                initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.4, opacity: 0 }}
-                transition={{ type: "spring", stiffness: 500, damping: 32 }}
+                exit={{ scale: 0, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 600, damping: 20 }}
                 className="flex items-center justify-center"
               >
                 {resolvedChecked === "indeterminate" ? (

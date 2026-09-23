@@ -5,6 +5,7 @@ import { ButtonPage } from '@/pages/components/button'
 import { CheckboxPage } from '@/pages/components/checkbox'
 import { RadioGroupPage } from '@/pages/components/radio-group'
 import { SwitchPage } from '@/pages/components/switch'
+import { SelectPage } from '@/pages/components/select'
 import { AccordionPage } from '@/pages/components/accordion'
 import { DialogPage } from '@/pages/components/dialog'
 import { TablePage } from '@/pages/components/table'
@@ -12,6 +13,17 @@ import { PopoverPage } from '@/pages/components/popover'
 import { TabsPage } from '@/pages/components/tabs'
 import { AgentTaskListPage } from '@/pages/components/agent-task-list'
 import { PromptInputPage } from '@/pages/components/prompt-input'
+import { AvatarPage } from '@/pages/components/avatar'
+import { IconTransitionPage } from '@/pages/components/icon-transition'
+import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
+import { ScheduleBlocksPage } from '@/pages/blocks/schedule-blocks'
+import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
+import { CardBlocksPage } from '@/pages/blocks/card-blocks'
+import { ListBlocksPage } from '@/pages/blocks/list-blocks'
+import { CalendarBlocksPage } from '@/pages/blocks/calendar-blocks'
+import { TextBlocksPage } from '@/pages/blocks/text-blocks'
+import { ProfileBlocksPage } from '@/pages/blocks/profile-blocks'
+// v2: import { DockBlocksPage } from '@/pages/blocks/dock-blocks'
 
 const rootRoute = createRootRoute({
   component: () => <Outlet />,
@@ -66,6 +78,12 @@ const switchRoute = createRoute({
   component: SwitchPage,
 })
 
+const selectRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/select',
+  component: SelectPage,
+})
+
 const tableRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/table',
@@ -108,6 +126,73 @@ const promptInputRoute = createRoute({
   component: PromptInputPage,
 })
 
+const avatarRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/avatar',
+  component: AvatarPage,
+})
+
+const iconTransitionRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/icon-transition',
+  component: IconTransitionPage,
+})
+
+const dialogBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/dialog-blocks',
+  component: DialogBlocksPage,
+})
+
+const scheduleBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/schedule-blocks',
+  component: ScheduleBlocksPage,
+})
+
+const authBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/auth-blocks',
+  component: AuthBlocksPage,
+})
+
+const cardBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/card-blocks',
+  component: CardBlocksPage,
+})
+
+const listBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/list-blocks',
+  component: ListBlocksPage,
+})
+
+const calendarBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/calendar-blocks',
+  component: CalendarBlocksPage,
+})
+
+const textBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/text-blocks',
+  component: TextBlocksPage,
+})
+
+const profileBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/profile-blocks',
+  component: ProfileBlocksPage,
+})
+
+// v2:
+// const dockBlocksRoute = createRoute({
+//   getParentRoute: () => docsRoute,
+//   path: '/blocks/dock-blocks',
+//   component: DockBlocksPage,
+// })
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   docsRoute.addChildren([
@@ -116,6 +201,7 @@ const routeTree = rootRoute.addChildren([
     checkboxRoute,
     radioGroupRoute,
     switchRoute,
+    selectRoute,
     tableRoute,
     popoverRoute,
     tabsRoute,
@@ -123,6 +209,17 @@ const routeTree = rootRoute.addChildren([
     dialogRoute,
     agentTaskListRoute,
     promptInputRoute,
+    avatarRoute,
+    iconTransitionRoute,
+    dialogBlocksRoute,
+    scheduleBlocksRoute,
+    authBlocksRoute,
+    cardBlocksRoute,
+    listBlocksRoute,
+    calendarBlocksRoute,
+    textBlocksRoute,
+    profileBlocksRoute,
+    // dockBlocksRoute, // v2
   ]),
 ])
 

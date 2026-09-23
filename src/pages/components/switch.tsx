@@ -45,7 +45,7 @@ function Switch({
       checked={resolvedChecked}
       onCheckedChange={handleCheckedChange}
       className={cn(
-        "relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-0.5 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
+        "relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-0.5 outline-none transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100",
         size === "sm" ? "h-3.5 w-6" : "h-5 w-9",
         resolvedChecked ? "bg-primary" : "bg-input",
         className
@@ -55,7 +55,7 @@ function Switch({
       <motion.span
         data-slot="switch-thumb"
         animate={{ x: resolvedChecked ? travel : 0 }}
-        transition={{ type: "spring", stiffness: 700, damping: 38 }}
+        transition={{ type: "spring", stiffness: 500, damping: 26 }}
         className={cn(
           "pointer-events-none block rounded-full bg-background shadow-sm",
           size === "sm" ? "size-3" : "size-4"
@@ -106,7 +106,7 @@ export function SwitchPage() {
 
       <ComponentDocSection
         title="Switch"
-        description="The shadcn Switch with a spring-driven thumb instead of a CSS transition, for a snappier, slightly bouncy toggle."
+        description="The shadcn Switch with a spring-driven thumb instead of a CSS transition, for a snappier, slightly bouncy toggle — plus a press-down squish on tap and a smoother track color fade."
         component="switch"
         code={switchCode}
         filename="components/motion-switch.tsx"
