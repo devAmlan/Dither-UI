@@ -3,15 +3,15 @@ import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { AnimatePresence, motion } from "framer-motion"
 import {
   ArrowUpIcon,
-  Building2Icon,
   CheckIcon,
   ChevronDownIcon,
-  FileIcon,
+  DatabaseIcon,
   GhostIcon,
-  GlobeIcon,
-  LayersIcon,
+  GitBranchIcon,
+  ImageIcon,
   MicIcon,
   PaperclipIcon,
+  PlusIcon,
   SquareIcon,
   TelescopeIcon,
   XIcon,
@@ -24,12 +24,6 @@ import { IconTransition } from "@/components/motion-icon-transition"
 const MODELS = ["Opus 4.8", "Sonnet 5", "Haiku 4.5"]
 const CARET_COLORS = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"]
 const CARET_BLINK_MS = 530
-const SOURCES = [
-  { label: "All sources", icon: LayersIcon },
-  { label: "Web", icon: GlobeIcon },
-  { label: "Workspace", icon: Building2Icon },
-  { label: "Files", icon: FileIcon },
-]
 const RECORD_MS = 1800
 const TRANSCRIPT = "How do micro-interactions make an interface feel alive?"
 
@@ -60,6 +54,71 @@ const growMenuItemVariants = {
   visible: { opacity: 1, x: 0, transition: { type: "spring" as const, stiffness: 500, damping: 32 } },
 }
 
+const CONTEXT_OPTIONS = [
+  { key: "files", icon: PaperclipIcon, title: "Upload files", subtitle: "PDF, CSV, images" },
+  { key: "screenshot", icon: ImageIcon, title: "Add screenshot", subtitle: "From clipboard" },
+  { key: "repo", icon: GitBranchIcon, title: "Connect repo", subtitle: "GitHub, GitLab" },
+  { key: "database", icon: DatabaseIcon, title: "Query database", subtitle: "Read only" },
+]
+
+/** Attach ("+") button's menu — same corner-grow motion as GrowMenu, but two-line items with an icon chip instead of a checkmark list. */
+function AddContextMenu({ onSelect }: { onSelect: (key: string) => void }) {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <DropdownMenuPrimitive.Root open={open} onOpenChange={setOpen}>
+      <DropdownMenuPrimitive.Trigger asChild>
+        <Button type="button" variant="ghost" size="icon-sm" className="shrink-0 rounded-full">
+          <PlusIcon />
+        </Button>
+      </DropdownMenuPrimitive.Trigger>
+      <AnimatePresence>
+        {open && (
+          <DropdownMenuPrimitive.Portal forceMount>
+            <DropdownMenuPrimitive.Content
+              forceMount
+              align="start"
+              sideOffset={6}
+              className="z-50 min-w-64 overflow-hidden rounded-xl"
+            >
+              <motion.div
+                variants={growMenuVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                style={{ transformOrigin: "top left" }}
+                className="rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-md"
+              >
+                <p className="px-2 pt-1 pb-1.5 text-xs font-medium text-muted-foreground">Add context</p>
+                {CONTEXT_OPTIONS.map((option) => {
+                  const Icon = option.icon
+                  return (
+                    <DropdownMenuPrimitive.Item key={option.key} asChild onSelect={() => onSelect(option.key)}>
+                      <motion.div
+                        variants={growMenuItemVariants}
+                        whileHover={{ x: 3 }}
+                        className="flex cursor-default items-center gap-2.5 rounded-lg px-2 py-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground"
+                      >
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-muted/50">
+                          <Icon className="size-4 text-muted-foreground" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-medium">{option.title}</span>
+                          <span className="block text-xs text-muted-foreground">{option.subtitle}</span>
+                        </span>
+                      </motion.div>
+                    </DropdownMenuPrimitive.Item>
+                  )
+                })}
+              </motion.div>
+            </DropdownMenuPrimitive.Content>
+          </DropdownMenuPrimitive.Portal>
+        )}
+      </AnimatePresence>
+    </DropdownMenuPrimitive.Root>
+  )
+}
+
 type GrowMenuItem = {
   key: string
   label: string
@@ -67,7 +126,7 @@ type GrowMenuItem = {
   selected: boolean
 }
 
-/** Shared dropdown used by both the model and source pickers — grows from the trigger corner instead of fading/blurring in. */
+/** Dropdown used by the model picker — grows from the trigger corner instead of fading/blurring in. */
 function GrowMenu({
   trigger,
   items,
@@ -139,7 +198,7 @@ function ModelMenu({ model, onSelect }: { model: string; onSelect: (model: strin
     <GrowMenu
       align="end"
       trigger={
-        <Button type="button" variant="ghost" size="sm" className="shrink-0 rounded-full text-muted-foreground">
+        <Button type="button" variant="ghost" size="sm" className="shrink-0 rounded-full text-base text-muted-foreground">
           {model}
           <ChevronDownIcon className="size-4" />
         </Button>
@@ -209,8 +268,6 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
   const [focused, setFocused] = React.useState(false)
   const [privateMode, setPrivateMode] = React.useState(false)
   const [model, setModel] = React.useState(MODELS[0])
-  const [source, setSource] = React.useState(SOURCES[0].label)
-  const SourceIcon = SOURCES.find((s) => s.label === source)?.icon ?? LayersIcon
   const [research, setResearch] = React.useState(false)
   const [recording, setRecording] = React.useState(false)
   const [contextItems, setContextItems] = React.useState<ContextItem[]>([])
@@ -283,7 +340,7 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
         transition={{ type: "spring", stiffness: 400, damping: 25 }}
         className={cn(
           buttonVariants({ variant: "ghost", size: "sm" }),
-          "rounded-full border transition-colors duration-300",
+          "rounded-full border text-base transition-colors duration-300",
           privateMode
             ? "border-violet-500/40 bg-violet-500/10 text-violet-600 dark:text-violet-400"
             : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -337,15 +394,18 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
             e.target.value = ""
           }}
         />
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-sm"
-          className="shrink-0 rounded-full"
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <PaperclipIcon />
-        </Button>
+        <AddContextMenu
+          onSelect={(key) => {
+            if (key === "files") {
+              fileInputRef.current?.click()
+              return
+            }
+            const option = CONTEXT_OPTIONS.find((o) => o.key === key)
+            if (!option) return
+            const Icon = option.icon
+            addContextItem(option.title, <Icon className="size-3" />)
+          }}
+        />
 
         <motion.button
           type="button"
@@ -355,7 +415,7 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
           className={cn(
             buttonVariants({ variant: "ghost", size: "sm" }),
-            "shrink-0 rounded-full border transition-colors duration-300",
+            "shrink-0 rounded-full border text-base transition-colors duration-300",
             research
               ? "border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400"
               : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -371,26 +431,12 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
                 transition={{ type: "spring", stiffness: 400, damping: 20 }}
                 className="inline-flex"
               >
-                <TelescopeIcon className="size-4" />
+                <TelescopeIcon className="size-5" />
               </motion.span>
             }
           />
           <span className="leading-none">Research</span>
         </motion.button>
-
-        <GrowMenu
-          align="start"
-          contentClassName="w-44"
-          trigger={
-            <Button type="button" variant="ghost" size="sm" className="shrink-0 rounded-full text-muted-foreground">
-              <SourceIcon className="size-4" />
-              {source}
-              <ChevronDownIcon className="size-4" />
-            </Button>
-          }
-          items={SOURCES.map((s) => ({ key: s.label, label: s.label, icon: s.icon, selected: s.label === source }))}
-          onSelect={setSource}
-        />
 
         <div className="ml-auto flex items-center gap-1.5">
           <ModelMenu model={model} onSelect={setModel} />

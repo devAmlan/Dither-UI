@@ -25,6 +25,9 @@ const data = {
       items: [
         { title: "Prompt Input", url: "/docs/components/prompt-input" },
         { title: "Agent Task List", url: "/docs/components/agent-task-list" },
+        { title: "Code Block", url: "/docs/components/code-block" },
+        { title: "Inline Diff", url: "/docs/components/agent-inline-diff" },
+        { title: "Agent Console", url: "/docs/components/agent-console" },
       ],
     },
     {
@@ -55,10 +58,15 @@ const data = {
         { title: "Card Blocks", url: "/docs/blocks/card-blocks" },
         { title: "List Blocks", url: "/docs/blocks/list-blocks" },
         { title: "Calendar Blocks", url: "/docs/blocks/calendar-blocks" },
-        { title: "Text Blocks", url: "/docs/blocks/text-blocks" },
-        { title: "Profile Blocks", url: "/docs/blocks/profile-blocks" },
+        // { title: "Text Blocks", url: "/docs/blocks/text-blocks" }, // v2
+        // { title: "Profile Blocks", url: "/docs/blocks/profile-blocks" }, // v2
         // { title: "Dock Blocks", url: "/docs/blocks/dock-blocks" }, // v2
       ],
+    },
+    {
+      title: "Animations",
+      url: "#",
+      items: [],
     },
   ],
 }
