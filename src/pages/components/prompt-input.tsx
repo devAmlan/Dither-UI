@@ -8,8 +8,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
+import { Separator } from "@/components/ui/separator"
 import { PromptInput } from "@/components/prompt-input"
 import { PromptComposer } from "@/components/prompt-composer"
+import { PromptStudio } from "@/components/prompt-studio"
 
 const promptInputCode = `import * as React from "react"
 import { ArrowUpIcon, ChevronDownIcon, MicIcon, PlusIcon } from "lucide-react"
@@ -98,15 +100,15 @@ import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { AnimatePresence, motion } from "framer-motion"
 import {
   ArrowUpIcon,
-  Building2Icon,
   CheckIcon,
   ChevronDownIcon,
-  FileIcon,
+  DatabaseIcon,
   GhostIcon,
-  GlobeIcon,
-  LayersIcon,
+  GitBranchIcon,
+  ImageIcon,
   MicIcon,
   PaperclipIcon,
+  PlusIcon,
   SquareIcon,
   TelescopeIcon,
   XIcon,
@@ -119,12 +121,6 @@ import { IconTransition } from "@/components/motion-icon-transition"
 const MODELS = ["Opus 4.8", "Sonnet 5", "Haiku 4.5"]
 const CARET_COLORS = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"]
 const CARET_BLINK_MS = 530
-const SOURCES = [
-  { label: "All sources", icon: LayersIcon },
-  { label: "Web", icon: GlobeIcon },
-  { label: "Workspace", icon: Building2Icon },
-  { label: "Files", icon: FileIcon },
-]
 const RECORD_MS = 1800
 const TRANSCRIPT = "How do micro-interactions make an interface feel alive?"
 
@@ -155,6 +151,71 @@ const growMenuItemVariants = {
   visible: { opacity: 1, x: 0, transition: { type: "spring" as const, stiffness: 500, damping: 32 } },
 }
 
+const CONTEXT_OPTIONS = [
+  { key: "files", icon: PaperclipIcon, title: "Upload files", subtitle: "PDF, CSV, images" },
+  { key: "screenshot", icon: ImageIcon, title: "Add screenshot", subtitle: "From clipboard" },
+  { key: "repo", icon: GitBranchIcon, title: "Connect repo", subtitle: "GitHub, GitLab" },
+  { key: "database", icon: DatabaseIcon, title: "Query database", subtitle: "Read only" },
+]
+
+/** Attach ("+") button's menu — same corner-grow motion as GrowMenu, but two-line items with an icon chip instead of a checkmark list. */
+function AddContextMenu({ onSelect }: { onSelect: (key: string) => void }) {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <DropdownMenuPrimitive.Root open={open} onOpenChange={setOpen}>
+      <DropdownMenuPrimitive.Trigger asChild>
+        <Button type="button" variant="ghost" size="icon-sm" className="shrink-0 rounded-full">
+          <PlusIcon />
+        </Button>
+      </DropdownMenuPrimitive.Trigger>
+      <AnimatePresence>
+        {open && (
+          <DropdownMenuPrimitive.Portal forceMount>
+            <DropdownMenuPrimitive.Content
+              forceMount
+              align="start"
+              sideOffset={6}
+              className="z-50 min-w-64 overflow-hidden rounded-xl"
+            >
+              <motion.div
+                variants={growMenuVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                style={{ transformOrigin: "top left" }}
+                className="rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-md"
+              >
+                <p className="px-2 pt-1 pb-1.5 text-xs font-medium text-muted-foreground">Add context</p>
+                {CONTEXT_OPTIONS.map((option) => {
+                  const Icon = option.icon
+                  return (
+                    <DropdownMenuPrimitive.Item key={option.key} asChild onSelect={() => onSelect(option.key)}>
+                      <motion.div
+                        variants={growMenuItemVariants}
+                        whileHover={{ x: 3 }}
+                        className="flex cursor-default items-center gap-2.5 rounded-lg px-2 py-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground"
+                      >
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-muted/50">
+                          <Icon className="size-4 text-muted-foreground" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-medium">{option.title}</span>
+                          <span className="block text-xs text-muted-foreground">{option.subtitle}</span>
+                        </span>
+                      </motion.div>
+                    </DropdownMenuPrimitive.Item>
+                  )
+                })}
+              </motion.div>
+            </DropdownMenuPrimitive.Content>
+          </DropdownMenuPrimitive.Portal>
+        )}
+      </AnimatePresence>
+    </DropdownMenuPrimitive.Root>
+  )
+}
+
 type GrowMenuItem = {
   key: string
   label: string
@@ -162,7 +223,7 @@ type GrowMenuItem = {
   selected: boolean
 }
 
-/** Shared dropdown used by both the model and source pickers — grows from the trigger corner instead of fading/blurring in. */
+/** Dropdown used by the model picker — grows from the trigger corner instead of fading/blurring in. */
 function GrowMenu({
   trigger,
   items,
@@ -234,7 +295,7 @@ function ModelMenu({ model, onSelect }: { model: string; onSelect: (model: strin
     <GrowMenu
       align="end"
       trigger={
-        <Button type="button" variant="ghost" size="sm" className="shrink-0 rounded-full text-muted-foreground">
+        <Button type="button" variant="ghost" size="sm" className="shrink-0 rounded-full text-base text-muted-foreground">
           {model}
           <ChevronDownIcon className="size-4" />
         </Button>
@@ -304,8 +365,6 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
   const [focused, setFocused] = React.useState(false)
   const [privateMode, setPrivateMode] = React.useState(false)
   const [model, setModel] = React.useState(MODELS[0])
-  const [source, setSource] = React.useState(SOURCES[0].label)
-  const SourceIcon = SOURCES.find((s) => s.label === source)?.icon ?? LayersIcon
   const [research, setResearch] = React.useState(false)
   const [recording, setRecording] = React.useState(false)
   const [contextItems, setContextItems] = React.useState<ContextItem[]>([])
@@ -378,7 +437,7 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
         transition={{ type: "spring", stiffness: 400, damping: 25 }}
         className={cn(
           buttonVariants({ variant: "ghost", size: "sm" }),
-          "rounded-full border transition-colors duration-300",
+          "rounded-full border text-base transition-colors duration-300",
           privateMode
             ? "border-violet-500/40 bg-violet-500/10 text-violet-600 dark:text-violet-400"
             : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -432,15 +491,18 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
             e.target.value = ""
           }}
         />
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-sm"
-          className="shrink-0 rounded-full"
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <PaperclipIcon />
-        </Button>
+        <AddContextMenu
+          onSelect={(key) => {
+            if (key === "files") {
+              fileInputRef.current?.click()
+              return
+            }
+            const option = CONTEXT_OPTIONS.find((o) => o.key === key)
+            if (!option) return
+            const Icon = option.icon
+            addContextItem(option.title, <Icon className="size-3" />)
+          }}
+        />
 
         <motion.button
           type="button"
@@ -450,7 +512,7 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
           className={cn(
             buttonVariants({ variant: "ghost", size: "sm" }),
-            "shrink-0 rounded-full border transition-colors duration-300",
+            "shrink-0 rounded-full border text-base transition-colors duration-300",
             research
               ? "border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400"
               : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -466,26 +528,12 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
                 transition={{ type: "spring", stiffness: 400, damping: 20 }}
                 className="inline-flex"
               >
-                <TelescopeIcon className="size-4" />
+                <TelescopeIcon className="size-5" />
               </motion.span>
             }
           />
           <span className="leading-none">Research</span>
         </motion.button>
-
-        <GrowMenu
-          align="start"
-          contentClassName="w-44"
-          trigger={
-            <Button type="button" variant="ghost" size="sm" className="shrink-0 rounded-full text-muted-foreground">
-              <SourceIcon className="size-4" />
-              {source}
-              <ChevronDownIcon className="size-4" />
-            </Button>
-          }
-          items={SOURCES.map((s) => ({ key: s.label, label: s.label, icon: s.icon, selected: s.label === source }))}
-          onSelect={setSource}
-        />
 
         <div className="ml-auto flex items-center gap-1.5">
           <ModelMenu model={model} onSelect={setModel} />
@@ -581,14 +629,280 @@ export function Example() {
 const promptComposerProps = [
   { name: "Caret", type: "while empty and focused, a fake caret blinks and cycles through four brand colors each time it blinks on (Google AI search-style); reverts to the native caret once you start typing", default: "—" },
   { name: "Private mode", type: "a toggleable pill — turns violet when active, the ghost icon blur-pops, and the whole card gets a matching violet ring; no explanatory copy needed", default: "—" },
-  { name: "Attach", type: "opens a file picker and files the chosen file in as a removable chip above the field", default: "—" },
+  { name: "Attach", type: "the '+' button opens an Add context menu (Upload files, Add screenshot, Connect repo, Query database); each choice files a removable chip in above the field", default: "—" },
   { name: "Research", type: "a toggleable pill — turns sky blue when active, and the telescope icon blur-pops and tilts on every toggle", default: "—" },
-  { name: "All sources", type: "dropdown to scope the search source (All sources / Web / Workspace / Files) — each option has its own icon, the trigger's icon updates to match the selection, and it opens with the same corner-grow animation as the model menu", default: "—" },
   { name: "Model menu", type: "dropdown that grows in from the trigger's corner (width and height scale up together, no blur) instead of a plain fade", default: "—" },
   { name: "Mic", type: "tap to 'record' — a pulsing ring plays for ~1.8s, then a transcript is appended to the field", default: "—" },
   { name: "Send / stop", type: "animated icon swap between the two states; simulates a brief streaming reply", default: "—" },
   { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
 ]
+const promptStudioCode = `import * as React from "react"
+import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
+import { AnimatePresence, motion } from "framer-motion"
+import { CheckIcon, ChevronDownIcon, ImageIcon, PlusIcon, SendIcon, SquareIcon, VideoIcon } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+
+const MODES = [
+  { key: "image", label: "Image", icon: ImageIcon },
+  { key: "video", label: "Video", icon: VideoIcon },
+]
+
+const QUALITIES = [
+  { key: "4k", label: "4K" },
+  { key: "2k", label: "2K" },
+  { key: "1080p", label: "1080p" },
+]
+
+const RATIOS = [
+  { key: "16:9", label: "16:9" },
+  { key: "1:1", label: "1:1" },
+  { key: "9:16", label: "9:16" },
+  { key: "4:3", label: "4:3" },
+]
+
+const MODELS = [
+  { key: "3.5-pro", label: "3.5 Pro", hint: "For coding" },
+  { key: "flash-3.5", label: "Flash 3.5", hint: "Fast answers" },
+  { key: "3.2-pro", label: "3.2 Pro", hint: "Cheaper model" },
+]
+
+const menuVariants = {
+  hidden: { opacity: 0, scaleX: 0.5, scaleY: 0.4 },
+  visible: {
+    opacity: 1,
+    scaleX: 1,
+    scaleY: 1,
+    transition: {
+      type: "spring" as const,
+      stiffness: 420,
+      damping: 28,
+      staggerChildren: 0.03,
+      delayChildren: 0.04,
+    },
+  },
+  exit: { opacity: 0, scaleX: 0.6, scaleY: 0.5, transition: { duration: 0.12, ease: [0.4, 0, 1, 1] as const } },
+}
+
+const menuItemVariants = {
+  hidden: { opacity: 0, y: -4 },
+  visible: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 500, damping: 32 } },
+}
+
+type PillOption = { key: string; label: string; hint?: string }
+
+/** A pill trigger whose dropdown grows open from its corner (same technique as the prompt composer's model menu). */
+function PillMenu({
+  icon: Icon,
+  value,
+  options,
+  onSelect,
+  align = "start",
+}: {
+  icon?: React.ComponentType<{ className?: string }>
+  value: string
+  options: PillOption[]
+  onSelect: (key: string) => void
+  align?: "start" | "end"
+}) {
+  const [open, setOpen] = React.useState(false)
+  const selected = options.find((option) => option.key === value)
+
+  return (
+    <DropdownMenuPrimitive.Root open={open} onOpenChange={setOpen}>
+      <DropdownMenuPrimitive.Trigger asChild>
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.96 }}
+          className={cn(
+            "flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-base font-medium transition-colors",
+            open ? "bg-muted text-foreground" : "bg-muted/60 text-foreground/70 hover:bg-muted"
+          )}
+        >
+          {Icon && <Icon className="size-4" />}
+          {selected?.label ?? value}
+          <motion.span
+            animate={{ rotate: open ? 180 : 0 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+            className="inline-flex"
+          >
+            <ChevronDownIcon className="size-4" />
+          </motion.span>
+        </motion.button>
+      </DropdownMenuPrimitive.Trigger>
+      <AnimatePresence>
+        {open && (
+          <DropdownMenuPrimitive.Portal forceMount>
+            <DropdownMenuPrimitive.Content
+              forceMount
+              align={align}
+              sideOffset={8}
+              className="z-50 min-w-40 overflow-hidden rounded-xl"
+            >
+              <motion.div
+                variants={menuVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                style={{ transformOrigin: align === "end" ? "top right" : "top left" }}
+                className="rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-md"
+              >
+                {options.map((option) => (
+                  <DropdownMenuPrimitive.Item key={option.key} asChild onSelect={() => onSelect(option.key)}>
+                    <motion.div
+                      variants={menuItemVariants}
+                      whileHover={{ x: 3 }}
+                      className="flex cursor-default items-center gap-2 rounded-lg px-2.5 py-2 text-base outline-hidden select-none focus:bg-accent focus:text-accent-foreground"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-medium">{option.label}</span>
+                        {option.hint && <span className="block text-xs text-muted-foreground">{option.hint}</span>}
+                      </span>
+                      <CheckIcon
+                        className={cn("size-4 shrink-0", option.key === value ? "opacity-100" : "opacity-0")}
+                      />
+                    </motion.div>
+                  </DropdownMenuPrimitive.Item>
+                ))}
+              </motion.div>
+            </DropdownMenuPrimitive.Content>
+          </DropdownMenuPrimitive.Portal>
+        )}
+      </AnimatePresence>
+    </DropdownMenuPrimitive.Root>
+  )
+}
+
+export type PromptStudioProps = React.ComponentProps<"div">
+
+function PromptStudio({ className, ...props }: PromptStudioProps) {
+  const [text, setText] = React.useState("")
+  const [mode, setMode] = React.useState(MODES[0].key)
+  const [quality, setQuality] = React.useState(QUALITIES[0].key)
+  const [ratio, setRatio] = React.useState(RATIOS[0].key)
+  const [model, setModel] = React.useState(MODELS[1].key)
+  const [status, setStatus] = React.useState<"idle" | "generating">("idle")
+
+  const textareaRef = React.useRef<HTMLTextAreaElement>(null)
+  const fileInputRef = React.useRef<HTMLInputElement>(null)
+
+  React.useEffect(() => {
+    const el = textareaRef.current
+    if (!el) return
+    el.style.height = "auto"
+    el.style.height = \`\${Math.min(el.scrollHeight, 192)}px\`
+  }, [text])
+
+  function handleSend() {
+    if (status === "generating") {
+      setStatus("idle")
+      return
+    }
+    if (!text.trim()) return
+    setStatus("generating")
+    window.setTimeout(() => {
+      setStatus("idle")
+      setText("")
+    }, 1800)
+  }
+
+  return (
+    <div
+      data-slot="prompt-studio"
+      className={cn(
+        "w-full rounded-3xl border bg-card p-3 shadow-sm transition-shadow duration-300 focus-within:shadow-md",
+        className
+      )}
+      {...props}
+    >
+      <input ref={fileInputRef} type="file" className="hidden" />
+
+      <textarea
+        ref={textareaRef}
+        data-slot="prompt-studio-field"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={3}
+        placeholder="Describe the image you want to create…"
+        className="max-h-48 w-full resize-none bg-transparent px-2 pt-1.5 text-base outline-none placeholder:text-muted-foreground"
+      />
+
+      <div className="mt-2 flex flex-wrap items-center gap-1.5 px-1 pb-1">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className="shrink-0 rounded-full"
+          onClick={() => fileInputRef.current?.click()}
+        >
+          <PlusIcon />
+        </Button>
+
+        <PillMenu icon={MODES.find((m) => m.key === mode)?.icon} value={mode} options={MODES} onSelect={setMode} />
+        <PillMenu value={quality} options={QUALITIES} onSelect={setQuality} />
+        <PillMenu value={ratio} options={RATIOS} onSelect={setRatio} />
+
+        <div className="ml-auto flex items-center gap-1.5">
+          <PillMenu value={model} options={MODELS} onSelect={setModel} align="end" />
+
+          <motion.button
+            type="button"
+            onClick={handleSend}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.92 }}
+            transition={{ type: "spring", stiffness: 400, damping: 22 }}
+            disabled={status === "idle" && !text.trim()}
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-40"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {status === "generating" ? (
+                <motion.span
+                  key="stop"
+                  initial={{ scale: 0.5, opacity: 0, rotate: -90 }}
+                  animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                  exit={{ scale: 0.5, opacity: 0, rotate: 90 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  className="flex items-center justify-center"
+                >
+                  <SquareIcon className="size-3 fill-current" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="send"
+                  initial={{ scale: 0.5, opacity: 0, rotate: 90 }}
+                  animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                  exit={{ scale: 0.5, opacity: 0, rotate: -90 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  className="flex items-center justify-center"
+                >
+                  <SendIcon className="size-3.5" />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </motion.button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export { PromptStudio }`
+
+const promptStudioUsageCode = `import { PromptStudio } from "@/components/prompt-studio"
+
+export function Example() {
+  return <PromptStudio />
+}`
+
+const promptStudioProps = [
+  { name: "Mode / Quality / Ratio pills", type: "each opens a small corner-grow dropdown (Image/Video, 4K/2K/1080p, 16:9/1:1/9:16/4:3); the chevron flips 180° while open", default: "—" },
+  { name: "Model pill", type: "two-line dropdown (name + hint) with a checkmark on the selected model, same corner-grow motion", default: "—" },
+  { name: "Attach", type: "opens the native file picker", default: "—" },
+  { name: "Send / stop", type: "animated icon swap between the two states; simulates a brief generating run", default: "—" },
+  { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
+]
+
 
 export function PromptInputPage() {
   return (
@@ -624,7 +938,7 @@ export function PromptInputPage() {
 
       <ComponentDocSection
         title="Prompt Composer"
-        description="A card-style AI chat composer — a Private mode toggle tints the card violet (no explanatory text, the color says it), an empty focused field blinks a caret that cycles through four brand colors, file attach drops a removable chip in above the field, a toggleable Research pill, and both the 'All sources' and model dropdowns share one menu that grows open from the trigger's corner (width and height together, no blur) rather than just fading in, a mic that 'records' with a pulsing ring and then appends a transcript, and an animated send/stop button."
+        description="A card-style AI chat composer — a Private mode toggle tints the card violet (no explanatory text, the color says it), an empty focused field blinks a caret that cycles through four brand colors, a '+' button opens an Add context menu (files, screenshot, repo, database) that drops a removable chip in above the field, a toggleable Research pill, and a model dropdown that grows open from the trigger's corner (width and height together, no blur) rather than just fading in, a mic that 'records' with a pulsing ring and then appends a transcript, and an animated send/stop button."
         component="prompt-composer"
         code={promptComposerCode}
         filename="components/prompt-composer.tsx"
@@ -633,6 +947,23 @@ export function PromptInputPage() {
         renderPreview={() => (
           <div className="w-full max-w-xl">
             <PromptComposer />
+          </div>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Prompt Studio"
+        description="A generation-focused prompt bar — mode, quality, and aspect-ratio pills each open a small dropdown that grows from its own corner, a two-line model picker shows a checkmark on the current selection, and the send button swaps to a stop icon while 'generating'."
+        component="prompt-studio"
+        code={promptStudioCode}
+        filename="components/prompt-studio.tsx"
+        usageCode={promptStudioUsageCode}
+        props={promptStudioProps}
+        renderPreview={() => (
+          <div className="w-full max-w-xl">
+            <PromptStudio />
           </div>
         )}
       />

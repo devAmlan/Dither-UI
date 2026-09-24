@@ -13,6 +13,9 @@ import { PopoverPage } from '@/pages/components/popover'
 import { TabsPage } from '@/pages/components/tabs'
 import { AgentTaskListPage } from '@/pages/components/agent-task-list'
 import { PromptInputPage } from '@/pages/components/prompt-input'
+import { CodeBlockPage } from '@/pages/components/code-block'
+import { AgentInlineDiffPage } from '@/pages/components/agent-inline-diff'
+import { AgentConsolePage } from '@/pages/components/agent-console'
 import { AvatarPage } from '@/pages/components/avatar'
 import { IconTransitionPage } from '@/pages/components/icon-transition'
 import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
@@ -21,8 +24,8 @@ import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
 import { CardBlocksPage } from '@/pages/blocks/card-blocks'
 import { ListBlocksPage } from '@/pages/blocks/list-blocks'
 import { CalendarBlocksPage } from '@/pages/blocks/calendar-blocks'
-import { TextBlocksPage } from '@/pages/blocks/text-blocks'
-import { ProfileBlocksPage } from '@/pages/blocks/profile-blocks'
+// v2: import { TextBlocksPage } from '@/pages/blocks/text-blocks'
+// v2: import { ProfileBlocksPage } from '@/pages/blocks/profile-blocks'
 // v2: import { DockBlocksPage } from '@/pages/blocks/dock-blocks'
 
 const rootRoute = createRootRoute({
@@ -126,6 +129,24 @@ const promptInputRoute = createRoute({
   component: PromptInputPage,
 })
 
+const codeBlockRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/code-block',
+  component: CodeBlockPage,
+})
+
+const agentInlineDiffRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/agent-inline-diff',
+  component: AgentInlineDiffPage,
+})
+
+const agentConsoleRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/agent-console',
+  component: AgentConsolePage,
+})
+
 const avatarRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/avatar',
@@ -174,17 +195,19 @@ const calendarBlocksRoute = createRoute({
   component: CalendarBlocksPage,
 })
 
-const textBlocksRoute = createRoute({
-  getParentRoute: () => docsRoute,
-  path: '/blocks/text-blocks',
-  component: TextBlocksPage,
-})
+// v2:
+// const textBlocksRoute = createRoute({
+//   getParentRoute: () => docsRoute,
+//   path: '/blocks/text-blocks',
+//   component: TextBlocksPage,
+// })
 
-const profileBlocksRoute = createRoute({
-  getParentRoute: () => docsRoute,
-  path: '/blocks/profile-blocks',
-  component: ProfileBlocksPage,
-})
+// v2:
+// const profileBlocksRoute = createRoute({
+//   getParentRoute: () => docsRoute,
+//   path: '/blocks/profile-blocks',
+//   component: ProfileBlocksPage,
+// })
 
 // v2:
 // const dockBlocksRoute = createRoute({
@@ -209,6 +232,9 @@ const routeTree = rootRoute.addChildren([
     dialogRoute,
     agentTaskListRoute,
     promptInputRoute,
+    codeBlockRoute,
+    agentInlineDiffRoute,
+    agentConsoleRoute,
     avatarRoute,
     iconTransitionRoute,
     dialogBlocksRoute,
@@ -217,8 +243,8 @@ const routeTree = rootRoute.addChildren([
     cardBlocksRoute,
     listBlocksRoute,
     calendarBlocksRoute,
-    textBlocksRoute,
-    profileBlocksRoute,
+    // textBlocksRoute, // v2
+    // profileBlocksRoute, // v2
     // dockBlocksRoute, // v2
   ]),
 ])
