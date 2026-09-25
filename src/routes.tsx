@@ -18,6 +18,7 @@ import { AgentInlineDiffPage } from '@/pages/components/agent-inline-diff'
 import { AgentConsolePage } from '@/pages/components/agent-console'
 import { AvatarPage } from '@/pages/components/avatar'
 import { IconTransitionPage } from '@/pages/components/icon-transition'
+import { BadgePage } from '@/pages/components/badge'
 import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
 import { ScheduleBlocksPage } from '@/pages/blocks/schedule-blocks'
 import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
@@ -159,6 +160,12 @@ const iconTransitionRoute = createRoute({
   component: IconTransitionPage,
 })
 
+const badgeRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/badge',
+  component: BadgePage,
+})
+
 const dialogBlocksRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/blocks/dialog-blocks',
@@ -237,6 +244,7 @@ const routeTree = rootRoute.addChildren([
     agentConsoleRoute,
     avatarRoute,
     iconTransitionRoute,
+    badgeRoute,
     dialogBlocksRoute,
     scheduleBlocksRoute,
     authBlocksRoute,
