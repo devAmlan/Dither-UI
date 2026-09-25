@@ -26,6 +26,7 @@ import { PaginationPage } from '@/pages/components/pagination'
 import { CommandMenuPage } from '@/pages/components/command-menu'
 import { ComboboxPage } from '@/pages/components/combobox'
 import { TooltipPage } from '@/pages/components/tooltip'
+import { SheetPage } from '@/pages/components/sheet'
 import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
 import { ScheduleBlocksPage } from '@/pages/blocks/schedule-blocks'
 import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
@@ -215,6 +216,12 @@ const tooltipRoute = createRoute({
   component: TooltipPage,
 })
 
+const sheetRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/sheet',
+  component: SheetPage,
+})
+
 const dialogBlocksRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/blocks/dialog-blocks',
@@ -301,6 +308,7 @@ const routeTree = rootRoute.addChildren([
     commandMenuRoute,
     comboboxRoute,
     tooltipRoute,
+    sheetRoute,
     dialogBlocksRoute,
     scheduleBlocksRoute,
     authBlocksRoute,

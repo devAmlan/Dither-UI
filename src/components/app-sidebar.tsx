@@ -54,6 +54,7 @@ const data = {
         { title: "Command Menu", url: "/docs/components/command-menu" },
         { title: "Combobox", url: "/docs/components/combobox" },
         { title: "Tooltip", url: "/docs/components/tooltip" },
+        { title: "Sheet", url: "/docs/components/sheet" },
       ],
     },
     {
