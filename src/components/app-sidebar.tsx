@@ -49,6 +49,7 @@ const data = {
         { title: "Badge", url: "/docs/components/badge" },
         { title: "Progress", url: "/docs/components/progress" },
         { title: "Slider", url: "/docs/components/slider" },
+        { title: "Textarea", url: "/docs/components/textarea" },
       ],
     },
     {
