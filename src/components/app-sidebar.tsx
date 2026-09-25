@@ -53,6 +53,7 @@ const data = {
         { title: "Pagination", url: "/docs/components/pagination" },
         { title: "Command Menu", url: "/docs/components/command-menu" },
         { title: "Combobox", url: "/docs/components/combobox" },
+        { title: "Tooltip", url: "/docs/components/tooltip" },
       ],
     },
     {
