@@ -18,6 +18,20 @@ Animated React sections and complete Next.js templates — polished, responsive,
 - `pnpm lint` — eslint
 - `pnpm preview` — preview production build
 
+## Code rules
+
+- `===`/`!==` only, never `==`/`!=`.
+- No `any`. Type props/state precisely; narrow `unknown` with type guards instead of casting.
+- No free-floating string literals for variants/status/slugs — name them as a constant or a union type instead of restating the literal at each call site.
+- No non-null `!`. Use optional chaining plus an explicit null check.
+- No `console.log` in shipped code.
+- Split a file before it grows unwieldy rather than after — 1000 lines on a shipped file is a cohesion failure, not a target; the number is a backstop, cohesion is the actual rule.
+- Pure/utility functions take `Date.now()`/`Math.random()` as arguments instead of calling them internally, so they stay testable.
+- Design values (color, spacing, radius, font) live only in `src/index.css`'s Tailwind/shadcn tokens — never a hardcoded hex/px in a component.
+- Naming: files kebab-case (`motion-switch.tsx`), types/components PascalCase, variables/functions camelCase, constant objects `PascalCase as const`. Only prefix a function `useX` if it actually calls a React hook internally — otherwise `applyX`/`buildX`/`getX`/`handleX`.
+- Before committing: `pnpm lint && pnpm build` (chained, not run as separate commands — a `&&` failure mid-chain is what stops a red lint from reporting a green exit code).
+- If/when tests are added: assert bounds (output shape, a flag), never a wall-clock duration (`Date.now() - t < N`) — that's a statement about the machine, not the code, and only fails under CI load.
+
 ## Layout
 
 - `src/main.tsx` — entry point, renders `RouterProvider`
@@ -69,3 +83,7 @@ When embedding a component's source as a docs-page code string (the `code`/`usag
 ## Blocks
 
 Real-world compositions of existing components live under `src/pages/blocks/<category>-blocks.tsx` (e.g. `dialog-blocks.tsx`, `schedule-blocks.tsx`), wired into `routes.tsx` under a `/blocks/...` path and grouped under "Blocks" in `app-sidebar.tsx`. A blocks page can hold multiple `ComponentDocSection`s (one per block) separated by `<Separator />`. Blocks are copy-paste recipes, not new primitives — they compose existing `components/ui` and `components/motion-*` pieces, and don't get their own entry in `components/ui`.
+
+## Skills
+
+`.claude/skills/` packages the three patterns above as invokable skills: `new-component-page`, `new-block`, `add-motion`. Use them (or follow the sections above directly) instead of improvising a different scaffold.
