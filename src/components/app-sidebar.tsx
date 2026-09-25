@@ -52,6 +52,7 @@ const data = {
         { title: "Textarea", url: "/docs/components/textarea" },
         { title: "Pagination", url: "/docs/components/pagination" },
         { title: "Command Menu", url: "/docs/components/command-menu" },
+        { title: "Combobox", url: "/docs/components/combobox" },
       ],
     },
     {
