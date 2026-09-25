@@ -19,6 +19,7 @@ import { AgentConsolePage } from '@/pages/components/agent-console'
 import { AvatarPage } from '@/pages/components/avatar'
 import { IconTransitionPage } from '@/pages/components/icon-transition'
 import { BadgePage } from '@/pages/components/badge'
+import { ProgressPage } from '@/pages/components/progress'
 import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
 import { ScheduleBlocksPage } from '@/pages/blocks/schedule-blocks'
 import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
@@ -166,6 +167,12 @@ const badgeRoute = createRoute({
   component: BadgePage,
 })
 
+const progressRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/progress',
+  component: ProgressPage,
+})
+
 const dialogBlocksRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/blocks/dialog-blocks',
@@ -245,6 +252,7 @@ const routeTree = rootRoute.addChildren([
     avatarRoute,
     iconTransitionRoute,
     badgeRoute,
+    progressRoute,
     dialogBlocksRoute,
     scheduleBlocksRoute,
     authBlocksRoute,

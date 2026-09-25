@@ -47,6 +47,7 @@ const data = {
         { title: "Table", url: "/docs/components/table" },
         { title: "Icon Transition", url: "/docs/components/icon-transition" },
         { title: "Badge", url: "/docs/components/badge" },
+        { title: "Progress", url: "/docs/components/progress" },
       ],
     },
     {
