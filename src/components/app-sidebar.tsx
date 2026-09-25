@@ -50,6 +50,7 @@ const data = {
         { title: "Progress", url: "/docs/components/progress" },
         { title: "Slider", url: "/docs/components/slider" },
         { title: "Textarea", url: "/docs/components/textarea" },
+        { title: "Pagination", url: "/docs/components/pagination" },
       ],
     },
     {

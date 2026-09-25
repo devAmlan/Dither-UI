@@ -22,6 +22,7 @@ import { BadgePage } from '@/pages/components/badge'
 import { ProgressPage } from '@/pages/components/progress'
 import { SliderPage } from '@/pages/components/slider'
 import { TextareaPage } from '@/pages/components/textarea'
+import { PaginationPage } from '@/pages/components/pagination'
 import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
 import { ScheduleBlocksPage } from '@/pages/blocks/schedule-blocks'
 import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
@@ -187,6 +188,12 @@ const textareaRoute = createRoute({
   component: TextareaPage,
 })
 
+const paginationRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/pagination',
+  component: PaginationPage,
+})
+
 const dialogBlocksRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/blocks/dialog-blocks',
@@ -269,6 +276,7 @@ const routeTree = rootRoute.addChildren([
     progressRoute,
     sliderRoute,
     textareaRoute,
+    paginationRoute,
     dialogBlocksRoute,
     scheduleBlocksRoute,
     authBlocksRoute,
