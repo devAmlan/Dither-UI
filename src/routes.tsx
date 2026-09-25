@@ -29,6 +29,7 @@ import { TooltipPage } from '@/pages/components/tooltip'
 import { SheetPage } from '@/pages/components/sheet'
 import { SkeletonPage } from '@/pages/components/skeleton'
 import { ToastPage } from '@/pages/components/toast'
+import { DropdownMenuPage } from '@/pages/components/dropdown-menu'
 import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
 import { ScheduleBlocksPage } from '@/pages/blocks/schedule-blocks'
 import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
@@ -236,6 +237,12 @@ const toastRoute = createRoute({
   component: ToastPage,
 })
 
+const dropdownMenuRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/dropdown-menu',
+  component: DropdownMenuPage,
+})
+
 const dialogBlocksRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/blocks/dialog-blocks',
@@ -325,6 +332,7 @@ const routeTree = rootRoute.addChildren([
     sheetRoute,
     skeletonRoute,
     toastRoute,
+    dropdownMenuRoute,
     dialogBlocksRoute,
     scheduleBlocksRoute,
     authBlocksRoute,

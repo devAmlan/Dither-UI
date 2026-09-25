@@ -57,6 +57,7 @@ const data = {
         { title: "Sheet", url: "/docs/components/sheet" },
         { title: "Skeleton", url: "/docs/components/skeleton" },
         { title: "Toast", url: "/docs/components/toast" },
+        { title: "Dropdown Menu", url: "/docs/components/dropdown-menu" },
       ],
     },
     {
