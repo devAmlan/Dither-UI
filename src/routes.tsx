@@ -20,6 +20,7 @@ import { AvatarPage } from '@/pages/components/avatar'
 import { IconTransitionPage } from '@/pages/components/icon-transition'
 import { BadgePage } from '@/pages/components/badge'
 import { ProgressPage } from '@/pages/components/progress'
+import { SliderPage } from '@/pages/components/slider'
 import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
 import { ScheduleBlocksPage } from '@/pages/blocks/schedule-blocks'
 import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
@@ -173,6 +174,12 @@ const progressRoute = createRoute({
   component: ProgressPage,
 })
 
+const sliderRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/slider',
+  component: SliderPage,
+})
+
 const dialogBlocksRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/blocks/dialog-blocks',
@@ -253,6 +260,7 @@ const routeTree = rootRoute.addChildren([
     iconTransitionRoute,
     badgeRoute,
     progressRoute,
+    sliderRoute,
     dialogBlocksRoute,
     scheduleBlocksRoute,
     authBlocksRoute,
