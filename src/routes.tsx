@@ -4,6 +4,7 @@ import { DocsHome } from '@/pages/docs-home'
 import { ButtonPage } from '@/pages/components/button'
 import { CheckboxPage } from '@/pages/components/checkbox'
 import { RadioGroupPage } from '@/pages/components/radio-group'
+import { MentionInputPage } from '@/pages/components/mention-input'
 import { SwitchPage } from '@/pages/components/switch'
 import { SelectPage } from '@/pages/components/select'
 import { AccordionPage } from '@/pages/components/accordion'
@@ -15,6 +16,7 @@ import { AgentTaskListPage } from '@/pages/components/agent-task-list'
 import { PromptInputPage } from '@/pages/components/prompt-input'
 import { CodeBlockPage } from '@/pages/components/code-block'
 import { AgentInlineDiffPage } from '@/pages/components/agent-inline-diff'
+import { AgentRunPage } from '@/pages/components/agent-run'
 import { AgentConsolePage } from '@/pages/components/agent-console'
 import { AvatarPage } from '@/pages/components/avatar'
 import { IconTransitionPage } from '@/pages/components/icon-transition'
@@ -27,6 +29,8 @@ import { CommandMenuPage } from '@/pages/components/command-menu'
 import { ComboboxPage } from '@/pages/components/combobox'
 import { TooltipPage } from '@/pages/components/tooltip'
 import { SheetPage } from '@/pages/components/sheet'
+import { CalendarPage } from '@/pages/components/calendar'
+import { DatePickerPage } from '@/pages/components/date-picker'
 import { SkeletonPage } from '@/pages/components/skeleton'
 import { ToastPage } from '@/pages/components/toast'
 import { DropdownMenuPage } from '@/pages/components/dropdown-menu'
@@ -93,6 +97,12 @@ const switchRoute = createRoute({
   component: SwitchPage,
 })
 
+const mentionInputRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/mention-input',
+  component: MentionInputPage,
+})
+
 const selectRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/select',
@@ -151,6 +161,12 @@ const agentInlineDiffRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/agent-inline-diff',
   component: AgentInlineDiffPage,
+})
+
+const agentRunRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/agent-run',
+  component: AgentRunPage,
 })
 
 const agentConsoleRoute = createRoute({
@@ -223,6 +239,18 @@ const sheetRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/sheet',
   component: SheetPage,
+})
+
+const calendarRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/calendar',
+  component: CalendarPage,
+})
+
+const datePickerRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/date-picker',
+  component: DatePickerPage,
 })
 
 const skeletonRoute = createRoute({
@@ -308,6 +336,7 @@ const routeTree = rootRoute.addChildren([
     checkboxRoute,
     radioGroupRoute,
     switchRoute,
+    mentionInputRoute,
     selectRoute,
     tableRoute,
     popoverRoute,
@@ -319,6 +348,7 @@ const routeTree = rootRoute.addChildren([
     codeBlockRoute,
     agentInlineDiffRoute,
     agentConsoleRoute,
+    agentRunRoute,
     avatarRoute,
     iconTransitionRoute,
     badgeRoute,
@@ -331,6 +361,8 @@ const routeTree = rootRoute.addChildren([
     tooltipRoute,
     sheetRoute,
     skeletonRoute,
+    calendarRoute,
+    datePickerRoute,
     toastRoute,
     dropdownMenuRoute,
     dialogBlocksRoute,

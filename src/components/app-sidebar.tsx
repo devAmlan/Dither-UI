@@ -28,6 +28,7 @@ const data = {
         { title: "Code Block", url: "/docs/components/code-block" },
         { title: "Inline Diff", url: "/docs/components/agent-inline-diff" },
         { title: "Agent Console", url: "/docs/components/agent-console" },
+        { title: "Agent Run", url: "/docs/components/agent-run" },
       ],
     },
     {
@@ -55,9 +56,12 @@ const data = {
         { title: "Combobox", url: "/docs/components/combobox" },
         { title: "Tooltip", url: "/docs/components/tooltip" },
         { title: "Sheet", url: "/docs/components/sheet" },
+        { title: "Calendar", url: "/docs/components/calendar" },
+        { title: "Date Picker", url: "/docs/components/date-picker" },
         { title: "Skeleton", url: "/docs/components/skeleton" },
         { title: "Toast", url: "/docs/components/toast" },
         { title: "Dropdown Menu", url: "/docs/components/dropdown-menu" },
+        { title: "Mention Input", url: "/docs/components/mention-input" },
       ],
     },
     {

@@ -11,6 +11,8 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { BookingScheduler } from "@/components/booking-scheduler"
 import { EventCalendar } from "@/components/event-calendar"
+import { SchedulePlanner } from "@/components/schedule-planner"
+import schedulePlannerCode from "@/components/schedule-planner.tsx?raw"
 
 const bookingSchedulerCode = `import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
@@ -517,6 +519,12 @@ const eventCalendarProps = [
   { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
 ]
 
+const schedulePlannerUsageCode = `import { SchedulePlanner } from "@/components/schedule-planner"
+
+export function Example() {
+  return <SchedulePlanner />
+}`
+
 export function ScheduleBlocksPage() {
   return (
     <div className="space-y-10">
@@ -572,6 +580,19 @@ export function ScheduleBlocksPage() {
             <EventCalendar />
           </div>
         )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Schedule Planner"
+        description="Built on Calendar: pick a day, a duration and a time, then confirm. The duration and time selections share sliding highlights, the time slots stagger in whenever the day changes, and the button swaps to Scheduled! before resetting."
+        component="schedule-planner"
+        code={schedulePlannerCode}
+        filename="components/schedule-planner.tsx"
+        usageCode={schedulePlannerUsageCode}
+        props={[]}
+        renderPreview={() => <SchedulePlanner />}
       />
     </div>
   )

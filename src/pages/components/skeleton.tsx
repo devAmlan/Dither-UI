@@ -9,6 +9,9 @@ import {
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Skeleton } from "@/components/motion-skeleton"
+import { SkeletonReloadCard } from "@/components/skeleton-reload-card"
+import skeletonReloadCardCode from "@/components/skeleton-reload-card.tsx?raw"
+import { Separator } from "@/components/ui/separator"
 
 const skeletonCode = `import { cn } from "@/lib/utils"
 
@@ -76,6 +79,19 @@ export function SkeletonPage() {
             </div>
           </div>
         )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Skeleton on load"
+        description="Shows the skeleton on first render and on every reload, then crossfades into the real content."
+        component="skeleton-reload-card"
+        code={skeletonReloadCardCode}
+        filename="components/skeleton-reload-card.tsx"
+        usageCode={`import { SkeletonReloadCard } from "@/components/skeleton-reload-card"\n\nexport function Example() {\n  return <SkeletonReloadCard />\n}`}
+        props={[]}
+        renderPreview={() => <SkeletonReloadCard />}
       />
     </div>
   )
