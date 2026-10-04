@@ -17,6 +17,7 @@ import { PromptInputPage } from '@/pages/components/prompt-input'
 import { CodeBlockPage } from '@/pages/components/code-block'
 import { AgentInlineDiffPage } from '@/pages/components/agent-inline-diff'
 import { AgentRunPage } from '@/pages/components/agent-run'
+import { ImageGenerationPage } from '@/pages/components/image-generation'
 import { AgentConsolePage } from '@/pages/components/agent-console'
 import { AvatarPage } from '@/pages/components/avatar'
 import { IconTransitionPage } from '@/pages/components/icon-transition'
@@ -27,6 +28,7 @@ import { TextareaPage } from '@/pages/components/textarea'
 import { PaginationPage } from '@/pages/components/pagination'
 import { CommandMenuPage } from '@/pages/components/command-menu'
 import { ComboboxPage } from '@/pages/components/combobox'
+import { MultiSelectPage } from '@/pages/components/multi-select'
 import { TooltipPage } from '@/pages/components/tooltip'
 import { SheetPage } from '@/pages/components/sheet'
 import { CalendarPage } from '@/pages/components/calendar'
@@ -40,6 +42,12 @@ import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
 import { CardBlocksPage } from '@/pages/blocks/card-blocks'
 import { ListBlocksPage } from '@/pages/blocks/list-blocks'
 import { CalendarBlocksPage } from '@/pages/blocks/calendar-blocks'
+import { AnalyticsBlocksPage } from '@/pages/blocks/analytics-blocks'
+import { BlogBlocksPage } from '@/pages/blocks/blog-blocks'
+import { EmptyStateBlocksPage } from '@/pages/blocks/empty-state-blocks'
+import { HeroBlocksPage } from '@/pages/blocks/hero-blocks'
+import { FeatureBlocksPage } from '@/pages/blocks/feature-blocks'
+import { FormBlocksPage } from '@/pages/blocks/form-blocks'
 // v2: import { TextBlocksPage } from '@/pages/blocks/text-blocks'
 // v2: import { ProfileBlocksPage } from '@/pages/blocks/profile-blocks'
 // v2: import { DockBlocksPage } from '@/pages/blocks/dock-blocks'
@@ -163,6 +171,12 @@ const agentInlineDiffRoute = createRoute({
   component: AgentInlineDiffPage,
 })
 
+const imageGenerationRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/image-generation',
+  component: ImageGenerationPage,
+})
+
 const agentRunRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/agent-run',
@@ -227,6 +241,12 @@ const comboboxRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/combobox',
   component: ComboboxPage,
+})
+
+const multiSelectRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/multi-select',
+  component: MultiSelectPage,
 })
 
 const tooltipRoute = createRoute({
@@ -307,6 +327,42 @@ const calendarBlocksRoute = createRoute({
   component: CalendarBlocksPage,
 })
 
+const analyticsBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/analytics-blocks',
+  component: AnalyticsBlocksPage,
+})
+
+const blogBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/blog-blocks',
+  component: BlogBlocksPage,
+})
+
+const emptyStateBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/empty-state-blocks',
+  component: EmptyStateBlocksPage,
+})
+
+const heroBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/hero-blocks',
+  component: HeroBlocksPage,
+})
+
+const featureBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/feature-blocks',
+  component: FeatureBlocksPage,
+})
+
+const formBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/form-blocks',
+  component: FormBlocksPage,
+})
+
 // v2:
 // const textBlocksRoute = createRoute({
 //   getParentRoute: () => docsRoute,
@@ -349,6 +405,7 @@ const routeTree = rootRoute.addChildren([
     agentInlineDiffRoute,
     agentConsoleRoute,
     agentRunRoute,
+    imageGenerationRoute,
     avatarRoute,
     iconTransitionRoute,
     badgeRoute,
@@ -358,6 +415,7 @@ const routeTree = rootRoute.addChildren([
     paginationRoute,
     commandMenuRoute,
     comboboxRoute,
+    multiSelectRoute,
     tooltipRoute,
     sheetRoute,
     skeletonRoute,
@@ -370,6 +428,12 @@ const routeTree = rootRoute.addChildren([
     authBlocksRoute,
     cardBlocksRoute,
     listBlocksRoute,
+    emptyStateBlocksRoute,
+    heroBlocksRoute,
+    featureBlocksRoute,
+    formBlocksRoute,
+    blogBlocksRoute,
+    analyticsBlocksRoute,
     calendarBlocksRoute,
     // textBlocksRoute, // v2
     // profileBlocksRoute, // v2

@@ -58,8 +58,8 @@ function ProfileCard({ className, ...props }: ProfileCardProps) {
               <AvatarFallback className="bg-gradient-to-br from-violet-400 to-sky-400 text-lg font-semibold text-white">
                 AC
               </AvatarFallback>
-              <span className="absolute right-1 bottom-1 z-0 size-2.5 animate-ping rounded-full bg-emerald-400" />
-              <AvatarBadge className="bg-emerald-500" />
+              <span className="absolute right-1 bottom-1 z-0 size-2.5 animate-ping rounded-full bg-status-good" />
+              <AvatarBadge className="bg-status-good" />
             </Avatar>
           </motion.div>
 

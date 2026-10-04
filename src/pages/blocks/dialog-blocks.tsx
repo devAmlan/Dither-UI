@@ -220,10 +220,10 @@ export function ToolApprovalDialog() {
         <div className="space-y-2">
           <div className="flex items-center gap-1.5">
             <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber-500 opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-amber-500" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-status-warn opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-status-warn" />
             </span>
-            <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
+            <span className="text-xs font-medium text-status-warn dark:text-status-warn">
               Caution — modifies local files
             </span>
           </div>
@@ -1126,10 +1126,10 @@ export function DialogBlocksPage() {
               <div className="space-y-2">
                 <div className="flex items-center gap-1.5">
                   <span className="relative flex size-2">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber-500 opacity-75" />
-                    <span className="relative inline-flex size-2 rounded-full bg-amber-500" />
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-status-warn opacity-75" />
+                    <span className="relative inline-flex size-2 rounded-full bg-status-warn" />
                   </span>
-                  <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
+                  <span className="text-xs font-medium text-status-warn dark:text-status-warn">
                     Caution — modifies local files
                   </span>
                 </div>

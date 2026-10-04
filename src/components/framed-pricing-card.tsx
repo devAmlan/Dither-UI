@@ -56,7 +56,7 @@ function FramedPricingCard({ className, ...props }: FramedPricingCardProps) {
         <div className="mt-5 flex items-center gap-2">
           <Switch checked={yearly} onCheckedChange={setYearly} size="sm" />
           <span className="text-sm text-muted-foreground">Yearly</span>
-          <span className="rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-xs font-medium text-emerald-500">
+          <span className="rounded-full bg-status-good/10 px-1.5 py-0.5 text-xs font-medium text-status-good">
             Save 20%
           </span>
         </div>

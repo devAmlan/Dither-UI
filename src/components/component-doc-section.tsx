@@ -1,8 +1,9 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence } from "framer-motion"
 
 import { PageToolbar, type PageToolbarTab, type PreviewDevice } from "@/components/page-toolbar"
 import { CodeBlock } from "@/components/code-block"
+import { DevicePreview } from "@/components/device-preview"
 import { InstallSection } from "@/components/install-section"
 import { cn } from "@/lib/utils"
 
@@ -18,6 +19,7 @@ export function ComponentDocSection({
   props,
   renderPreview,
   previewClassName,
+  fullWidth = false,
 }: {
   title: string
   description: string
@@ -28,24 +30,26 @@ export function ComponentDocSection({
   props: ComponentDocProp[]
   renderPreview: (device: PreviewDevice) => React.ReactNode
   previewClassName?: string
+  /** Full-bleed blocks (heroes, banners): no padding between the preview box, device frame and content. */
+  fullWidth?: boolean
 }) {
   const [tab, setTab] = React.useState<PageToolbarTab>("preview")
   const [device, setDevice] = React.useState<PreviewDevice>("desktop")
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start justify-between gap-4">
-        <div className="max-w-xl">
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
-          <p className="mt-2 text-muted-foreground">{description}</p>
+          <PageToolbar
+            component={component}
+            tab={tab}
+            onTabChange={setTab}
+            device={device}
+            onDeviceChange={setDevice}
+          />
         </div>
-        <PageToolbar
-          component={component}
-          tab={tab}
-          onTabChange={setTab}
-          device={device}
-          onDeviceChange={setDevice}
-        />
+        <p className="text-muted-foreground">{description}</p>
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
@@ -55,20 +59,14 @@ export function ComponentDocSection({
           <div
             key="preview"
             className={cn(
-              "relative flex min-h-64 items-center justify-center rounded-xl border p-8",
+              "relative flex min-h-64 items-center justify-center rounded-xl border",
+              fullWidth && device === "desktop" ? "overflow-hidden" : "p-8",
               previewClassName ?? "bg-muted/30"
             )}
           >
-            <motion.div
-              animate={{ width: device === "mobile" ? 320 : "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className={cn(
-                "flex min-h-40 flex-wrap items-center justify-center gap-3",
-                device === "mobile" && "rounded-2xl border bg-background p-6 shadow-sm"
-              )}
-            >
+            <DevicePreview device={device} fullWidth={fullWidth}>
               {renderPreview(device)}
-            </motion.div>
+            </DevicePreview>
           </div>
         ) : (
           <div key="usage" className="space-y-3">

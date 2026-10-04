@@ -75,7 +75,7 @@ function AgentTaskList({
                   statusFor(index) !== "completed"
                     ? "bg-muted"
                     : done
-                      ? "bg-emerald-500"
+                      ? "bg-status-good"
                       : "bg-primary"
                 )}
               />
@@ -88,7 +88,7 @@ function AgentTaskList({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
               transition={{ duration: 0.15 }}
-              className={cn(done ? "font-medium text-emerald-600 dark:text-emerald-400" : "text-muted-foreground")}
+              className={cn(done ? "font-medium text-status-good" : "text-muted-foreground")}
             >
               {completed}/{tasks.length}
             </motion.span>
@@ -116,7 +116,7 @@ function AgentTaskList({
                     className="flex shrink-0"
                   >
                     <CheckCircle2Icon
-                      className={cn("size-4", done ? "text-emerald-500" : "text-primary")}
+                      className={cn("size-4", done ? "text-status-good" : "text-primary")}
                     />
                   </motion.span>
                 ) : status === "in-progress" ? (

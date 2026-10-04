@@ -37,12 +37,12 @@ const ACCENT: Record<
   { dot: string; text: string; bar: string; chip: string; spinner: string; tab: string }
 > = {
   emerald: {
-    dot: "bg-emerald-500",
-    text: "text-emerald-600 dark:text-emerald-400",
-    bar: "bg-emerald-500",
-    chip: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
-    spinner: "border-t-emerald-500",
-    tab: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+    dot: "bg-status-good",
+    text: "text-status-good dark:text-status-good",
+    bar: "bg-status-good",
+    chip: "bg-status-good/15 text-status-good",
+    spinner: "border-t-status-good",
+    tab: "bg-status-good/15 text-status-good",
   },
   blue: {
     dot: "bg-blue-500",

@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem("morphui-theme") === "light") document.documentElement.classList.remove("dark")
+      } catch {}
+    </script>
     <title>morphui</title>
   </head>
   <body>

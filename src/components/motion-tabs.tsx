@@ -7,6 +7,9 @@ import { cn } from "@/lib/utils"
 export type TabsVariant = "default" | "underline" | "morph" | "icon"
 
 const TabsValueContext = React.createContext<string | undefined>(undefined)
+// Scopes the shared-layout pill/underline ids to one Tabs instance, so two
+// Tabs on the same page never steal each other's highlight.
+const TabsIdContext = React.createContext("")
 const TabsVariantContext = React.createContext<TabsVariant>("default")
 
 function Tabs({
@@ -20,6 +23,7 @@ function Tabs({
 }: React.ComponentProps<typeof TabsPrimitive.Root>) {
   const [internalValue, setInternalValue] = React.useState(defaultValue)
   const activeValue = value ?? internalValue
+  const instanceId = React.useId()
 
   function handleValueChange(next: string) {
     setInternalValue(next)
@@ -35,7 +39,9 @@ function Tabs({
       className={cn("group/tabs flex gap-2 data-horizontal:flex-col", className)}
       {...props}
     >
-      <TabsValueContext.Provider value={activeValue}>{children}</TabsValueContext.Provider>
+      <TabsIdContext.Provider value={instanceId}>
+        <TabsValueContext.Provider value={activeValue}>{children}</TabsValueContext.Provider>
+      </TabsIdContext.Provider>
     </TabsPrimitive.Root>
   )
 }
@@ -74,6 +80,7 @@ function TabsTrigger({
 }: React.ComponentProps<typeof TabsPrimitive.Trigger> & { icon?: React.ReactNode }) {
   const activeValue = React.useContext(TabsValueContext)
   const variant = React.useContext(TabsVariantContext)
+  const instanceId = React.useContext(TabsIdContext)
   const isActive = activeValue === value
 
   if (variant === "icon") {
@@ -125,14 +132,14 @@ function TabsTrigger({
     >
       {isActive && variant === "default" && (
         <motion.span
-          layoutId="tabs-active-pill"
+          layoutId={"tabs-active-pill-" + instanceId}
           transition={{ type: "spring", stiffness: 500, damping: 35 }}
           className="absolute inset-0 -z-10 rounded-md bg-background shadow-sm dark:border dark:border-input dark:bg-input/30"
         />
       )}
       {isActive && variant === "morph" && (
         <motion.span
-          layoutId="tabs-active-pill-morph"
+          layoutId={"tabs-active-pill-morph-" + instanceId}
           transition={{ type: "spring", stiffness: 420, damping: 28 }}
           className="absolute inset-0 -z-10 rounded-md bg-background shadow-sm dark:border dark:border-input dark:bg-input/30"
         />
@@ -157,7 +164,7 @@ function TabsTrigger({
       )}
       {isActive && variant === "underline" && (
         <motion.span
-          layoutId="tabs-active-underline"
+          layoutId={"tabs-active-underline-" + instanceId}
           transition={{ type: "spring", stiffness: 500, damping: 35 }}
           className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-foreground"
         />
