@@ -17,6 +17,11 @@ import { PromptInputPage } from '@/pages/components/prompt-input'
 import { CodeBlockPage } from '@/pages/components/code-block'
 import { AgentInlineDiffPage } from '@/pages/components/agent-inline-diff'
 import { AgentRunPage } from '@/pages/components/agent-run'
+import { ThinkingDitherPage } from '@/pages/components/thinking-dither'
+import { CitationsPage } from '@/pages/components/citations'
+import { ModelSelectorPage } from '@/pages/components/model-selector'
+import { ReasoningTrailPage } from '@/pages/components/reasoning-trail'
+import { AIQuestionnairePage } from '@/pages/components/ai-questionnaire'
 import { ImageGenerationPage } from '@/pages/components/image-generation'
 import { AgentConsolePage } from '@/pages/components/agent-console'
 import { AvatarPage } from '@/pages/components/avatar'
@@ -48,6 +53,7 @@ import { EmptyStateBlocksPage } from '@/pages/blocks/empty-state-blocks'
 import { HeroBlocksPage } from '@/pages/blocks/hero-blocks'
 import { FeatureBlocksPage } from '@/pages/blocks/feature-blocks'
 import { FormBlocksPage } from '@/pages/blocks/form-blocks'
+import { DashboardBlocksPage } from '@/pages/blocks/dashboard-blocks'
 // v2: import { TextBlocksPage } from '@/pages/blocks/text-blocks'
 // v2: import { ProfileBlocksPage } from '@/pages/blocks/profile-blocks'
 // v2: import { DockBlocksPage } from '@/pages/blocks/dock-blocks'
@@ -175,6 +181,36 @@ const imageGenerationRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/image-generation',
   component: ImageGenerationPage,
+})
+
+const reasoningTrailRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/reasoning-trail',
+  component: ReasoningTrailPage,
+})
+
+const aiQuestionnaireRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/ai-questionnaire',
+  component: AIQuestionnairePage,
+})
+
+const modelSelectorRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/model-selector',
+  component: ModelSelectorPage,
+})
+
+const citationsRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/citations',
+  component: CitationsPage,
+})
+
+const thinkingDitherRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/thinking-dither',
+  component: ThinkingDitherPage,
 })
 
 const agentRunRoute = createRoute({
@@ -345,6 +381,12 @@ const emptyStateBlocksRoute = createRoute({
   component: EmptyStateBlocksPage,
 })
 
+const dashboardBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/dashboard-blocks',
+  component: DashboardBlocksPage,
+})
+
 const heroBlocksRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/blocks/hero-blocks',
@@ -405,6 +447,11 @@ const routeTree = rootRoute.addChildren([
     agentInlineDiffRoute,
     agentConsoleRoute,
     agentRunRoute,
+    thinkingDitherRoute,
+    citationsRoute,
+    modelSelectorRoute,
+    reasoningTrailRoute,
+    aiQuestionnaireRoute,
     imageGenerationRoute,
     avatarRoute,
     iconTransitionRoute,
@@ -430,6 +477,7 @@ const routeTree = rootRoute.addChildren([
     listBlocksRoute,
     emptyStateBlocksRoute,
     heroBlocksRoute,
+    dashboardBlocksRoute,
     featureBlocksRoute,
     formBlocksRoute,
     blogBlocksRoute,

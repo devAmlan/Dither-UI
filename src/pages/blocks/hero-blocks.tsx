@@ -14,6 +14,8 @@ import { HeroHandoff } from "@/components/hero-handoff"
 import heroHandoffCode from "@/components/hero-handoff.tsx?raw"
 import { HeroFloatingIcons } from "@/components/hero-floating-icons"
 import heroFloatingIconsCode from "@/components/hero-floating-icons.tsx?raw"
+import { HeroDither } from "@/components/hero-dither"
+import heroDitherCode from "@/components/hero-dither.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 const heroUsageCode = `import { HeroSection } from "@/components/hero-section"
@@ -32,6 +34,12 @@ const heroFloatingIconsUsageCode = `import { HeroFloatingIcons } from "@/compone
 
 export function Example() {
   return <HeroFloatingIcons />
+}`
+
+const heroDitherUsageCode = `import { HeroDither } from "@/components/hero-dither"
+
+export function Example() {
+  return <HeroDither />
 }`
 
 const heroProps = [
@@ -98,6 +106,20 @@ export function HeroBlocksPage() {
         usageCode={heroFloatingIconsUsageCode}
         props={heroProps}
         renderPreview={() => <HeroFloatingIcons />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Hero Dither"
+        description="A centered hero with an interactive dither backdrop: move the pointer over the section and a faint violet dithered spotlight springs up under it, follows it around, and shrinks away when it leaves — the same effect as Feature Dither's cards, just larger. The badge, headline, copy and buttons blur into focus with a stagger. Sample copy is for Muse, a fictional reasoning AI — swap in your own."
+        component="hero-dither"
+        fullWidth
+        code={heroDitherCode}
+        filename="components/hero-dither.tsx"
+        usageCode={heroDitherUsageCode}
+        props={heroProps}
+        renderPreview={() => <HeroDither />}
       />
     </div>
   )

@@ -12,6 +12,8 @@ import { FeatureCards } from "@/components/feature-cards"
 import featureCardsCode from "@/components/feature-cards.tsx?raw"
 import { FeatureTabs } from "@/components/feature-tabs"
 import featureTabsCode from "@/components/feature-tabs.tsx?raw"
+import { FeatureDither } from "@/components/feature-dither"
+import featureDitherCode from "@/components/feature-dither.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 const featureCardsUsageCode = `import { FeatureCards } from "@/components/feature-cards"
@@ -24,6 +26,12 @@ const featureTabsUsageCode = `import { FeatureTabs } from "@/components/feature-
 
 export function Example() {
   return <FeatureTabs />
+}`
+
+const featureDitherUsageCode = `import { FeatureDither } from "@/components/feature-dither"
+
+export function Example() {
+  return <FeatureDither />
 }`
 
 const featureCardsProps = [
@@ -74,6 +82,20 @@ export function FeatureBlocksPage() {
         usageCode={featureTabsUsageCode}
         props={featureCardsProps}
         renderPreview={() => <FeatureTabs />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Feature Dither"
+        description="Three square-cornered feature cards joined by hairlines. Hover a card and a dithered spotlight in its accent color (emerald, amber, sky) springs up under the pointer, follows it around the card, and shrinks away when you leave. It is drawn faint and fades to nothing at its edge, so the copy stays readable. Cards blur and rise in with a stagger as they scroll into view. Sample copy is for Muse, a fictional reasoning AI."
+        component="feature-dither"
+        fullWidth
+        code={featureDitherCode}
+        filename="components/feature-dither.tsx"
+        usageCode={featureDitherUsageCode}
+        props={featureCardsProps}
+        renderPreview={() => <FeatureDither />}
       />
     </div>
   )

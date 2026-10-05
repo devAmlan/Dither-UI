@@ -11,6 +11,11 @@ export const docsNav = {
         { title: "Inline Diff", url: "/docs/components/agent-inline-diff" },
         { title: "Agent Console", url: "/docs/components/agent-console" },
         { title: "Agent Run", url: "/docs/components/agent-run" },
+        { title: "Thinking Dither", url: "/docs/components/thinking-dither" },
+        { title: "Citations", url: "/docs/components/citations" },
+        { title: "Model Selector", url: "/docs/components/model-selector" },
+        { title: "Reasoning Trail", url: "/docs/components/reasoning-trail" },
+        { title: "AI Questionnaire", url: "/docs/components/ai-questionnaire" },
         { title: "Image Generation", url: "/docs/components/image-generation" },
       ],
     },
@@ -64,6 +69,7 @@ export const docsNav = {
         { title: "Form Blocks", url: "/docs/blocks/form-blocks" },
         { title: "Blog Blocks", url: "/docs/blocks/blog-blocks" },
         { title: "Analytics Blocks", url: "/docs/blocks/analytics-blocks" },
+        { title: "Dashboard Blocks", url: "/docs/blocks/dashboard-blocks" },
         // { title: "Text Blocks", url: "/docs/blocks/text-blocks" }, // v2
         // { title: "Profile Blocks", url: "/docs/blocks/profile-blocks" }, // v2
         // { title: "Dock Blocks", url: "/docs/blocks/dock-blocks" }, // v2

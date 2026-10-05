@@ -3,6 +3,7 @@ import { motion } from "framer-motion"
 import { CheckIcon, RotateCcwIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { getBayerThreshold } from "@/lib/dither"
 import { MotionButton } from "@/components/motion-button"
 import { TextShimmer } from "@/components/text-shimmer"
 
@@ -23,11 +24,19 @@ const STEPS = [
   { at: 88, label: "Upscale" },
 ] as const
 
-const COLS = 16
-const ROWS = 10
-const TILE_COUNT = COLS * ROWS
-// 17 is coprime with 160, so this visits every tile once in a scattered order.
-const TILE_ORDER = Array.from({ length: TILE_COUNT }, (_, i) => (i * 17) % TILE_COUNT)
+const DITHER_CELL_PX = 3
+
+/** Pure: covers the frame in dither pixels; `coverage` 1→0 uncovers it, left edge first. */
+function drawCover(ctx: CanvasRenderingContext2D, cols: number, rows: number, coverage: number) {
+  ctx.clearRect(0, 0, cols, rows)
+  ctx.fillStyle = getComputedStyle(ctx.canvas).color
+  for (let y = 0; y < rows; y += 1) {
+    for (let x = 0; x < cols; x += 1) {
+      const level = 1.3 * coverage - 0.3 * (1 - x / cols)
+      if (getBayerThreshold(x, y) < level) ctx.fillRect(x, y, 1, 1)
+    }
+  }
+}
 
 // Golden-hour sky with a low sun, and a cliff rising from the lower left.
 const SceneClassName =
@@ -55,6 +64,7 @@ function ImageGeneration({
   const [phase, setPhase] = React.useState<Phase>(Phase.Generating)
   const [progress, setProgress] = React.useState(0)
   const [runId, setRunId] = React.useState(0)
+  const coverRef = React.useRef<HTMLCanvasElement>(null)
 
   React.useEffect(() => {
     const id = window.setInterval(() => {
@@ -69,6 +79,15 @@ function ImageGeneration({
     }, TICK_MS)
     return () => window.clearInterval(id)
   }, [runId])
+
+  React.useEffect(() => {
+    const canvas = coverRef.current
+    const ctx = canvas?.getContext("2d")
+    if (!canvas || !ctx) return
+    canvas.width = Math.ceil(canvas.clientWidth / DITHER_CELL_PX)
+    canvas.height = Math.ceil(canvas.clientHeight / DITHER_CELL_PX)
+    drawCover(ctx, canvas.width, canvas.height, 1 - progress / 100)
+  }, [progress])
 
   function handleReplay() {
     setProgress(0)
@@ -121,8 +140,8 @@ function ImageGeneration({
       <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-muted">
         <motion.div
           key={runId}
-          initial={{ filter: "blur(10px)", scale: 1.06 }}
-          animate={isDone ? { filter: "blur(0px)", scale: 1 } : { filter: "blur(10px)", scale: 1.06 }}
+          initial={{ scale: 1.06 }}
+          animate={{ scale: isDone ? 1 : 1.06 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className={cn("absolute inset-0", SceneClassName)}
         >
@@ -132,24 +151,12 @@ function ImageGeneration({
           <div className="absolute bottom-[75%] left-[18.5%] size-[3%] rounded-full bg-[oklch(0.95_0.15_95)] shadow-[0_0_24px_8px_oklch(0.9_0.15_90)]" />
         </motion.div>
 
-        {/* Tiles peel away in a scattered order as progress passes each threshold. */}
-        <div
-          className="pointer-events-none absolute inset-0 grid gap-px bg-border/40"
-          style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)`, gridTemplateRows: `repeat(${ROWS}, 1fr)` }}
-        >
-          {TILE_ORDER.map((order, tile) => {
-            const cleared = isDone || progress >= ((order + 1) / TILE_COUNT) * 100
-            return (
-              <span
-                key={tile}
-                className={cn(
-                  "bg-muted transition-[opacity,transform] duration-500 ease-out",
-                  cleared ? "scale-75 opacity-0" : "opacity-100"
-                )}
-              />
-            )
-          })}
-        </div>
+        {/* Ordered-dither cover: pixels switch off against a Bayer threshold as progress rises. */}
+        <canvas
+          ref={coverRef}
+          aria-hidden
+          className="pointer-events-none absolute inset-0 size-full text-muted [image-rendering:pixelated]"
+        />
 
         <div className="absolute inset-x-0 bottom-0 h-0.5 bg-foreground/10">
           <motion.div

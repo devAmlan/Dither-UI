@@ -400,7 +400,7 @@ function EndpointExplorer() {
         />
       </div>
 
-      <div className="overflow-x-auto px-4 pb-3 [scrollbar-width:none] @md:px-5 [&::-webkit-scrollbar]:hidden">
+      <div className="overflow-x-auto overflow-y-hidden px-4 pb-3 [scrollbar-width:none] @md:px-5 [&::-webkit-scrollbar]:hidden">
         <Tabs className="w-max" value={filter} onValueChange={(next) => setFilter(next as Filter)}>
           <TabsList variant="morph">
             {FILTERS.map((item) => (

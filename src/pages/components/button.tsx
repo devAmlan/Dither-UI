@@ -16,6 +16,8 @@ import { MotionButton } from "@/components/motion-button"
 import { GradientButton } from "@/components/gradient-button"
 import { ArrowFillButton } from "@/components/arrow-fill-button"
 import arrowFillCode from "@/components/arrow-fill-button.tsx?raw"
+import { BevelButton, type BevelColor } from "@/components/bevel-button"
+import bevelCode from "@/components/bevel-button.tsx?raw"
 import { BlurHoverButton } from "@/components/blur-hover-button"
 import blurHoverCode from "@/components/blur-hover-button.tsx?raw"
 import { AppleLogoIcon } from "@/components/apple-logo-icon"
@@ -24,6 +26,7 @@ import {
   BookmarkIcon,
   CopyIcon,
   HeartIcon,
+  LayersIcon,
   MoonIcon,
   ShoppingCartIcon,
   SunIcon,
@@ -522,6 +525,33 @@ const blurHoverProps = [
   { name: "children", type: "string", default: "—" },
 ]
 
+const bevelUsageCode = `import { LayersIcon } from "lucide-react"
+
+import { BevelButton } from "@/components/bevel-button"
+
+export function Example() {
+  return (
+    <BevelButton color="violet" icon={<LayersIcon />}>
+      Browse Templates
+    </BevelButton>
+  )
+}`
+
+const bevelSwatches: { color: BevelColor; swatch: string }[] = [
+  { color: "emerald", swatch: "bg-emerald-500" },
+  { color: "blue", swatch: "bg-blue-500" },
+  { color: "violet", swatch: "bg-violet-500" },
+  { color: "rose", swatch: "bg-rose-500" },
+  { color: "amber", swatch: "bg-amber-500" },
+  { color: "slate", swatch: "bg-slate-700" },
+]
+
+const bevelProps = [
+  { name: "color", type: '"emerald" | "blue" | "violet" | "rose" | "amber" | "slate"', default: '"emerald"' },
+  { name: "icon", type: "React.ReactNode", default: "—" },
+  { name: "children", type: "React.ReactNode", default: "—" },
+]
+
 const arrowFillProps = [
   { name: "hoverLabel", type: "ReactNode", default: "children" },
   { name: "from", type: "string", default: '"#8b64ff"' },
@@ -529,6 +559,7 @@ const arrowFillProps = [
 ]
 
 export function ButtonPage() {
+  const [bevelColor, setBevelColor] = React.useState<BevelColor>(bevelSwatches[0].color)
   const [gradientPreset, setGradientPreset] = React.useState<GradientPreset>(gradientPresets[0])
 
   return (
@@ -631,6 +662,48 @@ export function ButtonPage() {
         props={arrowFillProps}
         renderPreview={() => (
           <ArrowFillButton hoverLabel="Start building">Get MorphUI</ArrowFillButton>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Bevel Button"
+        description="A glossy button, in six colors, with a bevelled top highlight and a leading icon. Hover lifts it with a soft glow while the icon tilts; press springs it down."
+        component="bevel-button"
+        code={bevelCode}
+        filename="components/bevel-button.tsx"
+        usageCode={bevelUsageCode}
+        props={bevelProps}
+        renderPreview={() => (
+          <>
+            <div className="absolute top-4 right-4 flex items-center gap-2">
+              {bevelSwatches.map((item) => (
+                <button
+                  key={item.color}
+                  type="button"
+                  aria-label={item.color}
+                  onClick={() => setBevelColor(item.color)}
+                  className={cn(
+                    "relative size-6 shrink-0 rounded-full ring-offset-2 ring-offset-background transition-transform",
+                    item.swatch,
+                    bevelColor !== item.color && "hover:scale-110"
+                  )}
+                >
+                  {bevelColor === item.color && (
+                    <motion.span
+                      layoutId="bevel-swatch-ring"
+                      className="absolute -inset-1 rounded-full ring-2 ring-foreground"
+                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
+            <BevelButton color={bevelColor} icon={<LayersIcon />}>
+              Browse Templates
+            </BevelButton>
+          </>
         )}
       />
 
