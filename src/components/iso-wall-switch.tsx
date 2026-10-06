@@ -1,3 +1,4 @@
+import { play } from "cuelume"
 import { useState, type KeyboardEvent } from "react"
 import { makeIso } from "@/lib/iso"
 import { Box, FigureFrame } from "@/components/iso-parts"
@@ -8,10 +9,15 @@ const ToggleKeys: readonly string[] = [" ", "Enter"]
 export function IsoWallSwitch() {
   const [on, setOn] = useState(false)
 
+  const flip = () => {
+    play("toggle")
+    setOn((v) => !v)
+  }
+
   const onKeyDown = (e: KeyboardEvent<SVGSVGElement>) => {
     if (!ToggleKeys.includes(e.key)) return
     e.preventDefault()
-    setOn((v) => !v)
+    flip()
   }
 
   return (
@@ -40,7 +46,7 @@ export function IsoWallSwitch() {
         <Box iso={iso} x={32} y={20} z={55} w={40} d={4} h={70} r={4} />
         <g
           className={`iso-rocker ${on ? "on" : ""}`}
-          onClick={() => setOn((v) => !v)}
+          onClick={flip}
         >
           <Box iso={iso} x={39} y={24} z={61} w={26} d={7} h={28} r={3} />
         </g>

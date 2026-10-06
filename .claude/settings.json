@@ -1,5 +1,6 @@
 {
   "enabledPlugins": {
-    "iso-figure@ai-iso-skill": true
+    "iso-figure@ai-iso-skill": true,
+    "cuelume@cuelume": true
   }
 }

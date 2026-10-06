@@ -7,6 +7,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { DocsSearch } from "@/components/docs-search"
+import { SoundToggle } from "@/components/sound-toggle"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Separator } from "@/components/ui/separator"
 
@@ -33,7 +34,7 @@ export function DocsLayout() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset className="min-w-0">
-        <header className="flex h-14 shrink-0 items-center gap-4 border-b px-4">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="h-4" />
           <Link to="/" className="font-medium">
@@ -51,6 +52,7 @@ export function DocsLayout() {
             ))}
           </nav>
           <DocsSearch />
+          <SoundToggle />
           <ThemeToggle />
         </header>
         <motion.div

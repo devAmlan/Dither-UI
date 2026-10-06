@@ -1,6 +1,8 @@
 import * as React from "react"
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
 
+import { play } from "cuelume"
+
 import { cn } from "@/lib/utils"
 
 export type BlurHoverButtonProps = Omit<HTMLMotionProps<"button">, "children"> & {
@@ -30,6 +32,7 @@ export function BlurHoverButton({
   onPointerLeave,
   onFocus,
   onBlur,
+  onClick,
   ...props
 }: BlurHoverButtonProps) {
   const reduceMotion = useReducedMotion()
@@ -61,6 +64,10 @@ export function BlurHoverButton({
         "relative inline-flex h-14 cursor-pointer items-center justify-center rounded-2xl bg-[radial-gradient(120%_160%_at_15%_0%,var(--color-neutral-500),transparent_55%),linear-gradient(135deg,var(--color-neutral-950),var(--color-neutral-800)_55%,var(--color-neutral-900))] px-8 text-lg font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-10px_18px_rgb(0_0_0/0.4)] ring-1 ring-white/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-6",
         className
       )}
+      onClick={(event) => {
+        play("tap")
+        onClick?.(event)
+      }}
       {...props}
     >
       {/* Emerging icon sits first in the DOM so it rises beneath the resting content. */}

@@ -2,6 +2,8 @@ import * as React from "react"
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
 import { ArrowRightIcon } from "lucide-react"
 
+import { play } from "cuelume"
+
 import { cn } from "@/lib/utils"
 
 export type ArrowFillButtonProps = Omit<HTMLMotionProps<"button">, "children"> & {
@@ -31,6 +33,7 @@ export function ArrowFillButton({
   hoverLabel = children,
   onPointerEnter,
   onPointerLeave,
+  onClick,
   ...props
 }: ArrowFillButtonProps) {
   const reduceMotion = useReducedMotion()
@@ -54,6 +57,10 @@ export function ArrowFillButton({
         "transition-colors duration-500 hover:text-neutral-900 focus-visible:text-neutral-900 focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className
       )}
+      onClick={(event) => {
+        play("tap")
+        onClick?.(event)
+      }}
       {...props}
     >
       <span

@@ -2,6 +2,8 @@ import * as React from "react"
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
 import { ArrowRightIcon } from "lucide-react"
 
+import { play } from "cuelume"
+
 import { cn } from "@/lib/utils"
 
 export type GradientButtonProps = HTMLMotionProps<"button"> & {
@@ -31,6 +33,7 @@ export function GradientButton({
   to = "#ec4899",
   children,
   style,
+  onClick,
   ...props
 }: GradientButtonProps) {
   const reduceMotion = useReducedMotion()
@@ -51,6 +54,10 @@ export function GradientButton({
         sizeClasses[size],
         className
       )}
+      onClick={(event) => {
+        play("tap")
+        onClick?.(event)
+      }}
       {...props}
     >
       {children as React.ReactNode}
