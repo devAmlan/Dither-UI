@@ -2,34 +2,64 @@ import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
-import { drawDitherOrb } from "@/lib/dither"
+import { drawDitherOrb, drawDitherRipple, drawDitherSwirl } from "@/lib/dither"
 
 const CELL_PX = 2
 const ORB_CELLS = 14
 const PHRASE_MS = 2200
 const DEFAULT_PHRASES = ["Reading your question", "Weighing the options", "Drafting an answer"]
 
-/** The breathing dithered orb on its own, 28px by default. Tint it with a `text-*` class. */
-export function DitherOrb({ className }: { className?: string }) {
+const DitherPattern = { Orb: "orb", Swirl: "swirl", Ripple: "ripple" } as const
+export type DitherPattern = (typeof DitherPattern)[keyof typeof DitherPattern]
+
+const DitherColor = { Violet: "violet", Emerald: "emerald", Sky: "sky", Amber: "amber", Rose: "rose" } as const
+export type DitherColor = (typeof DitherColor)[keyof typeof DitherColor]
+
+const DRAWERS: Record<DitherPattern, typeof drawDitherOrb> = {
+  orb: drawDitherOrb,
+  swirl: drawDitherSwirl,
+  ripple: drawDitherRipple,
+}
+
+// Full class names so Tailwind can see them.
+const COLOR_CLASSES: Record<DitherColor, string> = {
+  violet: "text-violet-500",
+  emerald: "text-emerald-500",
+  sky: "text-sky-500",
+  amber: "text-amber-500",
+  rose: "text-rose-500",
+}
+
+export type DitherOrbProps = {
+  pattern?: DitherPattern
+  color?: DitherColor
+  /** Rendered size in px; a multiple of 14 keeps the dither pixels crisp. */
+  size?: number
+  className?: string
+}
+
+/** A dithered orb on its own, 28px by default: a breathing orb, a turning swirl, or travelling ripples. */
+export function DitherOrb({ pattern = DitherPattern.Orb, color = DitherColor.Violet, size = ORB_CELLS * CELL_PX, className }: DitherOrbProps) {
   const reduceMotion = useReducedMotion()
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
 
   React.useEffect(() => {
     const ctx = canvasRef.current?.getContext("2d")
     if (!ctx) return
+    const draw = DRAWERS[pattern]
     if (reduceMotion) {
-      drawDitherOrb(ctx, ORB_CELLS, 0)
+      draw(ctx, ORB_CELLS, 0)
       return
     }
     const start = performance.now()
     let frame = 0
     const tick = (now: number) => {
-      drawDitherOrb(ctx, ORB_CELLS, (now - start) / 1000)
+      draw(ctx, ORB_CELLS, (now - start) / 1000)
       frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [reduceMotion])
+  }, [reduceMotion, pattern])
 
   return (
     <canvas
@@ -37,18 +67,20 @@ export function DitherOrb({ className }: { className?: string }) {
       width={ORB_CELLS}
       height={ORB_CELLS}
       aria-hidden
-      style={{ width: ORB_CELLS * CELL_PX, height: ORB_CELLS * CELL_PX }}
-      className={cn("shrink-0 text-violet-500 [image-rendering:pixelated]", className)}
+      style={{ width: size, height: size }}
+      className={cn("shrink-0 [image-rendering:pixelated]", COLOR_CLASSES[color], className)}
     />
   )
 }
 
-export type ThinkingDitherProps = React.ComponentProps<"div"> & {
+export type DitherLoaderProps = React.ComponentProps<"div"> & {
   /** Status lines that cycle while thinking. */
   phrases?: string[]
+  pattern?: DitherPattern
+  color?: DitherColor
 }
 
-function ThinkingDither({ className, phrases = DEFAULT_PHRASES, ...props }: ThinkingDitherProps) {
+function DitherLoader({ className, phrases = DEFAULT_PHRASES, pattern, color, ...props }: DitherLoaderProps) {
   const [index, setIndex] = React.useState(0)
 
   React.useEffect(() => {
@@ -58,8 +90,8 @@ function ThinkingDither({ className, phrases = DEFAULT_PHRASES, ...props }: Thin
   }, [phrases.length])
 
   return (
-    <div data-slot="thinking-dither" role="status" className={cn("flex items-center gap-2", className)} {...props}>
-      <DitherOrb />
+    <div data-slot="dither-loader" role="status" className={cn("flex items-center gap-2", className)} {...props}>
+      <DitherOrb pattern={pattern} color={color} />
       <div className="relative h-5 min-w-44 overflow-hidden text-sm text-muted-foreground">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
@@ -87,4 +119,4 @@ function ThinkingDither({ className, phrases = DEFAULT_PHRASES, ...props }: Thin
   )
 }
 
-export { ThinkingDither }
+export { DitherLoader }

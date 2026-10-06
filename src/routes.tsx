@@ -17,10 +17,11 @@ import { PromptInputPage } from '@/pages/components/prompt-input'
 import { CodeBlockPage } from '@/pages/components/code-block'
 import { AgentInlineDiffPage } from '@/pages/components/agent-inline-diff'
 import { AgentRunPage } from '@/pages/components/agent-run'
-import { ThinkingDitherPage } from '@/pages/components/thinking-dither'
+import { DitherLoaderPage } from '@/pages/components/dither-loader'
 import { CitationsPage } from '@/pages/components/citations'
 import { ModelSelectorPage } from '@/pages/components/model-selector'
 import { ReasoningTrailPage } from '@/pages/components/reasoning-trail'
+import { SketchPointerPage } from '@/pages/components/sketch-pointer'
 import { AskInputPage } from '@/pages/components/ask-input'
 import { AIQuestionnairePage } from '@/pages/components/ai-questionnaire'
 import { ImageGenerationPage } from '@/pages/components/image-generation'
@@ -197,6 +198,12 @@ const reasoningTrailRoute = createRoute({
   component: ReasoningTrailPage,
 })
 
+const sketchPointerRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/sketch-pointer',
+  component: SketchPointerPage,
+})
+
 const askInputRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/ask-input',
@@ -221,10 +228,10 @@ const citationsRoute = createRoute({
   component: CitationsPage,
 })
 
-const thinkingDitherRoute = createRoute({
+const ditherLoaderRoute = createRoute({
   getParentRoute: () => docsRoute,
-  path: '/components/thinking-dither',
-  component: ThinkingDitherPage,
+  path: '/components/dither-loader',
+  component: DitherLoaderPage,
 })
 
 const agentRunRoute = createRoute({
@@ -462,11 +469,12 @@ const routeTree = rootRoute.addChildren([
     agentInlineDiffRoute,
     agentConsoleRoute,
     agentRunRoute,
-    thinkingDitherRoute,
+    ditherLoaderRoute,
     citationsRoute,
     modelSelectorRoute,
     reasoningTrailRoute,
     askInputRoute,
+    sketchPointerRoute,
     aiQuestionnaireRoute,
     imageGenerationRoute,
     avatarRoute,

@@ -11,7 +11,7 @@ export const docsNav = {
         { title: "Inline Diff", url: "/docs/components/agent-inline-diff" },
         { title: "Agent Console", url: "/docs/components/agent-console" },
         { title: "Agent Run", url: "/docs/components/agent-run" },
-        { title: "Thinking Dither", url: "/docs/components/thinking-dither" },
+        { title: "Dither Loader", url: "/docs/components/dither-loader" },
         { title: "Citations", url: "/docs/components/citations" },
         { title: "Model Selector", url: "/docs/components/model-selector" },
         { title: "Reasoning Trail", url: "/docs/components/reasoning-trail" },
@@ -52,6 +52,7 @@ export const docsNav = {
         { title: "Toast", url: "/docs/components/toast" },
         { title: "Dropdown Menu", url: "/docs/components/dropdown-menu" },
         { title: "Mention Input", url: "/docs/components/mention-input" },
+        { title: "Sketch Pointer", url: "/docs/components/sketch-pointer" },
       ],
     },
     {
