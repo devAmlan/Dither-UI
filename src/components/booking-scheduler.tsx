@@ -76,8 +76,8 @@ function BookingScheduler({ className, ...props }: BookingSchedulerProps) {
           {HOST.initials}
           {HOST.available && (
             <span className="absolute -right-0.5 -bottom-0.5 flex size-3">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-              <span className="relative inline-flex size-3 rounded-full bg-emerald-500 ring-2 ring-background" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-status-good opacity-75" />
+              <span className="relative inline-flex size-3 rounded-full bg-status-good ring-2 ring-background" />
             </span>
           )}
         </span>

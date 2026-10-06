@@ -86,8 +86,8 @@ function AgentInlineDiff({ lines, lang = "tsx", filename, className }: AgentInli
             </>
           )}
           <span className="ml-1 flex shrink-0 items-center gap-1.5 tabular-nums">
-            <span className="text-emerald-500">+{added}</span>
-            <span className="text-red-500">-{removed}</span>
+            <span className="text-status-good">+{added}</span>
+            <span className="text-status-bad">-{removed}</span>
           </span>
         </div>
 
@@ -97,14 +97,14 @@ function AgentInlineDiff({ lines, lang = "tsx", filename, className }: AgentInli
               <button
                 aria-label="Reject changes"
                 onClick={() => setStatus("rejected")}
-                className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-red-500/10 hover:text-red-500 active:scale-95"
+                className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-status-bad/10 hover:text-status-bad active:scale-95"
               >
                 <XIcon className="size-3.5" />
               </button>
               <button
                 aria-label="Accept changes"
                 onClick={() => setStatus("accepted")}
-                className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-emerald-500/10 hover:text-emerald-500 active:scale-95"
+                className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-status-good/10 hover:text-status-good active:scale-95"
               >
                 <CheckIcon className="size-3.5" />
               </button>
@@ -113,7 +113,7 @@ function AgentInlineDiff({ lines, lang = "tsx", filename, className }: AgentInli
             <span
               className={cn(
                 "text-xs font-medium",
-                status === "accepted" ? "text-emerald-500" : "text-red-500"
+                status === "accepted" ? "text-status-good" : "text-status-bad"
               )}
             >
               {status === "accepted" ? "Applied" : "Discarded"}
@@ -132,8 +132,8 @@ function AgentInlineDiff({ lines, lang = "tsx", filename, className }: AgentInli
           "[&_.line]:relative [&_.line]:inline-block [&_.line]:w-full [&_.line]:pr-4 [&_.line]:pl-9 [&_.line]:transition-[background-color,opacity] [&_.line]:duration-300",
           "[&_.line]:before:absolute [&_.line]:before:left-3 [&_.line]:before:w-4 [&_.line]:before:text-center [&_.line]:before:select-none",
           "[&_.diff-add]:before:content-['+'] [&_.diff-remove]:before:content-['−']",
-          "[&_.diff-add]:bg-emerald-500/10 [&_.diff-add]:before:text-emerald-500",
-          "[&_.diff-remove]:bg-red-500/10 [&_.diff-remove]:before:text-red-500",
+          "[&_.diff-add]:bg-status-good/10 [&_.diff-add]:before:text-status-good",
+          "[&_.diff-remove]:bg-status-bad/10 [&_.diff-remove]:before:text-status-bad",
           "[&_.diff-add]:animate-in [&_.diff-add]:fade-in [&_.diff-add]:slide-in-from-left-2 [&_.diff-add]:fill-mode-backwards [&_.diff-add]:duration-300",
           "[&_.diff-remove]:animate-in [&_.diff-remove]:fade-in [&_.diff-remove]:slide-in-from-left-2 [&_.diff-remove]:fill-mode-backwards [&_.diff-remove]:duration-300",
           "[&_.diff-add]:[animation-delay:calc(var(--i)*35ms)] [&_.diff-remove]:[animation-delay:calc(var(--i)*35ms)]",

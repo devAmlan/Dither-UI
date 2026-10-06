@@ -14,11 +14,19 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { MotionButton } from "@/components/motion-button"
 import { GradientButton } from "@/components/gradient-button"
+import { ArrowFillButton } from "@/components/arrow-fill-button"
+import arrowFillCode from "@/components/arrow-fill-button.tsx?raw"
+import { BevelButton, type BevelColor } from "@/components/bevel-button"
+import bevelCode from "@/components/bevel-button.tsx?raw"
+import { BlurHoverButton } from "@/components/blur-hover-button"
+import blurHoverCode from "@/components/blur-hover-button.tsx?raw"
+import { AppleLogoIcon } from "@/components/apple-logo-icon"
 import { ActionSwapButton } from "@/components/action-swap-button"
 import {
   BookmarkIcon,
   CopyIcon,
   HeartIcon,
+  LayersIcon,
   MoonIcon,
   ShoppingCartIcon,
   SunIcon,
@@ -214,6 +222,8 @@ export function GradientButton({
 
 function buildGradientUsageCode(preset: GradientPreset) {
   return `import { GradientButton } from "@/components/gradient-button"
+import { ArrowFillButton } from "@/components/arrow-fill-button"
+import arrowFillCode from "@/components/arrow-fill-button.tsx?raw"
 
 export function Example() {
   return (
@@ -328,7 +338,7 @@ export function Example() {
         idleLabel="Like"
         activeIcon={<HeartIcon className="size-4 fill-current" />}
         activeLabel="Liked"
-        activeClassName="border-red-200 bg-red-50 text-red-600 hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/15"
+        activeClassName="border-status-bad/30 bg-status-bad/10 text-status-bad hover:bg-status-bad/15 dark:border-status-bad/30"
       />
     </>
   )
@@ -497,7 +507,59 @@ export function Example() {
 const glassProps = [{ name: "size", type: '"default" | "sm" | "lg"', default: '"default"' }]
 */
 
+const arrowFillUsageCode = `import { ArrowFillButton } from "@/components/arrow-fill-button"
+
+export function Example() {
+  return <ArrowFillButton hoverLabel="Start building">Get MorphUI</ArrowFillButton>
+}`
+
+const blurHoverUsageCode = `import { AppleLogoIcon } from "@/components/apple-logo-icon"
+import { BlurHoverButton } from "@/components/blur-hover-button"
+
+export function Example() {
+  return <BlurHoverButton icon={<AppleLogoIcon />}>Download for macOS</BlurHoverButton>
+}`
+
+const blurHoverProps = [
+  { name: "icon", type: "React.ReactNode", default: "—" },
+  { name: "children", type: "string", default: "—" },
+]
+
+const bevelUsageCode = `import { LayersIcon } from "lucide-react"
+
+import { BevelButton } from "@/components/bevel-button"
+
+export function Example() {
+  return (
+    <BevelButton color="violet" icon={<LayersIcon />}>
+      Browse Templates
+    </BevelButton>
+  )
+}`
+
+const bevelSwatches: { color: BevelColor; swatch: string }[] = [
+  { color: "emerald", swatch: "bg-emerald-500" },
+  { color: "blue", swatch: "bg-blue-500" },
+  { color: "violet", swatch: "bg-violet-500" },
+  { color: "rose", swatch: "bg-rose-500" },
+  { color: "amber", swatch: "bg-amber-500" },
+  { color: "slate", swatch: "bg-slate-700" },
+]
+
+const bevelProps = [
+  { name: "color", type: '"emerald" | "blue" | "violet" | "rose" | "amber" | "slate"', default: '"emerald"' },
+  { name: "icon", type: "React.ReactNode", default: "—" },
+  { name: "children", type: "React.ReactNode", default: "—" },
+]
+
+const arrowFillProps = [
+  { name: "hoverLabel", type: "ReactNode", default: "children" },
+  { name: "from", type: "string", default: '"#8b64ff"' },
+  { name: "to", type: "string", default: '"#6232e0"' },
+]
+
 export function ButtonPage() {
+  const [bevelColor, setBevelColor] = React.useState<BevelColor>(bevelSwatches[0].color)
   const [gradientPreset, setGradientPreset] = React.useState<GradientPreset>(gradientPresets[0])
 
   return (
@@ -591,6 +653,82 @@ export function ButtonPage() {
       <Separator />
 
       <ComponentDocSection
+        title="Arrow Fill Button"
+        description="A dark button with a gradient arrow tile. On hover it fills white from the exact spot the pointer entered while the label rolls to a new line of copy and the arrow slides in from the left; it drains back toward wherever the pointer leaves."
+        component="arrow-fill-button"
+        code={arrowFillCode}
+        filename="components/arrow-fill-button.tsx"
+        usageCode={arrowFillUsageCode}
+        props={arrowFillProps}
+        renderPreview={() => (
+          <ArrowFillButton hoverLabel="Start building">Get MorphUI</ArrowFillButton>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Bevel Button"
+        description="A glossy button, in six colors, with a bevelled top highlight and a leading icon. Hover lifts it with a soft glow while the icon tilts; press springs it down."
+        component="bevel-button"
+        code={bevelCode}
+        filename="components/bevel-button.tsx"
+        usageCode={bevelUsageCode}
+        props={bevelProps}
+        renderPreview={() => (
+          <>
+            <div className="absolute top-4 right-4 flex items-center gap-2">
+              {bevelSwatches.map((item) => (
+                <button
+                  key={item.color}
+                  type="button"
+                  aria-label={item.color}
+                  onClick={() => setBevelColor(item.color)}
+                  className={cn(
+                    "relative size-6 shrink-0 rounded-full ring-offset-2 ring-offset-background transition-transform",
+                    item.swatch,
+                    bevelColor !== item.color && "hover:scale-110"
+                  )}
+                >
+                  {bevelColor === item.color && (
+                    <motion.span
+                      layoutId="bevel-swatch-ring"
+                      className="absolute -inset-1 rounded-full ring-2 ring-foreground"
+                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
+            <BevelButton color={bevelColor} icon={<LayersIcon />}>
+              Browse Templates
+            </BevelButton>
+          </>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Blur Hover Button"
+        description="Hover and the label dissolves letter by letter into a blur while the icon slides up from the bottom edge — out of focus, then springing sharp at the center. Move away and everything blurs back. The width never changes, so nothing around it shifts."
+        component="blur-hover-button"
+        code={blurHoverCode}
+        filename="components/blur-hover-button.tsx"
+        usageCode={blurHoverUsageCode}
+        props={blurHoverProps}
+        renderPreview={() => (
+          <div className="flex w-full items-center justify-center rounded-xl bg-muted p-10">
+            <BlurHoverButton icon={<AppleLogoIcon />}>
+              Download for macOS
+            </BlurHoverButton>
+          </div>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
         title="Action Swap Button"
         description="A button whose label and icon swap on click. Pulse mode reverts back on its own (a confirmation like 'Copied!'); toggle mode stays swapped until clicked again (a persistent state like light/dark) — switch between them with the mode prop."
         component="action-swap-button"
@@ -650,7 +788,7 @@ export function ButtonPage() {
                   idleLabel="Like"
                   activeIcon={<HeartIcon className="size-4 fill-current" />}
                   activeLabel="Liked"
-                  activeClassName="border-red-200 bg-red-50 text-red-600 hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/15"
+                  activeClassName="border-status-bad/30 bg-status-bad/10 text-status-bad hover:bg-status-bad/15 dark:border-status-bad/30"
                 />
                 <ActionSwapButton
                   mode="toggle"
@@ -659,7 +797,7 @@ export function ButtonPage() {
                   idleLabel="Save"
                   activeIcon={<BookmarkIcon className="size-4 fill-current" />}
                   activeLabel="Saved"
-                  activeClassName="border-amber-200 bg-amber-50 text-amber-600 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/15"
+                  activeClassName="border-status-warn/30 bg-status-warn/10 text-status-warn hover:bg-status-warn/15 dark:border-status-warn/30"
                 />
               </div>
             </div>

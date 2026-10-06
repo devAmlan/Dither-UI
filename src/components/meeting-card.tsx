@@ -65,7 +65,7 @@ function MeetingCard({ className, ...props }: MeetingCardProps) {
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-red-500/15 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-status-bad/15 to-transparent"
         animate={{ opacity: isLive ? 1 : 0 }}
         transition={{ duration: 0.4 }}
       />
@@ -76,7 +76,7 @@ function MeetingCard({ className, ...props }: MeetingCardProps) {
             <span
               className={cn(
                 "size-1.5 rounded-full transition-colors duration-300",
-                isLive ? "bg-red-500" : "bg-sky-500"
+                isLive ? "bg-status-bad" : "bg-sky-500"
               )}
             />
             Internal
@@ -90,10 +90,10 @@ function MeetingCard({ className, ...props }: MeetingCardProps) {
           {isLive ? (
             <>
               <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-red-500 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-red-500" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-status-bad opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-status-bad" />
               </span>
-              <span className="font-medium text-red-500">Live now</span>
+              <span className="font-medium text-status-bad">Live now</span>
             </>
           ) : (
             <span className="text-muted-foreground">

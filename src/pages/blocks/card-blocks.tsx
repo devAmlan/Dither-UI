@@ -40,9 +40,9 @@ type Status = "neutral" | "good" | "bad" | "warn"
 
 const STATUS_STYLES: Record<Status, string> = {
   neutral: "border-violet-500/30 bg-violet-500/10 text-violet-400",
-  good: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
-  bad: "border-rose-500/30 bg-rose-500/10 text-rose-400",
-  warn: "border-amber-500/30 bg-amber-500/10 text-amber-400",
+  good: "border-status-good/30 bg-status-good/10 text-status-good",
+  bad: "border-status-bad/30 bg-status-bad/10 text-status-bad",
+  warn: "border-status-warn/30 bg-status-warn/10 text-status-warn",
 }
 
 type Stat = {
@@ -256,7 +256,7 @@ function FramedPricingCard({ className, ...props }: FramedPricingCardProps) {
         <div className="mt-5 flex items-center gap-2">
           <Switch checked={yearly} onCheckedChange={setYearly} size="sm" />
           <span className="text-sm text-muted-foreground">Yearly</span>
-          <span className="rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-xs font-medium text-emerald-500">
+          <span className="rounded-full bg-status-good/10 px-1.5 py-0.5 text-xs font-medium text-status-good">
             Save 20%
           </span>
         </div>
@@ -380,7 +380,7 @@ function MeetingCard({ className, ...props }: MeetingCardProps) {
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-red-500/15 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-status-bad/15 to-transparent"
         animate={{ opacity: isLive ? 1 : 0 }}
         transition={{ duration: 0.4 }}
       />
@@ -391,7 +391,7 @@ function MeetingCard({ className, ...props }: MeetingCardProps) {
             <span
               className={cn(
                 "size-1.5 rounded-full transition-colors duration-300",
-                isLive ? "bg-red-500" : "bg-sky-500"
+                isLive ? "bg-status-bad" : "bg-sky-500"
               )}
             />
             Internal
@@ -405,10 +405,10 @@ function MeetingCard({ className, ...props }: MeetingCardProps) {
           {isLive ? (
             <>
               <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-red-500 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-red-500" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-status-bad opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-status-bad" />
               </span>
-              <span className="font-medium text-red-500">Live now</span>
+              <span className="font-medium text-status-bad">Live now</span>
             </>
           ) : (
             <span className="text-muted-foreground">
@@ -821,7 +821,7 @@ function ConnectorsCard({ className, ...props }: ConnectorsCardProps) {
                 onClick={() => toggle(connector.id)}
                 className={cn(
                   "shrink-0 gap-1.5 text-xs transition-colors duration-300",
-                  isConnected && "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/15 dark:text-emerald-400",
+                  isConnected && "border-status-good/40 bg-status-good/10 text-status-good hover:bg-status-good/15",
                   isConnecting && "text-muted-foreground"
                 )}
               >

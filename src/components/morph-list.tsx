@@ -58,7 +58,7 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 400, damping: 30 } },
 }
 
-const morphTransition = { type: "spring" as const, bounce: 0.25, duration: 0.9 }
+const morphTransition = { type: "spring" as const, bounce: 0.25, duration: 6 }
 
 export type MorphListProps = React.ComponentProps<"div">
 
@@ -135,10 +135,12 @@ function MorphList({ className, ...props }: MorphListProps) {
               </motion.div>
 
               <motion.div layout transition={morphTransition} className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold">{agent.name}</p>
-                <p className="mt-0.5 text-sm">
+                <motion.p layout="position" transition={morphTransition} className="truncate text-sm font-semibold">
+                  {agent.name}
+                </motion.p>
+                <motion.p layout="position" transition={morphTransition} className="mt-0.5 text-sm">
                   {agent.runs.toLocaleString()} <span className="text-muted-foreground">runs</span>
-                </p>
+                </motion.p>
               </motion.div>
 
               <motion.div
@@ -146,8 +148,18 @@ function MorphList({ className, ...props }: MorphListProps) {
                 transition={morphTransition}
                 className={cn("flex shrink-0 items-center gap-1.5", view === "list" && "ml-auto")}
               >
-                <span className={cn("size-2 shrink-0 rotate-45 rounded-[2px]", agent.modelDotClassName)} />
-                <span className="text-xs font-medium text-muted-foreground">{agent.model}</span>
+                <motion.span
+                  layout="position"
+                  transition={morphTransition}
+                  className={cn("size-2 shrink-0 rotate-45 rounded-[2px]", agent.modelDotClassName)}
+                />
+                <motion.span
+                  layout="position"
+                  transition={morphTransition}
+                  className="text-xs font-medium text-muted-foreground"
+                >
+                  {agent.model}
+                </motion.span>
               </motion.div>
             </motion.div>
           )

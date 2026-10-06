@@ -4,6 +4,7 @@ import { DocsHome } from '@/pages/docs-home'
 import { ButtonPage } from '@/pages/components/button'
 import { CheckboxPage } from '@/pages/components/checkbox'
 import { RadioGroupPage } from '@/pages/components/radio-group'
+import { MentionInputPage } from '@/pages/components/mention-input'
 import { SwitchPage } from '@/pages/components/switch'
 import { SelectPage } from '@/pages/components/select'
 import { AccordionPage } from '@/pages/components/accordion'
@@ -15,15 +16,46 @@ import { AgentTaskListPage } from '@/pages/components/agent-task-list'
 import { PromptInputPage } from '@/pages/components/prompt-input'
 import { CodeBlockPage } from '@/pages/components/code-block'
 import { AgentInlineDiffPage } from '@/pages/components/agent-inline-diff'
+import { AgentRunPage } from '@/pages/components/agent-run'
+import { ThinkingDitherPage } from '@/pages/components/thinking-dither'
+import { CitationsPage } from '@/pages/components/citations'
+import { ModelSelectorPage } from '@/pages/components/model-selector'
+import { ReasoningTrailPage } from '@/pages/components/reasoning-trail'
+import { AskInputPage } from '@/pages/components/ask-input'
+import { AIQuestionnairePage } from '@/pages/components/ai-questionnaire'
+import { ImageGenerationPage } from '@/pages/components/image-generation'
 import { AgentConsolePage } from '@/pages/components/agent-console'
 import { AvatarPage } from '@/pages/components/avatar'
 import { IconTransitionPage } from '@/pages/components/icon-transition'
+import { BadgePage } from '@/pages/components/badge'
+import { ProgressPage } from '@/pages/components/progress'
+import { SliderPage } from '@/pages/components/slider'
+import { TextareaPage } from '@/pages/components/textarea'
+import { PaginationPage } from '@/pages/components/pagination'
+import { CommandMenuPage } from '@/pages/components/command-menu'
+import { ComboboxPage } from '@/pages/components/combobox'
+import { MultiSelectPage } from '@/pages/components/multi-select'
+import { TooltipPage } from '@/pages/components/tooltip'
+import { SheetPage } from '@/pages/components/sheet'
+import { CalendarPage } from '@/pages/components/calendar'
+import { DatePickerPage } from '@/pages/components/date-picker'
+import { SkeletonPage } from '@/pages/components/skeleton'
+import { ToastPage } from '@/pages/components/toast'
+import { DropdownMenuPage } from '@/pages/components/dropdown-menu'
+import { IsometricIllustrationsPage } from '@/pages/isometric-illustrations'
 import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
 import { ScheduleBlocksPage } from '@/pages/blocks/schedule-blocks'
 import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
 import { CardBlocksPage } from '@/pages/blocks/card-blocks'
 import { ListBlocksPage } from '@/pages/blocks/list-blocks'
 import { CalendarBlocksPage } from '@/pages/blocks/calendar-blocks'
+import { AnalyticsBlocksPage } from '@/pages/blocks/analytics-blocks'
+import { BlogBlocksPage } from '@/pages/blocks/blog-blocks'
+import { EmptyStateBlocksPage } from '@/pages/blocks/empty-state-blocks'
+import { HeroBlocksPage } from '@/pages/blocks/hero-blocks'
+import { FeatureBlocksPage } from '@/pages/blocks/feature-blocks'
+import { FormBlocksPage } from '@/pages/blocks/form-blocks'
+import { DashboardBlocksPage } from '@/pages/blocks/dashboard-blocks'
 // v2: import { TextBlocksPage } from '@/pages/blocks/text-blocks'
 // v2: import { ProfileBlocksPage } from '@/pages/blocks/profile-blocks'
 // v2: import { DockBlocksPage } from '@/pages/blocks/dock-blocks'
@@ -43,6 +75,12 @@ const indexRoute = createRoute({
       </Link>
     </div>
   ),
+})
+
+const isometricIllustrationsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/isometric-illustrations',
+  component: IsometricIllustrationsPage,
 })
 
 const docsRoute = createRoute({
@@ -79,6 +117,12 @@ const switchRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/switch',
   component: SwitchPage,
+})
+
+const mentionInputRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/mention-input',
+  component: MentionInputPage,
 })
 
 const selectRoute = createRoute({
@@ -141,6 +185,54 @@ const agentInlineDiffRoute = createRoute({
   component: AgentInlineDiffPage,
 })
 
+const imageGenerationRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/image-generation',
+  component: ImageGenerationPage,
+})
+
+const reasoningTrailRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/reasoning-trail',
+  component: ReasoningTrailPage,
+})
+
+const askInputRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/ask-input',
+  component: AskInputPage,
+})
+
+const aiQuestionnaireRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/ai-questionnaire',
+  component: AIQuestionnairePage,
+})
+
+const modelSelectorRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/model-selector',
+  component: ModelSelectorPage,
+})
+
+const citationsRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/citations',
+  component: CitationsPage,
+})
+
+const thinkingDitherRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/thinking-dither',
+  component: ThinkingDitherPage,
+})
+
+const agentRunRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/agent-run',
+  component: AgentRunPage,
+})
+
 const agentConsoleRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/agent-console',
@@ -157,6 +249,96 @@ const iconTransitionRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/icon-transition',
   component: IconTransitionPage,
+})
+
+const badgeRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/badge',
+  component: BadgePage,
+})
+
+const progressRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/progress',
+  component: ProgressPage,
+})
+
+const sliderRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/slider',
+  component: SliderPage,
+})
+
+const textareaRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/textarea',
+  component: TextareaPage,
+})
+
+const paginationRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/pagination',
+  component: PaginationPage,
+})
+
+const commandMenuRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/command-menu',
+  component: CommandMenuPage,
+})
+
+const comboboxRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/combobox',
+  component: ComboboxPage,
+})
+
+const multiSelectRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/multi-select',
+  component: MultiSelectPage,
+})
+
+const tooltipRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/tooltip',
+  component: TooltipPage,
+})
+
+const sheetRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/sheet',
+  component: SheetPage,
+})
+
+const calendarRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/calendar',
+  component: CalendarPage,
+})
+
+const datePickerRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/date-picker',
+  component: DatePickerPage,
+})
+
+const skeletonRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/skeleton',
+  component: SkeletonPage,
+})
+
+const toastRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/toast',
+  component: ToastPage,
+})
+
+const dropdownMenuRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/dropdown-menu',
+  component: DropdownMenuPage,
 })
 
 const dialogBlocksRoute = createRoute({
@@ -195,6 +377,48 @@ const calendarBlocksRoute = createRoute({
   component: CalendarBlocksPage,
 })
 
+const analyticsBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/analytics-blocks',
+  component: AnalyticsBlocksPage,
+})
+
+const blogBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/blog-blocks',
+  component: BlogBlocksPage,
+})
+
+const emptyStateBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/empty-state-blocks',
+  component: EmptyStateBlocksPage,
+})
+
+const dashboardBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/dashboard-blocks',
+  component: DashboardBlocksPage,
+})
+
+const heroBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/hero-blocks',
+  component: HeroBlocksPage,
+})
+
+const featureBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/feature-blocks',
+  component: FeatureBlocksPage,
+})
+
+const formBlocksRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/blocks/form-blocks',
+  component: FormBlocksPage,
+})
+
 // v2:
 // const textBlocksRoute = createRoute({
 //   getParentRoute: () => docsRoute,
@@ -218,12 +442,14 @@ const calendarBlocksRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
+  isometricIllustrationsRoute,
   docsRoute.addChildren([
     docsIndexRoute,
     buttonRoute,
     checkboxRoute,
     radioGroupRoute,
     switchRoute,
+    mentionInputRoute,
     selectRoute,
     tableRoute,
     popoverRoute,
@@ -235,13 +461,43 @@ const routeTree = rootRoute.addChildren([
     codeBlockRoute,
     agentInlineDiffRoute,
     agentConsoleRoute,
+    agentRunRoute,
+    thinkingDitherRoute,
+    citationsRoute,
+    modelSelectorRoute,
+    reasoningTrailRoute,
+    askInputRoute,
+    aiQuestionnaireRoute,
+    imageGenerationRoute,
     avatarRoute,
     iconTransitionRoute,
+    badgeRoute,
+    progressRoute,
+    sliderRoute,
+    textareaRoute,
+    paginationRoute,
+    commandMenuRoute,
+    comboboxRoute,
+    multiSelectRoute,
+    tooltipRoute,
+    sheetRoute,
+    skeletonRoute,
+    calendarRoute,
+    datePickerRoute,
+    toastRoute,
+    dropdownMenuRoute,
     dialogBlocksRoute,
     scheduleBlocksRoute,
     authBlocksRoute,
     cardBlocksRoute,
     listBlocksRoute,
+    emptyStateBlocksRoute,
+    heroBlocksRoute,
+    dashboardBlocksRoute,
+    featureBlocksRoute,
+    formBlocksRoute,
+    blogBlocksRoute,
+    analyticsBlocksRoute,
     calendarBlocksRoute,
     // textBlocksRoute, // v2
     // profileBlocksRoute, // v2

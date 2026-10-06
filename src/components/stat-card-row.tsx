@@ -23,9 +23,9 @@ type Status = "neutral" | "good" | "bad" | "warn"
 
 const STATUS_STYLES: Record<Status, string> = {
   neutral: "border-violet-500/30 bg-violet-500/10 text-violet-400",
-  good: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
-  bad: "border-rose-500/30 bg-rose-500/10 text-rose-400",
-  warn: "border-amber-500/30 bg-amber-500/10 text-amber-400",
+  good: "border-status-good/30 bg-status-good/10 text-status-good",
+  bad: "border-status-bad/30 bg-status-bad/10 text-status-bad",
+  warn: "border-status-warn/30 bg-status-warn/10 text-status-warn",
 }
 
 type Stat = {

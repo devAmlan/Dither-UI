@@ -24,7 +24,7 @@ export function CopyButton({ text }: { text: string }) {
           transition={{ duration: 0.15 }}
           className="inline-flex"
         >
-          {copied ? <CheckIcon className="size-3.5 text-green-500" /> : <CopyIcon className="size-3.5" />}
+          {copied ? <CheckIcon className="size-3.5 text-status-good" /> : <CopyIcon className="size-3.5" />}
         </motion.span>
       </AnimatePresence>
     </button>

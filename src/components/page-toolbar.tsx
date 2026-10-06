@@ -163,7 +163,7 @@ export function PageToolbar({
                       className="inline-flex"
                     >
                       {copied ? (
-                        <CheckIcon className="size-3.5 text-green-500" />
+                        <CheckIcon className="size-3.5 text-status-good" />
                       ) : (
                         <CopyIcon className="size-3.5" />
                       )}

@@ -1,15 +1,34 @@
-import { Link, Outlet } from "@tanstack/react-router"
+import { Link, Outlet, useLocation } from "@tanstack/react-router"
+import { motion } from "framer-motion"
 import { AppSidebar } from "@/components/app-sidebar"
 import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { DocsSearch } from "@/components/docs-search"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Separator } from "@/components/ui/separator"
+
+// Enter-only: the incoming page rises out of a soft blur, then its sections
+// cascade in. (Exit animations would need to freeze the old route's Outlet.)
+const PAGE_EASE = [0.16, 1, 0.3, 1] as const
+const PageVariants = {
+  hidden: { opacity: 0, y: 24, scale: 0.985, filter: "blur(10px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.75, ease: PAGE_EASE, when: "beforeChildren" },
+  },
+} as const
 
 const topNav = ["Components", "Blocks", "Agents"]
 
 export function DocsLayout() {
+  const { pathname } = useLocation()
+
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -31,10 +50,18 @@ export function DocsLayout() {
               </a>
             ))}
           </nav>
+          <DocsSearch />
+          <ThemeToggle />
         </header>
-        <div className="min-w-0 flex flex-1 flex-col gap-6 p-6">
+        <motion.div
+          key={pathname}
+          variants={PageVariants}
+          initial="hidden"
+          animate="show"
+          className="min-w-0 flex flex-1 flex-col gap-6 p-6"
+        >
           <Outlet />
-        </div>
+        </motion.div>
       </SidebarInset>
     </SidebarProvider>
   )

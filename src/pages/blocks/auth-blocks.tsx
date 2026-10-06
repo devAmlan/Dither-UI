@@ -63,7 +63,7 @@ function getPasswordScore(password: string) {
 }
 
 const STRENGTH_LABEL = ["Weak", "Weak", "Fair", "Good", "Strong"]
-const STRENGTH_COLOR = ["bg-destructive", "bg-destructive", "bg-amber-500", "bg-amber-500", "bg-emerald-500"]
+const STRENGTH_COLOR = ["bg-destructive", "bg-destructive", "bg-status-warn", "bg-status-warn", "bg-status-good"]
 
 // Only the very first character typed into an empty field gets the pop-in —
 // animating every keystroke reads as noisy, not delightful. The real input

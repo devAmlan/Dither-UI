@@ -123,7 +123,7 @@ function AgentCodeBlock({
               <motion.span
                 animate={{ opacity: [1, 0.25, 1] }}
                 transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-                className="size-1.5 rounded-full bg-emerald-500"
+                className="size-1.5 rounded-full bg-status-good"
               />
               Generating
             </span>
