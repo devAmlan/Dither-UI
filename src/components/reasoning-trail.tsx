@@ -109,7 +109,7 @@ function ImageTile({ gradient, index, total, dimmed, selected, onHover, onSelect
       type="button"
       variants={popVariants}
       animate={{ opacity: dimmed ? 0.45 : 1 }}
-      whileHover={{ y: -3, scale: 1.05 }}
+      whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       onHoverStart={() => onHover(true)}
       onHoverEnd={() => onHover(false)}
@@ -143,7 +143,7 @@ function ImageTile({ gradient, index, total, dimmed, selected, onHover, onSelect
         )}
       </AnimatePresence>
 
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-background/80 py-0.5 text-center text-[10px] font-medium tabular-nums backdrop-blur-sm transition-transform duration-200 group-hover:translate-y-0">
+      <span className="pointer-events-none absolute bottom-1 left-1 rounded-full bg-background/80 px-1.5 text-[10px] leading-4 font-medium tabular-nums opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
         {index + 1}/{total}
       </span>
 
@@ -173,7 +173,7 @@ function ImageTiles({ images }: { images: string[] }) {
   const [selected, setSelected] = React.useState<number | null>(null)
 
   return (
-    <motion.div variants={staggerVariants} initial="hidden" animate="visible" className="flex gap-2">
+    <motion.div variants={staggerVariants} initial="hidden" animate="visible" className="flex gap-2 py-1">
       {images.map((gradient, i) => (
         <ImageTile
           key={gradient}

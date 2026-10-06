@@ -21,6 +21,7 @@ import { ThinkingDitherPage } from '@/pages/components/thinking-dither'
 import { CitationsPage } from '@/pages/components/citations'
 import { ModelSelectorPage } from '@/pages/components/model-selector'
 import { ReasoningTrailPage } from '@/pages/components/reasoning-trail'
+import { AskInputPage } from '@/pages/components/ask-input'
 import { AIQuestionnairePage } from '@/pages/components/ai-questionnaire'
 import { ImageGenerationPage } from '@/pages/components/image-generation'
 import { AgentConsolePage } from '@/pages/components/agent-console'
@@ -187,6 +188,12 @@ const reasoningTrailRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/reasoning-trail',
   component: ReasoningTrailPage,
+})
+
+const askInputRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/ask-input',
+  component: AskInputPage,
 })
 
 const aiQuestionnaireRoute = createRoute({
@@ -451,6 +458,7 @@ const routeTree = rootRoute.addChildren([
     citationsRoute,
     modelSelectorRoute,
     reasoningTrailRoute,
+    askInputRoute,
     aiQuestionnaireRoute,
     imageGenerationRoute,
     avatarRoute,

@@ -15,6 +15,7 @@ export const docsNav = {
         { title: "Citations", url: "/docs/components/citations" },
         { title: "Model Selector", url: "/docs/components/model-selector" },
         { title: "Reasoning Trail", url: "/docs/components/reasoning-trail" },
+        { title: "Ask Input", url: "/docs/components/ask-input" },
         { title: "AI Questionnaire", url: "/docs/components/ai-questionnaire" },
         { title: "Image Generation", url: "/docs/components/image-generation" },
       ],
