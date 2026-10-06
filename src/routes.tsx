@@ -42,6 +42,7 @@ import { DatePickerPage } from '@/pages/components/date-picker'
 import { SkeletonPage } from '@/pages/components/skeleton'
 import { ToastPage } from '@/pages/components/toast'
 import { DropdownMenuPage } from '@/pages/components/dropdown-menu'
+import { IsometricIllustrationsPage } from '@/pages/isometric-illustrations'
 import { DialogBlocksPage } from '@/pages/blocks/dialog-blocks'
 import { ScheduleBlocksPage } from '@/pages/blocks/schedule-blocks'
 import { AuthBlocksPage } from '@/pages/blocks/auth-blocks'
@@ -74,6 +75,12 @@ const indexRoute = createRoute({
       </Link>
     </div>
   ),
+})
+
+const isometricIllustrationsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/isometric-illustrations',
+  component: IsometricIllustrationsPage,
 })
 
 const docsRoute = createRoute({
@@ -435,6 +442,7 @@ const formBlocksRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
+  isometricIllustrationsRoute,
   docsRoute.addChildren([
     docsIndexRoute,
     buttonRoute,

@@ -14,6 +14,8 @@ import { FeatureTabs } from "@/components/feature-tabs"
 import featureTabsCode from "@/components/feature-tabs.tsx?raw"
 import { FeatureDither } from "@/components/feature-dither"
 import featureDitherCode from "@/components/feature-dither.tsx?raw"
+import { FeatureIso } from "@/components/feature-iso"
+import featureIsoCode from "@/components/feature-iso.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 const featureCardsUsageCode = `import { FeatureCards } from "@/components/feature-cards"
@@ -32,6 +34,12 @@ const featureDitherUsageCode = `import { FeatureDither } from "@/components/feat
 
 export function Example() {
   return <FeatureDither />
+}`
+
+const featureIsoUsageCode = `import { FeatureIso } from "@/components/feature-iso"
+
+export function Example() {
+  return <FeatureIso />
 }`
 
 const featureCardsProps = [
@@ -96,6 +104,20 @@ export function FeatureBlocksPage() {
         usageCode={featureDitherUsageCode}
         props={featureCardsProps}
         renderPreview={() => <FeatureDither />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Feature Isometric"
+        description="Three alternating rows (Understand, Automate, Decide), each pairing copy with an isometric line-art figure that plays on its own (and still responds if you press it): pick a document and the processor turns it into an answer card, run a workflow and a task moves station to station ticking off checkmarks, or pick a signal and the decision dial swings to a recommended action. Rows blur and rise in with a stagger as they scroll into view, and each figure lifts on hover."
+        component="feature-iso"
+        fullWidth
+        code={featureIsoCode}
+        filename="components/feature-iso.tsx"
+        usageCode={featureIsoUsageCode}
+        props={featureCardsProps}
+        renderPreview={() => <FeatureIso />}
       />
     </div>
   )
