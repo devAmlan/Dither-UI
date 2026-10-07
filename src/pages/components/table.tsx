@@ -248,6 +248,7 @@ export function TablePage() {
         title="Table"
         description="The shadcn Table with staggered row entrance and exit animations, paired with the Checkbox and Button components for row selection and bulk actions."
         component="table"
+        slug="motion-table"
         code={tableCode}
         filename="components/motion-table.tsx"
         usageCode={tableUsageCode}

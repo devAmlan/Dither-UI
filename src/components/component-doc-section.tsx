@@ -1,4 +1,6 @@
 import * as React from "react"
+import { Link, useLocation } from "@tanstack/react-router"
+import { ArrowUpRightIcon } from "lucide-react"
 import { AnimatePresence } from "framer-motion"
 
 import { PageToolbar, type PageToolbarTab, type PreviewDevice } from "@/components/page-toolbar"
@@ -6,6 +8,15 @@ import { CodeBlock } from "@/components/code-block"
 import { DevicePreview } from "@/components/device-preview"
 import { InstallSection } from "@/components/install-section"
 import { cn } from "@/lib/utils"
+import { SUB_PAGE_PARENTS, SubPageGroup, docsNav } from "@/lib/docs-nav"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 
 export type ComponentDocProp = { name: string; type: string; default: string }
 
@@ -13,6 +24,7 @@ export function ComponentDocSection({
   title,
   description,
   component,
+  slug,
   code,
   filename,
   usageCode,
@@ -24,6 +36,8 @@ export function ComponentDocSection({
   title: string
   description: string
   component: string
+  /** URL slug of this component's own page, when it should differ from `component` (e.g. the first one on a page named after its parent). */
+  slug?: string
   code: string
   filename: string
   usageCode: string
@@ -35,12 +49,56 @@ export function ComponentDocSection({
 }) {
   const [tab, setTab] = React.useState<PageToolbarTab>("preview")
   const [device, setDevice] = React.useState<PreviewDevice>("desktop")
+  const { pathname } = useLocation()
+
+  const [, group, parent, sub] = pathname.split("/").filter(Boolean)
+  const subGroup = group === SubPageGroup.Components || group === SubPageGroup.Blocks ? group : undefined
+  const parentSlug = subGroup ? parent : undefined
+  const ownSlug = slug ?? component
+  const hasSubPages = subGroup !== undefined && SUB_PAGE_PARENTS[subGroup].some((p) => p === parentSlug)
+  const parentUrl: string = `/docs/${subGroup}/${parentSlug}`
+  const ownUrl: string = `${parentUrl}/${ownSlug}`
+  const parentTitle = docsNav.navMain.flatMap((g) => g.items).find((item) => item.url === parentUrl)?.title ?? parentSlug
+
+  // On /components/<parent>/<slug> only the matching section renders.
+  if (hasSubPages && sub && sub !== ownSlug) return null
 
   return (
     <div className="space-y-6">
+      {hasSubPages && sub && (
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link to="/docs">{subGroup === SubPageGroup.Blocks ? "Blocks" : "Components"}</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link to={parentUrl}>{parentTitle}</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{title}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      )}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+          <div className="flex items-center gap-3">
+            <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+            {hasSubPages && !sub && (
+              <Link
+                to={ownUrl}
+                className="inline-flex items-center gap-0.5 rounded-full border px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                Open page <ArrowUpRightIcon className="size-3" />
+              </Link>
+            )}
+          </div>
           <PageToolbar
             component={component}
             tab={tab}

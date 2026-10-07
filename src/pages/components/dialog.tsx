@@ -489,6 +489,7 @@ export function DialogPage() {
         title="Dialog"
         description="Big soft corners, a heavy backdrop blur that pulls focus onto the card, and a divider that separates the footer's actions from the body instead of shadcn's boxed, muted-background footer. The card springs in with a gentle overshoot; closing is a fast, spring-free fade so dismissal never lingers."
         component="dialog"
+        slug="motion-dialog"
         code={dialogCode}
         filename="components/motion-dialog.tsx"
         usageCode={dialogUsageCode}

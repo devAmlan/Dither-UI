@@ -1,11 +1,16 @@
-import { createRootRoute, createRoute, createRouter, Link, Outlet } from '@tanstack/react-router'
+import { createRootRoute, createRoute, createRouter, Outlet } from '@tanstack/react-router'
 import { DocsLayout } from '@/pages/docs'
+import { SectionIndexPage } from '@/pages/section-index'
+import { Section } from '@/lib/section-descriptions'
+import { HomeHero } from '@/components/home-hero'
 import { DocsHome } from '@/pages/docs-home'
 import { ButtonPage } from '@/pages/components/button'
 import { CheckboxPage } from '@/pages/components/checkbox'
 import { RadioGroupPage } from '@/pages/components/radio-group'
 import { MentionInputPage } from '@/pages/components/mention-input'
 import { SwitchPage } from '@/pages/components/switch'
+import { DitherButtonPage } from '@/pages/components/dither-button'
+import { MotionBreadcrumbPageDoc } from '@/pages/components/breadcrumb'
 import { SelectPage } from '@/pages/components/select'
 import { AccordionPage } from '@/pages/components/accordion'
 import { DialogPage } from '@/pages/components/dialog'
@@ -16,6 +21,7 @@ import { AgentTaskListPage } from '@/pages/components/agent-task-list'
 import { PromptInputPage } from '@/pages/components/prompt-input'
 import { CodeBlockPage } from '@/pages/components/code-block'
 import { AgentInlineDiffPage } from '@/pages/components/agent-inline-diff'
+import { AgentFlowPage } from '@/pages/components/agent-flow'
 import { AgentRunPage } from '@/pages/components/agent-run'
 import { DitherLoaderPage } from '@/pages/components/dither-loader'
 import { CitationsPage } from '@/pages/components/citations'
@@ -68,14 +74,31 @@ const rootRoute = createRootRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: () => (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-4">
-      <h1 className="text-3xl font-bold underline">Hello world!</h1>
-      <Link to="/docs" className="text-primary underline-offset-4 hover:underline">
-        Go to docs
-      </Link>
-    </div>
-  ),
+  component: HomeHero,
+})
+
+const aiAgentsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/ai-agents',
+  component: () => <SectionIndexPage section={Section.Agents} />,
+})
+
+const componentsIndexRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/components',
+  component: () => <SectionIndexPage section={Section.Components} />,
+})
+
+const blocksIndexRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/blocks',
+  component: () => <SectionIndexPage section={Section.Blocks} />,
+})
+
+const ditherStackRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/dither-stack',
+  component: () => <SectionIndexPage section={Section.Dither} />,
 })
 
 const isometricIllustrationsRoute = createRoute({
@@ -112,6 +135,18 @@ const radioGroupRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/radio-group',
   component: RadioGroupPage,
+})
+
+const ditherButtonRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/dither-button',
+  component: DitherButtonPage,
+})
+
+const breadcrumbRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/breadcrumb',
+  component: MotionBreadcrumbPageDoc,
 })
 
 const switchRoute = createRoute({
@@ -408,6 +443,12 @@ const dashboardBlocksRoute = createRoute({
   component: DashboardBlocksPage,
 })
 
+const agentFlowRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/agent-flow',
+  component: AgentFlowPage,
+})
+
 const heroBlocksRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/blocks/hero-blocks',
@@ -447,15 +488,54 @@ const formBlocksRoute = createRoute({
 //   component: DockBlocksPage,
 // })
 
+// Each multi-component page also renders alone at /<group>/<parent>/<slug>; ComponentDocSection reads the slug from the URL.
+const subPageComponents = [
+  { group: 'components', parent: 'button', component: ButtonPage },
+  { group: 'components', parent: 'prompt-input', component: PromptInputPage },
+  { group: 'components', parent: 'dialog', component: DialogPage },
+  { group: 'components', parent: 'table', component: TablePage },
+  { group: 'components', parent: 'skeleton', component: SkeletonPage },
+  { group: 'components', parent: 'model-selector', component: ModelSelectorPage },
+  { group: 'components', parent: 'agent-task-list', component: AgentTaskListPage },
+  { group: 'components', parent: 'agent-run', component: AgentRunPage },
+  { group: 'components', parent: 'agent-flow', component: AgentFlowPage },
+  { group: 'components', parent: 'accordion', component: AccordionPage },
+  { group: 'blocks', parent: 'dialog-blocks', component: DialogBlocksPage },
+  { group: 'blocks', parent: 'schedule-blocks', component: ScheduleBlocksPage },
+  { group: 'blocks', parent: 'auth-blocks', component: AuthBlocksPage },
+  { group: 'blocks', parent: 'card-blocks', component: CardBlocksPage },
+  { group: 'blocks', parent: 'calendar-blocks', component: CalendarBlocksPage },
+  { group: 'blocks', parent: 'analytics-blocks', component: AnalyticsBlocksPage },
+  { group: 'blocks', parent: 'blog-blocks', component: BlogBlocksPage },
+  { group: 'blocks', parent: 'hero-blocks', component: HeroBlocksPage },
+  { group: 'blocks', parent: 'feature-blocks', component: FeatureBlocksPage },
+  { group: 'blocks', parent: 'dashboard-blocks', component: DashboardBlocksPage },
+]
+
+const subPageRoutes = subPageComponents.map(({ group, parent, component }) =>
+  createRoute({
+    getParentRoute: () => docsRoute,
+    path: `/${group}/${parent}/$sub`,
+    component,
+  }),
+)
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   isometricIllustrationsRoute,
+  aiAgentsRoute,
+  componentsIndexRoute,
+  blocksIndexRoute,
+  ditherStackRoute,
   docsRoute.addChildren([
     docsIndexRoute,
     buttonRoute,
     checkboxRoute,
     radioGroupRoute,
     switchRoute,
+    breadcrumbRoute,
+    ...subPageRoutes,
+    ditherButtonRoute,
     mentionInputRoute,
     selectRoute,
     tableRoute,
@@ -469,6 +549,7 @@ const routeTree = rootRoute.addChildren([
     agentInlineDiffRoute,
     agentConsoleRoute,
     agentRunRoute,
+    agentFlowRoute,
     ditherLoaderRoute,
     citationsRoute,
     modelSelectorRoute,

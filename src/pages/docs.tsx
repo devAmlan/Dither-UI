@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils"
+import { SubPageGroup } from "@/lib/docs-nav"
 import { Link, Outlet, useLocation } from "@tanstack/react-router"
 import { motion } from "framer-motion"
 import { AppSidebar } from "@/components/app-sidebar"
@@ -26,6 +28,12 @@ const PageVariants = {
 } as const
 
 const topNav = ["Components", "Blocks", "Agents"]
+
+// /docs/<components|blocks>/<parent>/<slug>: one item of a multi-item page, shown alone.
+const isSubPage = (pathname: string) => {
+  const segments = pathname.split("/").filter(Boolean)
+  return segments.length === 4 && (segments[1] === SubPageGroup.Components || segments[1] === SubPageGroup.Blocks)
+}
 
 export function DocsLayout() {
   const { pathname } = useLocation()
@@ -60,7 +68,7 @@ export function DocsLayout() {
           variants={PageVariants}
           initial="hidden"
           animate="show"
-          className="min-w-0 flex flex-1 flex-col gap-6 p-6"
+          className={cn("min-w-0 flex flex-1 flex-col gap-6 p-6", isSubPage(pathname) && "[&>div>nav]:hidden [&>div>[data-slot=separator]]:hidden [&>div>div:has(>h1)]:hidden")}
         >
           <Outlet />
         </motion.div>

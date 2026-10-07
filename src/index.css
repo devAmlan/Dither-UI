@@ -104,21 +104,21 @@
 }
 
 .dark {
-    /* Layered near-black: each surface steps up in lightness, borders are translucent white hairlines */
-    --background: oklch(0.155 0.004 85);
-    --foreground: oklch(0.97 0.004 85);
-    --card: oklch(0.195 0.004 85);
-    --card-foreground: oklch(0.97 0.004 85);
-    --popover: oklch(0.215 0.005 85);
-    --popover-foreground: oklch(0.97 0.004 85);
-    --primary: oklch(0.97 0.004 85);
-    --primary-foreground: oklch(0.18 0.005 85);
-    --secondary: oklch(0.235 0.005 85);
-    --secondary-foreground: oklch(0.97 0.004 85);
-    --muted: oklch(0.235 0.005 85);
-    --muted-foreground: oklch(0.68 0.008 85);
-    --accent: oklch(0.255 0.006 85);
-    --accent-foreground: oklch(0.97 0.004 85);
+    /* Neutral #191919 base (oklch 0.2134): each surface steps up in lightness, borders are translucent white hairlines */
+    --background: oklch(0.2134 0 0);
+    --foreground: oklch(0.97 0 0);
+    --card: oklch(0.245 0 0);
+    --card-foreground: oklch(0.97 0 0);
+    --popover: oklch(0.265 0 0);
+    --popover-foreground: oklch(0.97 0 0);
+    --primary: oklch(0.97 0 0);
+    --primary-foreground: oklch(0.2134 0 0);
+    --secondary: oklch(0.285 0 0);
+    --secondary-foreground: oklch(0.97 0 0);
+    --muted: oklch(0.285 0 0);
+    --muted-foreground: oklch(0.7 0 0);
+    --accent: oklch(0.305 0 0);
+    --accent-foreground: oklch(0.97 0 0);
     --destructive: oklch(0.7 0.18 22);
     --status-good: oklch(0.74 0.11 172);
     --status-warn: oklch(0.8 0.12 72);
@@ -131,12 +131,12 @@
     --chart-3: oklch(0.82 0.14 80);
     --chart-4: oklch(0.72 0.16 295);
     --chart-5: oklch(0.72 0.18 20);
-    --sidebar: oklch(0.175 0.004 85);
-    --sidebar-foreground: oklch(0.97 0.004 85);
+    --sidebar: oklch(0.2134 0 0);
+    --sidebar-foreground: oklch(0.97 0 0);
     --sidebar-primary: oklch(0.78 0.17 160);
-    --sidebar-primary-foreground: oklch(0.18 0.005 85);
-    --sidebar-accent: oklch(0.255 0.006 85);
-    --sidebar-accent-foreground: oklch(0.97 0.004 85);
+    --sidebar-primary-foreground: oklch(0.2134 0 0);
+    --sidebar-accent: oklch(0.305 0 0);
+    --sidebar-accent-foreground: oklch(0.97 0 0);
     --sidebar-border: oklch(1 0 0 / 8%);
     --sidebar-ring: oklch(0.72 0.15 160);
 }
@@ -232,4 +232,23 @@
 @media (prefers-reduced-motion: reduce) {
   .iso-flow.on, .iso-bob.on { animation: none; }
   .iso-token, .iso-bar, .iso-needle, .iso-fade, .iso-lamp, .iso-hl { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse, .animate-bounce, .animate-spin, .animate-ping { animation: none; }
+}
+
+/* Diagonal-hatch fill for the secondary bar in grouped charts; tinted by the element's text color */
+.bar-hatch {
+  background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 5px);
+}
+
+/* Dashed outline for "nothing here yet" placeholders in isometric figures */
+.iso-ghost {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-opacity: 0.6;
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
 }

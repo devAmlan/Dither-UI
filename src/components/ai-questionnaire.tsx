@@ -42,6 +42,17 @@ const DEFAULT_QUESTIONS: Question[] = [
       { id: "none", label: "None", hint: "Respect reduced motion everywhere" },
     ],
   },
+  {
+    id: "audience",
+    title: "Who is it for?",
+    description: "Choose one.",
+    kind: QuestionKind.Single,
+    options: [
+      { id: "me", label: "Just me", hint: "A personal project" },
+      { id: "team", label: "My team", hint: "Internal tool" },
+      { id: "public", label: "The public", hint: "Anyone on the web" },
+    ],
+  },
 ]
 
 const slideVariants = {
@@ -76,20 +87,30 @@ function OptionRow({ option, kind, selected, onSelect, ringId }: {
       onClick={onSelect}
       role={isMultiple ? "checkbox" : "radio"}
       aria-checked={selected}
-      className="relative flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors hover:bg-muted/60"
+      className={cn(
+        "relative flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors",
+        selected ? "border-transparent" : "hover:bg-muted/60"
+      )}
     >
-      {selected && <motion.span layoutId={ringId} transition={SPRING} className="absolute inset-0 rounded-xl border-2 border-primary bg-primary/5" />}
+      {selected && <motion.span layoutId={ringId} transition={SPRING} className="absolute inset-0 rounded-xl bg-primary/10" />}
       <span
         className={cn(
           "relative flex size-5 shrink-0 items-center justify-center border transition-colors",
           isMultiple ? "rounded-md" : "rounded-full",
-          selected ? "border-primary bg-primary text-primary-foreground" : "border-input"
+          selected ? "border-primary" : "border-input",
+          selected && isMultiple && "bg-primary text-primary-foreground"
         )}
       >
         <AnimatePresence>
           {selected && (
-            <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: "spring", stiffness: 600, damping: 20 }} className="flex">
-              <CheckIcon className="size-3" />
+            <motion.span
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0 }}
+              transition={{ type: "spring", stiffness: 600, damping: 20 }}
+              className={cn("flex", !isMultiple && "size-2.5 rounded-full bg-primary")}
+            >
+              {isMultiple && <CheckIcon className="size-3" />}
             </motion.span>
           )}
         </AnimatePresence>

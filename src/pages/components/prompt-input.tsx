@@ -925,6 +925,7 @@ export function PromptInputPage() {
         title="Prompt Input"
         description="The composer agents and chat UIs use to receive a message: an attach button, a model picker, a mic toggle, and a send button, all in one pill."
         component="prompt-input"
+        slug="prompt-input-basic"
         code={promptInputCode}
         filename="components/prompt-input.tsx"
         usageCode={promptInputUsageCode}

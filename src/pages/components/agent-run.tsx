@@ -163,6 +163,7 @@ export function AgentRunPage() {
         title="Agent Run"
         description="A single agent run as a card: a pulsing avatar, a live status and timer, a progress line, and tool-call steps that spin, tick off and expand to show their output."
         component="agent-run"
+        slug="run-timeline"
         code={agentRunCode}
         filename="components/agent-run.tsx"
         usageCode={agentRunUsageCode}

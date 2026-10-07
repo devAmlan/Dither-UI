@@ -2,6 +2,7 @@ import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import {
   addDays,
+  addMinutes,
   addMonths,
   eachDayOfInterval,
   endOfMonth,
@@ -10,16 +11,22 @@ import {
   isSameDay,
   isSameMonth,
   isToday,
+  parse,
+  startOfDay,
   startOfMonth,
   startOfToday,
   startOfWeek,
   subMonths,
 } from "date-fns"
-import { CalendarXIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, MapPinIcon } from "lucide-react"
+import { ArrowLeftIcon, CalendarXIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, MapPinIcon, MinusIcon, PlusIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { DatePicker } from "@/components/motion-date-picker"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { ActionSwapButton } from "@/components/action-swap-button"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/motion-dialog"
 
 const CATEGORIES = {
   meeting: { label: "Meeting", dot: "bg-sky-500", chip: "bg-sky-500/10 text-sky-600 dark:text-sky-400" },
@@ -62,11 +69,33 @@ function dateKey(date: Date) {
   return format(date, "yyyy-MM-dd")
 }
 
-const eventsByDate = new Map<string, CalendarEvent[]>()
-for (const event of EVENTS) {
-  const key = dateKey(event.date)
-  eventsByDate.set(key, [...(eventsByDate.get(key) ?? []), event])
+const TIME_FORMAT = "h:mm a"
+
+// Minutes after midnight on a given day -> "9:00 AM"
+function formatTime(day: Date, minutes: number) {
+  return format(addMinutes(startOfDay(day), minutes), TIME_FORMAT)
 }
+
+function buildEventsByDate(events: CalendarEvent[]) {
+  const byDate = new Map<string, CalendarEvent[]>()
+  for (const event of events) {
+    const key = dateKey(event.date)
+    byDate.set(key, [...(byDate.get(key) ?? []), event])
+  }
+  // Keep each day's agenda in clock order, whatever order events were created in.
+  for (const [key, list] of byDate) {
+    byDate.set(key, [...list].sort((a, b) => parse(a.time, TIME_FORMAT, a.date).getTime() - parse(b.time, TIME_FORMAT, b.date).getTime()))
+  }
+  return byDate
+}
+
+const Pane = { Agenda: "agenda", Create: "create" } as const
+type Pane = (typeof Pane)[keyof typeof Pane]
+
+const CONFIRM_CLOSE_MS = 900
+const DEFAULT_MINUTES = 9 * 60
+const TIME_STEP_MINUTES = 15
+const MINUTES_PER_DAY = 24 * 60
 
 const CHIP_LIMIT = 2
 
@@ -221,6 +250,149 @@ function AgendaItem({ event }: { event: CalendarEvent }) {
   )
 }
 
+type TimeStepperProps = { day: Date; minutes: number; onChange: (minutes: number) => void }
+
+// Steps a time in 15-minute increments; the label rolls up or down in the direction you step.
+function TimeStepper({ day, minutes, onChange }: TimeStepperProps) {
+  const [direction, setDirection] = React.useState(1)
+  const label = formatTime(day, minutes)
+
+  function step(delta: number) {
+    setDirection(delta)
+    onChange((minutes + delta * TIME_STEP_MINUTES + MINUTES_PER_DAY) % MINUTES_PER_DAY)
+  }
+
+  return (
+    <div className="flex h-8 items-center justify-between rounded-lg border bg-transparent px-1 dark:bg-input/30">
+      <Button type="button" variant="ghost" size="icon-xs" aria-label="Earlier" onClick={() => step(-1)} className="active:scale-90">
+        <MinusIcon />
+      </Button>
+      <span className="relative inline-block overflow-hidden text-sm tabular-nums">
+        <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+          <motion.span
+            key={label}
+            custom={direction}
+            variants={{
+              enter: (d: number) => ({ y: d * 14, opacity: 0 }),
+              center: { y: 0, opacity: 1 },
+              exit: (d: number) => ({ y: d * -14, opacity: 0 }),
+            }}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ type: "spring", stiffness: 420, damping: 30 }}
+            className="inline-block"
+          >
+            {label}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+      <Button type="button" variant="ghost" size="icon-xs" aria-label="Later" onClick={() => step(1)} className="active:scale-90">
+        <PlusIcon />
+      </Button>
+    </div>
+  )
+}
+
+type CreateEventFormProps = {
+  initialDate: Date
+  onCreate: (event: CalendarEvent) => void
+  onBack: () => void
+}
+
+function CreateEventForm({ initialDate, onCreate, onBack }: CreateEventFormProps) {
+  const [title, setTitle] = React.useState("")
+  const [date, setDate] = React.useState(initialDate)
+  const [minutes, setMinutes] = React.useState(DEFAULT_MINUTES)
+  const [category, setCategory] = React.useState<Category>("meeting")
+  const [location, setLocation] = React.useState("")
+
+  const canCreate = title.trim() !== ""
+
+  function handleCreate() {
+    setTimeout(() => {
+      onCreate({
+        id: crypto.randomUUID(),
+        date: startOfDay(date),
+        time: formatTime(date, minutes),
+        title: title.trim(),
+        category,
+        location: location.trim() || undefined,
+      })
+    }, CONFIRM_CLOSE_MS)
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="space-y-1.5">
+        <Label htmlFor="event-title">Title</Label>
+        <Input id="event-title" autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Design review" />
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div className="space-y-1.5">
+          <Label>Date</Label>
+          <DatePicker today={today} value={date} onValueChange={setDate} className="h-8 w-full" />
+        </div>
+        <div className="space-y-1.5">
+          <Label>Time</Label>
+          <TimeStepper day={date} minutes={minutes} onChange={setMinutes} />
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label>Category</Label>
+        <div className="grid grid-cols-2 gap-2">
+          {(Object.keys(CATEGORIES) as Category[]).map((key) => {
+            const item = CATEGORIES[key]
+            const active = category === key
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setCategory(key)}
+                className="relative flex items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors hover:bg-muted/50 active:scale-[0.98]"
+              >
+                {active && (
+                  <motion.span
+                    layoutId="full-calendar-category-ring"
+                    transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                    className="pointer-events-none absolute -inset-px rounded-lg ring-2 ring-primary"
+                  />
+                )}
+                <span className={cn("size-2 rounded-full", item.dot)} />
+                {item.label}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="event-location">Location (optional)</Label>
+        <Input id="event-location" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Zoom, Main room…" />
+      </div>
+
+      <div className="flex justify-between gap-2 pt-1">
+        <Button type="button" variant="ghost" onClick={onBack}>
+          <ArrowLeftIcon /> Back
+        </Button>
+        <ActionSwapButton
+          mode="pulse"
+          idleLabel="Create event"
+          activeLabel="Created!"
+          idleIcon={<PlusIcon className="size-4" />}
+          activeIcon={<CheckIcon className="size-4" />}
+          resetAfter={1100}
+          disabled={!canCreate}
+          onClick={handleCreate}
+        />
+      </div>
+    </div>
+  )
+}
+
 type View = "month" | "week"
 const VIEWS: View[] = ["month", "week"]
 
@@ -230,7 +402,10 @@ function FullCalendar({ className, ...props }: FullCalendarProps) {
   const [view, setView] = React.useState<View>("month")
   const [selectedDate, setSelectedDate] = React.useState(today)
   const [direction, setDirection] = React.useState(0)
-  const [sheetOpen, setSheetOpen] = React.useState(false)
+  const [dialogOpen, setDialogOpen] = React.useState(false)
+  const [pane, setPane] = React.useState<Pane>(Pane.Agenda)
+  const [events, setEvents] = React.useState(EVENTS)
+  const eventsByDate = React.useMemo(() => buildEventsByDate(events), [events])
 
   const monthDays = React.useMemo(() => {
     const start = startOfWeek(startOfMonth(selectedDate))
@@ -251,9 +426,19 @@ function FullCalendar({ className, ...props }: FullCalendarProps) {
   function selectDay(day: Date) {
     setDirection(day > selectedDate ? 1 : -1)
     setSelectedDate(day)
-    if (eventsByDate.has(dateKey(day))) {
-      setSheetOpen(true)
-    }
+    openDialog(Pane.Agenda)
+  }
+
+  function openDialog(next: Pane) {
+    setPane(next)
+    setDialogOpen(true)
+  }
+
+  function handleCreate(event: CalendarEvent) {
+    setEvents((prev) => [...prev, event])
+    setDirection(event.date > selectedDate ? 1 : -1)
+    setSelectedDate(event.date)
+    setPane(Pane.Agenda)
   }
 
   function goPrev() {
@@ -271,7 +456,7 @@ function FullCalendar({ className, ...props }: FullCalendarProps) {
     setSelectedDate(today)
   }
 
-  const sheetEvents = eventsByDate.get(dateKey(selectedDate)) ?? []
+  const dayEvents = eventsByDate.get(dateKey(selectedDate)) ?? []
 
   const title =
     view === "month"
@@ -320,6 +505,9 @@ function FullCalendar({ className, ...props }: FullCalendarProps) {
           </div>
 
           <div className="flex items-center gap-1.5">
+            <Button type="button" size="sm" onClick={() => openDialog(Pane.Create)} className="active:scale-95">
+              <PlusIcon /> New event
+            </Button>
             <Button type="button" variant="outline" size="sm" onClick={goToday}>
               Today
             </Button>
@@ -376,29 +564,61 @@ function FullCalendar({ className, ...props }: FullCalendarProps) {
         </AnimatePresence>
       </div>
 
-      <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-sm">
-          <SheetHeader>
-            <SheetTitle>{format(selectedDate, "EEEE, MMMM d")}</SheetTitle>
-            <SheetDescription>
-              {sheetEvents.length} event{sheetEvents.length === 1 ? "" : "s"}
-            </SheetDescription>
-          </SheetHeader>
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <AnimatePresence mode="wait" initial={false}>
+            {pane === Pane.Agenda ? (
+              <motion.div
+                key={Pane.Agenda}
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -16 }}
+                transition={{ duration: 0.18 }}
+                className="space-y-4"
+              >
+                <DialogHeader>
+                  <DialogTitle>{format(selectedDate, "EEEE, MMMM d")}</DialogTitle>
+                  <DialogDescription>
+                    {dayEvents.length} event{dayEvents.length === 1 ? "" : "s"}
+                  </DialogDescription>
+                </DialogHeader>
 
-          <div className="flex-1 overflow-y-auto px-4 pb-4">
-            <motion.div variants={agendaContainerVariants} initial="hidden" animate="visible" className="space-y-2">
-              {sheetEvents.length === 0 ? (
-                <motion.div variants={agendaItemVariants} className="flex flex-col items-center gap-2 py-12 text-center">
-                  <CalendarXIcon className="size-5 text-muted-foreground" />
-                  <p className="text-sm text-muted-foreground">No events scheduled.</p>
-                </motion.div>
-              ) : (
-                sheetEvents.map((event) => <AgendaItem key={event.id} event={event} />)
-              )}
-            </motion.div>
-          </div>
-        </SheetContent>
-      </Sheet>
+                <div className="max-h-[50vh] overflow-y-auto">
+                  <motion.div variants={agendaContainerVariants} initial="hidden" animate="visible" className="space-y-2">
+                    {dayEvents.length === 0 ? (
+                      <motion.div variants={agendaItemVariants} className="flex flex-col items-center gap-2 py-10 text-center">
+                        <CalendarXIcon className="size-5 text-muted-foreground" />
+                        <p className="text-sm text-muted-foreground">No events scheduled.</p>
+                      </motion.div>
+                    ) : (
+                      dayEvents.map((event) => <AgendaItem key={event.id} event={event} />)
+                    )}
+                  </motion.div>
+                </div>
+
+                <Button type="button" variant="outline" className="w-full active:scale-[0.98]" onClick={() => setPane(Pane.Create)}>
+                  <PlusIcon /> Add event
+                </Button>
+              </motion.div>
+            ) : (
+              <motion.div
+                key={Pane.Create}
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 16 }}
+                transition={{ duration: 0.18 }}
+                className="space-y-4"
+              >
+                <DialogHeader>
+                  <DialogTitle>New event</DialogTitle>
+                  <DialogDescription>Add something to your calendar.</DialogDescription>
+                </DialogHeader>
+                <CreateEventForm initialDate={selectedDate} onCreate={handleCreate} onBack={() => setPane(Pane.Agenda)} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

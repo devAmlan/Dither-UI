@@ -66,6 +66,7 @@ export function SkeletonPage() {
         title="Skeleton"
         description="A shimmer sweep instead of a flat pulse — the loading affordance that reads as premium instead of merely 'not broken.' Pure CSS, no JS animation loop."
         component="skeleton"
+        slug="motion-skeleton"
         code={skeletonCode}
         filename="components/motion-skeleton.tsx"
         usageCode={skeletonUsageCode}
