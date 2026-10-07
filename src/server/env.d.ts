@@ -1,4 +1,4 @@
-/** Bindings and secrets the Worker receives; secrets come from `wrangler secret put` in production and `.dev.vars` locally. */
+/** Bindings and secrets the Worker receives; secrets come from `wrangler secret put` in production and `.env` locally. */
 type AppEnv = {
   DB: import('@cloudflare/workers-types').D1Database
   BETTER_AUTH_SECRET: string
