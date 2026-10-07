@@ -29,7 +29,7 @@ Every component gets exactly one docs page. Follow `src/pages/components/switch.
    ```
    - `code` must be a **verbatim copy** of the real component file's source, kept byte-for-byte in sync whenever the component changes (animation included).
    - Use `ComponentDocSection` (`src/components/component-doc-section.tsx`) for the preview/code tabs and device switcher — never build a custom toggle.
-3. **Wire the route** in `src/routes.tsx`: import the page component, add a `createRoute({ getParentRoute: () => docsRoute, path: '/components/<name>', component: <Name>Page })`, and add that route to the `docsRoute.addChildren([...])` array.
+3. **Wire the route**: create `src/routes/docs.components.<name>.tsx` with `createFileRoute('/docs/components/<name>')({ component: <Name>Page })` (the Start plugin regenerates `src/routeTree.gen.ts` on the next dev/build run).
 4. **Link it** from `src/components/app-sidebar.tsx` (add `{ title: "<Name>", url: "/docs/components/<name>" }` to the relevant group).
 5. **Animate it now**, not later — see the [add-motion](../add-motion/SKILL.md) skill. A static preview is only OK for an explicit "basic UI first" request, and must still get animated in the same conversation once approved.
 6. Verify with `tsc -b` / `pnpm lint` — never start the dev server (see project memory: no dev server).

@@ -11,7 +11,7 @@ Blocks are copy-paste recipes composed from existing `components/ui` and `compon
 
 1. Pick (or create) `src/pages/blocks/<category>-blocks.tsx`. A single blocks page can hold multiple `ComponentDocSection`s — one per block — separated by `<Separator />`.
 2. Build each block purely out of existing components; don't add new low-level primitives to make a block work.
-3. Wire the route in `src/routes.tsx` under a `/blocks/<category>-blocks` path (see the `DialogBlocksPage`/`ScheduleBlocksPage` imports and `createRoute` calls near the top of the file for the exact pattern), and add it to the router tree.
+3. Wire the route with a new file `src/routes/docs.blocks.<category>-blocks.tsx` (copy `docs.blocks.dialog-blocks.tsx`); the Start plugin regenerates `src/routeTree.gen.ts` on the next dev/build run.
 4. Group it under "Blocks" in `src/components/app-sidebar.tsx`.
 5. Animate every block by default — see the [add-motion](../add-motion/SKILL.md) skill, especially confirm-then-close (`ActionSwapButton`), staggered list/grid entrance, and shared `layoutId` highlights, which show up constantly in blocks.
 6. Verify with `tsc -b` / `pnpm lint` — never start the dev server (see project memory: no dev server).

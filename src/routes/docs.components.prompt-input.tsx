@@ -1,0 +1,4 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { PromptInputPage } from '@/pages/components/prompt-input'
+
+export const Route = createFileRoute('/docs/components/prompt-input')({ component: PromptInputPage })
