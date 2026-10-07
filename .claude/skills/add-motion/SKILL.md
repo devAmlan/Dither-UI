@@ -1,11 +1,11 @@
 ---
 name: add-motion
-description: Apply MorphUI's standard motion/micro-interaction patterns (springs, shared layoutId highlights, confirm-then-close, staggered entrances, press/hover feedback, crossfades) to a component or block. Use whenever building or reviewing a new component/block, since animation is default in this repo, not an add-on.
+description: Apply DitherUI's standard motion/micro-interaction patterns (springs, shared layoutId highlights, confirm-then-close, staggered entrances, press/hover feedback, crossfades) to a component or block. Use whenever building or reviewing a new component/block, since animation is default in this repo, not an add-on.
 ---
 
 # Add motion (default, not an add-on)
 
-MorphUI's premise is "Animated React sections" — every new component or block ships with deliberate motion the first time, unasked. A static version is only acceptable as an explicit "basic UI first" pass, and must still get animated in the same conversation once its shape is approved.
+DitherUI's premise is "Animated React sections" — every new component or block ships with deliberate motion the first time, unasked. A static version is only acceptable as an explicit "basic UI first" pass, and must still get animated in the same conversation once its shape is approved.
 
 Work through this checklist for every new component/block:
 

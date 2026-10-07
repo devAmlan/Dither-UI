@@ -4,8 +4,9 @@ import { Link } from "@tanstack/react-router"
 import { ArrowUpRightIcon, SearchIcon, XIcon } from "lucide-react"
 
 import { docsNav } from "@/lib/docs-nav"
-import { Section, sectionBlurbs, sectionDescriptions } from "@/lib/section-descriptions"
+import { Section, getVariantCount, sectionBlurbs, sectionDescriptions } from "@/lib/section-descriptions"
 import { Input } from "@/components/ui/input"
+import { SectionPreview } from "@/components/section-previews"
 import { SiteHeader } from "@/components/site-header"
 
 const SECTION_NOUN: Record<Section, string> = {
@@ -76,16 +77,21 @@ export function SectionIndexPage({ section }: { section: Section }) {
           <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((entry) => (
             <motion.li key={entry.url} layout variants={item} exit={{ opacity: 0, scale: 0.96 }} className="h-full">
-              <Link
-                to={entry.url}
-                className="group flex h-full flex-col rounded-xl border bg-card p-4 transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.99]"
-              >
-                <span className="flex items-start justify-between gap-2">
-                  <h2 className="text-base font-medium">{entry.title}</h2>
-                  <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-chart-1" />
-                </span>
-                <span className="mt-1 text-sm text-muted-foreground">{entry.description ?? sectionDescriptions[entry.url] ?? ""}</span>
-              </Link>
+              <div className="group relative flex h-full flex-col rounded-xl border bg-card transition-colors hover:bg-accent/40 focus-within:ring-3 focus-within:ring-ring/50">
+                <SectionPreview url={entry.url} />
+                <div className="flex flex-1 flex-col p-4">
+                  <span className="flex items-start justify-between gap-2">
+                    <h2 className="text-base font-medium">
+                      <Link to={entry.url} className="outline-none after:absolute after:inset-0 after:rounded-xl">{entry.title}</Link>
+                    </h2>
+                    <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-chart-1" />
+                  </span>
+                  <span className="mt-1 flex-1 text-sm text-muted-foreground">{entry.description ?? sectionDescriptions[entry.url] ?? ""}</span>
+                  <span className="mt-3 w-fit rounded-full border border-chart-1/30 bg-chart-1/10 px-2.5 py-0.5 text-xs font-medium text-chart-1">
+                    {getVariantCount(entry.url)} {getVariantCount(entry.url) === 1 ? "variant" : "variants"}
+                  </span>
+                </div>
+              </div>
             </motion.li>
           ))}
           </AnimatePresence>

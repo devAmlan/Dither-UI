@@ -5,7 +5,7 @@ import { play, setEnabled } from "cuelume"
 
 import { IconTransition } from "@/components/motion-icon-transition"
 
-const STORAGE_KEY = "morphui-sound"
+const STORAGE_KEY = "ditherui-sound"
 const Off = "off"
 
 function readStoredEnabled(): boolean {

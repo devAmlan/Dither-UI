@@ -512,7 +512,7 @@ export function DialogPage() {
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="dialog-demo-email">Email</Label>
-                <Input id="dialog-demo-email" defaultValue="ava@morphui.dev" />
+                <Input id="dialog-demo-email" defaultValue="ava@ditherui.dev" />
               </div>
               <DialogFooter>
                 <DialogClose asChild>

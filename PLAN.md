@@ -1,8 +1,8 @@
-# MorphUI — Product Plan
+# DitherUI — Product Plan
 
 Last updated: 2026-09-25
 
-## 1. What MorphUI is for
+## 1. What DitherUI is for
 
 A drop-in library of animated React/Next.js sections, components, and AI-app
 primitives for people shipping alone or in a two-person team — indie
@@ -17,10 +17,10 @@ earn its keep for someone shipping solo.
 
 ## 2. What "no AI slop" means here, concretely
 
-"AI slop" UI has a recognizable fingerprint. MorphUI's job is to not have
-it. Concrete tells to actively avoid, and what MorphUI does instead:
+"AI slop" UI has a recognizable fingerprint. DitherUI's job is to not have
+it. Concrete tells to actively avoid, and what DitherUI does instead:
 
-| Slop tell | MorphUI default |
+| Slop tell | DitherUI default |
 |---|---|
 | Indigo→purple/pink gradient on every hero and button | Restrained palette driven by shadcn tokens in `src/index.css`; gradients used sparingly and only where they're load-bearing (e.g. `gradient-button.tsx`), not as a background wash |
 | Everything fades/slides in identically, same 0.3s ease-out | Motion is differentiated by what's happening: springs for anything that moves/scales, tweens for opacity-only, staggered entrance for lists, `layoutId` for shared highlights — see `add-motion` skill |
@@ -86,10 +86,10 @@ other components/blocks rather than reached for standalone.
 
 ## 4. Distribution model — this is a plan gap today
 
-Right now MorphUI only exists as "browse the docs site and copy-paste."
+Right now DitherUI only exists as "browse the docs site and copy-paste."
 shadcn/ui's actual product isn't the docs site, it's `pnpm dlx shadcn add
 <url>` resolving against a registry — that's what makes it the thing indie
-hackers reach for instead of a locked npm package. MorphUI should get the
+hackers reach for instead of a locked npm package. DitherUI should get the
 same distribution, because the audience is the same audience:
 
 - Add a `registry.json` (shadcn's registry schema) at the repo root and a
@@ -99,7 +99,7 @@ same distribution, because the audience is the same audience:
 - Each entry lists its files, its `registryDependencies` (e.g. Prompt Input
   depends on `button`), and its npm `dependencies` (`framer-motion`,
   `date-fns`, etc.) so the CLI installs both in one shot.
-- Once this exists, `pnpm dlx shadcn add https://morphui.dev/r/prompt-input.json`
+- Once this exists, `pnpm dlx shadcn add https://ditherui.dev/r/prompt-input.json`
   drops working code into *any* Vite or Next.js project — this is also what
   makes §5.5 (Next.js parity) verifiable in CI instead of "looks fine in
   Vite, hope it works in Next."
@@ -118,7 +118,7 @@ Ordered by leverage for the target user, not by difficulty.
 All eight primitives below are live, plus doc pages for the four
 already-built-but-undocumented ones. What shipped, in brief:
 
-- **Toast** — `components/ui/sonner.tsx` (shadcn's Sonner wrapper, themed to MorphUI tokens), no extra motion layer needed since Sonner already springs.
+- **Toast** — `components/ui/sonner.tsx` (shadcn's Sonner wrapper, themed to DitherUI tokens), no extra motion layer needed since Sonner already springs.
 - **Badge** — `components/motion-badge.tsx`: spring pop on mount/unmount, optional `onDismiss` chip.
 - **Command Menu (⌘K)** — `components/motion-command.tsx`: cmdk + the animated `Dialog`, plus a ready `CommandMenu` component with a built-in global keyboard shortcut.
 - **Combobox** — `components/combobox.tsx`: composes `popover-morph.tsx` + the new Command primitives; reuses cmdk's built-in `data-checked` check-icon reveal instead of reinventing it.
@@ -133,11 +133,11 @@ builder hits in week one of any real product:
 
 | Component | Why an indie hacker needs it |
 |---|---|
-| **Toast / notification** | Every form submit, every async action needs one. Currently nothing in MorphUI covers this at all. |
+| **Toast / notification** | Every form submit, every async action needs one. Currently nothing in DitherUI covers this at all. |
 | **Badge** | Status pills (plan tier, "beta", online/offline) show up in every dashboard and pricing table. |
 | **Command palette (⌘K)** | The single highest-perceived-craft feature a solo dev can add in an afternoon; Radix has no primitive for it, worth building on `cmdk`-equivalent patterns by hand or as a thin Radix Dialog composition. |
 | **Combobox** (searchable select) | `select.tsx` covers a plain dropdown; anything with >10 options (country, timezone, model picker) needs search-to-filter. |
-| **Slider** | Pricing calculators, usage limits, filters — common in the same landing/settings pages MorphUI already targets. |
+| **Slider** | Pricing calculators, usage limits, filters — common in the same landing/settings pages DitherUI already targets. |
 | **Progress bar / ring** | Onboarding steps, checkout, file upload — pairs naturally with the AI components below (token usage). |
 | **Textarea** (motion-aware) | Auth/contact/feedback forms; currently only `Input` exists as a shadcn primitive, no motion wrapper or doc page for either. |
 | **Pagination** | Table doc page exists; nothing paginates it yet. |
@@ -168,7 +168,7 @@ sections — those belong in Blocks.
 ### 5.3 Expand AI Components
 
 The AI Agents group has the strongest start of any category (5 live +
-composer/studio variants) — this is close to MorphUI's actual
+composer/studio variants) — this is close to DitherUI's actual
 differentiation, since almost no component library treats AI-app UI as a
 first-class category. What a chat/agent-product builder still needs:
 

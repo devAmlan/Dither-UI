@@ -1,6 +1,6 @@
 ---
 name: new-block
-description: Add a new "block" (a real-world composition of existing MorphUI components) under src/pages/blocks/. Use when the user asks to add/create a block, a recipe page, or a composed section like a dialog/schedule/auth/card block.
+description: Add a new "block" (a real-world composition of existing DitherUI components) under src/pages/blocks/. Use when the user asks to add/create a block, a recipe page, or a composed section like a dialog/schedule/auth/card block.
 ---
 
 # New block

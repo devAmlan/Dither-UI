@@ -1,17 +1,13 @@
 import { motion } from "framer-motion"
-import { Link, useNavigate } from "@tanstack/react-router"
-import { ArrowRightIcon, BlocksIcon, SparklesIcon } from "lucide-react"
+import { useNavigate } from "@tanstack/react-router"
+import { ArrowRightIcon, SparklesIcon } from "lucide-react"
 
-import { BevelButton } from "@/components/bevel-button"
-import { Button } from "@/components/ui/button"
+import { MotionButton } from "@/components/motion-button"
 import { AgentFlow } from "@/components/agent-flow"
+import { HomeDitherStack } from "@/components/home-dither-stack"
+import { HomeStats } from "@/components/home-stats"
+import { DitherWaves } from "@/components/dither-waves"
 import { SiteHeader } from "@/components/site-header"
-
-const Stat = [
-  { value: "40+", label: "components" },
-  { value: "13", label: "block pages" },
-  { value: "100%", label: "yours to own" },
-] as const
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } } }
 const item = {
@@ -23,54 +19,38 @@ export function HomeHero() {
   const navigate = useNavigate()
 
   return (
-    <div className="relative min-h-svh overflow-hidden bg-background">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklch,var(--chart-1)_18%,transparent),transparent)]"
-      />
+    <div className="bg-background">
+      <div className="relative min-h-svh overflow-hidden">
+      <DitherWaves className="text-chart-1 opacity-35 [mask-image:linear-gradient(to_bottom,transparent,black_30%)]" />
 
       <SiteHeader />
 
       <main className="relative mx-auto max-w-5xl px-4 pb-20 pt-12 sm:pt-20">
-        <motion.div variants={container} initial="hidden" animate="show" className="mx-auto flex max-w-2xl flex-col items-center text-center">
+        <motion.div variants={container} initial="hidden" animate="show" className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <motion.span
             variants={item}
             className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground"
           >
             <SparklesIcon className="size-3.5 text-chart-1" />
-            Animated React sections &amp; templates
+            Dithered, animated React sections
           </motion.span>
 
-          <motion.h1 variants={item} className="mt-5 text-4xl font-semibold sm:text-6xl">
+          <motion.h1 variants={item} className="mt-5 text-4xl font-semibold sm:text-7xl">
             Ship finished UI,
             <br />
             <span className="text-chart-1">not boilerplate.</span>
           </motion.h1>
 
-          <motion.p variants={item} className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
+          <motion.p variants={item} className="mt-5 max-w-2xl text-xl text-foreground/75 sm:text-2xl">
             Polished, responsive, motion-first components and blocks for AI agents and apps. Copy the source, drop it in, and make it yours.
           </motion.p>
 
           <motion.div variants={item} className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <BevelButton icon={<ArrowRightIcon />} onClick={() => navigate({ to: "/components" })}>
-              Browse components
-            </BevelButton>
-            <Button asChild variant="outline" size="lg">
-              <Link to="/blocks">
-                <BlocksIcon /> View blocks
-              </Link>
-            </Button>
+            <MotionButton ripple className="h-12 gap-2.5 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85 [&_svg]:size-5" onClick={() => navigate({ to: "/components" })}>
+              Browse components <ArrowRightIcon />
+            </MotionButton>
           </motion.div>
 
-          <motion.dl variants={item} className="mt-8 flex items-center gap-8 text-center">
-            {Stat.map((s) => (
-              <div key={s.label}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="text-lg font-semibold tabular-nums">{s.value}</dd>
-                <p className="text-xs text-muted-foreground">{s.label}</p>
-              </div>
-            ))}
-          </motion.dl>
         </motion.div>
 
         <motion.div
@@ -83,6 +63,10 @@ export function HomeHero() {
           <AgentFlow />
         </motion.div>
       </main>
+      </div>
+
+      <HomeStats />
+      <HomeDitherStack />
     </div>
   )
 }

@@ -7,7 +7,7 @@ import { IconTransition } from "@/components/motion-icon-transition"
 const Theme = { Light: "light", Dark: "dark" } as const
 type Theme = (typeof Theme)[keyof typeof Theme]
 
-const STORAGE_KEY = "morphui-theme"
+const STORAGE_KEY = "ditherui-theme"
 
 function readStoredTheme(): Theme | null {
   try {

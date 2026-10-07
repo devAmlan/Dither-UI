@@ -64,6 +64,7 @@ export const docsNav: { navMain: NavGroup[] } = {
       items: [
         { title: "Button", url: "/docs/components/button" },
         { title: "Dither Button", url: "/docs/components/dither-button" },
+        { title: "Dither Avatar", url: "/docs/components/dither-avatar" },
         { title: "Avatar", url: "/docs/components/avatar" },
         { title: "Select", url: "/docs/components/select" },
         { title: "Checkbox", url: "/docs/components/checkbox" },
@@ -93,6 +94,7 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Dropdown Menu", url: "/docs/components/dropdown-menu" },
         { title: "Mention Input", url: "/docs/components/mention-input" },
         { title: "Sketch Pointer", url: "/docs/components/sketch-pointer" },
+        { title: "Chart", url: "/docs/components/chart" },
       ],
     },
     {
@@ -123,6 +125,7 @@ export const docsNav: { navMain: NavGroup[] } = {
       items: [
         { title: "Dither Button", url: "/docs/components/dither-button", description: "A square-cornered button with a dithered fill that follows the pointer." },
         { title: "Dither Loader", url: "/docs/components/dither-loader", description: "Dithered orbs, swirls and ripples for thinking and generating states." },
+        { title: "Dither Avatar", url: "/docs/components/dither-avatar", description: "Pixel-art avatars generated from a name, with checker-dithered cells." },
         { title: "Image Generation", url: "/docs/components/image-generation", description: "Prompt-to-image cards that dither away to reveal the picture." },
         { title: "Reasoning Trail", url: "/docs/components/reasoning-trail", description: "A collapsible trail of the reasoning steps behind a response, with a dithered thinking orb." },
         { title: "Hero Dither", url: "/docs/blocks/hero-blocks/hero-dither", description: "A centered hero whose backdrop dithers in under the pointer." },

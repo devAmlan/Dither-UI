@@ -1,4 +1,4 @@
-# MorphUI
+# DitherUI
 
 Animated React sections and complete Next.js templates — polished, responsive, and ready to own. Goal: ship finished, drop-in sections/templates instead of building UI from scratch each time.
 
@@ -67,7 +67,7 @@ Every component (shadcn wrapper, motion component, or AI-agent component) gets a
 
 ## Animation & micro-interactions are default, not an add-on
 
-MorphUI's whole premise is "Animated React sections" — every new component or block ships with deliberate motion and micro-interactions the first time, without being asked. A static version is only acceptable as an explicit "basic UI first" pass (see above), and should still get animated in the same conversation once the shape is approved.
+DitherUI's whole premise is "Animated React sections" — every new component or block ships with deliberate motion and micro-interactions the first time, without being asked. A static version is only acceptable as an explicit "basic UI first" pass (see above), and should still get animated in the same conversation once the shape is approved.
 
 Concretely, for every new component/block, think through:
 

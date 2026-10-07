@@ -1,6 +1,6 @@
 ---
 name: new-component-page
-description: Scaffold a docs page for a new MorphUI component (shadcn wrapper, motion component, or AI-agent component) under src/pages/components/. Use when the user asks to add/create a component doc page, add a new component to the docs site, or wire up a component that needs a preview page.
+description: Scaffold a docs page for a new DitherUI component (shadcn wrapper, motion component, or AI-agent component) under src/pages/components/. Use when the user asks to add/create a component doc page, add a new component to the docs site, or wire up a component that needs a preview page.
 ---
 
 # New component doc page

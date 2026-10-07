@@ -46,7 +46,7 @@ export function DocsLayout() {
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="h-4" />
           <Link to="/" className="font-medium">
-            MorphUI
+            DitherUI
           </Link>
           <nav className="ml-4 flex items-center gap-4 text-sm text-muted-foreground">
             {topNav.map((item, i) => (

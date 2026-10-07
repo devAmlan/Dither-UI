@@ -130,7 +130,7 @@ function SignupCard({ className, ...props }: SignupCardProps) {
     >
       <div className="space-y-1.5">
         <h2 className="text-xl font-semibold tracking-tight">Create an account</h2>
-        <p className="text-sm text-muted-foreground">Start building with MorphUI in seconds.</p>
+        <p className="text-sm text-muted-foreground">Start building with DitherUI in seconds.</p>
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-2">
@@ -171,7 +171,7 @@ function SignupCard({ className, ...props }: SignupCardProps) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="ava@morphui.dev"
+            placeholder="ava@ditherui.dev"
           />
         </div>
 
@@ -336,7 +336,7 @@ export type JoinCardProps = {
   memberCount?: number
 }
 
-function JoinCard({ workspace = "MorphUI", memberCount = 1855 }: JoinCardProps) {
+function JoinCard({ workspace = "DitherUI", memberCount = 1855 }: JoinCardProps) {
   const [open, setOpen] = React.useState(false)
   const [step, setStep] = React.useState<Step>("email")
   const [email, setEmail] = React.useState("")
@@ -575,7 +575,7 @@ export function Example() {
 }`
 
 const joinCardProps = [
-  { name: "workspace", type: "string", default: '"MorphUI"' },
+  { name: "workspace", type: "string", default: '"DitherUI"' },
   { name: "memberCount", type: "number", default: "1855" },
 ]
 

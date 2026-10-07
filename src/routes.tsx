@@ -9,6 +9,7 @@ import { CheckboxPage } from '@/pages/components/checkbox'
 import { RadioGroupPage } from '@/pages/components/radio-group'
 import { MentionInputPage } from '@/pages/components/mention-input'
 import { SwitchPage } from '@/pages/components/switch'
+import { DitherAvatarPage } from '@/pages/components/dither-avatar'
 import { DitherButtonPage } from '@/pages/components/dither-button'
 import { MotionBreadcrumbPageDoc } from '@/pages/components/breadcrumb'
 import { SelectPage } from '@/pages/components/select'
@@ -27,6 +28,7 @@ import { DitherLoaderPage } from '@/pages/components/dither-loader'
 import { CitationsPage } from '@/pages/components/citations'
 import { ModelSelectorPage } from '@/pages/components/model-selector'
 import { ReasoningTrailPage } from '@/pages/components/reasoning-trail'
+import { ChartPage } from '@/pages/components/chart'
 import { SketchPointerPage } from '@/pages/components/sketch-pointer'
 import { AskInputPage } from '@/pages/components/ask-input'
 import { AIQuestionnairePage } from '@/pages/components/ai-questionnaire'
@@ -231,6 +233,18 @@ const reasoningTrailRoute = createRoute({
   getParentRoute: () => docsRoute,
   path: '/components/reasoning-trail',
   component: ReasoningTrailPage,
+})
+
+const chartRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/chart',
+  component: ChartPage,
+})
+
+const ditherAvatarRoute = createRoute({
+  getParentRoute: () => docsRoute,
+  path: '/components/dither-avatar',
+  component: DitherAvatarPage,
 })
 
 const sketchPointerRoute = createRoute({
@@ -556,6 +570,8 @@ const routeTree = rootRoute.addChildren([
     reasoningTrailRoute,
     askInputRoute,
     sketchPointerRoute,
+    ditherAvatarRoute,
+    chartRoute,
     aiQuestionnaireRoute,
     imageGenerationRoute,
     avatarRoute,

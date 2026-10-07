@@ -51,7 +51,7 @@ export type JoinCardProps = {
   memberCount?: number
 }
 
-function JoinCard({ workspace = "MorphUI", memberCount = 1855 }: JoinCardProps) {
+function JoinCard({ workspace = "DitherUI", memberCount = 1855 }: JoinCardProps) {
   const [open, setOpen] = React.useState(false)
   const [step, setStep] = React.useState<Step>("email")
   const [email, setEmail] = React.useState("")

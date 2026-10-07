@@ -156,7 +156,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <GalleryVerticalEndIcon className="size-4" />
                 </motion.div>
                 <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="font-semibold tracking-tight">MorphUI</span>
+                  <span className="font-semibold tracking-tight">DitherUI</span>
                   <span className="text-xs text-muted-foreground">Documentation · v1.0.0</span>
                 </div>
               </Link>

@@ -89,7 +89,7 @@ export function ToastPage() {
 
       <ComponentDocSection
         title="Toast"
-        description="Sonner, themed to MorphUI's tokens: the one thing every form submit and async action needs, mounted once and fired from anywhere with no provider wiring at the call site."
+        description="Sonner, themed to DitherUI's tokens: the one thing every form submit and async action needs, mounted once and fired from anywhere with no provider wiring at the call site."
         component="sonner"
         code={toastCode}
         filename="components/ui/sonner.tsx"

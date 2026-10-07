@@ -32,7 +32,7 @@ const POSTS = [
 const ACTIVITY = [
   { id: "a1", icon: GitCommitHorizontalIcon, text: "Published a new case study", time: "2h ago" },
   { id: "a2", icon: MessageCircleIcon, text: "Commented on Marcus's post", time: "1d ago" },
-  { id: "a3", icon: StarIcon, text: "Starred the MorphUI repository", time: "2d ago" },
+  { id: "a3", icon: StarIcon, text: "Starred the DitherUI repository", time: "2d ago" },
   { id: "a4", icon: UserPlusIcon, text: "Started following Priya Nair", time: "3d ago" },
 ]
 
@@ -127,7 +127,7 @@ function ProfileCardTabs({ className, ...props }: ProfileCardTabsProps) {
           </div>
           <p className="text-sm text-muted-foreground">@avachen · Product Designer</p>
           <p className="max-w-xl pt-1 text-sm text-muted-foreground">
-            Designing calm, expressive interfaces. Building MorphUI in the open.
+            Designing calm, expressive interfaces. Building DitherUI in the open.
           </p>
         </motion.div>
 

@@ -460,7 +460,7 @@ type Theme = "light" | "dark" | "system"
 
 const DEFAULT_PROFILE: ProfileData = {
   name: "Ava Chen",
-  email: "ava@morphui.dev",
+  email: "ava@ditherui.dev",
   bio: "Product designer, coffee enthusiast.",
   avatarFile: null,
 }
@@ -548,7 +548,7 @@ type Theme = "light" | "dark" | "system"
 
 const DEFAULT_PROFILE: ProfileData = {
   name: "Ava Chen",
-  email: "ava@morphui.dev",
+  email: "ava@ditherui.dev",
   bio: "Product designer, coffee enthusiast.",
   avatarFile: null,
 }

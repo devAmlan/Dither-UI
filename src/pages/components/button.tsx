@@ -524,7 +524,7 @@ const glassProps = [{ name: "size", type: '"default" | "sm" | "lg"', default: '"
 const arrowFillUsageCode = `import { ArrowFillButton } from "@/components/arrow-fill-button"
 
 export function Example() {
-  return <ArrowFillButton hoverLabel="Start building">Get MorphUI</ArrowFillButton>
+  return <ArrowFillButton hoverLabel="Start building">Get DitherUI</ArrowFillButton>
 }`
 
 const blurHoverUsageCode = `import { AppleLogoIcon } from "@/components/apple-logo-icon"
@@ -676,7 +676,7 @@ export function ButtonPage() {
         usageCode={arrowFillUsageCode}
         props={arrowFillProps}
         renderPreview={() => (
-          <ArrowFillButton hoverLabel="Start building">Get MorphUI</ArrowFillButton>
+          <ArrowFillButton hoverLabel="Start building">Get DitherUI</ArrowFillButton>
         )}
       />
 

@@ -34,6 +34,7 @@ export const sectionDescriptions: Record<string, string> = {
   // Components
   "/docs/components/button": "Buttons with press feedback in every variant and size.",
   "/docs/components/dither-button": "A square-cornered button with a dithered fill that follows the pointer.",
+  "/docs/components/dither-avatar": "Pixel-art avatars generated from a name, with checker-dithered cells.",
   "/docs/components/avatar": "Avatars with fallbacks, status dots and stacked groups.",
   "/docs/components/select": "An animated select menu with a sliding active highlight.",
   "/docs/components/checkbox": "Checkboxes whose tick draws itself in.",
@@ -62,6 +63,7 @@ export const sectionDescriptions: Record<string, string> = {
   "/docs/components/toast": "Stacked toast notifications with spring entrances.",
   "/docs/components/dropdown-menu": "Menus that open with a quick spring and staggered items.",
   "/docs/components/mention-input": "An input that suggests and inserts @mentions.",
+  "/docs/components/chart": "Recharts charts on shadcn: basic, diagonal stripe, crosshatch, dither and 3D gradient bars.",
   "/docs/components/sketch-pointer": "A hand-drawn pointer that follows the cursor.",
   // Blocks
   "/docs/blocks/dialog-blocks": "Ready-made dialogs: cookie preferences, tool approval, theme picker and more.",
@@ -78,3 +80,35 @@ export const sectionDescriptions: Record<string, string> = {
   "/docs/blocks/analytics-blocks": "Charts and uptime panels for analytics pages.",
   "/docs/blocks/dashboard-blocks": "Full-page app shells assembled from the components.",
 }
+
+// Variants a component ships on its docs page(s); anything unlisted has one.
+const variantCounts: Record<string, number> = {
+  button: 7,
+  "dither-button": 3,
+  dialog: 3,
+  accordion: 2,
+  tabs: 4,
+  badge: 6,
+  "icon-transition": 3,
+  table: 2,
+  skeleton: 2,
+  chart: 5,
+  "calendar-blocks": 2,
+  "auth-blocks": 2,
+  "dashboard-blocks": 2,
+  "feature-blocks": 4,
+  "analytics-blocks": 4,
+  "hero-blocks": 4,
+  "blog-blocks": 3,
+  "card-blocks": 5,
+  "dialog-blocks": 4,
+  "schedule-blocks": 3,
+  "prompt-input": 3,
+  "agent-flow": 2,
+  "agent-run": 2,
+  "model-selector": 2,
+  "agent-task-list": 2,
+  "dither-loader": 3,
+}
+
+export const getVariantCount = (url: string) => variantCounts[url.split("/").pop() ?? ""] ?? 1

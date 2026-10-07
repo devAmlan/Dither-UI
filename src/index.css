@@ -5,13 +5,15 @@
 @import "@fontsource-variable/geist-mono";
 @import "@fontsource-variable/funnel-display";
 @import "@fontsource-variable/caveat";
+@import "@fontsource-variable/national-park";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
+    --font-heading: var(--font-park);
     --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Funnel Display Variable', var(--font-sans);
+    --font-park: 'National Park Variable', var(--font-sans);
     --font-hand: 'Caveat Variable', cursive;
     --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
     --color-sidebar-ring: var(--sidebar-ring);

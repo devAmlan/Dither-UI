@@ -99,7 +99,7 @@ function ProfileCard({ className, ...props }: ProfileCardProps) {
         </motion.div>
 
         <motion.p variants={itemVariants} className="mt-3 text-sm text-muted-foreground">
-          Designing calm, expressive interfaces. Building MorphUI in the open.
+          Designing calm, expressive interfaces. Building DitherUI in the open.
         </motion.p>
 
         <motion.p variants={itemVariants} className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">

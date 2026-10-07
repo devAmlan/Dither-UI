@@ -76,8 +76,8 @@ import { Checkbox } from "@/components/motion-checkbox"
 import { MotionButton } from "@/components/motion-button"
 
 const members = [
-  { id: "1", name: "Ava Chen", email: "ava@morphui.dev", role: "Admin" },
-  { id: "2", name: "Liam Cole", email: "liam@morphui.dev", role: "Editor" },
+  { id: "1", name: "Ava Chen", email: "ava@ditherui.dev", role: "Admin" },
+  { id: "2", name: "Liam Cole", email: "liam@ditherui.dev", role: "Editor" },
 ]
 
 export function Example() {
@@ -145,8 +145,8 @@ const stripedTableUsageCode = `import {
 } from "@/components/motion-table"
 
 const members = [
-  { id: "1", name: "Ava Chen", email: "ava@morphui.dev", role: "Admin" },
-  { id: "2", name: "Liam Cole", email: "liam@morphui.dev", role: "Editor" },
+  { id: "1", name: "Ava Chen", email: "ava@ditherui.dev", role: "Admin" },
+  { id: "2", name: "Liam Cole", email: "liam@ditherui.dev", role: "Editor" },
 ]
 
 export function Example() {
@@ -188,10 +188,10 @@ const stripedTableProps = [
 type Member = { id: string; name: string; email: string; role: string }
 
 const initialMembers: Member[] = [
-  { id: "1", name: "Ava Chen", email: "ava@morphui.dev", role: "Admin" },
-  { id: "2", name: "Liam Cole", email: "liam@morphui.dev", role: "Editor" },
-  { id: "3", name: "Maya Patel", email: "maya@morphui.dev", role: "Viewer" },
-  { id: "4", name: "Noah Reyes", email: "noah@morphui.dev", role: "Editor" },
+  { id: "1", name: "Ava Chen", email: "ava@ditherui.dev", role: "Admin" },
+  { id: "2", name: "Liam Cole", email: "liam@ditherui.dev", role: "Editor" },
+  { id: "3", name: "Maya Patel", email: "maya@ditherui.dev", role: "Viewer" },
+  { id: "4", name: "Noah Reyes", email: "noah@ditherui.dev", role: "Editor" },
 ]
 
 export function TablePage() {

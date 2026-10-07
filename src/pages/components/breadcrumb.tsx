@@ -45,7 +45,7 @@ export function Example() {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>MorphUI</BreadcrumbPage>
+          <BreadcrumbPage>DitherUI</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -65,7 +65,7 @@ const breadcrumbProps = [
 type Crumb = { id: string; label: string }
 
 const ROOT: Crumb[] = [{ id: "home", label: "Home" }, { id: "projects", label: "Projects" }]
-const FOLDERS = ["morphui", "src", "components", "ui", "hooks", "lib", "pages", "assets"]
+const FOLDERS = ["ditherui", "src", "components", "ui", "hooks", "lib", "pages", "assets"]
 const CHOICES = 3
 const MAX_DEPTH = 9
 const MAX_VISIBLE = 4
@@ -183,7 +183,7 @@ export function MotionBreadcrumbPageDoc() {
                 </MotionBreadcrumbItem>
                 <MotionBreadcrumbSeparator />
                 <MotionBreadcrumbItem>
-                  <MotionBreadcrumbPage>MorphUI</MotionBreadcrumbPage>
+                  <MotionBreadcrumbPage>DitherUI</MotionBreadcrumbPage>
                 </MotionBreadcrumbItem>
               </MotionBreadcrumbList>
             </MotionBreadcrumb>
