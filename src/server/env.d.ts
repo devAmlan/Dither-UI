@@ -1,0 +1,17 @@
+/** Bindings and secrets the Worker receives; secrets come from `wrangler secret put` in production and `.dev.vars` locally. */
+type AppEnv = {
+  DB: import('@cloudflare/workers-types').D1Database
+  BETTER_AUTH_SECRET: string
+  BETTER_AUTH_URL: string
+  GITHUB_CLIENT_ID?: string
+  GITHUB_CLIENT_SECRET?: string
+  GOOGLE_CLIENT_ID?: string
+  GOOGLE_CLIENT_SECRET?: string
+  RESEND_API_KEY?: string
+  /** Verified sender for magic-link mail, e.g. "DitherUI <login@yourdomain.com>". */
+  EMAIL_FROM?: string
+}
+
+declare module 'cloudflare:workers' {
+  export const env: AppEnv
+}

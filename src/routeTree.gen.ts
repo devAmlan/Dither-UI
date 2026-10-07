@@ -16,8 +16,10 @@ import { Route as ComponentsRouteImport } from './routes/components'
 import { Route as DitherStackRouteImport } from './routes/dither-stack'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as IsometricIllustrationsRouteImport } from './routes/isometric-illustrations'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as DocsBlocksAnalyticsBlocksRouteImport } from './routes/docs.blocks.analytics-blocks'
 import { Route as DocsBlocksAuthBlocksRouteImport } from './routes/docs.blocks.auth-blocks'
 import { Route as DocsBlocksBlogBlocksRouteImport } from './routes/docs.blocks.blog-blocks'
@@ -134,6 +136,11 @@ const IsometricIllustrationsRoute = IsometricIllustrationsRouteImport.update({
   path: '/isometric-illustrations',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -143,6 +150,11 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => DocsRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DocsBlocksAnalyticsBlocksRoute =
   DocsBlocksAnalyticsBlocksRouteImport.update({
@@ -592,8 +604,10 @@ export interface FileRoutesByFullPath {
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
+  '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/docs/': typeof DocsIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
   '/docs/blocks/blog-blocks': typeof DocsBlocksBlogBlocksRoute
@@ -682,8 +696,10 @@ export interface FileRoutesByTo {
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
+  '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/docs': typeof DocsIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
   '/docs/blocks/blog-blocks': typeof DocsBlocksBlogBlocksRoute
@@ -774,8 +790,10 @@ export interface FileRoutesById {
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
+  '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/docs/': typeof DocsIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
   '/docs/blocks/blog-blocks': typeof DocsBlocksBlogBlocksRoute
@@ -867,8 +885,10 @@ export interface FileRouteTypes {
     | '/dither-stack'
     | '/docs'
     | '/isometric-illustrations'
+    | '/login'
     | '/pricing'
     | '/docs/'
+    | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
     | '/docs/blocks/blog-blocks'
@@ -957,8 +977,10 @@ export interface FileRouteTypes {
     | '/components'
     | '/dither-stack'
     | '/isometric-illustrations'
+    | '/login'
     | '/pricing'
     | '/docs'
+    | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
     | '/docs/blocks/blog-blocks'
@@ -1048,8 +1070,10 @@ export interface FileRouteTypes {
     | '/dither-stack'
     | '/docs'
     | '/isometric-illustrations'
+    | '/login'
     | '/pricing'
     | '/docs/'
+    | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
     | '/docs/blocks/blog-blocks'
@@ -1140,7 +1164,9 @@ export interface RootRouteChildren {
   DitherStackRoute: typeof DitherStackRoute
   DocsRoute: typeof DocsRouteWithChildren
   IsometricIllustrationsRoute: typeof IsometricIllustrationsRoute
+  LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1194,6 +1220,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IsometricIllustrationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -1207,6 +1240,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/docs/'
       preLoaderRoute: typeof DocsIndexRouteImport
       parentRoute: typeof DocsRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/docs/blocks/analytics-blocks': {
       id: '/docs/blocks/analytics-blocks'
@@ -1949,7 +1989,9 @@ const rootRouteChildren: RootRouteChildren = {
   DitherStackRoute: DitherStackRoute,
   DocsRoute: DocsRouteWithChildren,
   IsometricIllustrationsRoute: IsometricIllustrationsRoute,
+  LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

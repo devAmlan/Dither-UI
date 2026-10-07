@@ -1,8 +1,11 @@
 import { createRootRoute } from '@tanstack/react-router'
 import { RootDocument, RootLayout } from '@/components/root-document'
+import { getSessionUser } from '@/server/session'
 import appCss from '../index.css?url'
 
 export const Route = createRootRoute({
+  // Cached until the router is invalidated (after sign-in or sign-out), so navigations don't re-ask the server.
+  beforeLoad: async () => ({ user: await getSessionUser() }),
   head: () => ({
     meta: [{ charSet: 'utf-8' }, { name: 'viewport', content: 'width=device-width, initial-scale=1.0' }, { title: 'ditherui' }],
     links: [

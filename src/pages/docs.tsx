@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/sidebar"
 import { DocsSearch } from "@/components/docs-search"
 import { SoundToggle } from "@/components/sound-toggle"
+import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Separator } from "@/components/ui/separator"
 
@@ -62,6 +63,7 @@ export function DocsLayout() {
           <DocsSearch />
           <SoundToggle />
           <ThemeToggle />
+          <AuthButton />
         </header>
         <motion.div
           key={pathname}

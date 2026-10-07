@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router"
 
 import { Button } from "@/components/ui/button"
+import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 const navLinks = [
@@ -28,6 +29,7 @@ export function SiteHeader() {
           </Button>
         ))}
         <ThemeToggle />
+        <AuthButton />
       </nav>
     </header>
   )
