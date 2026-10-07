@@ -5,6 +5,7 @@ import { ArrowRightIcon, SparklesIcon } from "lucide-react"
 import { MotionButton } from "@/components/motion-button"
 import { AgentFlow } from "@/components/agent-flow"
 import { HomeDitherStack } from "@/components/home-dither-stack"
+import { PricingSection } from "@/components/pricing-section"
 import { HomeStats } from "@/components/home-stats"
 import { DitherWaves } from "@/components/dither-waves"
 import { SiteHeader } from "@/components/site-header"
@@ -67,6 +68,7 @@ export function HomeHero() {
 
       <HomeStats />
       <HomeDitherStack />
+      <PricingSection />
     </div>
   )
 }

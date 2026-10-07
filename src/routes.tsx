@@ -1,5 +1,6 @@
 import { createRootRoute, createRoute, createRouter, Outlet } from '@tanstack/react-router'
 import { DocsLayout } from '@/pages/docs'
+import { PricingPage } from '@/pages/pricing'
 import { SectionIndexPage } from '@/pages/section-index'
 import { Section } from '@/lib/section-descriptions'
 import { HomeHero } from '@/components/home-hero'
@@ -101,6 +102,12 @@ const ditherStackRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/dither-stack',
   component: () => <SectionIndexPage section={Section.Dither} />,
+})
+
+const pricingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/pricing',
+  component: PricingPage,
 })
 
 const isometricIllustrationsRoute = createRoute({
@@ -536,6 +543,7 @@ const subPageRoutes = subPageComponents.map(({ group, parent, component }) =>
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
+  pricingRoute,
   isometricIllustrationsRoute,
   aiAgentsRoute,
   componentsIndexRoute,

@@ -1,0 +1,30 @@
+import { motion } from "framer-motion"
+
+import { DitherWaves } from "@/components/dither-waves"
+import { MotionButton } from "@/components/motion-button"
+import { isCheckoutConfigured, openCheckout } from "@/lib/dodo-checkout"
+
+/** A purchase card for the bottom of the sidebar: a dithered header, a one-line pitch and a full-width button that opens the hosted Dodo Payments checkout (disabled until VITE_DODO_PRODUCT_ID is set). Hidden when the sidebar collapses to icons. */
+export function SidebarPromo() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 260, damping: 26, delay: 0.2 }}
+      className="mx-2 mb-2 overflow-hidden rounded-xl border bg-card group-data-[collapsible=icon]:hidden"
+    >
+      <div className="relative h-24 border-b bg-muted/30">
+        <DitherWaves className="text-chart-1 opacity-50" />
+      </div>
+      <div className="space-y-3 p-4">
+        <div className="space-y-1">
+          <p className="font-heading text-base font-semibold">Build faster with All-Access</p>
+          <p className="text-sm text-muted-foreground">Every component, block and template, yours to own with a one-time payment.</p>
+        </div>
+        <MotionButton ripple className="h-9 w-full" disabled={!isCheckoutConfigured} onClick={openCheckout}>
+          Get All-Access
+        </MotionButton>
+      </div>
+    </motion.div>
+  )
+}

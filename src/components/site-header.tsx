@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Blocks", to: "/blocks" },
   { label: "Dither Stack", to: "/dither-stack" },
   { label: "Docs", to: "/docs" },
+  { label: "Pricing", to: "/pricing" },
 ] as const
 
 export function SiteHeader() {
