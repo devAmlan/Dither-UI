@@ -10,11 +10,20 @@ import {
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { HearthDashboard } from "@/components/hearth-dashboard"
 import hearthDashboardCode from "@/components/hearth-dashboard.tsx?raw"
+import { AgentOpsDashboard } from "@/components/agent-ops-dashboard"
+import agentOpsDashboardCode from "@/components/agent-ops-dashboard.tsx?raw"
+import { Separator } from "@/components/ui/separator"
 
 const hearthDashboardUsageCode = `import { HearthDashboard } from "@/components/hearth-dashboard"
 
 export function Example() {
   return <HearthDashboard />
+}`
+
+const agentOpsDashboardUsageCode = `import { AgentOpsDashboard } from "@/components/agent-ops-dashboard"
+
+export function Example() {
+  return <AgentOpsDashboard />
 }`
 
 const hearthDashboardProps = [
@@ -53,6 +62,20 @@ export function DashboardBlocksPage() {
         usageCode={hearthDashboardUsageCode}
         props={hearthDashboardProps}
         renderPreview={() => <HearthDashboard />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Agent Ops Dashboard"
+        description="An operations dashboard for a fleet of AI agents. A 24h / 7d / 30d switch re-counts the stat cards, redraws the token-usage area chart and regrows the bars. The grouped bar chart puts each agent's succeeded (solid blue) and escalated (hatched coral) runs side by side — hover a pair for exact counts, or click the legend to hide a series and watch its bars collapse. Needs lib/agent-ops-data.ts, components/agent-ops-charts.tsx and components/agent-ops-roster.tsx alongside; sample data is fictional."
+        component="agent-ops-dashboard"
+        fullWidth
+        code={agentOpsDashboardCode}
+        filename="components/agent-ops-dashboard.tsx"
+        usageCode={agentOpsDashboardUsageCode}
+        props={hearthDashboardProps}
+        renderPreview={() => <AgentOpsDashboard />}
       />
     </div>
   )

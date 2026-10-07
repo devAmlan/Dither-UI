@@ -1,0 +1,102 @@
+import * as React from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { Link } from "@tanstack/react-router"
+import { ArrowUpRightIcon, SearchIcon, XIcon } from "lucide-react"
+
+import { docsNav } from "@/lib/docs-nav"
+import { Section, sectionBlurbs, sectionDescriptions } from "@/lib/section-descriptions"
+import { Input } from "@/components/ui/input"
+import { SiteHeader } from "@/components/site-header"
+
+const SECTION_NOUN: Record<Section, string> = {
+  [Section.Agents]: "components",
+  [Section.Components]: "components",
+  [Section.Blocks]: "block pages",
+  [Section.Dither]: "dither pieces",
+}
+
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } }
+const item = {
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 26 } },
+} as const
+
+export function SectionIndexPage({ section }: { section: Section }) {
+  const [query, setQuery] = React.useState("")
+  const items = docsNav.navMain.find((group) => group.title === section)?.items ?? []
+  const needle = query.trim().toLowerCase()
+  const visible = items.filter(
+    (entry) => entry.title.toLowerCase().includes(needle) || (sectionDescriptions[entry.url] ?? "").toLowerCase().includes(needle),
+  )
+
+  return (
+    <div className="min-h-svh bg-background">
+      <SiteHeader />
+      <main className="mx-auto max-w-5xl px-4 pb-20 pt-10">
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
+          <p className="text-sm font-medium text-chart-1">{items.length} {SECTION_NOUN[section]}</p>
+          <h1 className="mt-1 text-3xl font-semibold sm:text-4xl">{section}</h1>
+          <p className="mt-2 text-muted-foreground">{sectionBlurbs[section]}</p>
+        </motion.div>
+
+        <div className="relative mt-6 max-w-md">
+          <SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={`Search ${section.toLowerCase()}...`}
+            aria-label={`Search ${section}`}
+            className="h-10 pl-9 pr-9 [&::-webkit-search-cancel-button]:hidden"
+          />
+          <AnimatePresence>
+            {query !== "" && (
+              <motion.button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setQuery("")}
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.6 }}
+                className="absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                <XIcon className="size-3.5" />
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <motion.ul
+          key={section}
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+          {visible.map((entry) => (
+            <motion.li key={entry.url} layout variants={item} exit={{ opacity: 0, scale: 0.96 }} className="h-full">
+              <Link
+                to={entry.url}
+                className="group flex h-full flex-col rounded-xl border bg-card p-4 transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.99]"
+              >
+                <span className="flex items-start justify-between gap-2">
+                  <h2 className="text-base font-medium">{entry.title}</h2>
+                  <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-chart-1" />
+                </span>
+                <span className="mt-1 text-sm text-muted-foreground">{entry.description ?? sectionDescriptions[entry.url] ?? ""}</span>
+              </Link>
+            </motion.li>
+          ))}
+          </AnimatePresence>
+        </motion.ul>
+
+        {visible.length === 0 && (
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-10 text-center text-sm text-muted-foreground">
+            Nothing matches &ldquo;{query.trim()}&rdquo; in {section}.
+          </motion.p>
+        )}
+      </main>
+    </div>
+  )
+}

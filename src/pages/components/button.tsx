@@ -44,6 +44,8 @@ import {
 } from "framer-motion"
 import { type VariantProps } from "class-variance-authority"
 
+import { play } from "cuelume"
+
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
@@ -66,6 +68,7 @@ export function MotionButton({
   ripple = false,
   onPointerDown,
   children,
+  onClick,
   ...props
 }: MotionButtonProps) {
   const reduceMotion = useReducedMotion()
@@ -96,6 +99,10 @@ export function MotionButton({
       transition={pressTransition}
       onPointerDown={handlePointerDown}
       className={cn(buttonVariants({ variant, size, className }), ripple && "relative overflow-hidden")}
+      onClick={(event) => {
+        play("tap")
+        onClick?.(event)
+      }}
       {...props}
     >
       {ripple && !reduceMotion && (
@@ -154,6 +161,8 @@ function buildGradientButtonCode(preset: GradientPreset) {
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
 import { ArrowRightIcon } from "lucide-react"
 
+import { play } from "cuelume"
+
 import { cn } from "@/lib/utils"
 
 export type GradientButtonProps = HTMLMotionProps<"button"> & {
@@ -183,6 +192,7 @@ export function GradientButton({
   to = "${preset.to}",
   children,
   style,
+  onClick,
   ...props
 }: GradientButtonProps) {
   const reduceMotion = useReducedMotion()
@@ -203,6 +213,10 @@ export function GradientButton({
         sizeClasses[size],
         className
       )}
+      onClick={(event) => {
+        play("tap")
+        onClick?.(event)
+      }}
       {...props}
     >
       {children as React.ReactNode}
@@ -582,6 +596,7 @@ export function ButtonPage() {
         title="Motion Button"
         description="The shadcn Button with a subtle spring scale on hover and press, an optional ripple, and respect for reduced-motion preferences — all via Framer Motion."
         component="button"
+        slug="motion-button"
         code={buttonCode}
         filename="components/motion-button.tsx"
         usageCode={usageCode}

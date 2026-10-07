@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { CopyButton } from "@/components/copy-button"
 import { MotionButton } from "@/components/motion-button"
+import { WorkspaceScene } from "@/components/workspace-scene"
 
 const StepId = { Name: "name", Team: "team", Review: "review" } as const
 type StepId = (typeof StepId)[keyof typeof StepId]
@@ -22,6 +23,7 @@ const DOMAIN = "teamly.app"
 const DESCRIPTION_LIMIT = 80
 const MIN_NAME_LENGTH = 2
 const CHECK_MS = 900
+const FLOOR_COUNT = 3
 
 const successContainer = {
   hidden: {},
@@ -55,15 +57,11 @@ type FormState = { name: string; slug: string; description: string; teamType: st
 
 const EMPTY_FORM: FormState = { name: "", slug: "", description: "", teamType: "" }
 
-function Skeleton({ className }: { className: string }) {
-  return <span className={cn("block rounded-full bg-foreground/15", className)} />
-}
-
 type PreviewPanelProps = { form: FormState; slug: string; nameValid: boolean; step: number; created: boolean }
 
 function PreviewPanel({ form, slug, nameValid, step, created }: PreviewPanelProps) {
   const showTeam = step >= 1
-  const letter = (form.name.trim() || "T").charAt(0).toUpperCase()
+  const floorsBuilt = [nameValid, nameValid && showTeam && form.description !== "", nameValid && showTeam && form.description !== "" && form.teamType !== ""].filter(Boolean).length
 
   return (
     <div className="flex min-h-80 items-center rounded-3xl bg-muted/50 p-5 sm:p-8">
@@ -79,54 +77,14 @@ function PreviewPanel({ form, slug, nameValid, step, created }: PreviewPanelProp
         <motion.div
           animate={{ boxShadow: created ? "0 0 0 2px var(--color-primary)" : "0 0 0 0px var(--color-primary)" }}
           transition={{ duration: 0.4 }}
-          className="space-y-4 rounded-2xl border bg-card p-4"
+          className="space-y-3 rounded-2xl border bg-card p-4"
         >
-          <div className="flex items-center gap-3">
-            <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-primary text-lg font-semibold text-primary-foreground">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span key={letter} {...swap}>
-                  {letter}
-                </motion.span>
-              </AnimatePresence>
-            </div>
-            <div className="min-w-0 flex-1 space-y-2">
-              <AnimatePresence mode="wait" initial={false}>
-                {nameValid ? (
-                  <motion.p key="name" {...swap} className="truncate text-sm font-semibold">
-                    {form.name.trim()}
-                  </motion.p>
-                ) : (
-                  <motion.div key="name-skeleton" {...swap}>
-                    <Skeleton className="h-2.5 w-3/5 bg-foreground/40" />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-              <AnimatePresence mode="wait" initial={false}>
-                {showTeam && form.description ? (
-                  <motion.p key="description" {...swap} className="truncate text-xs text-muted-foreground">
-                    {form.description}
-                  </motion.p>
-                ) : (
-                  <motion.div key="description-skeleton" {...swap}>
-                    <Skeleton className="h-2 w-5/6" />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
+          <WorkspaceScene name={form.name} description={showTeam ? form.description : ""} teamType={showTeam ? form.teamType : ""} nameValid={nameValid} created={created} />
 
           <div className="flex min-h-7 items-center justify-between gap-3">
-            <AnimatePresence mode="wait" initial={false}>
-              {showTeam && form.teamType ? (
-                <motion.span key="team" {...swap} className="rounded-full bg-muted px-2.5 py-1 text-xs">
-                  {form.teamType} team
-                </motion.span>
-              ) : (
-                <motion.div key="team-skeleton" {...swap}>
-                  <Skeleton className="h-6 w-24 bg-muted" />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <span className="text-xs text-muted-foreground">
+              {floorsBuilt}/{FLOOR_COUNT} floors built
+            </span>
             <AnimatePresence>
               {nameValid && (
                 <motion.span

@@ -3,7 +3,7 @@ import { useNavigate } from "@tanstack/react-router"
 import { BotIcon, LayoutGridIcon, PuzzleIcon, SearchIcon, type LucideIcon } from "lucide-react"
 import { motion } from "framer-motion"
 
-import { docsNav } from "@/lib/docs-nav"
+import { DITHER_STACK_TITLE, docsNav } from "@/lib/docs-nav"
 import {
   Command,
   CommandDialog,
@@ -55,7 +55,7 @@ export function DocsSearch() {
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             {docsNav.navMain
-              .filter((group) => group.items.length > 0)
+              .filter((group) => group.items.length > 0 && group.title !== DITHER_STACK_TITLE)
               .map((group) => {
                 const Icon = GroupIcons[group.title] ?? PuzzleIcon
                 return (

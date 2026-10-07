@@ -59,6 +59,7 @@ export function ModelSelectorPage() {
         title="Model Selector"
         description="A model picker built on the Command menu inside a morphing popover. Search across providers, each model with its brand logo and a one-line description. Models that can think harder also get a reasoning-effort level (Low, Medium, High, Max): a sliding pill picks it, a four-bar gauge on the trigger shows it at a glance, and switching to a model that doesn't support your level falls back to its default. Models with no adjustable reasoning say so instead."
         component="model-selector"
+        slug="model-selector-menu"
         code={modelSelectorCode}
         filename="components/model-selector.tsx"
         usageCode={modelSelectorUsageCode}

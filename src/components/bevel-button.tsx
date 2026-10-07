@@ -1,6 +1,8 @@
 import * as React from "react"
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
 
+import { play } from "cuelume"
+
 import { cn } from "@/lib/utils"
 
 const ColorStyles = {
@@ -30,6 +32,7 @@ export function BevelButton({
   color = "emerald",
   icon,
   children,
+  onClick,
   ...props
 }: BevelButtonProps) {
   const reduceMotion = useReducedMotion()
@@ -54,6 +57,10 @@ export function BevelButton({
         ColorStyles[color],
         className
       )}
+      onClick={(event) => {
+        play("tap")
+        onClick?.(event)
+      }}
       {...props}
     >
       {icon && (

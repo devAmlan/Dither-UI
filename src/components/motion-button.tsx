@@ -7,6 +7,8 @@ import {
 } from "framer-motion"
 import { type VariantProps } from "class-variance-authority"
 
+import { play } from "cuelume"
+
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
@@ -29,6 +31,7 @@ export function MotionButton({
   ripple = false,
   onPointerDown,
   children,
+  onClick,
   ...props
 }: MotionButtonProps) {
   const reduceMotion = useReducedMotion()
@@ -59,6 +62,10 @@ export function MotionButton({
       transition={pressTransition}
       onPointerDown={handlePointerDown}
       className={cn(buttonVariants({ variant, size, className }), ripple && "relative overflow-hidden")}
+      onClick={(event) => {
+        play("tap")
+        onClick?.(event)
+      }}
       {...props}
     >
       {ripple && !reduceMotion && (

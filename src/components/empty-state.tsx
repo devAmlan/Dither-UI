@@ -1,14 +1,14 @@
 import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { FolderPlusIcon, InboxIcon, SearchXIcon, type LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { MotionButton } from "@/components/motion-button"
+import { EmptyProjectsFigure, EmptyResultsFigure, InboxZeroFigure } from "@/components/empty-state-figures"
 
 type Scenario = {
   id: string
   label: string
-  icon: LucideIcon
+  figure: React.ComponentType
   title: string
   description: string
   action: string
@@ -18,7 +18,7 @@ const SCENARIOS: Scenario[] = [
   {
     id: "projects",
     label: "No projects",
-    icon: FolderPlusIcon,
+    figure: EmptyProjectsFigure,
     title: "No projects yet",
     description: "Projects you create will show up here. Start with a blank one or import from a template.",
     action: "New project",
@@ -26,7 +26,7 @@ const SCENARIOS: Scenario[] = [
   {
     id: "results",
     label: "No results",
-    icon: SearchXIcon,
+    figure: EmptyResultsFigure,
     title: "No results found",
     description: "We couldn't find anything matching your search. Try a different keyword or clear the filters.",
     action: "Clear filters",
@@ -34,7 +34,7 @@ const SCENARIOS: Scenario[] = [
   {
     id: "inbox",
     label: "Inbox zero",
-    icon: InboxIcon,
+    figure: InboxZeroFigure,
     title: "You're all caught up",
     description: "No new notifications. We'll let you know when something needs your attention.",
     action: "Refresh",
@@ -56,7 +56,7 @@ export type EmptyStateProps = React.ComponentProps<"div">
 function EmptyState({ className, ...props }: EmptyStateProps) {
   const [activeId, setActiveId] = React.useState(SCENARIOS[0].id)
   const scenario = SCENARIOS.find((s) => s.id === activeId) ?? SCENARIOS[0]
-  const Icon = scenario.icon
+  const Figure = scenario.figure
 
   return (
     <div data-slot="empty-state" className={cn("flex w-full max-w-md flex-col items-center gap-6", className)} {...props}>
@@ -96,15 +96,8 @@ function EmptyState({ className, ...props }: EmptyStateProps) {
           exit={{ opacity: 0, transition: { duration: 0.12 } }}
           className="flex flex-col items-center gap-2 text-center"
         >
-          <motion.div variants={itemVariants} className="relative mb-3">
-            <span className="absolute inset-0 -m-3 rounded-full bg-primary/10 blur-xl" />
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              className="relative flex size-16 items-center justify-center rounded-2xl border bg-card text-muted-foreground shadow-sm"
-            >
-              <Icon className="size-7" />
-            </motion.div>
+          <motion.div variants={itemVariants} className="-mb-2 w-52">
+            <Figure />
           </motion.div>
           <motion.h3 variants={itemVariants} className="text-base font-semibold tracking-tight">
             {scenario.title}

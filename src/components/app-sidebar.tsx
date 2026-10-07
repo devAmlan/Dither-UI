@@ -18,16 +18,13 @@ import {
 import { GalleryVerticalEndIcon } from "lucide-react"
 import { docsNav as data } from "@/lib/docs-nav"
 
-// Two-phase indicator: phase one snaps the leading edge ahead and lets the
-// pill dilate to span both slots; phase two brings the trailing edge home
-// with a slight overshoot. Splitting the move like this (rather than easing
-// straight from A to B) is what makes it read as one continuous piece of
-// glass rather than a box that teleports.
-const STRETCH_DURATION = 0.3
-const STRETCH_EASE = [0.45, 0.05, 0.25, 1] as const
-const SETTLE_DURATION = 0.55
-const SETTLE_EASE_POSITION = [0.22, 1.1, 0.36, 1] as const
-const SETTLE_EASE_SIZE = [0.22, 1.12, 0.36, 1] as const
+// The pill slides straight to the new item on a critically damped spring: no stretch, no overshoot, same height as the item.
+// Each active item mounts its own branch, so it always grows fresh from the main line.
+const BRANCH_DELAY = 0.1
+const BRANCH_W = 12
+const BRANCH_H = 32
+const LINE_X = 1.5 // x of the group's border line inside the branch svg
+const PILL_SPRING = { type: "spring", stiffness: 420, damping: 40, mass: 0.8 } as const
 
 function NavGroupIndicator({
   items,
@@ -69,20 +66,9 @@ function NavGroupIndicator({
       height.set(nextRect.height)
       animate(opacity, 1, { duration: 0.15 })
     } else {
-      const prevActive = prevRect.current
-      const movingDown = nextRect.top >= prevActive.top
-      const stretch = movingDown
-        ? { top: prevActive.top, height: nextRect.top + nextRect.height - prevActive.top }
-        : { top: nextRect.top, height: prevActive.top + prevActive.height - nextRect.top }
-
       opacity.set(1)
-      Promise.all([
-        animate(top, stretch.top, { duration: STRETCH_DURATION, ease: STRETCH_EASE }),
-        animate(height, stretch.height, { duration: STRETCH_DURATION, ease: STRETCH_EASE }),
-      ]).then(() => {
-        animate(top, nextRect.top, { duration: SETTLE_DURATION, ease: SETTLE_EASE_POSITION })
-        animate(height, nextRect.height, { duration: SETTLE_DURATION, ease: SETTLE_EASE_SIZE })
-      })
+      animate(top, nextRect.top, PILL_SPRING)
+      animate(height, nextRect.height, PILL_SPRING)
     }
 
     prevRect.current = nextRect
@@ -93,19 +79,47 @@ function NavGroupIndicator({
       <motion.span
         aria-hidden
         style={{ top, height, opacity }}
-        className="pointer-events-none absolute inset-x-2.5 z-0 rounded-md bg-sidebar-accent ring-1 ring-sidebar-border"
+        className="pointer-events-none absolute inset-x-2.5 z-0 rounded-lg bg-linear-to-r from-sidebar-primary/15 via-sidebar-accent to-sidebar-accent shadow-sm ring-1 ring-sidebar-primary/25"
       >
-        <span className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-sidebar-primary" />
       </motion.span>
       {items.map((item) => {
         const isActive = item.url === pathname
 
         return (
           <SidebarMenuSubItem key={item.title}>
+            {isActive && (
+              <svg
+                aria-hidden
+                width={BRANCH_W}
+                height={BRANCH_H}
+                viewBox={`0 0 ${BRANCH_W} ${BRANCH_H}`}
+                className="absolute right-full top-1/2 -translate-y-1/2 overflow-visible"
+              >
+                <motion.path
+                  d={`M ${LINE_X} 0 C ${LINE_X} 11, 4 ${BRANCH_H / 2}, ${BRANCH_W} ${BRANCH_H / 2}`}
+                  fill="none"
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  className="stroke-sidebar-primary"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.35, delay: BRANCH_DELAY, ease: "easeOut" }}
+                />
+                <motion.circle
+                  cx={LINE_X}
+                  cy={0}
+                  r={2.5}
+                  className="fill-sidebar-primary"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 22, delay: BRANCH_DELAY }}
+                />
+              </svg>
+            )}
             <SidebarMenuSubButton
               asChild
               isActive={isActive}
-              className="relative z-10 text-muted-foreground transition-colors duration-300 hover:text-sidebar-foreground data-active:bg-transparent data-active:font-medium data-active:text-sidebar-foreground"
+              className="relative z-10 text-muted-foreground data-[size=md]:text-[14px] transition-colors duration-300 hover:text-sidebar-foreground data-active:bg-transparent data-active:font-medium data-active:text-sidebar-foreground"
             >
               <Link to={item.url} data-nav-url={item.url}>
                 <motion.span

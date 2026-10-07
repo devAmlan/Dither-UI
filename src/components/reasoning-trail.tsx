@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon, ChevronDownIcon, RotateCcwIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { DitherOrb } from "@/components/thinking-dither"
+import { DitherOrb } from "@/components/dither-loader"
 import { TextShimmer } from "@/components/text-shimmer"
 
 export type TrailResult = { domain: string; title: string }

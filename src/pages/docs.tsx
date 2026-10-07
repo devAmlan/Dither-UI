@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils"
+import { SubPageGroup } from "@/lib/docs-nav"
 import { Link, Outlet, useLocation } from "@tanstack/react-router"
 import { motion } from "framer-motion"
 import { AppSidebar } from "@/components/app-sidebar"
@@ -7,6 +9,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { DocsSearch } from "@/components/docs-search"
+import { SoundToggle } from "@/components/sound-toggle"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Separator } from "@/components/ui/separator"
 
@@ -26,6 +29,12 @@ const PageVariants = {
 
 const topNav = ["Components", "Blocks", "Agents"]
 
+// /docs/<components|blocks>/<parent>/<slug>: one item of a multi-item page, shown alone.
+const isSubPage = (pathname: string) => {
+  const segments = pathname.split("/").filter(Boolean)
+  return segments.length === 4 && (segments[1] === SubPageGroup.Components || segments[1] === SubPageGroup.Blocks)
+}
+
 export function DocsLayout() {
   const { pathname } = useLocation()
 
@@ -33,7 +42,7 @@ export function DocsLayout() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset className="min-w-0">
-        <header className="flex h-14 shrink-0 items-center gap-4 border-b px-4">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="h-4" />
           <Link to="/" className="font-medium">
@@ -51,6 +60,7 @@ export function DocsLayout() {
             ))}
           </nav>
           <DocsSearch />
+          <SoundToggle />
           <ThemeToggle />
         </header>
         <motion.div
@@ -58,7 +68,7 @@ export function DocsLayout() {
           variants={PageVariants}
           initial="hidden"
           animate="show"
-          className="min-w-0 flex flex-1 flex-col gap-6 p-6"
+          className={cn("min-w-0 flex flex-1 flex-col gap-6 p-6", isSubPage(pathname) && "[&>div>nav]:hidden [&>div>[data-slot=separator]]:hidden [&>div>div:has(>h1)]:hidden")}
         >
           <Outlet />
         </motion.div>

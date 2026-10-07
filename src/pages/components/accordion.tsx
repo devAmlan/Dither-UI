@@ -359,6 +359,7 @@ export function AccordionPage() {
         title="Accordion"
         description="One connected card with divider lines between rows instead of shadcn's underlined list — opening a row expands it in place rather than pushing a gap through the group. Content height animates to a measured pixel value rather than Framer Motion's built-in 'auto' interpolation, which is what makes the reveal feel exact instead of janky."
         component="accordion"
+        slug="motion-accordion"
         code={accordionCode}
         filename="components/motion-accordion.tsx"
         usageCode={accordionUsageCode}

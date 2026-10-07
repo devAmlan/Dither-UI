@@ -1,5 +1,42 @@
 // Single source of truth for sidebar + command search.
-export const docsNav = {
+export type NavItem = { title: string; url: string; description?: string }
+export type NavGroup = { title: string; url: string; items: NavItem[] }
+
+// Pages that hold several components or blocks: each one also gets its own page at /docs/<group>/<parent>/<slug>.
+export const SUB_PAGE_PARENTS = {
+  components: [
+    "button",
+    "prompt-input",
+    "dialog",
+    "table",
+    "skeleton",
+    "model-selector",
+    "agent-task-list",
+    "agent-run",
+    "agent-flow",
+    "accordion",
+  ],
+  blocks: [
+    "dialog-blocks",
+    "schedule-blocks",
+    "auth-blocks",
+    "card-blocks",
+    "calendar-blocks",
+    "analytics-blocks",
+    "blog-blocks",
+    "hero-blocks",
+    "feature-blocks",
+    "dashboard-blocks",
+  ],
+} as const
+
+export const SubPageGroup = { Components: "components", Blocks: "blocks" } as const
+export type SubPageGroup = (typeof SubPageGroup)[keyof typeof SubPageGroup]
+
+// A curated cross-section: these pages also live in their own groups, so search skips this one.
+export const DITHER_STACK_TITLE = "Dither Stack"
+
+export const docsNav: { navMain: NavGroup[] } = {
   navMain: [
     {
       title: "AI Agents",
@@ -11,7 +48,8 @@ export const docsNav = {
         { title: "Inline Diff", url: "/docs/components/agent-inline-diff" },
         { title: "Agent Console", url: "/docs/components/agent-console" },
         { title: "Agent Run", url: "/docs/components/agent-run" },
-        { title: "Thinking Dither", url: "/docs/components/thinking-dither" },
+        { title: "Agent Flow", url: "/docs/components/agent-flow" },
+        { title: "Dither Loader", url: "/docs/components/dither-loader" },
         { title: "Citations", url: "/docs/components/citations" },
         { title: "Model Selector", url: "/docs/components/model-selector" },
         { title: "Reasoning Trail", url: "/docs/components/reasoning-trail" },
@@ -25,6 +63,7 @@ export const docsNav = {
       url: "#",
       items: [
         { title: "Button", url: "/docs/components/button" },
+        { title: "Dither Button", url: "/docs/components/dither-button" },
         { title: "Avatar", url: "/docs/components/avatar" },
         { title: "Select", url: "/docs/components/select" },
         { title: "Checkbox", url: "/docs/components/checkbox" },
@@ -41,6 +80,7 @@ export const docsNav = {
         { title: "Slider", url: "/docs/components/slider" },
         { title: "Textarea", url: "/docs/components/textarea" },
         { title: "Pagination", url: "/docs/components/pagination" },
+        { title: "Breadcrumb", url: "/docs/components/breadcrumb" },
         { title: "Command Menu", url: "/docs/components/command-menu" },
         { title: "Combobox", url: "/docs/components/combobox" },
         { title: "Multi Select", url: "/docs/components/multi-select" },
@@ -52,6 +92,7 @@ export const docsNav = {
         { title: "Toast", url: "/docs/components/toast" },
         { title: "Dropdown Menu", url: "/docs/components/dropdown-menu" },
         { title: "Mention Input", url: "/docs/components/mention-input" },
+        { title: "Sketch Pointer", url: "/docs/components/sketch-pointer" },
       ],
     },
     {
@@ -74,6 +115,18 @@ export const docsNav = {
         // { title: "Text Blocks", url: "/docs/blocks/text-blocks" }, // v2
         // { title: "Profile Blocks", url: "/docs/blocks/profile-blocks" }, // v2
         // { title: "Dock Blocks", url: "/docs/blocks/dock-blocks" }, // v2
+      ],
+    },
+    {
+      title: DITHER_STACK_TITLE,
+      url: "#",
+      items: [
+        { title: "Dither Button", url: "/docs/components/dither-button", description: "A square-cornered button with a dithered fill that follows the pointer." },
+        { title: "Dither Loader", url: "/docs/components/dither-loader", description: "Dithered orbs, swirls and ripples for thinking and generating states." },
+        { title: "Image Generation", url: "/docs/components/image-generation", description: "Prompt-to-image cards that dither away to reveal the picture." },
+        { title: "Reasoning Trail", url: "/docs/components/reasoning-trail", description: "A collapsible trail of the reasoning steps behind a response, with a dithered thinking orb." },
+        { title: "Hero Dither", url: "/docs/blocks/hero-blocks/hero-dither", description: "A centered hero whose backdrop dithers in under the pointer." },
+        { title: "Feature Dither", url: "/docs/blocks/feature-blocks/feature-dither", description: "Square feature cards with an accent-colored dither spotlight on hover." },
       ],
     },
     {

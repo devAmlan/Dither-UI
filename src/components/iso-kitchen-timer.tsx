@@ -1,3 +1,4 @@
+import { play } from "cuelume"
 import { useEffect, useReducer, type KeyboardEvent } from "react"
 import { makeIso } from "@/lib/iso"
 import { useFlash } from "@/lib/use-flash"
@@ -62,6 +63,7 @@ export function IsoKitchenTimer() {
   }, [state.running])
 
   const press = (id: TimerButtonId) => {
+    play("tap")
     flash(id)
     dispatch(toAction(id))
   }

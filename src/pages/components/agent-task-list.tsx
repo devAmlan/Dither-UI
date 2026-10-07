@@ -260,6 +260,7 @@ export function AgentTaskListPage() {
         title="Agent Task List"
         description="Shows the steps an agent is working through: the active task shimmers (using the reusable TextShimmer component) while it's being worked on, tasks complete one at a time in order, and the progress dots and count turn green once every task is done, before looping back to the first task."
         component="agent-task-list"
+        slug="task-list"
         code={agentTaskListCode}
         filename="components/agent-task-list.tsx"
         usageCode={agentTaskListUsageCode}
