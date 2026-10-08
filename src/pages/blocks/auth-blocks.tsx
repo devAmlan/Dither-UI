@@ -11,6 +11,48 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { SignupCard } from "@/components/signup-card"
 import { JoinCard } from "@/components/join-card"
+import { SplitLoginModal, SplitSignupModal } from "@/components/split-auth-modal"
+import splitAuthModalCode from "@/components/split-auth-modal.tsx?raw"
+
+const splitSignupModalUsageCode = `import { SplitSignupModal } from "@/components/split-auth-modal"
+
+export function Example() {
+  return (
+    <SplitSignupModal
+      media={<img src="/signup.jpg" alt="" className="size-full rounded-2xl object-cover" />}
+      onGoogle={() => startGoogleSignIn()}
+      onEmail={(email, password) => createAccount(email, password)}
+    />
+  )
+}`
+
+const splitLoginModalUsageCode = `import { SplitLoginModal } from "@/components/split-auth-modal"
+
+export function Example() {
+  return (
+    <SplitLoginModal
+      media={<img src="/login.jpg" alt="" className="size-full rounded-2xl object-cover" />}
+      onGoogle={() => startGoogleSignIn()}
+      onEmail={(email, password) => signIn(email, password)}
+      onForgotPassword={() => openPasswordReset()}
+    />
+  )
+}`
+
+const splitLoginModalProps = [
+  { name: "media", type: "ReactNode", default: "placeholder" },
+  { name: "onGoogle", type: "() => void", default: "—" },
+  { name: "onEmail", type: "(email: string, password: string) => void", default: "—" },
+  { name: "onForgotPassword", type: "() => void", default: "—" },
+  { name: "onSwitch", type: "() => void", default: "—" },
+]
+
+const splitSignupModalProps = [
+  { name: "media", type: "ReactNode", default: "placeholder" },
+  { name: "onGoogle", type: "() => void", default: "—" },
+  { name: "onEmail", type: "(email: string, password: string) => void", default: "—" },
+  { name: "onSwitch", type: "() => void", default: "—" },
+]
 
 const signupCardCode = `import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
@@ -626,6 +668,32 @@ export function AuthBlocksPage() {
         usageCode={joinCardUsageCode}
         props={joinCardProps}
         renderPreview={() => <JoinCard />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Split Sign-up Modal"
+        description="A sign-up modal on the Center Morph Modal with the pitch on the left and an image slot on the right, which is a dashed placeholder until you pass your own element to the media prop (it is hidden on phones). Google is the primary path. Continue with email collapses the Google button so the email field glides up into its place, then password, a Create account button and a back link open out beneath it one after another; submitting confirms the account and closes the modal. A works-with row of integration logos closes the pitch. Sample copy is for Relay, a fictional API monitor, so swap in your own."
+        component="split-signup-modal"
+        code={splitAuthModalCode}
+        filename="components/split-auth-modal.tsx"
+        usageCode={splitSignupModalUsageCode}
+        props={splitSignupModalProps}
+        renderPreview={() => <SplitSignupModal />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Split Login Modal"
+        description="The login twin of the Split Sign-up Modal, built from the same file so the two stay visually identical: the same Center Morph unfold, image slot and email flow. Continue with email collapses the Google button and the email field glides up, then password, Forgot password?, Log in and a back link open out beneath it, and a confirmation closes the modal. Pass onSwitch to either modal to show a link to the other. Sample copy is for Relay, a fictional API monitor."
+        component="split-login-modal"
+        code={splitAuthModalCode}
+        filename="components/split-auth-modal.tsx"
+        usageCode={splitLoginModalUsageCode}
+        props={splitLoginModalProps}
+        renderPreview={() => <SplitLoginModal />}
       />
     </div>
   )

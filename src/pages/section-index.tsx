@@ -33,7 +33,7 @@ export function SectionIndexPage({ section }: { section: Section }) {
   return (
     <div className="min-h-svh bg-background">
       <SiteHeader />
-      <main className="mx-auto max-w-5xl px-4 pb-20 pt-10">
+      <main className="mx-auto max-w-screen-2xl px-4 pb-20 pt-10">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
           <p className="text-sm font-medium text-chart-1">{items.length} {SECTION_NOUN[section]}</p>
           <h1 className="mt-1 text-3xl font-semibold sm:text-4xl">{section}</h1>

@@ -1,12 +1,16 @@
 import { motion } from "framer-motion"
-import { useNavigate } from "@tanstack/react-router"
+import { Link, useNavigate } from "@tanstack/react-router"
 import { ArrowRightIcon, SparklesIcon } from "lucide-react"
 
 import { MotionButton } from "@/components/motion-button"
 import { AgentFlow } from "@/components/agent-flow"
 import { HomeDitherStack } from "@/components/home-dither-stack"
 import { PricingSection } from "@/components/pricing-section"
-import { HomeStats } from "@/components/home-stats"
+import { HomeBento } from "@/components/home-bento"
+import { HomeDailyDrops } from "@/components/home-daily-drops"
+import { HomeHowItWorks } from "@/components/home-how-it-works"
+import { HomeFaq } from "@/components/home-faq"
+import { HomeFooter } from "@/components/home-footer"
 import { DitherWaves } from "@/components/dither-waves"
 import { SiteHeader } from "@/components/site-header"
 
@@ -26,7 +30,7 @@ export function HomeHero() {
 
       <SiteHeader />
 
-      <main className="relative mx-auto max-w-5xl px-4 pb-20 pt-12 sm:pt-20">
+      <main className="relative mx-auto max-w-screen-2xl px-4 pb-20 pt-12 sm:pt-20">
         <motion.div variants={container} initial="hidden" animate="show" className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <motion.span
             variants={item}
@@ -47,8 +51,8 @@ export function HomeHero() {
           </motion.p>
 
           <motion.div variants={item} className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <MotionButton ripple className="h-12 gap-2.5 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85 [&_svg]:size-5" onClick={() => navigate({ to: "/components" })}>
-              Browse components <ArrowRightIcon />
+            <MotionButton ripple className="h-12 gap-2.5 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85 [&_svg]:size-5" onClick={() => navigate({ to: "/docs" })}>
+              Explore the docs <ArrowRightIcon />
             </MotionButton>
           </motion.div>
 
@@ -61,14 +65,35 @@ export function HomeHero() {
           className="relative mt-14"
         >
           <div aria-hidden className="absolute -inset-x-6 -inset-y-4 -z-10 rounded-[2rem] bg-chart-1/10 blur-3xl" />
+          {/* Whatever sits in this frame is the day's drop. Preview only, the landing page never shows source. */}
+          <Link
+            to="/docs/components/agent-flow"
+            className="group mb-4 flex w-fit items-center gap-2 rounded-full border border-chart-1/40 bg-chart-1/10 py-1 pr-3 pl-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <span className="relative flex size-2">
+              <motion.span
+                animate={{ scale: [1, 2.2], opacity: [0.6, 0] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
+                className="absolute inline-flex size-full rounded-full bg-chart-1"
+              />
+              <span className="relative inline-flex size-2 rounded-full bg-chart-1" />
+            </span>
+            Today&apos;s drop
+            <span className="text-muted-foreground">Agent Flow</span>
+            <ArrowRightIcon className="size-3.5 text-chart-1 transition-transform group-hover:translate-x-0.5" />
+          </Link>
           <AgentFlow />
         </motion.div>
       </main>
       </div>
 
-      <HomeStats />
+      <HomeBento />
       <HomeDitherStack />
+      <HomeHowItWorks />
+      <HomeDailyDrops />
       <PricingSection />
+      <HomeFaq />
+      <HomeFooter />
     </div>
   )
 }

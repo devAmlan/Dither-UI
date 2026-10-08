@@ -47,10 +47,13 @@ import {
   DialogClose,
   FluidDialogContent,
   FluidDialogHeader,
+  CenterMorphDialogContent,
 } from "@/components/motion-dialog"
 import { MotionButton } from "@/components/motion-button"
 import { ActionSwapButton } from "@/components/action-swap-button"
 import { Switch } from "@/components/motion-switch"
+import { DeleteProjectDialog } from "@/components/delete-project-dialog"
+import deleteProjectDialogCode from "@/components/delete-project-dialog.tsx?raw"
 
 type CookieCategory = {
   key: "analytics" | "marketing" | "functional"
@@ -171,6 +174,19 @@ export function CookiePreferencesDialog() {
   )
 }`
 
+const deleteProjectDialogUsageCode = `import { DeleteProjectDialog } from "@/components/delete-project-dialog"
+
+export function Example() {
+  return <DeleteProjectDialog projectName="Acme Website" onDelete={() => deleteProject("acme-website")} />
+}`
+
+const deleteProjectDialogProps = [
+  { name: "projectName", type: "string", default: "—" },
+  { name: "impact", type: "{ icon: ReactNode; count: number; label: string }[]", default: "files, collaborators, deployments" },
+  { name: "onDelete", type: "() => void", default: "—" },
+  { name: "className", type: "string", default: "—" },
+]
+
 const cookieDialogProps = [
   { name: "Necessary", type: "Switch checked disabled, ShieldCheckIcon", default: "always on" },
   { name: "Analytics / Marketing / Functional", type: "Switch + onCheckedChange, per-category icon", default: "per-category state" },
@@ -183,7 +199,7 @@ import { CheckIcon, TerminalIcon } from "lucide-react"
 import {
   Dialog,
   DialogTrigger,
-  DialogContent,
+  CenterMorphDialogContent,
   DialogHeader,
   DialogTitle,
   DialogDescription,
@@ -204,8 +220,8 @@ export function ToolApprovalDialog() {
       <DialogTrigger asChild>
         <MotionButton variant="outline">Simulate tool call</MotionButton>
       </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
+      <CenterMorphDialogContent className="sm:max-w-md">
+        <DialogHeader className="pr-8">
           <div className="flex items-center gap-3">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
               <TerminalIcon className="size-4" />
@@ -257,7 +273,7 @@ export function ToolApprovalDialog() {
             onClick={() => setTimeout(() => setOpen(false), 900)}
           />
         </DialogFooter>
-      </DialogContent>
+      </CenterMorphDialogContent>
     </Dialog>
   )
 }`
@@ -1097,7 +1113,7 @@ export function DialogBlocksPage() {
 
       <ComponentDocSection
         title="Agent Tool Approval Dialog"
-        description="The pattern every agentic AI app needs before it runs something on the user's behalf — the risk badge, the literal command it's about to execute, an 'always allow' escape hatch for repeat calls, and Deny/Approve actions with the same confirm-then-close ActionSwapButton pattern as the cookie dialog."
+        description="The pattern every agentic AI app needs before it runs something on the user's behalf — the risk badge, the literal command it's about to execute, an 'always allow' escape hatch for repeat calls, and Deny/Approve actions with the same confirm-then-close ActionSwapButton pattern as the cookie dialog. It opens as a Center Morph Modal: the dialog unfolds from its exact center and folds back the same way."
         component="tool-approval-dialog"
         code={toolApprovalCode}
         filename="components/tool-approval-dialog.tsx"
@@ -1108,8 +1124,8 @@ export function DialogBlocksPage() {
             <DialogTrigger asChild>
               <MotionButton variant="outline">Simulate tool call</MotionButton>
             </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
+            <CenterMorphDialogContent className="sm:max-w-md">
+              <DialogHeader className="pr-8">
                 <div className="flex items-center gap-3">
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
                     <TerminalIcon className="size-4" />
@@ -1168,7 +1184,7 @@ export function DialogBlocksPage() {
                   onClick={() => setTimeout(() => setToolDialogOpen(false), 900)}
                 />
               </DialogFooter>
-            </DialogContent>
+            </CenterMorphDialogContent>
           </Dialog>
         )}
       />
@@ -1587,6 +1603,19 @@ export function DialogBlocksPage() {
             </FluidDialogContent>
           </Dialog>
         )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Delete Project Confirmation"
+        description="A type-to-confirm delete dialog on the Center Morph Modal, for the actions people regret. It unfolds from its center, lists exactly what will be lost, and keeps Delete locked until the project name is typed exactly, with a check appearing in the field when it matches. Delete then runs Deleting, Deleted and closes itself, and the dialog cannot be dismissed mid-delete. Enter submits from the field. Sample project is fictional, swap in your own and wire onDelete to your API."
+        component="delete-project-dialog"
+        code={deleteProjectDialogCode}
+        filename="components/delete-project-dialog.tsx"
+        usageCode={deleteProjectDialogUsageCode}
+        props={deleteProjectDialogProps}
+        renderPreview={() => <DeleteProjectDialog projectName="Acme Website" />}
       />
     </div>
   )

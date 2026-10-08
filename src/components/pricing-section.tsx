@@ -1,14 +1,15 @@
 import { motion } from "framer-motion"
 import { Link } from "@tanstack/react-router"
-import { CheckIcon } from "lucide-react"
+import { CheckIcon, InfinityIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { isCheckoutConfigured, openCheckout } from "@/lib/dodo-checkout"
+import { FutureIncluded, XProfile } from "@/lib/site-links"
 import { DitherWaves } from "@/components/dither-waves"
 import { Button } from "@/components/ui/button"
 import { MotionButton } from "@/components/motion-button"
 
-// ponytail: placeholder prices and perks, edit here before launch.
+// ponytail: placeholder prices and perks (including the Hire me offer, which has no fixed price), edit here before launch.
 const Plan = {
   Free: {
     name: "Free",
@@ -22,7 +23,14 @@ const Plan = {
     price: "$49",
     note: "one-time payment",
     blurb: "Everything, yours to own.",
-    perks: ["All components, blocks and templates", "Dither Stack and AI agent pieces", "Future additions included", "Use it in unlimited projects"],
+    perks: ["All components, blocks and templates", "Dither Stack and AI agent pieces", "Every future component, block and template", "1 new component and 1 new block, every day", "Use it in unlimited projects"],
+  },
+  Hire: {
+    name: "Hire me",
+    price: "Custom",
+    note: "per project",
+    blurb: "I build your landing page.",
+    perks: ["A landing page built with DitherUI for your product", "Your brand, copy and sections", "Responsive, animated and fast", "Clean React code that you own"],
   },
 } as const
 
@@ -56,7 +64,7 @@ function PlanCard({ plan, featured, children }: { plan: (typeof Plan)[keyof type
       className={cn("relative flex flex-col overflow-hidden rounded-2xl border bg-card", featured && "border-chart-1/50 shadow-[0_0_0_1px_var(--chart-1)]")}
     >
       {featured && (
-        <div className="relative h-20 border-b bg-muted/30">
+        <div className="relative h-14 border-b bg-muted/30">
           <DitherWaves className="text-chart-1 opacity-50" />
           <span className="absolute top-3 right-3 rounded-full bg-chart-1 px-2.5 py-0.5 text-xs font-medium text-black">Most popular</span>
         </div>
@@ -77,10 +85,71 @@ function PlanCard({ plan, featured, children }: { plan: (typeof Plan)[keyof type
   )
 }
 
+const DROP_POINTS = ["+1 new component, every day", "+1 new block, every day", "New templates as they ship", "No renewals, no upgrade fees"] as const
+
+/** The left panel: why the one payment is worth more tomorrow than today. Spans both rows of plan cards. */
+function DropsPanel() {
+  return (
+    <motion.div
+      variants={item}
+      className="relative flex flex-col overflow-hidden rounded-2xl border border-chart-1/40 bg-chart-1/10 p-6 sm:p-8 lg:row-span-2"
+    >
+      <DitherWaves className="text-chart-1 opacity-25" />
+      <span className="relative flex size-12 items-center justify-center rounded-xl bg-chart-1 text-black">
+        <InfinityIcon className="size-6" />
+      </span>
+      <h3 className="relative mt-6 text-3xl font-semibold sm:text-4xl">One payment covers every future drop.</h3>
+      <p className="relative mt-3 text-base text-muted-foreground sm:text-lg">{FutureIncluded}</p>
+      <ul className="relative mt-auto space-y-3 pt-8">
+        {DROP_POINTS.map((point) => (
+          <li key={point} className="flex items-center gap-2.5 text-sm font-medium sm:text-base">
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-chart-1 text-black">
+              <CheckIcon className="size-3" />
+            </span>
+            {point}
+          </li>
+        ))}
+      </ul>
+    </motion.div>
+  )
+}
+
+/** The custom-work offer, full width under the plans. */
+function HireCard() {
+  const plan = Plan.Hire
+  return (
+    <motion.div
+      variants={item}
+      whileHover={{ y: -4 }}
+      transition={{ type: "spring", stiffness: 400, damping: 28 }}
+      className="flex flex-col gap-6 rounded-2xl border bg-card p-6 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between lg:gap-10"
+    >
+      <div className="lg:w-64 lg:shrink-0">
+        <h3 className="font-heading text-xl font-semibold">{plan.name}</h3>
+        <p className="mt-1 text-sm text-muted-foreground">{plan.blurb}</p>
+        <p className="mt-4 flex items-end gap-2">
+          <span className="text-4xl font-semibold tracking-tight">{plan.price}</span>
+          <span className="pb-1 text-sm text-muted-foreground">{plan.note}</span>
+        </p>
+      </div>
+      <div className="grid flex-1 gap-3 sm:grid-cols-2">
+        {plan.perks.map((perk) => (
+          <PerkList key={perk} perks={[perk]} />
+        ))}
+      </div>
+      <Button asChild variant="outline" className="h-10 lg:w-48 lg:shrink-0">
+        <a href={XProfile.url} target="_blank" rel="noopener noreferrer">
+          Message me on X
+        </a>
+      </Button>
+    </motion.div>
+  )
+}
+
 /** Free vs All-Access pricing. The All-Access button opens the hosted Dodo Payments checkout. */
 export function PricingSection() {
   return (
-    <section id="pricing" className="mx-auto max-w-5xl px-4 py-20">
+    <section id="pricing" className="mx-auto max-w-screen-2xl px-4 py-20">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -98,8 +167,9 @@ export function PricingSection() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-80px" }}
-        className="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2"
+        className="mt-12 grid gap-6 lg:grid-cols-2"
       >
+        <DropsPanel />
         <PlanCard plan={Plan.Free}>
           <Button asChild variant="outline" className="h-10 w-full">
             <Link to="/components">Browse components</Link>
@@ -110,6 +180,7 @@ export function PricingSection() {
             Get All-Access
           </MotionButton>
         </PlanCard>
+        <HireCard />
       </motion.div>
     </section>
   )

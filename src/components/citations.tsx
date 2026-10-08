@@ -18,11 +18,13 @@ export type CitationSegment = {
   sources?: CitationSource[]
 }
 
-// Sources cycle green → amber → red by position, in the same soft chip style as the status colors. Full class names so Tailwind can see them.
+// Sources cycle through the chart tokens by position, so the colors follow the theme. Full class names so Tailwind can see them.
 const TONES = [
-  { logo: "bg-green-500/10 text-green-600 dark:text-green-400", bar: "bg-green-500", text: "text-green-600 dark:text-green-400" },
-  { logo: "bg-amber-500/10 text-amber-600 dark:text-amber-400", bar: "bg-amber-500", text: "text-amber-600 dark:text-amber-400" },
-  { logo: "bg-red-500/10 text-red-600 dark:text-red-400", bar: "bg-red-500", text: "text-red-600 dark:text-red-400" },
+  { logo: "bg-chart-1/15 text-chart-1", bar: "bg-chart-1", text: "text-chart-1", mark: "bg-chart-1/15" },
+  { logo: "bg-chart-2/15 text-chart-2", bar: "bg-chart-2", text: "text-chart-2", mark: "bg-chart-2/15" },
+  { logo: "bg-chart-3/15 text-chart-3", bar: "bg-chart-3", text: "text-chart-3", mark: "bg-chart-3/15" },
+  { logo: "bg-chart-4/15 text-chart-4", bar: "bg-chart-4", text: "text-chart-4", mark: "bg-chart-4/15" },
+  { logo: "bg-chart-5/15 text-chart-5", bar: "bg-chart-5", text: "text-chart-5", mark: "bg-chart-5/15" },
 ]
 
 const getTone = (index: number) => TONES[index % TONES.length]
@@ -101,7 +103,7 @@ function CitationCard({ sources }: { sources: CitationSource[] }) {
         />
       </div>
 
-      <div className="relative h-40 overflow-hidden">
+      <div className="relative h-52 overflow-hidden">
         <AnimatePresence mode="popLayout" initial={false} custom={direction}>
           <motion.a
             key={index}
@@ -123,7 +125,7 @@ function CitationCard({ sources }: { sources: CitationSource[] }) {
             <span className="flex items-center gap-3">
               <SourceLogo source={source} index={index} className="size-10 text-base" />
               <span className="min-w-0 flex-1 leading-tight">
-                <span className="block truncate text-sm font-medium">{source.title}</span>
+                <span className="line-clamp-2 text-sm leading-snug font-medium">{source.title}</span>
                 <span className="block truncate text-xs text-muted-foreground">{getHostname(source.url)}</span>
               </span>
             </span>
@@ -154,7 +156,7 @@ function Citation({ text, sources = [] }: CitationSegment) {
 
   return (
     <>
-      <span className={cn("rounded-sm transition-colors duration-200", open && "bg-muted")}>{text}</span>{" "}
+      <span className={cn("rounded-sm transition-colors duration-200", open && getTone(0).mark)}>{text}</span>{" "}
       <span className="relative inline-block" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
         <button
           type="button"

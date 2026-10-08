@@ -22,6 +22,10 @@ import { BlogSection } from "@/components/blog-section"
 import { FullCalendar } from "@/components/full-calendar"
 import { StatCardRow } from "@/components/stat-card-row"
 import { HearthDashboard } from "@/components/hearth-dashboard"
+import { AgentOpsDashboard } from "@/components/agent-ops-dashboard"
+import { FeatureTabs } from "@/components/feature-tabs"
+import { FaqMorph } from "@/components/faq-morph"
+import { ExpandingSearch } from "@/components/expanding-search"
 import { EmptyState } from "@/components/empty-state"
 import { FeatureCards } from "@/components/feature-cards"
 import { FeatureDither } from "@/components/feature-dither"
@@ -281,11 +285,15 @@ const previews: Record<string, () => React.ReactNode> = {
   "blog-blocks": () => <Scaled zoom={0.3}><BlogSection /></Scaled>,
   "calendar-blocks": () => <Scaled zoom={0.3}><FullCalendar /></Scaled>,
   "card-blocks": () => <Scaled zoom={0.4}><StatCardRow /></Scaled>,
-  "dashboard-blocks": () => <Scaled zoom={0.25}><HearthDashboard /></Scaled>,
+  "dashboard-blocks": () => <Scaled zoom={0.25}><AgentOpsDashboard /></Scaled>,
+  "hearth-dashboard": () => <Scaled zoom={0.25}><HearthDashboard /></Scaled>,
+  "feature-tabs": () => <Scaled zoom={0.3}><FeatureTabs /></Scaled>,
   "empty-state-blocks": () => <Scaled zoom={0.4}><EmptyState /></Scaled>,
   "feature-blocks": () => <Scaled zoom={0.3}><FeatureCards /></Scaled>,
   "form-blocks": () => <Scaled zoom={0.5}><StepForm /></Scaled>,
   "hero-blocks": () => <Scaled zoom={0.25}><HeroSection /></Scaled>,
+  "search-blocks": () => <ExpandingSearch />,
+  "faq-blocks": () => <Scaled zoom={0.4}><FaqMorph defaultOpenId="frequency" /></Scaled>,
   "list-blocks": () => <Scaled zoom={0.5}><MorphList /></Scaled>,
   "schedule-blocks": () => <Scaled zoom={0.4}><BookingScheduler /></Scaled>,
   "hero-dither": () => <Scaled zoom={0.25}><HeroDither /></Scaled>,

@@ -79,6 +79,7 @@ export function CodeBlock({
           className={cn(
             "px-0 py-4 text-[13px] leading-relaxed",
             "[&_pre]:!bg-transparent [&_pre]:!p-0",
+            "[&_pre]:[scrollbar-width:none] [&_pre::-webkit-scrollbar]:hidden",
             "[&_code]:font-mono [&_code]:text-[13px]",
             "[&_.line]:px-4",
             "[&_.highlighted]:bg-foreground/[0.07] [&_.highlighted]:border-l-2 [&_.highlighted]:border-blue-500 [&_.highlighted]:!pl-[14px]",

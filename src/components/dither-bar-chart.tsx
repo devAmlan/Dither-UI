@@ -22,6 +22,7 @@ export type DitherBarChartProps = {
 }
 
 const CELL_PX = 3
+const CAP_PX = 2
 const BAYER = [
   [0, 8, 2, 10],
   [12, 4, 14, 6],
@@ -48,26 +49,44 @@ function buildDitherCells(rows: number, boost: number) {
   return cells
 }
 
-type DitherBarProps = BarShapeProps & { patternId: string; boost: number; dimmed: boolean }
+type DitherBarProps = BarShapeProps & {
+  patternId: string
+  boost: number
+  dimmed: boolean
+  active: boolean
+  valueLabel: string
+}
 
-/** A bar filled with an ordered-dither pattern sized to the bar itself, so the fade always spans its full height. */
-function DitherBar({ x, y, width, height, patternId, boost, dimmed }: DitherBarProps) {
-  if (height <= 0 || width <= 0) return null
+/** A bar filled with an ordered-dither pattern sized to the bar itself, snapped to whole cells so its edges stay crisp, capped with a solid line that marks the value. */
+function DitherBar({ x, y, width, height, patternId, boost, dimmed, active, valueLabel }: DitherBarProps) {
+  const barWidth = Math.floor(width / CELL_PX) * CELL_PX
+  if (height <= 0 || barWidth <= 0) return null
+  const barX = x + (width - barWidth) / 2
   const rows = Math.ceil(height / CELL_PX)
 
   return (
     <g className="transition-opacity duration-200" style={{ opacity: dimmed ? DIM_OPACITY : 1 }}>
-      <pattern id={patternId} x={x} y={y} width={BAYER_SIZE * CELL_PX} height={rows * CELL_PX} patternUnits="userSpaceOnUse">
+      <pattern id={patternId} x={barX} y={y} width={BAYER_SIZE * CELL_PX} height={rows * CELL_PX} patternUnits="userSpaceOnUse">
         {buildDitherCells(rows, boost).map(({ col, row }) => (
           <rect key={`${col}-${row}`} x={col * CELL_PX} y={row * CELL_PX} width={CELL_PX} height={CELL_PX} fill="var(--color-value)" shapeRendering="crispEdges" />
         ))}
       </pattern>
-      <rect x={x} y={y} width={width} height={height} fill={`url(#${patternId})`} />
+      <rect x={barX} y={y} width={barWidth} height={height} fill={`url(#${patternId})`} />
+      <rect x={barX} y={y} width={barWidth} height={CAP_PX} fill="var(--color-value)" shapeRendering="crispEdges" />
+      <text
+        x={barX + barWidth / 2}
+        y={y - 8}
+        textAnchor="middle"
+        className="fill-foreground text-xs font-medium transition-[opacity,transform] duration-200"
+        style={{ opacity: active ? 1 : 0, transform: active ? "translateY(0)" : "translateY(4px)" }}
+      >
+        {valueLabel}
+      </text>
     </g>
   )
 }
 
-/** A bar chart of ordered-dither bars solid at the top that thin out toward their bases; hover one and it fills in denser while the rest dim. */
+/** A bar chart of ordered-dither bars solid at the top that thin out toward their bases; hover one and it fills in denser, shows its value above it, and the rest dim. */
 export function DitherBarChart({
   data,
   seriesLabel = "Value",
@@ -81,8 +100,8 @@ export function DitherBarChart({
 
   return (
     <ChartContainer config={config} className={cn("h-64 w-full", className)}>
-      <BarChart data={data} margin={{ top: 8, left: 4, right: 4 }} onMouseLeave={() => setActive(null)}>
-        <CartesianGrid vertical={false} />
+      <BarChart data={data} margin={{ top: 24, left: 4, right: 4 }} barCategoryGap="22%" onMouseLeave={() => setActive(null)}>
+        <CartesianGrid vertical={false} strokeDasharray="3 4" />
         <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} />
         <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
         <Bar
@@ -97,6 +116,8 @@ export function DitherBarChart({
               patternId={`${uid}-${props.index}`}
               boost={active === props.index ? ACTIVE_BOOST : 0}
               dimmed={active !== null && active !== props.index}
+              active={active === props.index}
+              valueLabel={String(props.value)}
             />
           )}
         />

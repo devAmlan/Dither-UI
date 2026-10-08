@@ -8,17 +8,8 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { HearthDashboard } from "@/components/hearth-dashboard"
-import hearthDashboardCode from "@/components/hearth-dashboard.tsx?raw"
 import { AgentOpsDashboard } from "@/components/agent-ops-dashboard"
 import agentOpsDashboardCode from "@/components/agent-ops-dashboard.tsx?raw"
-import { Separator } from "@/components/ui/separator"
-
-const hearthDashboardUsageCode = `import { HearthDashboard } from "@/components/hearth-dashboard"
-
-export function Example() {
-  return <HearthDashboard />
-}`
 
 const agentOpsDashboardUsageCode = `import { AgentOpsDashboard } from "@/components/agent-ops-dashboard"
 
@@ -51,20 +42,6 @@ export function DashboardBlocksPage() {
         <h1 className="text-2xl font-semibold tracking-tight">Dashboard Blocks</h1>
         <p className="text-muted-foreground">Full-page app shells built from the existing components.</p>
       </div>
-
-      <ComponentDocSection
-        title="Hearth Life OS Dashboard"
-        description="A minimal Life OS dashboard for goals and daily planning: clean monospace type throughout, and a soft hero where layered mountains rise in over a gently floating sun. Category tabs filter the Active Targets, whose line charts draw themselves and bar charts grow; Life Pillars, Quick Stats and the Vision Board cascade in. Sample copy is for Hearth, a fictional app — swap in your own."
-        component="hearth-dashboard"
-        fullWidth
-        code={hearthDashboardCode}
-        filename="components/hearth-dashboard.tsx"
-        usageCode={hearthDashboardUsageCode}
-        props={hearthDashboardProps}
-        renderPreview={() => <HearthDashboard />}
-      />
-
-      <Separator />
 
       <ComponentDocSection
         title="Agent Ops Dashboard"

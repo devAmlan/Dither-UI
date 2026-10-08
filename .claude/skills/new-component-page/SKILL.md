@@ -5,12 +5,12 @@ description: Scaffold a docs page for a new DitherUI component (shadcn wrapper, 
 
 # New component doc page
 
-Every component gets exactly one docs page. Follow `src/pages/components/switch.tsx` and `table.tsx` byte-for-byte in structure — don't invent a new layout.
+Every component gets exactly one docs page. Follow `src/pages/components/ditherui/switch.tsx` and `table.tsx` byte-for-byte in structure — don't invent a new layout.
 
 ## Steps
 
 1. **Build/locate the component** itself first (e.g. `src/components/motion-<name>.tsx` or a `components/ui` wrapper).
-2. **Create `src/pages/components/<name>.tsx`**:
+2. **Create `src/pages/components/ditherui/<name>.tsx`**:
    ```tsx
    <div className="space-y-10">
      <Breadcrumb>...Components > <Name></Breadcrumb>

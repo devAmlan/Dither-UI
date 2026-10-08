@@ -226,7 +226,7 @@ function FluidDialogBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="fluid-dialog-body"
-      className={cn("flex-1 overflow-y-auto px-6 py-4", className)}
+      className={cn("flex-1 overflow-y-auto px-6 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className)}
       {...props}
     />
   )

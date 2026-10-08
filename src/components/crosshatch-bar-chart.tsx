@@ -54,7 +54,7 @@ export function CrosshatchBarChart({
 
   return (
     <ChartContainer config={config} className={cn("h-64 w-full", className)}>
-      <BarChart data={data} margin={{ top: 8, left: 4, right: 4 }} onMouseLeave={() => setActive(null)}>
+      <BarChart data={data} margin={{ top: 8, left: 0, right: 0 }} barCategoryGap="18%" onMouseLeave={() => setActive(null)}>
         <defs>
           <HatchPattern id={`${uid}-hatch`} color="var(--color-value)" />
         </defs>

@@ -18,7 +18,7 @@ export function HomeDitherStack() {
   const items = docsNav.navMain.find((group) => group.title === DITHER_STACK_TITLE)?.items.slice(0, FEATURED_COUNT) ?? []
 
   return (
-    <section className="relative mx-auto max-w-5xl px-4 py-20">
+    <section className="relative mx-auto max-w-screen-2xl px-4 py-20">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}

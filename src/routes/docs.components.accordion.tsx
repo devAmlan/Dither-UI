@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { AccordionPage } from '@/pages/components/accordion'
+import { AccordionPage } from '@/pages/components/ditherui/accordion'
 
 export const Route = createFileRoute('/docs/components/accordion')({ component: AccordionPage })

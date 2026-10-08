@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiAgentsRouteImport } from './routes/ai-agents'
+import { Route as ArchieveRouteImport } from './routes/archieve'
 import { Route as BlocksRouteImport } from './routes/blocks'
 import { Route as ComponentsRouteImport } from './routes/components'
 import { Route as DitherStackRouteImport } from './routes/dither-stack'
@@ -18,6 +19,15 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as IsometricIllustrationsRouteImport } from './routes/isometric-illustrations'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as ArchieveIndexRouteImport } from './routes/archieve.index'
+import { Route as ArchieveAgentConsoleRouteImport } from './routes/archieve.agent-console'
+import { Route as ArchieveAskInputRouteImport } from './routes/archieve.ask-input'
+import { Route as ArchieveBreadcrumbRouteImport } from './routes/archieve.breadcrumb'
+import { Route as ArchieveFeatureTabsRouteImport } from './routes/archieve.feature-tabs'
+import { Route as ArchieveHearthDashboardRouteImport } from './routes/archieve.hearth-dashboard'
+import { Route as ArchievePopoverRouteImport } from './routes/archieve.popover'
+import { Route as ArchieveSheetRouteImport } from './routes/archieve.sheet'
+import { Route as ArchieveSketchPointerRouteImport } from './routes/archieve.sketch-pointer'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as DocsBlocksAnalyticsBlocksRouteImport } from './routes/docs.blocks.analytics-blocks'
@@ -28,22 +38,23 @@ import { Route as DocsBlocksCardBlocksRouteImport } from './routes/docs.blocks.c
 import { Route as DocsBlocksDashboardBlocksRouteImport } from './routes/docs.blocks.dashboard-blocks'
 import { Route as DocsBlocksDialogBlocksRouteImport } from './routes/docs.blocks.dialog-blocks'
 import { Route as DocsBlocksEmptyStateBlocksRouteImport } from './routes/docs.blocks.empty-state-blocks'
+import { Route as DocsBlocksFaqBlocksRouteImport } from './routes/docs.blocks.faq-blocks'
 import { Route as DocsBlocksFeatureBlocksRouteImport } from './routes/docs.blocks.feature-blocks'
 import { Route as DocsBlocksFormBlocksRouteImport } from './routes/docs.blocks.form-blocks'
 import { Route as DocsBlocksHeroBlocksRouteImport } from './routes/docs.blocks.hero-blocks'
 import { Route as DocsBlocksListBlocksRouteImport } from './routes/docs.blocks.list-blocks'
 import { Route as DocsBlocksScheduleBlocksRouteImport } from './routes/docs.blocks.schedule-blocks'
+import { Route as DocsBlocksSearchBlocksRouteImport } from './routes/docs.blocks.search-blocks'
 import { Route as DocsComponentsAccordionRouteImport } from './routes/docs.components.accordion'
-import { Route as DocsComponentsAgentConsoleRouteImport } from './routes/docs.components.agent-console'
 import { Route as DocsComponentsAgentFlowRouteImport } from './routes/docs.components.agent-flow'
 import { Route as DocsComponentsAgentInlineDiffRouteImport } from './routes/docs.components.agent-inline-diff'
 import { Route as DocsComponentsAgentRunRouteImport } from './routes/docs.components.agent-run'
 import { Route as DocsComponentsAgentTaskListRouteImport } from './routes/docs.components.agent-task-list'
 import { Route as DocsComponentsAiQuestionnaireRouteImport } from './routes/docs.components.ai-questionnaire'
-import { Route as DocsComponentsAskInputRouteImport } from './routes/docs.components.ask-input'
+import { Route as DocsComponentsAreaChartRouteImport } from './routes/docs.components.area-chart'
 import { Route as DocsComponentsAvatarRouteImport } from './routes/docs.components.avatar'
 import { Route as DocsComponentsBadgeRouteImport } from './routes/docs.components.badge'
-import { Route as DocsComponentsBreadcrumbRouteImport } from './routes/docs.components.breadcrumb'
+import { Route as DocsComponentsBarChartRouteImport } from './routes/docs.components.bar-chart'
 import { Route as DocsComponentsButtonRouteImport } from './routes/docs.components.button'
 import { Route as DocsComponentsCalendarRouteImport } from './routes/docs.components.calendar'
 import { Route as DocsComponentsChartRouteImport } from './routes/docs.components.chart'
@@ -60,24 +71,26 @@ import { Route as DocsComponentsDitherLoaderRouteImport } from './routes/docs.co
 import { Route as DocsComponentsDropdownMenuRouteImport } from './routes/docs.components.dropdown-menu'
 import { Route as DocsComponentsIconTransitionRouteImport } from './routes/docs.components.icon-transition'
 import { Route as DocsComponentsImageGenerationRouteImport } from './routes/docs.components.image-generation'
+import { Route as DocsComponentsLogoMarqueeRouteImport } from './routes/docs.components.logo-marquee'
 import { Route as DocsComponentsMentionInputRouteImport } from './routes/docs.components.mention-input'
 import { Route as DocsComponentsModelSelectorRouteImport } from './routes/docs.components.model-selector'
+import { Route as DocsComponentsMorphSelectRouteImport } from './routes/docs.components.morph-select'
 import { Route as DocsComponentsMultiSelectRouteImport } from './routes/docs.components.multi-select'
 import { Route as DocsComponentsPaginationRouteImport } from './routes/docs.components.pagination'
-import { Route as DocsComponentsPopoverRouteImport } from './routes/docs.components.popover'
+import { Route as DocsComponentsPeoplePickerRouteImport } from './routes/docs.components.people-picker'
+import { Route as DocsComponentsPieChartRouteImport } from './routes/docs.components.pie-chart'
 import { Route as DocsComponentsProgressRouteImport } from './routes/docs.components.progress'
 import { Route as DocsComponentsPromptInputRouteImport } from './routes/docs.components.prompt-input'
 import { Route as DocsComponentsRadioGroupRouteImport } from './routes/docs.components.radio-group'
 import { Route as DocsComponentsReasoningTrailRouteImport } from './routes/docs.components.reasoning-trail'
 import { Route as DocsComponentsSelectRouteImport } from './routes/docs.components.select'
-import { Route as DocsComponentsSheetRouteImport } from './routes/docs.components.sheet'
 import { Route as DocsComponentsSkeletonRouteImport } from './routes/docs.components.skeleton'
-import { Route as DocsComponentsSketchPointerRouteImport } from './routes/docs.components.sketch-pointer'
 import { Route as DocsComponentsSliderRouteImport } from './routes/docs.components.slider'
 import { Route as DocsComponentsSwitchRouteImport } from './routes/docs.components.switch'
 import { Route as DocsComponentsTableRouteImport } from './routes/docs.components.table'
 import { Route as DocsComponentsTabsRouteImport } from './routes/docs.components.tabs'
 import { Route as DocsComponentsTextareaRouteImport } from './routes/docs.components.textarea'
+import { Route as DocsComponentsTimePickerRouteImport } from './routes/docs.components.time-picker'
 import { Route as DocsComponentsToastRouteImport } from './routes/docs.components.toast'
 import { Route as DocsComponentsTooltipRouteImport } from './routes/docs.components.tooltip'
 import { Route as DocsBlocksAnalyticsBlocksSubRouteImport } from './routes/docs.blocks.analytics-blocks_.$sub'
@@ -87,9 +100,11 @@ import { Route as DocsBlocksCalendarBlocksSubRouteImport } from './routes/docs.b
 import { Route as DocsBlocksCardBlocksSubRouteImport } from './routes/docs.blocks.card-blocks_.$sub'
 import { Route as DocsBlocksDashboardBlocksSubRouteImport } from './routes/docs.blocks.dashboard-blocks_.$sub'
 import { Route as DocsBlocksDialogBlocksSubRouteImport } from './routes/docs.blocks.dialog-blocks_.$sub'
+import { Route as DocsBlocksFaqBlocksSubRouteImport } from './routes/docs.blocks.faq-blocks_.$sub'
 import { Route as DocsBlocksFeatureBlocksSubRouteImport } from './routes/docs.blocks.feature-blocks_.$sub'
 import { Route as DocsBlocksHeroBlocksSubRouteImport } from './routes/docs.blocks.hero-blocks_.$sub'
 import { Route as DocsBlocksScheduleBlocksSubRouteImport } from './routes/docs.blocks.schedule-blocks_.$sub'
+import { Route as DocsBlocksSearchBlocksSubRouteImport } from './routes/docs.blocks.search-blocks_.$sub'
 import { Route as DocsComponentsAccordionSubRouteImport } from './routes/docs.components.accordion_.$sub'
 import { Route as DocsComponentsAgentFlowSubRouteImport } from './routes/docs.components.agent-flow_.$sub'
 import { Route as DocsComponentsAgentRunSubRouteImport } from './routes/docs.components.agent-run_.$sub'
@@ -109,6 +124,11 @@ const IndexRoute = IndexRouteImport.update({
 const AiAgentsRoute = AiAgentsRouteImport.update({
   id: '/ai-agents',
   path: '/ai-agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchieveRoute = ArchieveRouteImport.update({
+  id: '/archieve',
+  path: '/archieve',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlocksRoute = BlocksRouteImport.update({
@@ -145,6 +165,51 @@ const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ArchieveIndexRoute = ArchieveIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ArchieveRoute,
+} as any)
+const ArchieveAgentConsoleRoute = ArchieveAgentConsoleRouteImport.update({
+  id: '/agent-console',
+  path: '/agent-console',
+  getParentRoute: () => ArchieveRoute,
+} as any)
+const ArchieveAskInputRoute = ArchieveAskInputRouteImport.update({
+  id: '/ask-input',
+  path: '/ask-input',
+  getParentRoute: () => ArchieveRoute,
+} as any)
+const ArchieveBreadcrumbRoute = ArchieveBreadcrumbRouteImport.update({
+  id: '/breadcrumb',
+  path: '/breadcrumb',
+  getParentRoute: () => ArchieveRoute,
+} as any)
+const ArchieveFeatureTabsRoute = ArchieveFeatureTabsRouteImport.update({
+  id: '/feature-tabs',
+  path: '/feature-tabs',
+  getParentRoute: () => ArchieveRoute,
+} as any)
+const ArchieveHearthDashboardRoute = ArchieveHearthDashboardRouteImport.update({
+  id: '/hearth-dashboard',
+  path: '/hearth-dashboard',
+  getParentRoute: () => ArchieveRoute,
+} as any)
+const ArchievePopoverRoute = ArchievePopoverRouteImport.update({
+  id: '/popover',
+  path: '/popover',
+  getParentRoute: () => ArchieveRoute,
+} as any)
+const ArchieveSheetRoute = ArchieveSheetRouteImport.update({
+  id: '/sheet',
+  path: '/sheet',
+  getParentRoute: () => ArchieveRoute,
+} as any)
+const ArchieveSketchPointerRoute = ArchieveSketchPointerRouteImport.update({
+  id: '/sketch-pointer',
+  path: '/sketch-pointer',
+  getParentRoute: () => ArchieveRoute,
 } as any)
 const DocsIndexRoute = DocsIndexRouteImport.update({
   id: '/',
@@ -200,6 +265,11 @@ const DocsBlocksEmptyStateBlocksRoute =
     path: '/blocks/empty-state-blocks',
     getParentRoute: () => DocsRoute,
   } as any)
+const DocsBlocksFaqBlocksRoute = DocsBlocksFaqBlocksRouteImport.update({
+  id: '/blocks/faq-blocks',
+  path: '/blocks/faq-blocks',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsBlocksFeatureBlocksRoute = DocsBlocksFeatureBlocksRouteImport.update({
   id: '/blocks/feature-blocks',
   path: '/blocks/feature-blocks',
@@ -226,17 +296,16 @@ const DocsBlocksScheduleBlocksRoute =
     path: '/blocks/schedule-blocks',
     getParentRoute: () => DocsRoute,
   } as any)
+const DocsBlocksSearchBlocksRoute = DocsBlocksSearchBlocksRouteImport.update({
+  id: '/blocks/search-blocks',
+  path: '/blocks/search-blocks',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsComponentsAccordionRoute = DocsComponentsAccordionRouteImport.update({
   id: '/components/accordion',
   path: '/components/accordion',
   getParentRoute: () => DocsRoute,
 } as any)
-const DocsComponentsAgentConsoleRoute =
-  DocsComponentsAgentConsoleRouteImport.update({
-    id: '/components/agent-console',
-    path: '/components/agent-console',
-    getParentRoute: () => DocsRoute,
-  } as any)
 const DocsComponentsAgentFlowRoute = DocsComponentsAgentFlowRouteImport.update({
   id: '/components/agent-flow',
   path: '/components/agent-flow',
@@ -265,9 +334,9 @@ const DocsComponentsAiQuestionnaireRoute =
     path: '/components/ai-questionnaire',
     getParentRoute: () => DocsRoute,
   } as any)
-const DocsComponentsAskInputRoute = DocsComponentsAskInputRouteImport.update({
-  id: '/components/ask-input',
-  path: '/components/ask-input',
+const DocsComponentsAreaChartRoute = DocsComponentsAreaChartRouteImport.update({
+  id: '/components/area-chart',
+  path: '/components/area-chart',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsComponentsAvatarRoute = DocsComponentsAvatarRouteImport.update({
@@ -280,12 +349,11 @@ const DocsComponentsBadgeRoute = DocsComponentsBadgeRouteImport.update({
   path: '/components/badge',
   getParentRoute: () => DocsRoute,
 } as any)
-const DocsComponentsBreadcrumbRoute =
-  DocsComponentsBreadcrumbRouteImport.update({
-    id: '/components/breadcrumb',
-    path: '/components/breadcrumb',
-    getParentRoute: () => DocsRoute,
-  } as any)
+const DocsComponentsBarChartRoute = DocsComponentsBarChartRouteImport.update({
+  id: '/components/bar-chart',
+  path: '/components/bar-chart',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsComponentsButtonRoute = DocsComponentsButtonRouteImport.update({
   id: '/components/button',
   path: '/components/button',
@@ -374,6 +442,12 @@ const DocsComponentsImageGenerationRoute =
     path: '/components/image-generation',
     getParentRoute: () => DocsRoute,
   } as any)
+const DocsComponentsLogoMarqueeRoute =
+  DocsComponentsLogoMarqueeRouteImport.update({
+    id: '/components/logo-marquee',
+    path: '/components/logo-marquee',
+    getParentRoute: () => DocsRoute,
+  } as any)
 const DocsComponentsMentionInputRoute =
   DocsComponentsMentionInputRouteImport.update({
     id: '/components/mention-input',
@@ -384,6 +458,12 @@ const DocsComponentsModelSelectorRoute =
   DocsComponentsModelSelectorRouteImport.update({
     id: '/components/model-selector',
     path: '/components/model-selector',
+    getParentRoute: () => DocsRoute,
+  } as any)
+const DocsComponentsMorphSelectRoute =
+  DocsComponentsMorphSelectRouteImport.update({
+    id: '/components/morph-select',
+    path: '/components/morph-select',
     getParentRoute: () => DocsRoute,
   } as any)
 const DocsComponentsMultiSelectRoute =
@@ -398,9 +478,15 @@ const DocsComponentsPaginationRoute =
     path: '/components/pagination',
     getParentRoute: () => DocsRoute,
   } as any)
-const DocsComponentsPopoverRoute = DocsComponentsPopoverRouteImport.update({
-  id: '/components/popover',
-  path: '/components/popover',
+const DocsComponentsPeoplePickerRoute =
+  DocsComponentsPeoplePickerRouteImport.update({
+    id: '/components/people-picker',
+    path: '/components/people-picker',
+    getParentRoute: () => DocsRoute,
+  } as any)
+const DocsComponentsPieChartRoute = DocsComponentsPieChartRouteImport.update({
+  id: '/components/pie-chart',
+  path: '/components/pie-chart',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsComponentsProgressRoute = DocsComponentsProgressRouteImport.update({
@@ -431,22 +517,11 @@ const DocsComponentsSelectRoute = DocsComponentsSelectRouteImport.update({
   path: '/components/select',
   getParentRoute: () => DocsRoute,
 } as any)
-const DocsComponentsSheetRoute = DocsComponentsSheetRouteImport.update({
-  id: '/components/sheet',
-  path: '/components/sheet',
-  getParentRoute: () => DocsRoute,
-} as any)
 const DocsComponentsSkeletonRoute = DocsComponentsSkeletonRouteImport.update({
   id: '/components/skeleton',
   path: '/components/skeleton',
   getParentRoute: () => DocsRoute,
 } as any)
-const DocsComponentsSketchPointerRoute =
-  DocsComponentsSketchPointerRouteImport.update({
-    id: '/components/sketch-pointer',
-    path: '/components/sketch-pointer',
-    getParentRoute: () => DocsRoute,
-  } as any)
 const DocsComponentsSliderRoute = DocsComponentsSliderRouteImport.update({
   id: '/components/slider',
   path: '/components/slider',
@@ -472,6 +547,12 @@ const DocsComponentsTextareaRoute = DocsComponentsTextareaRouteImport.update({
   path: '/components/textarea',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsComponentsTimePickerRoute =
+  DocsComponentsTimePickerRouteImport.update({
+    id: '/components/time-picker',
+    path: '/components/time-picker',
+    getParentRoute: () => DocsRoute,
+  } as any)
 const DocsComponentsToastRoute = DocsComponentsToastRouteImport.update({
   id: '/components/toast',
   path: '/components/toast',
@@ -521,6 +602,11 @@ const DocsBlocksDialogBlocksSubRoute =
     path: '/blocks/dialog-blocks/$sub',
     getParentRoute: () => DocsRoute,
   } as any)
+const DocsBlocksFaqBlocksSubRoute = DocsBlocksFaqBlocksSubRouteImport.update({
+  id: '/blocks/faq-blocks_/$sub',
+  path: '/blocks/faq-blocks/$sub',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsBlocksFeatureBlocksSubRoute =
   DocsBlocksFeatureBlocksSubRouteImport.update({
     id: '/blocks/feature-blocks_/$sub',
@@ -536,6 +622,12 @@ const DocsBlocksScheduleBlocksSubRoute =
   DocsBlocksScheduleBlocksSubRouteImport.update({
     id: '/blocks/schedule-blocks_/$sub',
     path: '/blocks/schedule-blocks/$sub',
+    getParentRoute: () => DocsRoute,
+  } as any)
+const DocsBlocksSearchBlocksSubRoute =
+  DocsBlocksSearchBlocksSubRouteImport.update({
+    id: '/blocks/search-blocks_/$sub',
+    path: '/blocks/search-blocks/$sub',
     getParentRoute: () => DocsRoute,
   } as any)
 const DocsComponentsAccordionSubRoute =
@@ -599,6 +691,7 @@ const DocsComponentsTableSubRoute = DocsComponentsTableSubRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-agents': typeof AiAgentsRoute
+  '/archieve': typeof ArchieveRouteWithChildren
   '/blocks': typeof BlocksRoute
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
@@ -606,6 +699,15 @@ export interface FileRoutesByFullPath {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
+  '/archieve/ask-input': typeof ArchieveAskInputRoute
+  '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
+  '/archieve/feature-tabs': typeof ArchieveFeatureTabsRoute
+  '/archieve/hearth-dashboard': typeof ArchieveHearthDashboardRoute
+  '/archieve/popover': typeof ArchievePopoverRoute
+  '/archieve/sheet': typeof ArchieveSheetRoute
+  '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/archieve/': typeof ArchieveIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
@@ -616,22 +718,23 @@ export interface FileRoutesByFullPath {
   '/docs/blocks/dashboard-blocks': typeof DocsBlocksDashboardBlocksRoute
   '/docs/blocks/dialog-blocks': typeof DocsBlocksDialogBlocksRoute
   '/docs/blocks/empty-state-blocks': typeof DocsBlocksEmptyStateBlocksRoute
+  '/docs/blocks/faq-blocks': typeof DocsBlocksFaqBlocksRoute
   '/docs/blocks/feature-blocks': typeof DocsBlocksFeatureBlocksRoute
   '/docs/blocks/form-blocks': typeof DocsBlocksFormBlocksRoute
   '/docs/blocks/hero-blocks': typeof DocsBlocksHeroBlocksRoute
   '/docs/blocks/list-blocks': typeof DocsBlocksListBlocksRoute
   '/docs/blocks/schedule-blocks': typeof DocsBlocksScheduleBlocksRoute
+  '/docs/blocks/search-blocks': typeof DocsBlocksSearchBlocksRoute
   '/docs/components/accordion': typeof DocsComponentsAccordionRoute
-  '/docs/components/agent-console': typeof DocsComponentsAgentConsoleRoute
   '/docs/components/agent-flow': typeof DocsComponentsAgentFlowRoute
   '/docs/components/agent-inline-diff': typeof DocsComponentsAgentInlineDiffRoute
   '/docs/components/agent-run': typeof DocsComponentsAgentRunRoute
   '/docs/components/agent-task-list': typeof DocsComponentsAgentTaskListRoute
   '/docs/components/ai-questionnaire': typeof DocsComponentsAiQuestionnaireRoute
-  '/docs/components/ask-input': typeof DocsComponentsAskInputRoute
+  '/docs/components/area-chart': typeof DocsComponentsAreaChartRoute
   '/docs/components/avatar': typeof DocsComponentsAvatarRoute
   '/docs/components/badge': typeof DocsComponentsBadgeRoute
-  '/docs/components/breadcrumb': typeof DocsComponentsBreadcrumbRoute
+  '/docs/components/bar-chart': typeof DocsComponentsBarChartRoute
   '/docs/components/button': typeof DocsComponentsButtonRoute
   '/docs/components/calendar': typeof DocsComponentsCalendarRoute
   '/docs/components/chart': typeof DocsComponentsChartRoute
@@ -648,24 +751,26 @@ export interface FileRoutesByFullPath {
   '/docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/docs/components/icon-transition': typeof DocsComponentsIconTransitionRoute
   '/docs/components/image-generation': typeof DocsComponentsImageGenerationRoute
+  '/docs/components/logo-marquee': typeof DocsComponentsLogoMarqueeRoute
   '/docs/components/mention-input': typeof DocsComponentsMentionInputRoute
   '/docs/components/model-selector': typeof DocsComponentsModelSelectorRoute
+  '/docs/components/morph-select': typeof DocsComponentsMorphSelectRoute
   '/docs/components/multi-select': typeof DocsComponentsMultiSelectRoute
   '/docs/components/pagination': typeof DocsComponentsPaginationRoute
-  '/docs/components/popover': typeof DocsComponentsPopoverRoute
+  '/docs/components/people-picker': typeof DocsComponentsPeoplePickerRoute
+  '/docs/components/pie-chart': typeof DocsComponentsPieChartRoute
   '/docs/components/progress': typeof DocsComponentsProgressRoute
   '/docs/components/prompt-input': typeof DocsComponentsPromptInputRoute
   '/docs/components/radio-group': typeof DocsComponentsRadioGroupRoute
   '/docs/components/reasoning-trail': typeof DocsComponentsReasoningTrailRoute
   '/docs/components/select': typeof DocsComponentsSelectRoute
-  '/docs/components/sheet': typeof DocsComponentsSheetRoute
   '/docs/components/skeleton': typeof DocsComponentsSkeletonRoute
-  '/docs/components/sketch-pointer': typeof DocsComponentsSketchPointerRoute
   '/docs/components/slider': typeof DocsComponentsSliderRoute
   '/docs/components/switch': typeof DocsComponentsSwitchRoute
   '/docs/components/table': typeof DocsComponentsTableRoute
   '/docs/components/tabs': typeof DocsComponentsTabsRoute
   '/docs/components/textarea': typeof DocsComponentsTextareaRoute
+  '/docs/components/time-picker': typeof DocsComponentsTimePickerRoute
   '/docs/components/toast': typeof DocsComponentsToastRoute
   '/docs/components/tooltip': typeof DocsComponentsTooltipRoute
   '/docs/blocks/analytics-blocks/$sub': typeof DocsBlocksAnalyticsBlocksSubRoute
@@ -675,9 +780,11 @@ export interface FileRoutesByFullPath {
   '/docs/blocks/card-blocks/$sub': typeof DocsBlocksCardBlocksSubRoute
   '/docs/blocks/dashboard-blocks/$sub': typeof DocsBlocksDashboardBlocksSubRoute
   '/docs/blocks/dialog-blocks/$sub': typeof DocsBlocksDialogBlocksSubRoute
+  '/docs/blocks/faq-blocks/$sub': typeof DocsBlocksFaqBlocksSubRoute
   '/docs/blocks/feature-blocks/$sub': typeof DocsBlocksFeatureBlocksSubRoute
   '/docs/blocks/hero-blocks/$sub': typeof DocsBlocksHeroBlocksSubRoute
   '/docs/blocks/schedule-blocks/$sub': typeof DocsBlocksScheduleBlocksSubRoute
+  '/docs/blocks/search-blocks/$sub': typeof DocsBlocksSearchBlocksSubRoute
   '/docs/components/accordion/$sub': typeof DocsComponentsAccordionSubRoute
   '/docs/components/agent-flow/$sub': typeof DocsComponentsAgentFlowSubRoute
   '/docs/components/agent-run/$sub': typeof DocsComponentsAgentRunSubRoute
@@ -698,6 +805,15 @@ export interface FileRoutesByTo {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
+  '/archieve/ask-input': typeof ArchieveAskInputRoute
+  '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
+  '/archieve/feature-tabs': typeof ArchieveFeatureTabsRoute
+  '/archieve/hearth-dashboard': typeof ArchieveHearthDashboardRoute
+  '/archieve/popover': typeof ArchievePopoverRoute
+  '/archieve/sheet': typeof ArchieveSheetRoute
+  '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/archieve': typeof ArchieveIndexRoute
   '/docs': typeof DocsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
@@ -708,22 +824,23 @@ export interface FileRoutesByTo {
   '/docs/blocks/dashboard-blocks': typeof DocsBlocksDashboardBlocksRoute
   '/docs/blocks/dialog-blocks': typeof DocsBlocksDialogBlocksRoute
   '/docs/blocks/empty-state-blocks': typeof DocsBlocksEmptyStateBlocksRoute
+  '/docs/blocks/faq-blocks': typeof DocsBlocksFaqBlocksRoute
   '/docs/blocks/feature-blocks': typeof DocsBlocksFeatureBlocksRoute
   '/docs/blocks/form-blocks': typeof DocsBlocksFormBlocksRoute
   '/docs/blocks/hero-blocks': typeof DocsBlocksHeroBlocksRoute
   '/docs/blocks/list-blocks': typeof DocsBlocksListBlocksRoute
   '/docs/blocks/schedule-blocks': typeof DocsBlocksScheduleBlocksRoute
+  '/docs/blocks/search-blocks': typeof DocsBlocksSearchBlocksRoute
   '/docs/components/accordion': typeof DocsComponentsAccordionRoute
-  '/docs/components/agent-console': typeof DocsComponentsAgentConsoleRoute
   '/docs/components/agent-flow': typeof DocsComponentsAgentFlowRoute
   '/docs/components/agent-inline-diff': typeof DocsComponentsAgentInlineDiffRoute
   '/docs/components/agent-run': typeof DocsComponentsAgentRunRoute
   '/docs/components/agent-task-list': typeof DocsComponentsAgentTaskListRoute
   '/docs/components/ai-questionnaire': typeof DocsComponentsAiQuestionnaireRoute
-  '/docs/components/ask-input': typeof DocsComponentsAskInputRoute
+  '/docs/components/area-chart': typeof DocsComponentsAreaChartRoute
   '/docs/components/avatar': typeof DocsComponentsAvatarRoute
   '/docs/components/badge': typeof DocsComponentsBadgeRoute
-  '/docs/components/breadcrumb': typeof DocsComponentsBreadcrumbRoute
+  '/docs/components/bar-chart': typeof DocsComponentsBarChartRoute
   '/docs/components/button': typeof DocsComponentsButtonRoute
   '/docs/components/calendar': typeof DocsComponentsCalendarRoute
   '/docs/components/chart': typeof DocsComponentsChartRoute
@@ -740,24 +857,26 @@ export interface FileRoutesByTo {
   '/docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/docs/components/icon-transition': typeof DocsComponentsIconTransitionRoute
   '/docs/components/image-generation': typeof DocsComponentsImageGenerationRoute
+  '/docs/components/logo-marquee': typeof DocsComponentsLogoMarqueeRoute
   '/docs/components/mention-input': typeof DocsComponentsMentionInputRoute
   '/docs/components/model-selector': typeof DocsComponentsModelSelectorRoute
+  '/docs/components/morph-select': typeof DocsComponentsMorphSelectRoute
   '/docs/components/multi-select': typeof DocsComponentsMultiSelectRoute
   '/docs/components/pagination': typeof DocsComponentsPaginationRoute
-  '/docs/components/popover': typeof DocsComponentsPopoverRoute
+  '/docs/components/people-picker': typeof DocsComponentsPeoplePickerRoute
+  '/docs/components/pie-chart': typeof DocsComponentsPieChartRoute
   '/docs/components/progress': typeof DocsComponentsProgressRoute
   '/docs/components/prompt-input': typeof DocsComponentsPromptInputRoute
   '/docs/components/radio-group': typeof DocsComponentsRadioGroupRoute
   '/docs/components/reasoning-trail': typeof DocsComponentsReasoningTrailRoute
   '/docs/components/select': typeof DocsComponentsSelectRoute
-  '/docs/components/sheet': typeof DocsComponentsSheetRoute
   '/docs/components/skeleton': typeof DocsComponentsSkeletonRoute
-  '/docs/components/sketch-pointer': typeof DocsComponentsSketchPointerRoute
   '/docs/components/slider': typeof DocsComponentsSliderRoute
   '/docs/components/switch': typeof DocsComponentsSwitchRoute
   '/docs/components/table': typeof DocsComponentsTableRoute
   '/docs/components/tabs': typeof DocsComponentsTabsRoute
   '/docs/components/textarea': typeof DocsComponentsTextareaRoute
+  '/docs/components/time-picker': typeof DocsComponentsTimePickerRoute
   '/docs/components/toast': typeof DocsComponentsToastRoute
   '/docs/components/tooltip': typeof DocsComponentsTooltipRoute
   '/docs/blocks/analytics-blocks/$sub': typeof DocsBlocksAnalyticsBlocksSubRoute
@@ -767,9 +886,11 @@ export interface FileRoutesByTo {
   '/docs/blocks/card-blocks/$sub': typeof DocsBlocksCardBlocksSubRoute
   '/docs/blocks/dashboard-blocks/$sub': typeof DocsBlocksDashboardBlocksSubRoute
   '/docs/blocks/dialog-blocks/$sub': typeof DocsBlocksDialogBlocksSubRoute
+  '/docs/blocks/faq-blocks/$sub': typeof DocsBlocksFaqBlocksSubRoute
   '/docs/blocks/feature-blocks/$sub': typeof DocsBlocksFeatureBlocksSubRoute
   '/docs/blocks/hero-blocks/$sub': typeof DocsBlocksHeroBlocksSubRoute
   '/docs/blocks/schedule-blocks/$sub': typeof DocsBlocksScheduleBlocksSubRoute
+  '/docs/blocks/search-blocks/$sub': typeof DocsBlocksSearchBlocksSubRoute
   '/docs/components/accordion/$sub': typeof DocsComponentsAccordionSubRoute
   '/docs/components/agent-flow/$sub': typeof DocsComponentsAgentFlowSubRoute
   '/docs/components/agent-run/$sub': typeof DocsComponentsAgentRunSubRoute
@@ -785,6 +906,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ai-agents': typeof AiAgentsRoute
+  '/archieve': typeof ArchieveRouteWithChildren
   '/blocks': typeof BlocksRoute
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
@@ -792,6 +914,15 @@ export interface FileRoutesById {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
+  '/archieve/ask-input': typeof ArchieveAskInputRoute
+  '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
+  '/archieve/feature-tabs': typeof ArchieveFeatureTabsRoute
+  '/archieve/hearth-dashboard': typeof ArchieveHearthDashboardRoute
+  '/archieve/popover': typeof ArchievePopoverRoute
+  '/archieve/sheet': typeof ArchieveSheetRoute
+  '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/archieve/': typeof ArchieveIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
@@ -802,22 +933,23 @@ export interface FileRoutesById {
   '/docs/blocks/dashboard-blocks': typeof DocsBlocksDashboardBlocksRoute
   '/docs/blocks/dialog-blocks': typeof DocsBlocksDialogBlocksRoute
   '/docs/blocks/empty-state-blocks': typeof DocsBlocksEmptyStateBlocksRoute
+  '/docs/blocks/faq-blocks': typeof DocsBlocksFaqBlocksRoute
   '/docs/blocks/feature-blocks': typeof DocsBlocksFeatureBlocksRoute
   '/docs/blocks/form-blocks': typeof DocsBlocksFormBlocksRoute
   '/docs/blocks/hero-blocks': typeof DocsBlocksHeroBlocksRoute
   '/docs/blocks/list-blocks': typeof DocsBlocksListBlocksRoute
   '/docs/blocks/schedule-blocks': typeof DocsBlocksScheduleBlocksRoute
+  '/docs/blocks/search-blocks': typeof DocsBlocksSearchBlocksRoute
   '/docs/components/accordion': typeof DocsComponentsAccordionRoute
-  '/docs/components/agent-console': typeof DocsComponentsAgentConsoleRoute
   '/docs/components/agent-flow': typeof DocsComponentsAgentFlowRoute
   '/docs/components/agent-inline-diff': typeof DocsComponentsAgentInlineDiffRoute
   '/docs/components/agent-run': typeof DocsComponentsAgentRunRoute
   '/docs/components/agent-task-list': typeof DocsComponentsAgentTaskListRoute
   '/docs/components/ai-questionnaire': typeof DocsComponentsAiQuestionnaireRoute
-  '/docs/components/ask-input': typeof DocsComponentsAskInputRoute
+  '/docs/components/area-chart': typeof DocsComponentsAreaChartRoute
   '/docs/components/avatar': typeof DocsComponentsAvatarRoute
   '/docs/components/badge': typeof DocsComponentsBadgeRoute
-  '/docs/components/breadcrumb': typeof DocsComponentsBreadcrumbRoute
+  '/docs/components/bar-chart': typeof DocsComponentsBarChartRoute
   '/docs/components/button': typeof DocsComponentsButtonRoute
   '/docs/components/calendar': typeof DocsComponentsCalendarRoute
   '/docs/components/chart': typeof DocsComponentsChartRoute
@@ -834,24 +966,26 @@ export interface FileRoutesById {
   '/docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/docs/components/icon-transition': typeof DocsComponentsIconTransitionRoute
   '/docs/components/image-generation': typeof DocsComponentsImageGenerationRoute
+  '/docs/components/logo-marquee': typeof DocsComponentsLogoMarqueeRoute
   '/docs/components/mention-input': typeof DocsComponentsMentionInputRoute
   '/docs/components/model-selector': typeof DocsComponentsModelSelectorRoute
+  '/docs/components/morph-select': typeof DocsComponentsMorphSelectRoute
   '/docs/components/multi-select': typeof DocsComponentsMultiSelectRoute
   '/docs/components/pagination': typeof DocsComponentsPaginationRoute
-  '/docs/components/popover': typeof DocsComponentsPopoverRoute
+  '/docs/components/people-picker': typeof DocsComponentsPeoplePickerRoute
+  '/docs/components/pie-chart': typeof DocsComponentsPieChartRoute
   '/docs/components/progress': typeof DocsComponentsProgressRoute
   '/docs/components/prompt-input': typeof DocsComponentsPromptInputRoute
   '/docs/components/radio-group': typeof DocsComponentsRadioGroupRoute
   '/docs/components/reasoning-trail': typeof DocsComponentsReasoningTrailRoute
   '/docs/components/select': typeof DocsComponentsSelectRoute
-  '/docs/components/sheet': typeof DocsComponentsSheetRoute
   '/docs/components/skeleton': typeof DocsComponentsSkeletonRoute
-  '/docs/components/sketch-pointer': typeof DocsComponentsSketchPointerRoute
   '/docs/components/slider': typeof DocsComponentsSliderRoute
   '/docs/components/switch': typeof DocsComponentsSwitchRoute
   '/docs/components/table': typeof DocsComponentsTableRoute
   '/docs/components/tabs': typeof DocsComponentsTabsRoute
   '/docs/components/textarea': typeof DocsComponentsTextareaRoute
+  '/docs/components/time-picker': typeof DocsComponentsTimePickerRoute
   '/docs/components/toast': typeof DocsComponentsToastRoute
   '/docs/components/tooltip': typeof DocsComponentsTooltipRoute
   '/docs/blocks/analytics-blocks_/$sub': typeof DocsBlocksAnalyticsBlocksSubRoute
@@ -861,9 +995,11 @@ export interface FileRoutesById {
   '/docs/blocks/card-blocks_/$sub': typeof DocsBlocksCardBlocksSubRoute
   '/docs/blocks/dashboard-blocks_/$sub': typeof DocsBlocksDashboardBlocksSubRoute
   '/docs/blocks/dialog-blocks_/$sub': typeof DocsBlocksDialogBlocksSubRoute
+  '/docs/blocks/faq-blocks_/$sub': typeof DocsBlocksFaqBlocksSubRoute
   '/docs/blocks/feature-blocks_/$sub': typeof DocsBlocksFeatureBlocksSubRoute
   '/docs/blocks/hero-blocks_/$sub': typeof DocsBlocksHeroBlocksSubRoute
   '/docs/blocks/schedule-blocks_/$sub': typeof DocsBlocksScheduleBlocksSubRoute
+  '/docs/blocks/search-blocks_/$sub': typeof DocsBlocksSearchBlocksSubRoute
   '/docs/components/accordion_/$sub': typeof DocsComponentsAccordionSubRoute
   '/docs/components/agent-flow_/$sub': typeof DocsComponentsAgentFlowSubRoute
   '/docs/components/agent-run_/$sub': typeof DocsComponentsAgentRunSubRoute
@@ -880,6 +1016,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ai-agents'
+    | '/archieve'
     | '/blocks'
     | '/components'
     | '/dither-stack'
@@ -887,6 +1024,15 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/archieve/agent-console'
+    | '/archieve/ask-input'
+    | '/archieve/breadcrumb'
+    | '/archieve/feature-tabs'
+    | '/archieve/hearth-dashboard'
+    | '/archieve/popover'
+    | '/archieve/sheet'
+    | '/archieve/sketch-pointer'
+    | '/archieve/'
     | '/docs/'
     | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
@@ -897,22 +1043,23 @@ export interface FileRouteTypes {
     | '/docs/blocks/dashboard-blocks'
     | '/docs/blocks/dialog-blocks'
     | '/docs/blocks/empty-state-blocks'
+    | '/docs/blocks/faq-blocks'
     | '/docs/blocks/feature-blocks'
     | '/docs/blocks/form-blocks'
     | '/docs/blocks/hero-blocks'
     | '/docs/blocks/list-blocks'
     | '/docs/blocks/schedule-blocks'
+    | '/docs/blocks/search-blocks'
     | '/docs/components/accordion'
-    | '/docs/components/agent-console'
     | '/docs/components/agent-flow'
     | '/docs/components/agent-inline-diff'
     | '/docs/components/agent-run'
     | '/docs/components/agent-task-list'
     | '/docs/components/ai-questionnaire'
-    | '/docs/components/ask-input'
+    | '/docs/components/area-chart'
     | '/docs/components/avatar'
     | '/docs/components/badge'
-    | '/docs/components/breadcrumb'
+    | '/docs/components/bar-chart'
     | '/docs/components/button'
     | '/docs/components/calendar'
     | '/docs/components/chart'
@@ -929,24 +1076,26 @@ export interface FileRouteTypes {
     | '/docs/components/dropdown-menu'
     | '/docs/components/icon-transition'
     | '/docs/components/image-generation'
+    | '/docs/components/logo-marquee'
     | '/docs/components/mention-input'
     | '/docs/components/model-selector'
+    | '/docs/components/morph-select'
     | '/docs/components/multi-select'
     | '/docs/components/pagination'
-    | '/docs/components/popover'
+    | '/docs/components/people-picker'
+    | '/docs/components/pie-chart'
     | '/docs/components/progress'
     | '/docs/components/prompt-input'
     | '/docs/components/radio-group'
     | '/docs/components/reasoning-trail'
     | '/docs/components/select'
-    | '/docs/components/sheet'
     | '/docs/components/skeleton'
-    | '/docs/components/sketch-pointer'
     | '/docs/components/slider'
     | '/docs/components/switch'
     | '/docs/components/table'
     | '/docs/components/tabs'
     | '/docs/components/textarea'
+    | '/docs/components/time-picker'
     | '/docs/components/toast'
     | '/docs/components/tooltip'
     | '/docs/blocks/analytics-blocks/$sub'
@@ -956,9 +1105,11 @@ export interface FileRouteTypes {
     | '/docs/blocks/card-blocks/$sub'
     | '/docs/blocks/dashboard-blocks/$sub'
     | '/docs/blocks/dialog-blocks/$sub'
+    | '/docs/blocks/faq-blocks/$sub'
     | '/docs/blocks/feature-blocks/$sub'
     | '/docs/blocks/hero-blocks/$sub'
     | '/docs/blocks/schedule-blocks/$sub'
+    | '/docs/blocks/search-blocks/$sub'
     | '/docs/components/accordion/$sub'
     | '/docs/components/agent-flow/$sub'
     | '/docs/components/agent-run/$sub'
@@ -979,6 +1130,15 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/archieve/agent-console'
+    | '/archieve/ask-input'
+    | '/archieve/breadcrumb'
+    | '/archieve/feature-tabs'
+    | '/archieve/hearth-dashboard'
+    | '/archieve/popover'
+    | '/archieve/sheet'
+    | '/archieve/sketch-pointer'
+    | '/archieve'
     | '/docs'
     | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
@@ -989,22 +1149,23 @@ export interface FileRouteTypes {
     | '/docs/blocks/dashboard-blocks'
     | '/docs/blocks/dialog-blocks'
     | '/docs/blocks/empty-state-blocks'
+    | '/docs/blocks/faq-blocks'
     | '/docs/blocks/feature-blocks'
     | '/docs/blocks/form-blocks'
     | '/docs/blocks/hero-blocks'
     | '/docs/blocks/list-blocks'
     | '/docs/blocks/schedule-blocks'
+    | '/docs/blocks/search-blocks'
     | '/docs/components/accordion'
-    | '/docs/components/agent-console'
     | '/docs/components/agent-flow'
     | '/docs/components/agent-inline-diff'
     | '/docs/components/agent-run'
     | '/docs/components/agent-task-list'
     | '/docs/components/ai-questionnaire'
-    | '/docs/components/ask-input'
+    | '/docs/components/area-chart'
     | '/docs/components/avatar'
     | '/docs/components/badge'
-    | '/docs/components/breadcrumb'
+    | '/docs/components/bar-chart'
     | '/docs/components/button'
     | '/docs/components/calendar'
     | '/docs/components/chart'
@@ -1021,24 +1182,26 @@ export interface FileRouteTypes {
     | '/docs/components/dropdown-menu'
     | '/docs/components/icon-transition'
     | '/docs/components/image-generation'
+    | '/docs/components/logo-marquee'
     | '/docs/components/mention-input'
     | '/docs/components/model-selector'
+    | '/docs/components/morph-select'
     | '/docs/components/multi-select'
     | '/docs/components/pagination'
-    | '/docs/components/popover'
+    | '/docs/components/people-picker'
+    | '/docs/components/pie-chart'
     | '/docs/components/progress'
     | '/docs/components/prompt-input'
     | '/docs/components/radio-group'
     | '/docs/components/reasoning-trail'
     | '/docs/components/select'
-    | '/docs/components/sheet'
     | '/docs/components/skeleton'
-    | '/docs/components/sketch-pointer'
     | '/docs/components/slider'
     | '/docs/components/switch'
     | '/docs/components/table'
     | '/docs/components/tabs'
     | '/docs/components/textarea'
+    | '/docs/components/time-picker'
     | '/docs/components/toast'
     | '/docs/components/tooltip'
     | '/docs/blocks/analytics-blocks/$sub'
@@ -1048,9 +1211,11 @@ export interface FileRouteTypes {
     | '/docs/blocks/card-blocks/$sub'
     | '/docs/blocks/dashboard-blocks/$sub'
     | '/docs/blocks/dialog-blocks/$sub'
+    | '/docs/blocks/faq-blocks/$sub'
     | '/docs/blocks/feature-blocks/$sub'
     | '/docs/blocks/hero-blocks/$sub'
     | '/docs/blocks/schedule-blocks/$sub'
+    | '/docs/blocks/search-blocks/$sub'
     | '/docs/components/accordion/$sub'
     | '/docs/components/agent-flow/$sub'
     | '/docs/components/agent-run/$sub'
@@ -1065,6 +1230,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ai-agents'
+    | '/archieve'
     | '/blocks'
     | '/components'
     | '/dither-stack'
@@ -1072,6 +1238,15 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/archieve/agent-console'
+    | '/archieve/ask-input'
+    | '/archieve/breadcrumb'
+    | '/archieve/feature-tabs'
+    | '/archieve/hearth-dashboard'
+    | '/archieve/popover'
+    | '/archieve/sheet'
+    | '/archieve/sketch-pointer'
+    | '/archieve/'
     | '/docs/'
     | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
@@ -1082,22 +1257,23 @@ export interface FileRouteTypes {
     | '/docs/blocks/dashboard-blocks'
     | '/docs/blocks/dialog-blocks'
     | '/docs/blocks/empty-state-blocks'
+    | '/docs/blocks/faq-blocks'
     | '/docs/blocks/feature-blocks'
     | '/docs/blocks/form-blocks'
     | '/docs/blocks/hero-blocks'
     | '/docs/blocks/list-blocks'
     | '/docs/blocks/schedule-blocks'
+    | '/docs/blocks/search-blocks'
     | '/docs/components/accordion'
-    | '/docs/components/agent-console'
     | '/docs/components/agent-flow'
     | '/docs/components/agent-inline-diff'
     | '/docs/components/agent-run'
     | '/docs/components/agent-task-list'
     | '/docs/components/ai-questionnaire'
-    | '/docs/components/ask-input'
+    | '/docs/components/area-chart'
     | '/docs/components/avatar'
     | '/docs/components/badge'
-    | '/docs/components/breadcrumb'
+    | '/docs/components/bar-chart'
     | '/docs/components/button'
     | '/docs/components/calendar'
     | '/docs/components/chart'
@@ -1114,24 +1290,26 @@ export interface FileRouteTypes {
     | '/docs/components/dropdown-menu'
     | '/docs/components/icon-transition'
     | '/docs/components/image-generation'
+    | '/docs/components/logo-marquee'
     | '/docs/components/mention-input'
     | '/docs/components/model-selector'
+    | '/docs/components/morph-select'
     | '/docs/components/multi-select'
     | '/docs/components/pagination'
-    | '/docs/components/popover'
+    | '/docs/components/people-picker'
+    | '/docs/components/pie-chart'
     | '/docs/components/progress'
     | '/docs/components/prompt-input'
     | '/docs/components/radio-group'
     | '/docs/components/reasoning-trail'
     | '/docs/components/select'
-    | '/docs/components/sheet'
     | '/docs/components/skeleton'
-    | '/docs/components/sketch-pointer'
     | '/docs/components/slider'
     | '/docs/components/switch'
     | '/docs/components/table'
     | '/docs/components/tabs'
     | '/docs/components/textarea'
+    | '/docs/components/time-picker'
     | '/docs/components/toast'
     | '/docs/components/tooltip'
     | '/docs/blocks/analytics-blocks_/$sub'
@@ -1141,9 +1319,11 @@ export interface FileRouteTypes {
     | '/docs/blocks/card-blocks_/$sub'
     | '/docs/blocks/dashboard-blocks_/$sub'
     | '/docs/blocks/dialog-blocks_/$sub'
+    | '/docs/blocks/faq-blocks_/$sub'
     | '/docs/blocks/feature-blocks_/$sub'
     | '/docs/blocks/hero-blocks_/$sub'
     | '/docs/blocks/schedule-blocks_/$sub'
+    | '/docs/blocks/search-blocks_/$sub'
     | '/docs/components/accordion_/$sub'
     | '/docs/components/agent-flow_/$sub'
     | '/docs/components/agent-run_/$sub'
@@ -1159,6 +1339,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiAgentsRoute: typeof AiAgentsRoute
+  ArchieveRoute: typeof ArchieveRouteWithChildren
   BlocksRoute: typeof BlocksRoute
   ComponentsRoute: typeof ComponentsRoute
   DitherStackRoute: typeof DitherStackRoute
@@ -1183,6 +1364,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-agents'
       fullPath: '/ai-agents'
       preLoaderRoute: typeof AiAgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/archieve': {
+      id: '/archieve'
+      path: '/archieve'
+      fullPath: '/archieve'
+      preLoaderRoute: typeof ArchieveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blocks': {
@@ -1233,6 +1421,69 @@ declare module '@tanstack/react-router' {
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/archieve/': {
+      id: '/archieve/'
+      path: '/'
+      fullPath: '/archieve/'
+      preLoaderRoute: typeof ArchieveIndexRouteImport
+      parentRoute: typeof ArchieveRoute
+    }
+    '/archieve/agent-console': {
+      id: '/archieve/agent-console'
+      path: '/agent-console'
+      fullPath: '/archieve/agent-console'
+      preLoaderRoute: typeof ArchieveAgentConsoleRouteImport
+      parentRoute: typeof ArchieveRoute
+    }
+    '/archieve/ask-input': {
+      id: '/archieve/ask-input'
+      path: '/ask-input'
+      fullPath: '/archieve/ask-input'
+      preLoaderRoute: typeof ArchieveAskInputRouteImport
+      parentRoute: typeof ArchieveRoute
+    }
+    '/archieve/breadcrumb': {
+      id: '/archieve/breadcrumb'
+      path: '/breadcrumb'
+      fullPath: '/archieve/breadcrumb'
+      preLoaderRoute: typeof ArchieveBreadcrumbRouteImport
+      parentRoute: typeof ArchieveRoute
+    }
+    '/archieve/feature-tabs': {
+      id: '/archieve/feature-tabs'
+      path: '/feature-tabs'
+      fullPath: '/archieve/feature-tabs'
+      preLoaderRoute: typeof ArchieveFeatureTabsRouteImport
+      parentRoute: typeof ArchieveRoute
+    }
+    '/archieve/hearth-dashboard': {
+      id: '/archieve/hearth-dashboard'
+      path: '/hearth-dashboard'
+      fullPath: '/archieve/hearth-dashboard'
+      preLoaderRoute: typeof ArchieveHearthDashboardRouteImport
+      parentRoute: typeof ArchieveRoute
+    }
+    '/archieve/popover': {
+      id: '/archieve/popover'
+      path: '/popover'
+      fullPath: '/archieve/popover'
+      preLoaderRoute: typeof ArchievePopoverRouteImport
+      parentRoute: typeof ArchieveRoute
+    }
+    '/archieve/sheet': {
+      id: '/archieve/sheet'
+      path: '/sheet'
+      fullPath: '/archieve/sheet'
+      preLoaderRoute: typeof ArchieveSheetRouteImport
+      parentRoute: typeof ArchieveRoute
+    }
+    '/archieve/sketch-pointer': {
+      id: '/archieve/sketch-pointer'
+      path: '/sketch-pointer'
+      fullPath: '/archieve/sketch-pointer'
+      preLoaderRoute: typeof ArchieveSketchPointerRouteImport
+      parentRoute: typeof ArchieveRoute
     }
     '/docs/': {
       id: '/docs/'
@@ -1304,6 +1555,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsBlocksEmptyStateBlocksRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/blocks/faq-blocks': {
+      id: '/docs/blocks/faq-blocks'
+      path: '/blocks/faq-blocks'
+      fullPath: '/docs/blocks/faq-blocks'
+      preLoaderRoute: typeof DocsBlocksFaqBlocksRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/blocks/feature-blocks': {
       id: '/docs/blocks/feature-blocks'
       path: '/blocks/feature-blocks'
@@ -1339,18 +1597,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsBlocksScheduleBlocksRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/blocks/search-blocks': {
+      id: '/docs/blocks/search-blocks'
+      path: '/blocks/search-blocks'
+      fullPath: '/docs/blocks/search-blocks'
+      preLoaderRoute: typeof DocsBlocksSearchBlocksRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/components/accordion': {
       id: '/docs/components/accordion'
       path: '/components/accordion'
       fullPath: '/docs/components/accordion'
       preLoaderRoute: typeof DocsComponentsAccordionRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/components/agent-console': {
-      id: '/docs/components/agent-console'
-      path: '/components/agent-console'
-      fullPath: '/docs/components/agent-console'
-      preLoaderRoute: typeof DocsComponentsAgentConsoleRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/agent-flow': {
@@ -1388,11 +1646,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsAiQuestionnaireRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/docs/components/ask-input': {
-      id: '/docs/components/ask-input'
-      path: '/components/ask-input'
-      fullPath: '/docs/components/ask-input'
-      preLoaderRoute: typeof DocsComponentsAskInputRouteImport
+    '/docs/components/area-chart': {
+      id: '/docs/components/area-chart'
+      path: '/components/area-chart'
+      fullPath: '/docs/components/area-chart'
+      preLoaderRoute: typeof DocsComponentsAreaChartRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/avatar': {
@@ -1409,11 +1667,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsBadgeRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/docs/components/breadcrumb': {
-      id: '/docs/components/breadcrumb'
-      path: '/components/breadcrumb'
-      fullPath: '/docs/components/breadcrumb'
-      preLoaderRoute: typeof DocsComponentsBreadcrumbRouteImport
+    '/docs/components/bar-chart': {
+      id: '/docs/components/bar-chart'
+      path: '/components/bar-chart'
+      fullPath: '/docs/components/bar-chart'
+      preLoaderRoute: typeof DocsComponentsBarChartRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/button': {
@@ -1528,6 +1786,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsImageGenerationRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/components/logo-marquee': {
+      id: '/docs/components/logo-marquee'
+      path: '/components/logo-marquee'
+      fullPath: '/docs/components/logo-marquee'
+      preLoaderRoute: typeof DocsComponentsLogoMarqueeRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/components/mention-input': {
       id: '/docs/components/mention-input'
       path: '/components/mention-input'
@@ -1540,6 +1805,13 @@ declare module '@tanstack/react-router' {
       path: '/components/model-selector'
       fullPath: '/docs/components/model-selector'
       preLoaderRoute: typeof DocsComponentsModelSelectorRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/components/morph-select': {
+      id: '/docs/components/morph-select'
+      path: '/components/morph-select'
+      fullPath: '/docs/components/morph-select'
+      preLoaderRoute: typeof DocsComponentsMorphSelectRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/multi-select': {
@@ -1556,11 +1828,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsPaginationRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/docs/components/popover': {
-      id: '/docs/components/popover'
-      path: '/components/popover'
-      fullPath: '/docs/components/popover'
-      preLoaderRoute: typeof DocsComponentsPopoverRouteImport
+    '/docs/components/people-picker': {
+      id: '/docs/components/people-picker'
+      path: '/components/people-picker'
+      fullPath: '/docs/components/people-picker'
+      preLoaderRoute: typeof DocsComponentsPeoplePickerRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/components/pie-chart': {
+      id: '/docs/components/pie-chart'
+      path: '/components/pie-chart'
+      fullPath: '/docs/components/pie-chart'
+      preLoaderRoute: typeof DocsComponentsPieChartRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/progress': {
@@ -1598,25 +1877,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsSelectRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/docs/components/sheet': {
-      id: '/docs/components/sheet'
-      path: '/components/sheet'
-      fullPath: '/docs/components/sheet'
-      preLoaderRoute: typeof DocsComponentsSheetRouteImport
-      parentRoute: typeof DocsRoute
-    }
     '/docs/components/skeleton': {
       id: '/docs/components/skeleton'
       path: '/components/skeleton'
       fullPath: '/docs/components/skeleton'
       preLoaderRoute: typeof DocsComponentsSkeletonRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/components/sketch-pointer': {
-      id: '/docs/components/sketch-pointer'
-      path: '/components/sketch-pointer'
-      fullPath: '/docs/components/sketch-pointer'
-      preLoaderRoute: typeof DocsComponentsSketchPointerRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/slider': {
@@ -1652,6 +1917,13 @@ declare module '@tanstack/react-router' {
       path: '/components/textarea'
       fullPath: '/docs/components/textarea'
       preLoaderRoute: typeof DocsComponentsTextareaRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/components/time-picker': {
+      id: '/docs/components/time-picker'
+      path: '/components/time-picker'
+      fullPath: '/docs/components/time-picker'
+      preLoaderRoute: typeof DocsComponentsTimePickerRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/toast': {
@@ -1717,6 +1989,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsBlocksDialogBlocksSubRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/blocks/faq-blocks_/$sub': {
+      id: '/docs/blocks/faq-blocks_/$sub'
+      path: '/blocks/faq-blocks/$sub'
+      fullPath: '/docs/blocks/faq-blocks/$sub'
+      preLoaderRoute: typeof DocsBlocksFaqBlocksSubRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/blocks/feature-blocks_/$sub': {
       id: '/docs/blocks/feature-blocks_/$sub'
       path: '/blocks/feature-blocks/$sub'
@@ -1736,6 +2015,13 @@ declare module '@tanstack/react-router' {
       path: '/blocks/schedule-blocks/$sub'
       fullPath: '/docs/blocks/schedule-blocks/$sub'
       preLoaderRoute: typeof DocsBlocksScheduleBlocksSubRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/blocks/search-blocks_/$sub': {
+      id: '/docs/blocks/search-blocks_/$sub'
+      path: '/blocks/search-blocks/$sub'
+      fullPath: '/docs/blocks/search-blocks/$sub'
+      preLoaderRoute: typeof DocsBlocksSearchBlocksSubRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/accordion_/$sub': {
@@ -1811,6 +2097,34 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ArchieveRouteChildren {
+  ArchieveAgentConsoleRoute: typeof ArchieveAgentConsoleRoute
+  ArchieveAskInputRoute: typeof ArchieveAskInputRoute
+  ArchieveBreadcrumbRoute: typeof ArchieveBreadcrumbRoute
+  ArchieveFeatureTabsRoute: typeof ArchieveFeatureTabsRoute
+  ArchieveHearthDashboardRoute: typeof ArchieveHearthDashboardRoute
+  ArchievePopoverRoute: typeof ArchievePopoverRoute
+  ArchieveSheetRoute: typeof ArchieveSheetRoute
+  ArchieveSketchPointerRoute: typeof ArchieveSketchPointerRoute
+  ArchieveIndexRoute: typeof ArchieveIndexRoute
+}
+
+const ArchieveRouteChildren: ArchieveRouteChildren = {
+  ArchieveAgentConsoleRoute: ArchieveAgentConsoleRoute,
+  ArchieveAskInputRoute: ArchieveAskInputRoute,
+  ArchieveBreadcrumbRoute: ArchieveBreadcrumbRoute,
+  ArchieveFeatureTabsRoute: ArchieveFeatureTabsRoute,
+  ArchieveHearthDashboardRoute: ArchieveHearthDashboardRoute,
+  ArchievePopoverRoute: ArchievePopoverRoute,
+  ArchieveSheetRoute: ArchieveSheetRoute,
+  ArchieveSketchPointerRoute: ArchieveSketchPointerRoute,
+  ArchieveIndexRoute: ArchieveIndexRoute,
+}
+
+const ArchieveRouteWithChildren = ArchieveRoute._addFileChildren(
+  ArchieveRouteChildren,
+)
+
 interface DocsRouteChildren {
   DocsIndexRoute: typeof DocsIndexRoute
   DocsBlocksAnalyticsBlocksRoute: typeof DocsBlocksAnalyticsBlocksRoute
@@ -1821,22 +2135,23 @@ interface DocsRouteChildren {
   DocsBlocksDashboardBlocksRoute: typeof DocsBlocksDashboardBlocksRoute
   DocsBlocksDialogBlocksRoute: typeof DocsBlocksDialogBlocksRoute
   DocsBlocksEmptyStateBlocksRoute: typeof DocsBlocksEmptyStateBlocksRoute
+  DocsBlocksFaqBlocksRoute: typeof DocsBlocksFaqBlocksRoute
   DocsBlocksFeatureBlocksRoute: typeof DocsBlocksFeatureBlocksRoute
   DocsBlocksFormBlocksRoute: typeof DocsBlocksFormBlocksRoute
   DocsBlocksHeroBlocksRoute: typeof DocsBlocksHeroBlocksRoute
   DocsBlocksListBlocksRoute: typeof DocsBlocksListBlocksRoute
   DocsBlocksScheduleBlocksRoute: typeof DocsBlocksScheduleBlocksRoute
+  DocsBlocksSearchBlocksRoute: typeof DocsBlocksSearchBlocksRoute
   DocsComponentsAccordionRoute: typeof DocsComponentsAccordionRoute
-  DocsComponentsAgentConsoleRoute: typeof DocsComponentsAgentConsoleRoute
   DocsComponentsAgentFlowRoute: typeof DocsComponentsAgentFlowRoute
   DocsComponentsAgentInlineDiffRoute: typeof DocsComponentsAgentInlineDiffRoute
   DocsComponentsAgentRunRoute: typeof DocsComponentsAgentRunRoute
   DocsComponentsAgentTaskListRoute: typeof DocsComponentsAgentTaskListRoute
   DocsComponentsAiQuestionnaireRoute: typeof DocsComponentsAiQuestionnaireRoute
-  DocsComponentsAskInputRoute: typeof DocsComponentsAskInputRoute
+  DocsComponentsAreaChartRoute: typeof DocsComponentsAreaChartRoute
   DocsComponentsAvatarRoute: typeof DocsComponentsAvatarRoute
   DocsComponentsBadgeRoute: typeof DocsComponentsBadgeRoute
-  DocsComponentsBreadcrumbRoute: typeof DocsComponentsBreadcrumbRoute
+  DocsComponentsBarChartRoute: typeof DocsComponentsBarChartRoute
   DocsComponentsButtonRoute: typeof DocsComponentsButtonRoute
   DocsComponentsCalendarRoute: typeof DocsComponentsCalendarRoute
   DocsComponentsChartRoute: typeof DocsComponentsChartRoute
@@ -1853,24 +2168,26 @@ interface DocsRouteChildren {
   DocsComponentsDropdownMenuRoute: typeof DocsComponentsDropdownMenuRoute
   DocsComponentsIconTransitionRoute: typeof DocsComponentsIconTransitionRoute
   DocsComponentsImageGenerationRoute: typeof DocsComponentsImageGenerationRoute
+  DocsComponentsLogoMarqueeRoute: typeof DocsComponentsLogoMarqueeRoute
   DocsComponentsMentionInputRoute: typeof DocsComponentsMentionInputRoute
   DocsComponentsModelSelectorRoute: typeof DocsComponentsModelSelectorRoute
+  DocsComponentsMorphSelectRoute: typeof DocsComponentsMorphSelectRoute
   DocsComponentsMultiSelectRoute: typeof DocsComponentsMultiSelectRoute
   DocsComponentsPaginationRoute: typeof DocsComponentsPaginationRoute
-  DocsComponentsPopoverRoute: typeof DocsComponentsPopoverRoute
+  DocsComponentsPeoplePickerRoute: typeof DocsComponentsPeoplePickerRoute
+  DocsComponentsPieChartRoute: typeof DocsComponentsPieChartRoute
   DocsComponentsProgressRoute: typeof DocsComponentsProgressRoute
   DocsComponentsPromptInputRoute: typeof DocsComponentsPromptInputRoute
   DocsComponentsRadioGroupRoute: typeof DocsComponentsRadioGroupRoute
   DocsComponentsReasoningTrailRoute: typeof DocsComponentsReasoningTrailRoute
   DocsComponentsSelectRoute: typeof DocsComponentsSelectRoute
-  DocsComponentsSheetRoute: typeof DocsComponentsSheetRoute
   DocsComponentsSkeletonRoute: typeof DocsComponentsSkeletonRoute
-  DocsComponentsSketchPointerRoute: typeof DocsComponentsSketchPointerRoute
   DocsComponentsSliderRoute: typeof DocsComponentsSliderRoute
   DocsComponentsSwitchRoute: typeof DocsComponentsSwitchRoute
   DocsComponentsTableRoute: typeof DocsComponentsTableRoute
   DocsComponentsTabsRoute: typeof DocsComponentsTabsRoute
   DocsComponentsTextareaRoute: typeof DocsComponentsTextareaRoute
+  DocsComponentsTimePickerRoute: typeof DocsComponentsTimePickerRoute
   DocsComponentsToastRoute: typeof DocsComponentsToastRoute
   DocsComponentsTooltipRoute: typeof DocsComponentsTooltipRoute
   DocsBlocksAnalyticsBlocksSubRoute: typeof DocsBlocksAnalyticsBlocksSubRoute
@@ -1880,9 +2197,11 @@ interface DocsRouteChildren {
   DocsBlocksCardBlocksSubRoute: typeof DocsBlocksCardBlocksSubRoute
   DocsBlocksDashboardBlocksSubRoute: typeof DocsBlocksDashboardBlocksSubRoute
   DocsBlocksDialogBlocksSubRoute: typeof DocsBlocksDialogBlocksSubRoute
+  DocsBlocksFaqBlocksSubRoute: typeof DocsBlocksFaqBlocksSubRoute
   DocsBlocksFeatureBlocksSubRoute: typeof DocsBlocksFeatureBlocksSubRoute
   DocsBlocksHeroBlocksSubRoute: typeof DocsBlocksHeroBlocksSubRoute
   DocsBlocksScheduleBlocksSubRoute: typeof DocsBlocksScheduleBlocksSubRoute
+  DocsBlocksSearchBlocksSubRoute: typeof DocsBlocksSearchBlocksSubRoute
   DocsComponentsAccordionSubRoute: typeof DocsComponentsAccordionSubRoute
   DocsComponentsAgentFlowSubRoute: typeof DocsComponentsAgentFlowSubRoute
   DocsComponentsAgentRunSubRoute: typeof DocsComponentsAgentRunSubRoute
@@ -1905,22 +2224,23 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsBlocksDashboardBlocksRoute: DocsBlocksDashboardBlocksRoute,
   DocsBlocksDialogBlocksRoute: DocsBlocksDialogBlocksRoute,
   DocsBlocksEmptyStateBlocksRoute: DocsBlocksEmptyStateBlocksRoute,
+  DocsBlocksFaqBlocksRoute: DocsBlocksFaqBlocksRoute,
   DocsBlocksFeatureBlocksRoute: DocsBlocksFeatureBlocksRoute,
   DocsBlocksFormBlocksRoute: DocsBlocksFormBlocksRoute,
   DocsBlocksHeroBlocksRoute: DocsBlocksHeroBlocksRoute,
   DocsBlocksListBlocksRoute: DocsBlocksListBlocksRoute,
   DocsBlocksScheduleBlocksRoute: DocsBlocksScheduleBlocksRoute,
+  DocsBlocksSearchBlocksRoute: DocsBlocksSearchBlocksRoute,
   DocsComponentsAccordionRoute: DocsComponentsAccordionRoute,
-  DocsComponentsAgentConsoleRoute: DocsComponentsAgentConsoleRoute,
   DocsComponentsAgentFlowRoute: DocsComponentsAgentFlowRoute,
   DocsComponentsAgentInlineDiffRoute: DocsComponentsAgentInlineDiffRoute,
   DocsComponentsAgentRunRoute: DocsComponentsAgentRunRoute,
   DocsComponentsAgentTaskListRoute: DocsComponentsAgentTaskListRoute,
   DocsComponentsAiQuestionnaireRoute: DocsComponentsAiQuestionnaireRoute,
-  DocsComponentsAskInputRoute: DocsComponentsAskInputRoute,
+  DocsComponentsAreaChartRoute: DocsComponentsAreaChartRoute,
   DocsComponentsAvatarRoute: DocsComponentsAvatarRoute,
   DocsComponentsBadgeRoute: DocsComponentsBadgeRoute,
-  DocsComponentsBreadcrumbRoute: DocsComponentsBreadcrumbRoute,
+  DocsComponentsBarChartRoute: DocsComponentsBarChartRoute,
   DocsComponentsButtonRoute: DocsComponentsButtonRoute,
   DocsComponentsCalendarRoute: DocsComponentsCalendarRoute,
   DocsComponentsChartRoute: DocsComponentsChartRoute,
@@ -1937,24 +2257,26 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsComponentsDropdownMenuRoute: DocsComponentsDropdownMenuRoute,
   DocsComponentsIconTransitionRoute: DocsComponentsIconTransitionRoute,
   DocsComponentsImageGenerationRoute: DocsComponentsImageGenerationRoute,
+  DocsComponentsLogoMarqueeRoute: DocsComponentsLogoMarqueeRoute,
   DocsComponentsMentionInputRoute: DocsComponentsMentionInputRoute,
   DocsComponentsModelSelectorRoute: DocsComponentsModelSelectorRoute,
+  DocsComponentsMorphSelectRoute: DocsComponentsMorphSelectRoute,
   DocsComponentsMultiSelectRoute: DocsComponentsMultiSelectRoute,
   DocsComponentsPaginationRoute: DocsComponentsPaginationRoute,
-  DocsComponentsPopoverRoute: DocsComponentsPopoverRoute,
+  DocsComponentsPeoplePickerRoute: DocsComponentsPeoplePickerRoute,
+  DocsComponentsPieChartRoute: DocsComponentsPieChartRoute,
   DocsComponentsProgressRoute: DocsComponentsProgressRoute,
   DocsComponentsPromptInputRoute: DocsComponentsPromptInputRoute,
   DocsComponentsRadioGroupRoute: DocsComponentsRadioGroupRoute,
   DocsComponentsReasoningTrailRoute: DocsComponentsReasoningTrailRoute,
   DocsComponentsSelectRoute: DocsComponentsSelectRoute,
-  DocsComponentsSheetRoute: DocsComponentsSheetRoute,
   DocsComponentsSkeletonRoute: DocsComponentsSkeletonRoute,
-  DocsComponentsSketchPointerRoute: DocsComponentsSketchPointerRoute,
   DocsComponentsSliderRoute: DocsComponentsSliderRoute,
   DocsComponentsSwitchRoute: DocsComponentsSwitchRoute,
   DocsComponentsTableRoute: DocsComponentsTableRoute,
   DocsComponentsTabsRoute: DocsComponentsTabsRoute,
   DocsComponentsTextareaRoute: DocsComponentsTextareaRoute,
+  DocsComponentsTimePickerRoute: DocsComponentsTimePickerRoute,
   DocsComponentsToastRoute: DocsComponentsToastRoute,
   DocsComponentsTooltipRoute: DocsComponentsTooltipRoute,
   DocsBlocksAnalyticsBlocksSubRoute: DocsBlocksAnalyticsBlocksSubRoute,
@@ -1964,9 +2286,11 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsBlocksCardBlocksSubRoute: DocsBlocksCardBlocksSubRoute,
   DocsBlocksDashboardBlocksSubRoute: DocsBlocksDashboardBlocksSubRoute,
   DocsBlocksDialogBlocksSubRoute: DocsBlocksDialogBlocksSubRoute,
+  DocsBlocksFaqBlocksSubRoute: DocsBlocksFaqBlocksSubRoute,
   DocsBlocksFeatureBlocksSubRoute: DocsBlocksFeatureBlocksSubRoute,
   DocsBlocksHeroBlocksSubRoute: DocsBlocksHeroBlocksSubRoute,
   DocsBlocksScheduleBlocksSubRoute: DocsBlocksScheduleBlocksSubRoute,
+  DocsBlocksSearchBlocksSubRoute: DocsBlocksSearchBlocksSubRoute,
   DocsComponentsAccordionSubRoute: DocsComponentsAccordionSubRoute,
   DocsComponentsAgentFlowSubRoute: DocsComponentsAgentFlowSubRoute,
   DocsComponentsAgentRunSubRoute: DocsComponentsAgentRunSubRoute,
@@ -1984,6 +2308,7 @@ const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiAgentsRoute: AiAgentsRoute,
+  ArchieveRoute: ArchieveRouteWithChildren,
   BlocksRoute: BlocksRoute,
   ComponentsRoute: ComponentsRoute,
   DitherStackRoute: DitherStackRoute,

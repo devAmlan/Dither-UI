@@ -10,8 +10,6 @@ import {
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { FeatureCards } from "@/components/feature-cards"
 import featureCardsCode from "@/components/feature-cards.tsx?raw"
-import { FeatureTabs } from "@/components/feature-tabs"
-import featureTabsCode from "@/components/feature-tabs.tsx?raw"
 import { FeatureDither } from "@/components/feature-dither"
 import featureDitherCode from "@/components/feature-dither.tsx?raw"
 import { FeatureIso } from "@/components/feature-iso"
@@ -22,12 +20,6 @@ const featureCardsUsageCode = `import { FeatureCards } from "@/components/featur
 
 export function Example() {
   return <FeatureCards />
-}`
-
-const featureTabsUsageCode = `import { FeatureTabs } from "@/components/feature-tabs"
-
-export function Example() {
-  return <FeatureTabs />
 }`
 
 const featureDitherUsageCode = `import { FeatureDither } from "@/components/feature-dither"
@@ -77,19 +69,6 @@ export function FeatureBlocksPage() {
         usageCode={featureCardsUsageCode}
         props={featureCardsProps}
         renderPreview={() => <FeatureCards />}
-      />
-
-      <Separator />
-
-      <ComponentDocSection
-        title="Feature Tabs"
-        description="A vertical feature list beside one large live preview. The active feature expands to show its copy and a thin progress line; when the line fills, the next feature takes over on its own. A shared highlight card slides between items, and the preview blurs out and the next one blurs in. Click any feature to jump straight to it. Reuses the Feature Cards data and previews, so the copy lives in one place."
-        component="feature-tabs"
-        code={featureTabsCode}
-        filename="components/feature-tabs.tsx"
-        usageCode={featureTabsUsageCode}
-        props={featureCardsProps}
-        renderPreview={() => <FeatureTabs />}
       />
 
       <Separator />

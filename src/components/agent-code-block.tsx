@@ -124,10 +124,8 @@ function AgentCodeBlock({
         onScroll={handleScroll}
         className={cn(
           "max-h-80 overflow-y-auto py-4 text-[13px] leading-relaxed",
-          "[counter-reset:line] [scrollbar-gutter:stable] [scrollbar-width:thin]",
-          "[&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent",
-          "[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border",
-          "[&::-webkit-scrollbar-thumb:hover]:bg-muted-foreground/40",
+          "[counter-reset:line] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "[&_pre]:[scrollbar-width:none] [&_pre::-webkit-scrollbar]:hidden",
           "[&_pre]:!bg-transparent [&_pre]:!p-0",
           "[&_code]:font-mono [&_code]:text-[13px]",
           "[&_.line]:relative [&_.line]:inline-block [&_.line]:w-full [&_.line]:pr-4 [&_.line]:pl-12",

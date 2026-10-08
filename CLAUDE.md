@@ -45,7 +45,7 @@ Animated React sections and complete Next.js templates — polished, responsive,
 
 ## Component doc page pattern
 
-Every component (shadcn wrapper, motion component, or AI-agent component) gets a docs page under `src/pages/components/<name>.tsx`, wired with a new file `src/routes/docs.components.<name>.tsx` (`createFileRoute('/docs/components/<name>')({ component: <Name>Page })`) and linked from `src/components/app-sidebar.tsx`. This is the "basic UI" — the standard scaffold, not a one-off layout. Follow the existing pages (e.g. `src/pages/components/switch.tsx`, `table.tsx`) exactly:
+Every component (shadcn wrapper, motion component, or AI-agent component) gets a docs page under `src/pages/components/ditherui/<name>.tsx`, wired with a new file `src/routes/docs.components.<name>.tsx` (`createFileRoute('/docs/components/<name>')({ component: <Name>Page })`) and linked from `src/components/app-sidebar.tsx`. This is the "basic UI" — the standard scaffold, not a one-off layout. Follow the existing pages (e.g. `src/pages/components/ditherui/switch.tsx`, `table.tsx`) exactly:
 
 ```tsx
 <div className="space-y-10">

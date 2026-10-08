@@ -5,9 +5,11 @@ import { CheckIcon, ChevronsUpDownIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/motion-command"
 import { DEFAULT_MODELS, LEVEL_ORDER, type ModelLevel, type ModelOption } from "@/lib/models"
-import { MorphPopover, MorphPopoverContent, MorphPopoverTrigger } from "@/components/popover-morph"
 
 const SPRING = { type: "spring", stiffness: 500, damping: 34 } as const
+const SURFACE_SPRING = { type: "spring", stiffness: 260, damping: 30, mass: 0.9 } as const
+const OPEN_WIDTH = 320
+const CHEVRON_INSET = 24 // icon width plus its edge padding
 
 export function ModelLogo({ model, className }: { model: ModelOption; className?: string }) {
   if (model.monoLogo) {
@@ -47,12 +49,60 @@ export type ModelSelectorProps = {
   onChange?: (model: ModelOption, level: ModelLevel | null) => void
 }
 
+/** The trigger is the picker: a surface grows from the pill's own size into the full panel, in width and height, with the pill's row staying put on top and the search, models and effort controls fading in beneath. */
 function ModelSelector({ models = DEFAULT_MODELS, defaultModelId, className, onChange }: ModelSelectorProps) {
   const [open, setOpen] = React.useState(false)
+  const [slot, setSlot] = React.useState({ width: 0, height: 0 })
+  const [panelHeight, setPanelHeight] = React.useState(0)
+  const slotRef = React.useRef<HTMLDivElement>(null)
+  const panelRef = React.useRef<HTMLDivElement>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
   const [modelId, setModelId] = React.useState(defaultModelId ?? models[0].id)
   const model = models.find((m) => m.id === modelId) ?? models[0]
   const [level, setLevel] = React.useState<ModelLevel | null>(model.defaultLevel ?? model.levels[0] ?? null)
   const providers = [...new Set(models.map((m) => m.provider))]
+
+  React.useEffect(() => {
+    // Measure the pill itself, not the slot: in a stretching flex parent the slot can grow tall, and the surface would follow it.
+    const el = triggerRef.current
+    if (!el) return
+    const measure = () => setSlot({ width: el.offsetWidth, height: el.offsetHeight })
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    measure()
+    return () => observer.disconnect()
+  }, [])
+
+  // The panel is always laid out at its natural height (the surface just clips it), so its measured height is the open height.
+  React.useEffect(() => {
+    const el = panelRef.current
+    if (!el) return
+    const measure = () => setPanelHeight(el.offsetHeight)
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    measure()
+    return () => observer.disconnect()
+  }, [])
+
+  React.useEffect(() => {
+    if (!open) return
+    function handlePointerDown(e: PointerEvent) {
+      if (e.target instanceof Node && !slotRef.current?.contains(e.target)) setOpen(false)
+    }
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false)
+    }
+    document.addEventListener("pointerdown", handlePointerDown)
+    document.addEventListener("keydown", handleKeyDown)
+    const frame = requestAnimationFrame(() => slotRef.current?.querySelector("input")?.focus())
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener("pointerdown", handlePointerDown)
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [open])
+
+  const surfaceWidth = open ? Math.max(OPEN_WIDTH, slot.width) : slot.width
 
   function selectModel(next: ModelOption) {
     // Keep the current level when the new model supports it, otherwise fall back to its default.
@@ -68,67 +118,28 @@ function ModelSelector({ models = DEFAULT_MODELS, defaultModelId, className, onC
   }
 
   return (
-    <MorphPopover open={open} onOpenChange={setOpen}>
-      <MorphPopoverTrigger asChild>
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.97 }}
-          transition={SPRING}
-          className={cn(
-            "inline-flex h-9 items-center gap-2 rounded-full border bg-background pr-2.5 pl-2.5 text-sm shadow-xs transition-colors hover:bg-muted",
-            className
-          )}
+    // The slot keeps the pill's size in the page flow; the surface behind it is what grows.
+    <div ref={slotRef} className={cn("relative inline-block h-fit self-start", open && "z-50", className)}>
+      <motion.div
+        initial={false}
+        animate={{
+          width: surfaceWidth,
+          height: open ? Math.max(panelHeight, slot.height) : slot.height,
+          borderRadius: open ? 20 : 18,
+          boxShadow: open ? "0 18px 36px -10px rgba(0,0,0,0.35)" : "0 0 0 0 rgba(0,0,0,0)",
+        }}
+        transition={SURFACE_SPRING}
+        className="absolute top-0 left-0 overflow-hidden border bg-popover text-popover-foreground"
+      >
+        <motion.div
+          ref={panelRef}
+          inert={!open}
+          initial={false}
+          animate={{ opacity: open ? 1 : 0 }}
+          transition={{ duration: 0.18, delay: open ? 0.12 : 0 }}
+          style={{ paddingTop: slot.height }}
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={model.id}
-              initial={{ opacity: 0, scale: 0.5, rotate: -30 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              exit={{ opacity: 0, scale: 0.5, rotate: 30 }}
-              transition={SPRING}
-              className="flex"
-            >
-              <ModelLogo model={model} className="size-4" />
-            </motion.span>
-          </AnimatePresence>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={model.id}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.12 }}
-              className="font-medium"
-            >
-              {model.name}
-            </motion.span>
-          </AnimatePresence>
-          <AnimatePresence initial={false}>
-            {level && (
-              <motion.span
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: "auto" }}
-                exit={{ opacity: 0, width: 0 }}
-                transition={SPRING}
-                className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-muted-foreground"
-              >
-                <LevelGauge level={level} />
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span key={level} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.12 }}>
-                    {level}
-                  </motion.span>
-                </AnimatePresence>
-              </motion.span>
-            )}
-          </AnimatePresence>
-          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={SPRING} className="flex">
-            <ChevronsUpDownIcon className="size-3.5 text-muted-foreground" />
-          </motion.span>
-        </motion.button>
-      </MorphPopoverTrigger>
-
-      <MorphPopoverContent align="start" className="w-80 gap-0 p-0">
-        <Command className="p-0">
+          <Command className="p-0">
           <CommandInput placeholder="Search models..." />
           <CommandList className="max-h-72">
             <CommandEmpty>No models found.</CommandEmpty>
@@ -196,8 +207,75 @@ function ModelSelector({ models = DEFAULT_MODELS, defaultModelId, className, onC
             </motion.div>
           </AnimatePresence>
         </div>
-      </MorphPopoverContent>
-    </MorphPopover>
+        </motion.div>
+      </motion.div>
+
+      <motion.button
+        ref={triggerRef}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        whileTap={{ scale: 0.97 }}
+        transition={SPRING}
+        className="relative z-10 inline-flex h-9 items-center gap-2 rounded-full pr-8 pl-2.5 text-sm outline-none transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/50"
+      >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={model.id}
+              initial={{ opacity: 0, scale: 0.5, rotate: -30 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.5, rotate: 30 }}
+              transition={SPRING}
+              className="flex"
+            >
+              <ModelLogo model={model} className="size-4" />
+            </motion.span>
+          </AnimatePresence>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={model.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.12 }}
+              className="font-medium"
+            >
+              {model.name}
+            </motion.span>
+          </AnimatePresence>
+          <AnimatePresence initial={false}>
+            {level && (
+              <motion.span
+                initial={{ opacity: 0, width: 0 }}
+                animate={{ opacity: 1, width: "auto" }}
+                exit={{ opacity: 0, width: 0 }}
+                transition={SPRING}
+                className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-muted-foreground"
+              >
+                <LevelGauge level={level} />
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span key={level} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.12 }}>
+                    {level}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.span>
+            )}
+          </AnimatePresence>
+      </motion.button>
+
+      {/* Pinned to the surface's right edge, not to the pill: it follows the same width and spring as the surface, so it can never slide out when the pill changes size (a longer model name, the level gauge appearing). */}
+      <motion.span
+        aria-hidden
+        initial={false}
+        animate={{ x: surfaceWidth - CHEVRON_INSET, rotate: open ? 180 : 0 }}
+        transition={SURFACE_SPRING}
+        style={{ height: slot.height }}
+        className="pointer-events-none absolute top-0 left-0 z-20 flex items-center"
+      >
+        <ChevronsUpDownIcon className="size-3.5 text-muted-foreground" />
+      </motion.span>
+    </div>
   )
 }
 

@@ -29,6 +29,10 @@
     --color-chart-3: var(--chart-3);
     --color-chart-2: var(--chart-2);
     --color-chart-1: var(--chart-1);
+    --color-hero-ink: var(--hero-ink);
+    --color-hero-ink-muted: var(--hero-ink-muted);
+    --color-hero-accent: var(--hero-accent);
+    --color-hero-paper: var(--hero-paper);
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -58,11 +62,18 @@
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
     --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+    --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
 }
 
 @keyframes shimmer {
     100% {
         transform: translateX(100%);
+    }
+}
+
+@keyframes marquee {
+    100% {
+        transform: translateX(-50%);
     }
 }
 
@@ -95,6 +106,11 @@
     --chart-4: oklch(0.62 0.18 295);
     --chart-5: oklch(0.65 0.2 20);
     --radius: 0.75rem;
+    /* Heroes drawn over a bright painting keep the same dark ink in light and dark themes. */
+    --hero-ink: oklch(0.2 0.03 60);
+    --hero-ink-muted: oklch(0.3 0.03 60);
+    --hero-accent: oklch(0.46 0.16 38);
+    --hero-paper: oklch(0.99 0.01 85);
     --sidebar: oklch(0.97 0.004 85);
     --sidebar-foreground: oklch(0.18 0.006 85);
     --sidebar-primary: oklch(0.2 0.006 85);

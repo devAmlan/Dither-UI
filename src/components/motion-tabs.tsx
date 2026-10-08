@@ -88,26 +88,36 @@ function TabsTrigger({
       <TabsPrimitive.Trigger value={value} asChild {...props}>
         <motion.button
           data-slot="tabs-trigger"
-          layout
-          transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.9 }}
+          whileTap={{ scale: 0.94 }}
           className={cn(
-            "relative z-10 inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-full text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
-            isActive
-              ? "bg-accent px-3.5 py-2 text-accent-foreground"
-              : "size-9 text-muted-foreground hover:bg-muted hover:text-foreground",
+            "relative inline-flex h-9 items-center justify-center rounded-full px-2.5 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+            isActive ? "text-accent-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
             className
           )}
         >
+          {/* Each tab owns its pill and fades it in or out. Because the pill is the tab's own background, it is always exactly as wide as the tab, however far the label has opened. */}
+          <motion.span
+            aria-hidden
+            initial={false}
+            animate={{ opacity: isActive ? 1 : 0 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="absolute inset-0 -z-10 rounded-full bg-accent"
+          />
           {icon}
           <AnimatePresence initial={false}>
             {isActive && (
               <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { duration: 0.25, delay: 0.12, ease: "easeOut" } }}
-                exit={{ opacity: 0, transition: { duration: 0.1, ease: "easeIn" } }}
-                className="whitespace-nowrap"
+                initial={{ width: 0, opacity: 0, filter: "blur(4px)" }}
+                animate={{
+                  width: "auto",
+                  opacity: 1,
+                  filter: "blur(0px)",
+                  transition: { width: { type: "spring", stiffness: 320, damping: 32 }, opacity: { duration: 0.25, delay: 0.08 }, filter: { duration: 0.3, delay: 0.05 } },
+                }}
+                exit={{ width: 0, opacity: 0, filter: "blur(4px)", transition: { width: { type: "spring", stiffness: 320, damping: 32 }, opacity: { duration: 0.12 }, filter: { duration: 0.12 } } }}
+                className="overflow-hidden whitespace-nowrap"
               >
-                {children}
+                <span className="block px-1.5">{children}</span>
               </motion.span>
             )}
           </AnimatePresence>
