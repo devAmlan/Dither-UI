@@ -29,6 +29,7 @@ import { Route as ArchievePopoverRouteImport } from './routes/archieve.popover'
 import { Route as ArchieveSheetRouteImport } from './routes/archieve.sheet'
 import { Route as ArchieveSketchPointerRouteImport } from './routes/archieve.sketch-pointer'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as ToolsDitherArtRouteImport } from './routes/tools.dither-art'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as DocsBlocksAnalyticsBlocksRouteImport } from './routes/docs.blocks.analytics-blocks'
 import { Route as DocsBlocksAuthBlocksRouteImport } from './routes/docs.blocks.auth-blocks'
@@ -215,6 +216,11 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => DocsRoute,
+} as any)
+const ToolsDitherArtRoute = ToolsDitherArtRouteImport.update({
+  id: '/tools/dither-art',
+  path: '/tools/dither-art',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
@@ -707,6 +713,7 @@ export interface FileRoutesByFullPath {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/tools/dither-art': typeof ToolsDitherArtRoute
   '/archieve/': typeof ArchieveIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -813,6 +820,7 @@ export interface FileRoutesByTo {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/tools/dither-art': typeof ToolsDitherArtRoute
   '/archieve': typeof ArchieveIndexRoute
   '/docs': typeof DocsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -922,6 +930,7 @@ export interface FileRoutesById {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/tools/dither-art': typeof ToolsDitherArtRoute
   '/archieve/': typeof ArchieveIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -1032,6 +1041,7 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/tools/dither-art'
     | '/archieve/'
     | '/docs/'
     | '/api/auth/$'
@@ -1138,6 +1148,7 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/tools/dither-art'
     | '/archieve'
     | '/docs'
     | '/api/auth/$'
@@ -1246,6 +1257,7 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/tools/dither-art'
     | '/archieve/'
     | '/docs/'
     | '/api/auth/$'
@@ -1347,6 +1359,7 @@ export interface RootRouteChildren {
   IsometricIllustrationsRoute: typeof IsometricIllustrationsRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
+  ToolsDitherArtRoute: typeof ToolsDitherArtRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -1491,6 +1504,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/docs/'
       preLoaderRoute: typeof DocsIndexRouteImport
       parentRoute: typeof DocsRoute
+    }
+    '/tools/dither-art': {
+      id: '/tools/dither-art'
+      path: '/tools/dither-art'
+      fullPath: '/tools/dither-art'
+      preLoaderRoute: typeof ToolsDitherArtRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -2316,6 +2336,7 @@ const rootRouteChildren: RootRouteChildren = {
   IsometricIllustrationsRoute: IsometricIllustrationsRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
+  ToolsDitherArtRoute: ToolsDitherArtRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
