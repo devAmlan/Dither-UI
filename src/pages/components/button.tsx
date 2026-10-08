@@ -18,6 +18,8 @@ import { ArrowFillButton } from "@/components/arrow-fill-button"
 import arrowFillCode from "@/components/arrow-fill-button.tsx?raw"
 import { BevelButton, type BevelColor } from "@/components/bevel-button"
 import bevelCode from "@/components/bevel-button.tsx?raw"
+import { EmbossButton, type EmbossColor } from "@/components/emboss-button"
+import embossCode from "@/components/emboss-button.tsx?raw"
 import { BlurHoverButton } from "@/components/blur-hover-button"
 import blurHoverCode from "@/components/blur-hover-button.tsx?raw"
 import { AppleLogoIcon } from "@/components/apple-logo-icon"
@@ -566,6 +568,26 @@ const bevelProps = [
   { name: "children", type: "React.ReactNode", default: "—" },
 ]
 
+const embossUsageCode = `import { EmbossButton } from "@/components/emboss-button"
+
+export function Example() {
+  return <EmbossButton color="rose">Get Started</EmbossButton>
+}`
+
+const embossSwatches: { color: EmbossColor; swatch: string }[] = [
+  { color: "rose", swatch: "bg-rose-600" },
+  { color: "blue", swatch: "bg-blue-600" },
+  { color: "emerald", swatch: "bg-emerald-600" },
+  { color: "violet", swatch: "bg-violet-600" },
+  { color: "amber", swatch: "bg-amber-600" },
+  { color: "slate", swatch: "bg-slate-800" },
+]
+
+const embossProps = [
+  { name: "color", type: '"rose" | "blue" | "emerald" | "violet" | "amber" | "slate"', default: '"rose"' },
+  { name: "children", type: "React.ReactNode", default: "—" },
+]
+
 const arrowFillProps = [
   { name: "hoverLabel", type: "ReactNode", default: "children" },
   { name: "from", type: "string", default: '"#8b64ff"' },
@@ -573,6 +595,7 @@ const arrowFillProps = [
 ]
 
 export function ButtonPage() {
+  const [embossColor, setEmbossColor] = React.useState<EmbossColor>(embossSwatches[0].color)
   const [bevelColor, setBevelColor] = React.useState<BevelColor>(bevelSwatches[0].color)
   const [gradientPreset, setGradientPreset] = React.useState<GradientPreset>(gradientPresets[0])
 
@@ -718,6 +741,46 @@ export function ButtonPage() {
             <BevelButton color={bevelColor} icon={<LayersIcon />}>
               Browse Templates
             </BevelButton>
+          </>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Emboss Button"
+        description="A solid rose button with a dark outline, a soft top highlight and a drop glow. Hover lifts it and brightens the glow; press springs it down."
+        component="emboss-button"
+        code={embossCode}
+        filename="components/emboss-button.tsx"
+        usageCode={embossUsageCode}
+        props={embossProps}
+        renderPreview={() => (
+          <>
+            <div className="absolute top-4 right-4 flex items-center gap-2">
+              {embossSwatches.map((item) => (
+                <button
+                  key={item.color}
+                  type="button"
+                  aria-label={item.color}
+                  onClick={() => setEmbossColor(item.color)}
+                  className={cn(
+                    "relative size-6 shrink-0 rounded-full ring-offset-2 ring-offset-background transition-transform",
+                    item.swatch,
+                    embossColor !== item.color && "hover:scale-110"
+                  )}
+                >
+                  {embossColor === item.color && (
+                    <motion.span
+                      layoutId="emboss-swatch-ring"
+                      className="absolute -inset-1 rounded-full ring-2 ring-foreground"
+                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
+            <EmbossButton color={embossColor}>Get Started</EmbossButton>
           </>
         )}
       />
