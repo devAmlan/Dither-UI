@@ -15,7 +15,7 @@ const navLinks = [
   { label: "Blocks", to: "/blocks" },
   { label: "Dither Stack", to: "/dither-stack" },
   { label: "Docs", to: "/docs" },
-  { label: "Free Tools", to: "/tools/dither-art" },
+  { label: "Free Tools", to: "/tools" },
   { label: "Pricing", to: "/pricing" },
 ] as const
 

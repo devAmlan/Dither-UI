@@ -29,7 +29,13 @@ import { Route as ArchievePopoverRouteImport } from './routes/archieve.popover'
 import { Route as ArchieveSheetRouteImport } from './routes/archieve.sheet'
 import { Route as ArchieveSketchPointerRouteImport } from './routes/archieve.sketch-pointer'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as ToolsIndexRouteImport } from './routes/tools.index'
+import { Route as ToolsAsciiHalftoneRouteImport } from './routes/tools.ascii-halftone'
+import { Route as ToolsButtonPlaygroundRouteImport } from './routes/tools.button-playground'
 import { Route as ToolsDitherArtRouteImport } from './routes/tools.dither-art'
+import { Route as ToolsDitherAvatarRouteImport } from './routes/tools.dither-avatar'
+import { Route as ToolsDitherGradientRouteImport } from './routes/tools.dither-gradient'
+import { Route as ToolsSpringEasingRouteImport } from './routes/tools.spring-easing'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as DocsBlocksAnalyticsBlocksRouteImport } from './routes/docs.blocks.analytics-blocks'
 import { Route as DocsBlocksAuthBlocksRouteImport } from './routes/docs.blocks.auth-blocks'
@@ -217,9 +223,39 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DocsRoute,
 } as any)
+const ToolsIndexRoute = ToolsIndexRouteImport.update({
+  id: '/tools/',
+  path: '/tools/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsAsciiHalftoneRoute = ToolsAsciiHalftoneRouteImport.update({
+  id: '/tools/ascii-halftone',
+  path: '/tools/ascii-halftone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsButtonPlaygroundRoute = ToolsButtonPlaygroundRouteImport.update({
+  id: '/tools/button-playground',
+  path: '/tools/button-playground',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsDitherArtRoute = ToolsDitherArtRouteImport.update({
   id: '/tools/dither-art',
   path: '/tools/dither-art',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsDitherAvatarRoute = ToolsDitherAvatarRouteImport.update({
+  id: '/tools/dither-avatar',
+  path: '/tools/dither-avatar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsDitherGradientRoute = ToolsDitherGradientRouteImport.update({
+  id: '/tools/dither-gradient',
+  path: '/tools/dither-gradient',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsSpringEasingRoute = ToolsSpringEasingRouteImport.update({
+  id: '/tools/spring-easing',
+  path: '/tools/spring-easing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -713,9 +749,15 @@ export interface FileRoutesByFullPath {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
+  '/tools/button-playground': typeof ToolsButtonPlaygroundRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
+  '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
+  '/tools/dither-gradient': typeof ToolsDitherGradientRoute
+  '/tools/spring-easing': typeof ToolsSpringEasingRoute
   '/archieve/': typeof ArchieveIndexRoute
   '/docs/': typeof DocsIndexRoute
+  '/tools/': typeof ToolsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
@@ -820,9 +862,15 @@ export interface FileRoutesByTo {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
+  '/tools/button-playground': typeof ToolsButtonPlaygroundRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
+  '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
+  '/tools/dither-gradient': typeof ToolsDitherGradientRoute
+  '/tools/spring-easing': typeof ToolsSpringEasingRoute
   '/archieve': typeof ArchieveIndexRoute
   '/docs': typeof DocsIndexRoute
+  '/tools': typeof ToolsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
@@ -930,9 +978,15 @@ export interface FileRoutesById {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
+  '/tools/button-playground': typeof ToolsButtonPlaygroundRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
+  '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
+  '/tools/dither-gradient': typeof ToolsDitherGradientRoute
+  '/tools/spring-easing': typeof ToolsSpringEasingRoute
   '/archieve/': typeof ArchieveIndexRoute
   '/docs/': typeof DocsIndexRoute
+  '/tools/': typeof ToolsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
@@ -1041,9 +1095,15 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/tools/ascii-halftone'
+    | '/tools/button-playground'
     | '/tools/dither-art'
+    | '/tools/dither-avatar'
+    | '/tools/dither-gradient'
+    | '/tools/spring-easing'
     | '/archieve/'
     | '/docs/'
+    | '/tools/'
     | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
@@ -1148,9 +1208,15 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/tools/ascii-halftone'
+    | '/tools/button-playground'
     | '/tools/dither-art'
+    | '/tools/dither-avatar'
+    | '/tools/dither-gradient'
+    | '/tools/spring-easing'
     | '/archieve'
     | '/docs'
+    | '/tools'
     | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
@@ -1257,9 +1323,15 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/tools/ascii-halftone'
+    | '/tools/button-playground'
     | '/tools/dither-art'
+    | '/tools/dither-avatar'
+    | '/tools/dither-gradient'
+    | '/tools/spring-easing'
     | '/archieve/'
     | '/docs/'
+    | '/tools/'
     | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
@@ -1359,7 +1431,13 @@ export interface RootRouteChildren {
   IsometricIllustrationsRoute: typeof IsometricIllustrationsRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
+  ToolsAsciiHalftoneRoute: typeof ToolsAsciiHalftoneRoute
+  ToolsButtonPlaygroundRoute: typeof ToolsButtonPlaygroundRoute
   ToolsDitherArtRoute: typeof ToolsDitherArtRoute
+  ToolsDitherAvatarRoute: typeof ToolsDitherAvatarRoute
+  ToolsDitherGradientRoute: typeof ToolsDitherGradientRoute
+  ToolsSpringEasingRoute: typeof ToolsSpringEasingRoute
+  ToolsIndexRoute: typeof ToolsIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -1505,11 +1583,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsIndexRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/tools/': {
+      id: '/tools/'
+      path: '/tools'
+      fullPath: '/tools/'
+      preLoaderRoute: typeof ToolsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/ascii-halftone': {
+      id: '/tools/ascii-halftone'
+      path: '/tools/ascii-halftone'
+      fullPath: '/tools/ascii-halftone'
+      preLoaderRoute: typeof ToolsAsciiHalftoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/button-playground': {
+      id: '/tools/button-playground'
+      path: '/tools/button-playground'
+      fullPath: '/tools/button-playground'
+      preLoaderRoute: typeof ToolsButtonPlaygroundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/dither-art': {
       id: '/tools/dither-art'
       path: '/tools/dither-art'
       fullPath: '/tools/dither-art'
       preLoaderRoute: typeof ToolsDitherArtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/dither-avatar': {
+      id: '/tools/dither-avatar'
+      path: '/tools/dither-avatar'
+      fullPath: '/tools/dither-avatar'
+      preLoaderRoute: typeof ToolsDitherAvatarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/dither-gradient': {
+      id: '/tools/dither-gradient'
+      path: '/tools/dither-gradient'
+      fullPath: '/tools/dither-gradient'
+      preLoaderRoute: typeof ToolsDitherGradientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/spring-easing': {
+      id: '/tools/spring-easing'
+      path: '/tools/spring-easing'
+      fullPath: '/tools/spring-easing'
+      preLoaderRoute: typeof ToolsSpringEasingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
@@ -2336,7 +2456,13 @@ const rootRouteChildren: RootRouteChildren = {
   IsometricIllustrationsRoute: IsometricIllustrationsRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
+  ToolsAsciiHalftoneRoute: ToolsAsciiHalftoneRoute,
+  ToolsButtonPlaygroundRoute: ToolsButtonPlaygroundRoute,
   ToolsDitherArtRoute: ToolsDitherArtRoute,
+  ToolsDitherAvatarRoute: ToolsDitherAvatarRoute,
+  ToolsDitherGradientRoute: ToolsDitherGradientRoute,
+  ToolsSpringEasingRoute: ToolsSpringEasingRoute,
+  ToolsIndexRoute: ToolsIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

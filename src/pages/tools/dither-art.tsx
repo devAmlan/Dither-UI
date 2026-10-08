@@ -1,21 +1,21 @@
 import * as React from "react"
-import { Link } from "@tanstack/react-router"
-import { ArrowRightIcon, DownloadIcon, ImageUpIcon, SparklesIcon } from "lucide-react"
+import { DownloadIcon, ImageUpIcon } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Slider } from "@/components/ui/slider"
-import { Separator } from "@/components/ui/separator"
+import { ColorField, CompareToggle, ControlGroup } from "@/components/tool-shell"
+import { BrandInk, BrandPaper, CanvasFill, loadImageFile, ToolSpring } from "@/lib/tool-utils"
 import { SiteHeader } from "@/components/site-header"
 import { DitherAlgorithm, ditherPixels, parseHex } from "@/lib/dither-art"
 
 const MAX_SOURCE_WIDTH = 1600
 const PIXEL_SIZE_RANGE = { min: 1, max: 8, default: 3 } as const
 const THRESHOLD_RANGE = { min: 20, max: 235, default: 128 } as const
-const DEFAULT_INK = "#111111"
-const DEFAULT_PAPER = "#f4f1ea"
+const DEFAULT_INK = BrandInk
+const DEFAULT_PAPER = BrandPaper
 
 const AlgorithmLabels: Record<DitherAlgorithm, string> = {
   [DitherAlgorithm.FloydSteinberg]: "Floyd–Steinberg",
@@ -40,36 +40,14 @@ const AlgorithmHints: Record<DitherAlgorithm, string> = {
 
 const ColorPresets = [
   { name: "Rose on cream", ink: "#f0706a", paper: "#fbe8a6" },
-  { name: "Mono", ink: DEFAULT_INK, paper: DEFAULT_PAPER },
+  { name: "DitherUI", ink: DEFAULT_INK, paper: DEFAULT_PAPER },
+  { name: "Mono", ink: "#111111", paper: "#f4f1ea" },
   { name: "Terminal", ink: "#0b3d1e", paper: "#7dff9b" },
   { name: "Blueprint", ink: "#f2f6ff", paper: "#1d3fbf" },
   { name: "Sunset", ink: "#3b1055", paper: "#ffb36b" },
 ] as const
 
-const spring = { type: "spring", stiffness: 500, damping: 30 } as const
-
-function ControlGroup({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="space-y-3">
-      <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{title}</h2>
-      {children}
-    </section>
-  )
-}
-
-function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (hex: string) => void }) {
-  return (
-    <label className="flex flex-1 items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm">
-      {label}
-      <input
-        type="color"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="size-6 cursor-pointer rounded border-0 bg-transparent p-0"
-      />
-    </label>
-  )
-}
+const spring = ToolSpring
 
 export function DitherArtPage() {
   const [image, setImage] = React.useState<HTMLImageElement | null>(null)
@@ -80,18 +58,15 @@ export function DitherArtPage() {
   const [ink, setInk] = React.useState(DEFAULT_INK)
   const [paper, setPaper] = React.useState(DEFAULT_PAPER)
   const [dragging, setDragging] = React.useState(false)
+  const [showOriginal, setShowOriginal] = React.useState(false)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
 
-  const loadFile = React.useCallback((file: File | undefined) => {
-    if (!file?.type.startsWith("image/")) return
-    const url = URL.createObjectURL(file)
-    const img = new Image()
-    img.onload = () => {
-      URL.revokeObjectURL(url)
+  const loadFile = React.useCallback(async (file: File | undefined) => {
+    const img = await loadImageFile(file)
+    if (img) {
       setImage(img)
     }
-    img.src = url
   }, [])
 
   React.useEffect(() => {
@@ -104,6 +79,13 @@ export function DitherArtPage() {
     canvas.height = height
     const ctx = canvas.getContext("2d")
     if (!ctx) return
+    if (showOriginal) {
+      const fullScale = Math.min(1, MAX_SOURCE_WIDTH / image.naturalWidth)
+      canvas.width = Math.round(image.naturalWidth * fullScale)
+      canvas.height = Math.round(image.naturalHeight * fullScale)
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
+      return
+    }
     ctx.drawImage(image, 0, 0, width, height)
     const source = ctx.getImageData(0, 0, width, height)
     const out = ditherPixels(source.data, width, height, {
@@ -114,7 +96,7 @@ export function DitherArtPage() {
       paper: parseHex(paper),
     })
     ctx.putImageData(new ImageData(out, width, height), 0, 0)
-  }, [image, algorithm, pixelSize, threshold, invert, ink, paper])
+  }, [image, algorithm, pixelSize, threshold, invert, ink, paper, showOriginal])
 
   const handleDownload = () => {
     const canvas = canvasRef.current
@@ -136,23 +118,10 @@ export function DitherArtPage() {
   return (
     <div className="min-h-svh bg-background">
       <SiteHeader />
-      <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={spring}
-          className="space-y-3 text-center"
-        >
-          <span className="inline-flex items-center gap-1.5 rounded-full border bg-muted/60 px-3 py-1 text-xs font-medium">
-            <SparklesIcon className="size-3.5" /> Free tool · no sign-up
-          </span>
-          <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">Dither Art</h1>
-          <p className="mx-auto max-w-xl text-balance text-muted-foreground">
-            Turn any image into two-tone dithered pixel art. It runs entirely in your browser — nothing is uploaded.
-          </p>
-        </motion.div>
+      <main className="mx-auto max-w-screen-2xl space-y-6 px-4 py-6">
+        <h1 className="sr-only">Dither Art</h1>
 
-        <div className="@container"><div className="grid gap-6 @3xl:grid-cols-[1fr_320px]">
+        <div className="@container"><div className="grid gap-6 @3xl:h-[calc(100svh-8rem)] @3xl:grid-cols-[1fr_320px]">
           <div
             onDragOver={(event) => {
               event.preventDefault()
@@ -165,15 +134,16 @@ export function DitherArtPage() {
               loadFile(event.dataTransfer.files[0])
             }}
             className={cn(
-              "relative flex min-h-80 items-center justify-center overflow-hidden rounded-2xl border bg-muted/40 p-4 transition-colors",
+              "relative flex min-h-[28rem] items-center justify-center overflow-hidden rounded-2xl border bg-muted/40 p-4 transition-colors",
               !image && "border-dashed",
               dragging && "border-foreground bg-muted"
             )}
           >
             <canvas
               ref={canvasRef}
-              className={cn("max-h-[70vh] max-w-full [image-rendering:pixelated]", !image && "hidden")}
+              className={cn(CanvasFill, !showOriginal && "[image-rendering:pixelated]", !image && "hidden")}
             />
+            {image && <CompareToggle showOriginal={showOriginal} onChange={setShowOriginal} />}
             <AnimatePresence>
               {!image && (
                 <motion.button
@@ -185,10 +155,17 @@ export function DitherArtPage() {
                   whileTap={{ scale: 0.98 }}
                   transition={spring}
                   onClick={() => inputRef.current?.click()}
-                  className="flex cursor-pointer flex-col items-center gap-2 text-sm text-muted-foreground"
+                  className="flex cursor-pointer flex-col items-center gap-3 px-4 text-center text-sm text-muted-foreground"
                 >
-                  <ImageUpIcon className="size-8" />
-                  Drop an image here, or click to choose
+                  <span className="flex size-12 items-center justify-center rounded-2xl border bg-background">
+                    <ImageUpIcon className="size-6" />
+                  </span>
+                  <span className="text-balance text-xl font-semibold tracking-tight text-foreground">
+                    Turn any image into dithered pixel art
+                  </span>
+                  <span className="max-w-sm text-balance">
+                    Drop an image here or click to choose one. Pick an algorithm, tweak the pixels and colors, then download a PNG. Runs in your browser — nothing is uploaded.
+                  </span>
                 </motion.button>
               )}
             </AnimatePresence>
@@ -201,17 +178,9 @@ export function DitherArtPage() {
             />
           </div>
 
-          <div className="space-y-5 rounded-2xl border bg-card p-4 @3xl:sticky @3xl:top-6 @3xl:self-start">
-            <div className="space-y-2">
-              <Button className="w-full" disabled={!image} onClick={handleDownload}>
-                <DownloadIcon /> Download PNG
-              </Button>
-              {image && (
-                <Button className="w-full" variant="ghost" onClick={() => inputRef.current?.click()}>
-                  <ImageUpIcon /> Replace image
-                </Button>
-              )}
-            </div>
+          <div className="@3xl:relative">
+          <div className="flex flex-col rounded-2xl border bg-card @3xl:absolute @3xl:inset-0 @3xl:overflow-hidden">
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
 
             <ControlGroup title="Algorithm">
               <div className="grid grid-cols-2 gap-2">
@@ -309,38 +278,26 @@ export function DitherArtPage() {
                 <Switch checked={invert} onCheckedChange={setInvert} />
               </label>
             </ControlGroup>
+            </div>
+            <div className="space-y-2 border-t p-4">
+              <Button
+                  className="w-full bg-chart-1 font-medium text-background hover:bg-chart-1/90"
+                  disabled={!image || showOriginal}
+                  onClick={handleDownload}
+                >
+                <DownloadIcon /> Download PNG
+              </Button>
+              {image && (
+                <Button className="w-full" variant="ghost" onClick={() => inputRef.current?.click()}>
+                  <ImageUpIcon /> Replace image
+                </Button>
+              )}
+            </div>
+          </div>
           </div>
         </div>
         </div>
 
-        <Separator />
-
-        <motion.section
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={spring}
-          className="@container rounded-2xl border bg-muted/40 p-6"
-        >
-          <div className="flex flex-col gap-4 @xl:flex-row @xl:items-center @xl:justify-between">
-            <div className="space-y-1">
-              <h2 className="text-xl font-semibold tracking-tight">Love the dithered look?</h2>
-              <p className="text-sm text-muted-foreground">
-                DitherUI ships animated React components and complete templates in this style — copy, paste, own.
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-2">
-              <Button asChild>
-                <Link to="/docs">
-                  Read the docs <ArrowRightIcon />
-                </Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link to="/components">Browse components</Link>
-              </Button>
-            </div>
-          </div>
-        </motion.section>
       </main>
     </div>
   )
