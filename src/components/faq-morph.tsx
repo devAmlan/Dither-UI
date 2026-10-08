@@ -10,10 +10,17 @@ export type FaqMorphProps = {
   items?: FaqMorphItem[]
   /** Which question starts open; none when omitted. */
   defaultOpenId?: string
+  /** Text under the heading. */
+  description?: string
+  /** Link under the description; pass `null` to hide it. */
+  action?: { label: string; href: string } | null
   className?: string
 }
 
 // Sample copy is for Relay, a fictional API monitor.
+const DEFAULT_DESCRIPTION = "The things people ask before they set up their first monitor. Anything else, we reply within a day."
+const DEFAULT_ACTION = { label: "Talk to support", href: "#" }
+
 const DEFAULT_ITEMS: FaqMorphItem[] = [
   { id: "regions", question: "Which regions do you check from?", answer: "Six: Virginia, Oregon, Frankfurt, Singapore, Sydney and São Paulo. Every endpoint is probed from all of them, and you can pause any region you do not care about." },
   { id: "frequency", question: "How often is each endpoint checked?", answer: "Every 30 seconds on paid plans and every 5 minutes on Free. A failing check is retried from a second region before anyone is paged, so a single network blip never wakes you up." },
@@ -26,7 +33,7 @@ const SurfaceSpring = { type: "spring", stiffness: 380, damping: 36 } as const
 const Instant = { duration: 0 } as const
 
 /** An FAQ in a rounded tray of filled question pills. The open answer sits on a lighter card that morphs from question to question: one surface slides and resizes to whichever is open, the answer unblurs into view, and the plus turns into a cross. */
-function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, className }: FaqMorphProps) {
+function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, description = DEFAULT_DESCRIPTION, action = DEFAULT_ACTION, className }: FaqMorphProps) {
   const reduceMotion = useReducedMotion()
   const surfaceId = React.useId()
   const [openId, setOpenId] = React.useState<string | undefined>(defaultOpenId)
@@ -36,15 +43,17 @@ function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, className }: FaqMorphP
       <div className="max-w-sm">
         <p className="text-sm font-medium text-chart-1">FAQ</p>
         <h2 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">Questions, answered.</h2>
-        <p className="mt-3 text-muted-foreground">The things people ask before they set up their first monitor. Anything else, we reply within a day.</p>
-        <motion.a
-          href="#"
-          whileHover={{ x: 2 }}
-          className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium outline-none"
-        >
-          Talk to support
-          <ArrowUpRightIcon className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </motion.a>
+        <p className="mt-3 text-muted-foreground">{description}</p>
+        {action && (
+          <motion.a
+            href={action.href}
+            whileHover={{ x: 2 }}
+            className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium outline-none"
+          >
+            {action.label}
+            <ArrowUpRightIcon className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </motion.a>
+        )}
       </div>
 
       <ul className="grid content-start gap-2 rounded-[2rem] border bg-card p-3">

@@ -1,7 +1,5 @@
-import { motion } from "framer-motion"
-
-import { FutureIncluded } from "@/lib/site-links"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/motion-accordion"
+import { FutureIncluded, XProfile } from "@/lib/site-links"
+import { FaqMorph } from "@/components/faq-morph"
 
 const FAQS = [
   { id: "future", question: "Do future components, blocks and templates cost extra?", answer: `No. ${FutureIncluded} There are no upgrade fees and no subscription.` },
@@ -14,26 +12,13 @@ const FAQS = [
 /** Questions buyers ask before paying; the first answer repeats the future-included promise. */
 export function HomeFaq() {
   return (
-    <section className="mx-auto max-w-3xl px-4 py-20">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ type: "spring", stiffness: 200, damping: 26 }}
-        className="text-center"
-      >
-        <p className="text-sm font-medium text-chart-1">FAQ</p>
-        <h2 className="mt-1 text-3xl font-semibold sm:text-4xl">Questions, answered.</h2>
-      </motion.div>
-
-      <Accordion type="single" collapsible defaultValue={FAQS[0].id} className="mt-10 bg-card">
-        {FAQS.map((faq) => (
-          <AccordionItem key={faq.id} value={faq.id}>
-            <AccordionTrigger>{faq.question}</AccordionTrigger>
-            <AccordionContent>{faq.answer}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+    <section className="mx-auto max-w-5xl px-4 py-20">
+      <FaqMorph
+        items={FAQS.map(({ id, question, answer }) => ({ id, question, answer }))}
+        defaultOpenId={FAQS[0].id}
+        description="What people ask before they buy. Anything else, send us a message on X."
+        action={{ label: "Ask on X", href: XProfile.url }}
+      />
     </section>
   )
 }
