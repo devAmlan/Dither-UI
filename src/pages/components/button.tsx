@@ -20,6 +20,8 @@ import { BevelButton, type BevelColor } from "@/components/bevel-button"
 import bevelCode from "@/components/bevel-button.tsx?raw"
 import { EmbossButton, type EmbossColor } from "@/components/emboss-button"
 import embossCode from "@/components/emboss-button.tsx?raw"
+import { StitchedButton, type StitchedColor } from "@/components/stitched-button"
+import stitchedCode from "@/components/stitched-button.tsx?raw"
 import { BlurHoverButton } from "@/components/blur-hover-button"
 import blurHoverCode from "@/components/blur-hover-button.tsx?raw"
 import { AppleLogoIcon } from "@/components/apple-logo-icon"
@@ -588,6 +590,26 @@ const embossProps = [
   { name: "children", type: "React.ReactNode", default: "—" },
 ]
 
+const stitchedUsageCode = `import { StitchedButton } from "@/components/stitched-button"
+
+export function Example() {
+  return <StitchedButton color="violet">Join the waitlist</StitchedButton>
+}`
+
+const stitchedSwatches: { color: StitchedColor; swatch: string }[] = [
+  { color: "violet", swatch: "bg-violet-500" },
+  { color: "orange", swatch: "bg-orange-500" },
+  { color: "blue", swatch: "bg-blue-500" },
+  { color: "emerald", swatch: "bg-emerald-500" },
+  { color: "rose", swatch: "bg-rose-500" },
+  { color: "slate", swatch: "bg-slate-700" },
+]
+
+const stitchedProps = [
+  { name: "color", type: '"violet" | "orange" | "blue" | "emerald" | "rose" | "slate"', default: '"violet"' },
+  { name: "children", type: "React.ReactNode", default: "—" },
+]
+
 const arrowFillProps = [
   { name: "hoverLabel", type: "ReactNode", default: "children" },
   { name: "from", type: "string", default: '"#8b64ff"' },
@@ -596,6 +618,7 @@ const arrowFillProps = [
 
 export function ButtonPage() {
   const [embossColor, setEmbossColor] = React.useState<EmbossColor>(embossSwatches[0].color)
+  const [stitchedColor, setStitchedColor] = React.useState<StitchedColor>(stitchedSwatches[0].color)
   const [bevelColor, setBevelColor] = React.useState<BevelColor>(bevelSwatches[0].color)
   const [gradientPreset, setGradientPreset] = React.useState<GradientPreset>(gradientPresets[0])
 
@@ -781,6 +804,46 @@ export function ButtonPage() {
               ))}
             </div>
             <EmbossButton color={embossColor}>Get Started</EmbossButton>
+          </>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Stitched Button"
+        description="A gradient button with a solid outer ring and a dashed white line stitched just inside it, in six colors. Hover lifts it while the arrow slides forward; press springs it down."
+        component="stitched-button"
+        code={stitchedCode}
+        filename="components/stitched-button.tsx"
+        usageCode={stitchedUsageCode}
+        props={stitchedProps}
+        renderPreview={() => (
+          <>
+            <div className="absolute top-4 right-4 flex items-center gap-2">
+              {stitchedSwatches.map((item) => (
+                <button
+                  key={item.color}
+                  type="button"
+                  aria-label={item.color}
+                  onClick={() => setStitchedColor(item.color)}
+                  className={cn(
+                    "relative size-6 shrink-0 rounded-full ring-offset-2 ring-offset-background transition-transform",
+                    item.swatch,
+                    stitchedColor !== item.color && "hover:scale-110"
+                  )}
+                >
+                  {stitchedColor === item.color && (
+                    <motion.span
+                      layoutId="stitched-swatch-ring"
+                      className="absolute -inset-1 rounded-full ring-2 ring-foreground"
+                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
+            <StitchedButton color={stitchedColor}>Join the waitlist</StitchedButton>
           </>
         )}
       />
