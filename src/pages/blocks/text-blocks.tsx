@@ -14,7 +14,7 @@ const annotatedTextCode = `import * as React from "react"
 import { motion, type Variants } from "framer-motion"
 import { RefreshCwIcon, SparklesIcon, ZapIcon } from "lucide-react"
 
-import { IconTransition } from "@/components/motion-icon-transition"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const containerVariants: Variants = {
   hidden: {},

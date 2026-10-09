@@ -8,19 +8,19 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { AgentFlow } from "@/components/agent-flow"
-import { TicketFlowBuilder } from "@/components/ticket-flow-builder"
+import { AgentFlow } from "@/components/ditherui/agent-flow"
+import { TicketFlowBuilder } from "@/components/ditherui/ticket-flow-builder"
 import { Separator } from "@/components/ui/separator"
-import ticketFlowBuilderCode from "@/components/ticket-flow-builder.tsx?raw"
-import agentFlowCode from "@/components/agent-flow.tsx?raw"
+import ticketFlowBuilderCode from "@/components/ditherui/ticket-flow-builder.tsx?raw"
+import agentFlowCode from "@/components/ditherui/agent-flow.tsx?raw"
 
-const agentFlowUsageCode = `import { AgentFlow } from "@/components/agent-flow"
+const agentFlowUsageCode = `import { AgentFlow } from "@/components/ditherui/agent-flow"
 
 export function Example() {
   return <AgentFlow />
 }`
 
-const ticketFlowBuilderUsageCode = `import { TicketFlowBuilder } from "@/components/ticket-flow-builder"
+const ticketFlowBuilderUsageCode = `import { TicketFlowBuilder } from "@/components/ditherui/ticket-flow-builder"
 
 export function Example() {
   return <TicketFlowBuilder />
@@ -54,7 +54,7 @@ export function AgentFlowPage() {
         slug="support-flow"
         fullWidth
         code={agentFlowCode}
-        filename="components/agent-flow.tsx"
+        filename="components/ditherui/agent-flow.tsx"
         usageCode={agentFlowUsageCode}
         props={agentFlowProps}
         renderPreview={() => <AgentFlow />}
@@ -68,7 +68,7 @@ export function AgentFlowPage() {
         component="ticket-flow-builder"
         fullWidth
         code={ticketFlowBuilderCode}
-        filename="components/ticket-flow-builder.tsx"
+        filename="components/ditherui/ticket-flow-builder.tsx"
         usageCode={ticketFlowBuilderUsageCode}
         props={agentFlowProps}
         renderPreview={() => <TicketFlowBuilder />}

@@ -36,6 +36,8 @@ export const pageAccess: Record<string, Access> = {
   calendar: Access.Premium,
   "date-picker": Access.Premium,
   "time-picker": Access.Premium,
+  "color-picker": Access.Premium,
+  "split-button": Access.Free,
   skeleton: Access.Mixed,
   toast: Access.Free,
   "logo-marquee": Access.Free,

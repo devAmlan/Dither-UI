@@ -4,8 +4,8 @@ import { ArrowRightIcon, SparklesIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { useDitherSpot } from "@/lib/use-dither-spot"
-import { BevelButton } from "@/components/bevel-button"
-import { MotionButton } from "@/components/motion-button"
+import { BevelButton } from "@/components/ditherui/bevel-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const CELL_PX = 5
 const SPOT_RADIUS = 0.3 // of the hero width

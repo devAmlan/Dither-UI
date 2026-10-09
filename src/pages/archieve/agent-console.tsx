@@ -29,7 +29,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/motion-dropdown-menu"
+} from "@/components/ditherui/motion-dropdown-menu"
 
 const TASKS = [
   "Read theme tokens",

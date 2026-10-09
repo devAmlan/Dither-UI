@@ -19,7 +19,7 @@ import { animate, motion } from "framer-motion"
 import { ActivityIcon, GaugeIcon, SearchIcon, TrendingDownIcon, TrendingUpIcon, UsersIcon, type LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Tabs, TabsList, TabsTrigger } from "@/components/motion-tabs"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ditherui/motion-tabs"
 
 const Range = {
   Day: "24h",
@@ -469,9 +469,9 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Tabs, TabsList, TabsTrigger } from "@/components/motion-tabs"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/motion-table"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ditherui/motion-tabs"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ditherui/motion-table"
 
 /* ----------------------------------------------------------------- data */
 
@@ -1016,7 +1016,7 @@ import { animate, motion } from "framer-motion"
 import { TrendingDownIcon, TrophyIcon, UsersIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Tabs, TabsList, TabsTrigger } from "@/components/motion-tabs"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ditherui/motion-tabs"
 
 const Source = {
   All: "All traffic",

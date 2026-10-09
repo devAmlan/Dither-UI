@@ -8,7 +8,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { AvatarStack } from "@/components/avatar-stack"
+import { AvatarStack } from "@/components/ditherui/avatar-stack"
 
 const avatarStackCode = `import * as React from "react"
 import { motion } from "framer-motion"
@@ -107,7 +107,7 @@ function AvatarStack({ items, max = 3, className }: AvatarStackProps) {
 
 export { AvatarStack }`
 
-const avatarStackUsageCode = `import { AvatarStack } from "@/components/avatar-stack"
+const avatarStackUsageCode = `import { AvatarStack } from "@/components/ditherui/avatar-stack"
 
 export function Example() {
   return (
@@ -152,7 +152,7 @@ export function AvatarPage() {
         description="A stack of overlapping avatars with a staggered entrance animation and a fan-out hover effect. Falls back to initials on soft radial-gradient profile orbs when no image is set."
         component="avatar-stack"
         code={avatarStackCode}
-        filename="components/avatar-stack.tsx"
+        filename="components/ditherui/avatar-stack.tsx"
         usageCode={avatarStackUsageCode}
         props={avatarStackProps}
         renderPreview={() => (

@@ -16,10 +16,10 @@ import {
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/motion-accordion"
-import { ActionSwapButton } from "@/components/action-swap-button"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ditherui/motion-accordion"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
 import { CopyButton } from "@/components/copy-button"
-import { TextShimmer } from "@/components/text-shimmer"
+import { TextShimmer } from "@/components/ditherui/text-shimmer"
 import { RunStepKind } from "@/lib/run-step-kind"
 
 export type ApprovalSnippet = {

@@ -9,7 +9,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Badge } from "@/components/motion-badge"
+import { Badge } from "@/components/ditherui/motion-badge"
 
 const badgeCode = `import type { ReactNode } from "react"
 import { motion, type HTMLMotionProps } from "framer-motion"
@@ -60,7 +60,7 @@ function Badge({ className, variant = "default", onDismiss, children, ...props }
 
 export { Badge }`
 
-const badgeUsageCode = `import { Badge } from "@/components/motion-badge"
+const badgeUsageCode = `import { Badge } from "@/components/ditherui/motion-badge"
 
 export function Example() {
   return (
@@ -102,7 +102,7 @@ export function BadgePage() {
         description="A status pill that pops in with a spring instead of appearing instantly, with an optional dismiss button for removable tags — plan tiers, feature flags, filter chips."
         component="badge"
         code={badgeCode}
-        filename="components/motion-badge.tsx"
+        filename="components/ditherui/motion-badge.tsx"
         usageCode={badgeUsageCode}
         props={badgeProps}
         renderPreview={() => (

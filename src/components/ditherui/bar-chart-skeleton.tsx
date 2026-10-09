@@ -4,9 +4,9 @@ import { RefreshCwIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/motion-skeleton"
-import { BasicBarChart, type BasicBarDatum } from "@/components/basic-bar-chart"
-import { ChartStoryCard } from "@/components/chart-story-card"
+import { Skeleton } from "@/components/ditherui/motion-skeleton"
+import { BasicBarChart, type BasicBarDatum } from "@/components/ditherui/basic-bar-chart"
+import { ChartStoryCard } from "@/components/ditherui/chart-story-card"
 
 // Relative bar heights, repeated for as many bars as asked for; uneven on purpose so it reads as a chart, not a grid.
 const BAR_HEIGHTS = [45, 80, 60, 90, 52, 100]

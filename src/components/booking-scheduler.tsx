@@ -5,7 +5,7 @@ import { ClockIcon, CheckIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Calendar, CalendarDayButton } from "@/components/ui/calendar"
-import { ActionSwapButton } from "@/components/action-swap-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
 
 const HOST = {
   name: "Ava Chen",

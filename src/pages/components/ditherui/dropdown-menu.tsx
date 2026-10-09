@@ -25,11 +25,11 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/motion-dropdown-menu"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/motion-dropdown-menu"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { Separator } from "@/components/ui/separator"
-import { MorphDropdownMenu, type MorphMenuItem } from "@/components/morph-dropdown-menu"
-import morphDropdownMenuCode from "@/components/morph-dropdown-menu.tsx?raw"
+import { MorphDropdownMenu, type MorphMenuItem } from "@/components/ditherui/morph-dropdown-menu"
+import morphDropdownMenuCode from "@/components/ditherui/morph-dropdown-menu.tsx?raw"
 
 const dropdownMenuCode = `import * as React from "react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
@@ -191,8 +191,8 @@ const dropdownMenuUsageCode = `import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/motion-dropdown-menu"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/motion-dropdown-menu"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 export function Example() {
   return (
@@ -216,7 +216,7 @@ const dropdownMenuProps = [
 ]
 
 const morphDropdownMenuUsageCode = `import { SettingsIcon, LogOutIcon } from "lucide-react"
-import { MorphDropdownMenu } from "@/components/morph-dropdown-menu"
+import { MorphDropdownMenu } from "@/components/ditherui/morph-dropdown-menu"
 
 export function Example() {
   return (
@@ -301,7 +301,7 @@ export function DropdownMenuPage() {
         description="Content blurs and springs into place with items staggering in right behind it, instead of a flat fade — the pattern behind the sidebar's account menu and every 'model' picker in the AI components."
         component="dropdown-menu"
         code={dropdownMenuCode}
-        filename="components/motion-dropdown-menu.tsx"
+        filename="components/ditherui/motion-dropdown-menu.tsx"
         usageCode={dropdownMenuUsageCode}
         props={dropdownMenuProps}
         renderPreview={() => (
@@ -341,7 +341,7 @@ export function DropdownMenuPage() {
         description="A dropdown menu where the trigger itself morphs into the menu. A single surface grows from the button's own size to the full menu in width and height, with the trigger row staying put on top. Items stagger in, a highlight glides between them, and arrow keys, Enter and Escape work from the trigger. The demo is an account menu with a profile header and a destructive Log out."
         component="morph-dropdown-menu"
         code={morphDropdownMenuCode}
-        filename="components/morph-dropdown-menu.tsx"
+        filename="components/ditherui/morph-dropdown-menu.tsx"
         usageCode={morphDropdownMenuUsageCode}
         props={morphDropdownMenuProps}
         renderPreview={() => <AccountMenuPreview />}

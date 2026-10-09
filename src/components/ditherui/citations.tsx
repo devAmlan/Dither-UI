@@ -64,7 +64,7 @@ function SourceLogo({ source, index, className }: { source: CitationSource; inde
   )
 }
 
-function CitationCard({ sources }: { sources: CitationSource[] }) {
+export function CitationCard({ sources }: { sources: CitationSource[] }) {
   const [[index, direction], setPage] = React.useState([0, 0])
   const source = sources[index]
 

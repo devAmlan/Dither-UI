@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ChevronDownIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/motion-command"
+import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ditherui/motion-command"
 
 export type MultiSelectBlurOption = { value: string; label: string }
 

@@ -9,7 +9,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { AgentCodeBlock } from "@/components/agent-code-block"
+import { AgentCodeBlock } from "@/components/ditherui/agent-code-block"
 
 const agentCodeBlockCode = `import * as React from "react"
 import { motion } from "framer-motion"
@@ -177,7 +177,7 @@ function AgentCodeBlock({
 export { AgentCodeBlock }`
 
 const agentCodeBlockUsageCode = `import * as React from "react"
-import { AgentCodeBlock } from "@/components/agent-code-block"
+import { AgentCodeBlock } from "@/components/ditherui/agent-code-block"
 
 export function Example() {
   const [code, setCode] = React.useState("")
@@ -266,7 +266,7 @@ export function CodeBlockPage() {
         description="A syntax-highlighted code surface with stable streaming updates, line numbers, focused lines, smooth following, and copy feedback."
         component="agent-code-block"
         code={agentCodeBlockCode}
-        filename="components/agent-code-block.tsx"
+        filename="components/ditherui/agent-code-block.tsx"
         usageCode={agentCodeBlockUsageCode}
         props={agentCodeBlockProps}
         renderPreview={() => <CodeBlockDemo />}

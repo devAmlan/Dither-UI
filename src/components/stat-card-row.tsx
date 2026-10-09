@@ -17,7 +17,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/motion-dropdown-menu"
+} from "@/components/ditherui/motion-dropdown-menu"
 
 type Status = "neutral" | "good" | "bad" | "warn"
 

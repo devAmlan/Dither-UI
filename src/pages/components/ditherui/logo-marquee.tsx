@@ -20,11 +20,11 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { LogoMarquee, type LogoMarqueeItem } from "@/components/logo-marquee"
-import logoMarqueeCode from "@/components/logo-marquee.tsx?raw"
+import { LogoMarquee, type LogoMarqueeItem } from "@/components/ditherui/logo-marquee"
+import logoMarqueeCode from "@/components/ditherui/logo-marquee.tsx?raw"
 
 const logoMarqueeUsageCode = `import { SiGithub, SiStripe, SiVercel } from "@icons-pack/react-simple-icons"
-import { LogoMarquee } from "@/components/logo-marquee"
+import { LogoMarquee } from "@/components/ditherui/logo-marquee"
 
 const logos = [
   { name: "GitHub", logo: <SiGithub /> },
@@ -82,7 +82,7 @@ export function LogoMarqueePage() {
         description="An infinite row of logos for a works-with or integrations strip. The track loops seamlessly on a CSS animation, the edges fade out, hovering pauses it, and each logo lights up and grows under the pointer. Stack two rows and reverse one for a woven look. It stands still when the user prefers reduced motion."
         component="logo-marquee"
         code={logoMarqueeCode}
-        filename="components/logo-marquee.tsx"
+        filename="components/ditherui/logo-marquee.tsx"
         usageCode={logoMarqueeUsageCode}
         props={logoMarqueeProps}
         renderPreview={() => (

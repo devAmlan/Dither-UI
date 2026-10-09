@@ -17,7 +17,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/motion-sheet"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 
@@ -165,7 +165,7 @@ function SheetDescription({ className, ...props }: React.ComponentProps<typeof S
 export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription }`
 
 const sheetUsageCode = `import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/motion-sheet"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 export function Example() {
   return (

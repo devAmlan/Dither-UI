@@ -2,20 +2,20 @@ import * as React from "react"
 import { toast } from "sonner"
 import { ArrowRightIcon, CheckIcon, CreditCardIcon, HomeIcon, SettingsIcon, UserIcon, XIcon } from "lucide-react"
 
-import { AgentCodeBlock } from "@/components/agent-code-block"
+import { AgentCodeBlock } from "@/components/ditherui/agent-code-block"
 import { AgentConsole } from "@/components/agent-console"
-import { AgentFlow } from "@/components/agent-flow"
-import { AgentInlineDiff } from "@/components/agent-inline-diff"
-import { AgentRun } from "@/components/agent-run"
-import { AgentTaskList } from "@/components/agent-task-list"
-import { AIQuestionnaire } from "@/components/ai-questionnaire"
+import { AgentFlow } from "@/components/ditherui/agent-flow"
+import { AgentInlineDiff } from "@/components/ditherui/agent-inline-diff"
+import { AgentRun } from "@/components/ditherui/agent-run"
+import { AgentTaskList } from "@/components/ditherui/agent-task-list"
+import { AIQuestionnaire } from "@/components/ditherui/ai-questionnaire"
 import { AskInput } from "@/components/ask-input"
-import { Citations } from "@/components/citations"
-import { DitherLoader } from "@/components/dither-loader"
-import { ImageGeneration } from "@/components/image-generation"
-import { ModelSelector } from "@/components/model-selector"
-import { PromptInput } from "@/components/prompt-input"
-import { ReasoningTrail } from "@/components/reasoning-trail"
+import { Citations } from "@/components/ditherui/citations"
+import { DitherLoader } from "@/components/ditherui/dither-loader"
+import { ImageGeneration } from "@/components/ditherui/image-generation"
+import { ModelSelector } from "@/components/ditherui/model-selector"
+import { PromptInput } from "@/components/ditherui/prompt-input"
+import { ReasoningTrail } from "@/components/ditherui/reasoning-trail"
 import { AnalyticsTracker } from "@/components/analytics-tracker"
 import { SignupCard } from "@/components/signup-card"
 import { BlogSection } from "@/components/blog-section"
@@ -34,36 +34,39 @@ import { HeroSection } from "@/components/hero-section"
 import { HeroDither } from "@/components/hero-dither"
 import { MorphList } from "@/components/morph-list"
 import { BookingScheduler } from "@/components/booking-scheduler"
-import { DiagonalStripeBarChart } from "@/components/diagonal-stripe-bar-chart"
-import { DitherAvatar } from "@/components/dither-avatar"
-import { AvatarStack } from "@/components/avatar-stack"
-import { Combobox } from "@/components/combobox"
-import { DitherButton } from "@/components/dither-button"
-import { MorphPopover, MorphPopoverContent, MorphPopoverTrigger } from "@/components/popover-morph"
-import { MotionButton } from "@/components/motion-button"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/motion-accordion"
-import { Badge } from "@/components/motion-badge"
-import { MotionCalendar } from "@/components/motion-calendar"
-import { Checkbox } from "@/components/motion-checkbox"
-import { CommandMenu } from "@/components/motion-command"
-import { DatePicker } from "@/components/motion-date-picker"
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/motion-dialog"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/motion-dropdown-menu"
-import { IconTransition } from "@/components/motion-icon-transition"
-import { MentionInput } from "@/components/motion-mention-input"
-import { Pagination } from "@/components/motion-pagination"
-import { Progress } from "@/components/motion-progress"
-import { RadioGroup, RadioGroupItem } from "@/components/motion-radio-group"
-import { Select } from "@/components/motion-select"
+import { DiagonalStripeBarChart } from "@/components/ditherui/diagonal-stripe-bar-chart"
+import { DitherAvatar } from "@/components/ditherui/dither-avatar"
+import { AvatarStack } from "@/components/ditherui/avatar-stack"
+import { Combobox } from "@/components/ditherui/combobox"
+import { DitherButton } from "@/components/ditherui/dither-button"
+import { MorphPopover, MorphPopoverContent, MorphPopoverTrigger } from "@/components/ditherui/popover-morph"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ditherui/motion-accordion"
+import { Badge } from "@/components/ditherui/motion-badge"
+import { MotionCalendar } from "@/components/ditherui/motion-calendar"
+import { Checkbox } from "@/components/ditherui/motion-checkbox"
+import { CommandMenu } from "@/components/ditherui/motion-command"
+import { ColorPicker } from "@/components/ditherui/motion-color-picker"
+import { SplitButton } from "@/components/ditherui/motion-split-button"
+import { DatePicker } from "@/components/ditherui/motion-date-picker"
+import { TimePicker, type TimeValue } from "@/components/ditherui/motion-time-picker"
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ditherui/motion-dialog"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ditherui/motion-dropdown-menu"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
+import { MentionInput } from "@/components/ditherui/motion-mention-input"
+import { Pagination } from "@/components/ditherui/motion-pagination"
+import { Progress } from "@/components/ditherui/motion-progress"
+import { RadioGroup, RadioGroupItem } from "@/components/ditherui/motion-radio-group"
+import { Select } from "@/components/ditherui/motion-select"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/motion-sheet"
-import { Skeleton } from "@/components/motion-skeleton"
-import { Slider } from "@/components/motion-slider"
-import { Switch } from "@/components/motion-switch"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/motion-table"
-import { Tabs, TabsList, TabsTrigger } from "@/components/motion-tabs"
-import { Textarea } from "@/components/motion-textarea"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/motion-tooltip"
-import { MultiSelect } from "@/components/multi-select"
+import { Skeleton } from "@/components/ditherui/motion-skeleton"
+import { Slider } from "@/components/ditherui/motion-slider"
+import { Switch } from "@/components/ditherui/motion-switch"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ditherui/motion-table"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ditherui/motion-tabs"
+import { Textarea } from "@/components/ditherui/motion-textarea"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ditherui/motion-tooltip"
+import { MultiSelect } from "@/components/ditherui/multi-select"
 import { SketchPointer } from "@/components/sketch-pointer"
 import { Toaster } from "@/components/ui/sonner"
 import { Input } from "@/components/ui/input"
@@ -114,6 +117,28 @@ function DatePreview() {
   const [today] = React.useState(() => new Date())
   const [value, setValue] = React.useState<Date | undefined>()
   return <DatePicker today={today} value={value} onValueChange={setValue} className="w-full" />
+}
+
+function TimePreview() {
+  const [now] = React.useState(() => new Date())
+  const [value, setValue] = React.useState<TimeValue | undefined>()
+  return <TimePicker now={now} value={value} onValueChange={setValue} className="w-full" />
+}
+
+function ColorPreview() {
+  const [value, setValue] = React.useState("#8b5cf6")
+  return <ColorPicker label="Brand color" value={value} onValueChange={setValue} />
+}
+
+const SplitOptions = [
+  { value: "merge", label: "Merge" },
+  { value: "squash", label: "Squash and merge" },
+  { value: "rebase", label: "Rebase and merge" },
+] as const
+
+function SplitPreview() {
+  const [value, setValue] = React.useState<string>(SplitOptions[0].value)
+  return <SplitButton options={SplitOptions} value={value} onValueChange={setValue} onAction={() => undefined} />
 }
 
 function CalendarPreview() {
@@ -252,6 +277,9 @@ const previews: Record<string, () => React.ReactNode> = {
   ),
   calendar: () => <CalendarPreview />,
   "date-picker": () => <DatePreview />,
+  "time-picker": () => <TimePreview />,
+  "color-picker": () => <ColorPreview />,
+  "split-button": () => <SplitPreview />,
   skeleton: () => (
     <div className="flex w-full items-center gap-3">
       <Skeleton className="size-10 shrink-0 rounded-full" />

@@ -8,10 +8,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { DitherOrb, DitherLoader, type DitherColor, type DitherPattern } from "@/components/dither-loader"
-import ditherLoaderCode from "@/components/dither-loader.tsx?raw"
+import { DitherOrb, DitherLoader, type DitherColor, type DitherPattern } from "@/components/ditherui/dither-loader"
+import ditherLoaderCode from "@/components/ditherui/dither-loader.tsx?raw"
 
-const ditherLoaderUsageCode = `import { DitherLoader } from "@/components/dither-loader"
+const ditherLoaderUsageCode = `import { DitherLoader } from "@/components/ditherui/dither-loader"
 
 export function Example() {
   return <DitherLoader pattern="swirl" color="emerald" phrases={["Searching", "Reasoning", "Writing"]} />
@@ -49,7 +49,7 @@ export function DitherLoaderPage() {
         description="A 'thinking' indicator for AI replies: a breathing orb rendered in ordered dither — pixels switch on and off against a Bayer threshold as the shape pulses and swirls — beside a status line that rolls through phrases with pulsing dots. Pick from three dither patterns (a breathing orb, a turning swirl, travelling ripples) in five colors."
         component="dither-loader"
         code={ditherLoaderCode}
-        filename="components/dither-loader.tsx"
+        filename="components/ditherui/dither-loader.tsx"
         usageCode={ditherLoaderUsageCode}
         props={ditherLoaderProps}
         renderPreview={() => (

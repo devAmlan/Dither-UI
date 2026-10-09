@@ -15,8 +15,8 @@ import {
   PopoverDescription,
   PopoverHeader,
   PopoverTitle,
-} from "@/components/popover-morph"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/popover-morph"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 
@@ -134,8 +134,8 @@ const popoverUsageCode = `import {
   MorphPopover,
   MorphPopoverContent,
   MorphPopoverTrigger,
-} from "@/components/popover-morph"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/popover-morph"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 
@@ -185,7 +185,7 @@ export function PopoverPage() {
         description="A composable popover whose panel is laid out full size but clipped to the corner nearest its trigger, then unclips as one piece — a single surface with a drop-shadow that hugs the shape. Side/align aware, controlled or uncontrolled."
         component="popover"
         code={popoverCode}
-        filename="components/popover-morph.tsx"
+        filename="components/ditherui/popover-morph.tsx"
         usageCode={popoverUsageCode}
         props={popoverProps}
         renderPreview={() => (

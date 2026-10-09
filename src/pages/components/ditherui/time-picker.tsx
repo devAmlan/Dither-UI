@@ -9,11 +9,11 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { TimePicker, type TimeValue } from "@/components/motion-time-picker"
-import timePickerCode from "@/components/motion-time-picker.tsx?raw"
+import { TimePicker, type TimeValue } from "@/components/ditherui/motion-time-picker"
+import timePickerCode from "@/components/ditherui/motion-time-picker.tsx?raw"
 
 const timePickerUsageCode = `import { useState } from "react"
-import { TimePicker, type TimeValue } from "@/components/motion-time-picker"
+import { TimePicker, type TimeValue } from "@/components/ditherui/motion-time-picker"
 
 export function Example() {
   const [now] = useState(() => new Date())
@@ -58,7 +58,7 @@ export function TimePickerPage() {
         description="The Date Picker's sibling: the same Popover and Button, with the hour, minute and AM/PM in the trigger rolling independently when they change. The panel reuses the calendar's pop-and-ripple selection on every cell, has a Now shortcut, and closes shortly after the minute is picked."
         component="time-picker"
         code={timePickerCode}
-        filename="components/motion-time-picker.tsx"
+        filename="components/ditherui/motion-time-picker.tsx"
         usageCode={timePickerUsageCode}
         props={timePickerProps}
         renderPreview={() => <TimePickerPreview />}

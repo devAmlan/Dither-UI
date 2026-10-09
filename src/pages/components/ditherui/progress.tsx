@@ -9,8 +9,8 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Progress } from "@/components/motion-progress"
-import { MotionButton } from "@/components/motion-button"
+import { Progress } from "@/components/ditherui/motion-progress"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const progressCode = `import * as React from "react"
 import { Progress as ProgressPrimitive } from "radix-ui"
@@ -42,7 +42,7 @@ function Progress({ className, value, ...props }: ProgressProps) {
 
 export { Progress }`
 
-const progressUsageCode = `import { Progress } from "@/components/motion-progress"
+const progressUsageCode = `import { Progress } from "@/components/ditherui/motion-progress"
 
 export function Example() {
   return <Progress value={64} />
@@ -77,7 +77,7 @@ export function ProgressPage() {
         description="The Radix Progress indicator with its fill driven by a framer-motion spring instead of a CSS transition, so jumps between values settle with a little weight instead of snapping."
         component="progress"
         code={progressCode}
-        filename="components/motion-progress.tsx"
+        filename="components/ditherui/motion-progress.tsx"
         usageCode={progressUsageCode}
         props={progressProps}
         renderPreview={() => (

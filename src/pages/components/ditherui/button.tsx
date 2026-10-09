@@ -12,20 +12,20 @@ import {
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
-import { MotionButton } from "@/components/motion-button"
-import { GradientButton } from "@/components/gradient-button"
-import { ArrowFillButton } from "@/components/arrow-fill-button"
-import arrowFillCode from "@/components/arrow-fill-button.tsx?raw"
-import { BevelButton, type BevelColor } from "@/components/bevel-button"
-import bevelCode from "@/components/bevel-button.tsx?raw"
-import { EmbossButton, type EmbossColor } from "@/components/emboss-button"
-import embossCode from "@/components/emboss-button.tsx?raw"
-import { StitchedButton, type StitchedColor } from "@/components/stitched-button"
-import stitchedCode from "@/components/stitched-button.tsx?raw"
-import { BlurHoverButton } from "@/components/blur-hover-button"
-import blurHoverCode from "@/components/blur-hover-button.tsx?raw"
-import { AppleLogoIcon } from "@/components/apple-logo-icon"
-import { ActionSwapButton } from "@/components/action-swap-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { GradientButton } from "@/components/ditherui/gradient-button"
+import { ArrowFillButton } from "@/components/ditherui/arrow-fill-button"
+import arrowFillCode from "@/components/ditherui/arrow-fill-button.tsx?raw"
+import { BevelButton, type BevelColor } from "@/components/ditherui/bevel-button"
+import bevelCode from "@/components/ditherui/bevel-button.tsx?raw"
+import { EmbossButton, type EmbossColor } from "@/components/ditherui/emboss-button"
+import embossCode from "@/components/ditherui/emboss-button.tsx?raw"
+import { StitchedButton, type StitchedColor } from "@/components/ditherui/stitched-button"
+import stitchedCode from "@/components/ditherui/stitched-button.tsx?raw"
+import { BlurHoverButton } from "@/components/ditherui/blur-hover-button"
+import blurHoverCode from "@/components/ditherui/blur-hover-button.tsx?raw"
+import { AppleLogoIcon } from "@/components/ditherui/apple-logo-icon"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
 import {
   BookmarkIcon,
   CopyIcon,
@@ -37,7 +37,7 @@ import {
   UserCheckIcon,
   UserPlusIcon,
 } from "lucide-react"
-// import { GlassButton } from "@/components/glass-button" // WIP, revisit later
+// import { GlassButton } from "@/components/ditherui/glass-button" // WIP, revisit later
 
 const buttonCode = `import * as React from "react"
 import {
@@ -133,7 +133,7 @@ export function MotionButton({
   )
 }`
 
-const usageCode = `import { MotionButton } from "@/components/motion-button"
+const usageCode = `import { MotionButton } from "@/components/ditherui/motion-button"
 
 export function Example() {
   return (
@@ -239,9 +239,9 @@ export function GradientButton({
 }
 
 function buildGradientUsageCode(preset: GradientPreset) {
-  return `import { GradientButton } from "@/components/gradient-button"
-import { ArrowFillButton } from "@/components/arrow-fill-button"
-import arrowFillCode from "@/components/arrow-fill-button.tsx?raw"
+  return `import { GradientButton } from "@/components/ditherui/gradient-button"
+import { ArrowFillButton } from "@/components/ditherui/arrow-fill-button"
+import arrowFillCode from "@/components/ditherui/arrow-fill-button.tsx?raw"
 
 export function Example() {
   return (
@@ -263,7 +263,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { MotionButton, type MotionButtonProps } from "@/components/motion-button"
+import { MotionButton, type MotionButtonProps } from "@/components/ditherui/motion-button"
 
 export type ActionSwapButtonProps = Omit<MotionButtonProps, "onClick"> & {
   /**
@@ -334,7 +334,7 @@ function ActionSwapButton({
 export { ActionSwapButton }`
 
 const actionSwapUsageCode = `import { CopyIcon, HeartIcon } from "lucide-react"
-import { ActionSwapButton } from "@/components/action-swap-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
 
 export function Example() {
   return (
@@ -516,7 +516,7 @@ export function GlassButton({
 }
 `
 
-const glassUsageCode = `import { GlassButton } from "@/components/glass-button"
+const glassUsageCode = `import { GlassButton } from "@/components/ditherui/glass-button"
 
 export function Example() {
   return <GlassButton>Continue</GlassButton>
@@ -525,14 +525,14 @@ export function Example() {
 const glassProps = [{ name: "size", type: '"default" | "sm" | "lg"', default: '"default"' }]
 */
 
-const arrowFillUsageCode = `import { ArrowFillButton } from "@/components/arrow-fill-button"
+const arrowFillUsageCode = `import { ArrowFillButton } from "@/components/ditherui/arrow-fill-button"
 
 export function Example() {
   return <ArrowFillButton hoverLabel="Start building">Get DitherUI</ArrowFillButton>
 }`
 
-const blurHoverUsageCode = `import { AppleLogoIcon } from "@/components/apple-logo-icon"
-import { BlurHoverButton } from "@/components/blur-hover-button"
+const blurHoverUsageCode = `import { AppleLogoIcon } from "@/components/ditherui/apple-logo-icon"
+import { BlurHoverButton } from "@/components/ditherui/blur-hover-button"
 
 export function Example() {
   return <BlurHoverButton icon={<AppleLogoIcon />}>Download for macOS</BlurHoverButton>
@@ -545,7 +545,7 @@ const blurHoverProps = [
 
 const bevelUsageCode = `import { LayersIcon } from "lucide-react"
 
-import { BevelButton } from "@/components/bevel-button"
+import { BevelButton } from "@/components/ditherui/bevel-button"
 
 export function Example() {
   return (
@@ -570,7 +570,7 @@ const bevelProps = [
   { name: "children", type: "React.ReactNode", default: "—" },
 ]
 
-const embossUsageCode = `import { EmbossButton } from "@/components/emboss-button"
+const embossUsageCode = `import { EmbossButton } from "@/components/ditherui/emboss-button"
 
 export function Example() {
   return <EmbossButton color="rose">Get Started</EmbossButton>
@@ -590,7 +590,7 @@ const embossProps = [
   { name: "children", type: "React.ReactNode", default: "—" },
 ]
 
-const stitchedUsageCode = `import { StitchedButton } from "@/components/stitched-button"
+const stitchedUsageCode = `import { StitchedButton } from "@/components/ditherui/stitched-button"
 
 export function Example() {
   return <StitchedButton color="violet">Join the waitlist</StitchedButton>
@@ -644,7 +644,7 @@ export function ButtonPage() {
         component="button"
         slug="motion-button"
         code={buttonCode}
-        filename="components/motion-button.tsx"
+        filename="components/ditherui/motion-button.tsx"
         usageCode={usageCode}
         props={motionProps}
         renderPreview={() => (
@@ -666,7 +666,7 @@ export function ButtonPage() {
         description="A pill button that's solid at rest and sweeps into a gradient on hover. Pick a color pair in the corner."
         component="gradient-button"
         code={buildGradientButtonCode(gradientPreset)}
-        filename="components/gradient-button.tsx"
+        filename="components/ditherui/gradient-button.tsx"
         usageCode={buildGradientUsageCode(gradientPreset)}
         props={gradientProps}
         renderPreview={() => (
@@ -718,7 +718,7 @@ export function ButtonPage() {
         description="A dark button with a gradient arrow tile. On hover it fills white from the exact spot the pointer entered while the label rolls to a new line of copy and the arrow slides in from the left; it drains back toward wherever the pointer leaves."
         component="arrow-fill-button"
         code={arrowFillCode}
-        filename="components/arrow-fill-button.tsx"
+        filename="components/ditherui/arrow-fill-button.tsx"
         usageCode={arrowFillUsageCode}
         props={arrowFillProps}
         renderPreview={() => (
@@ -733,7 +733,7 @@ export function ButtonPage() {
         description="A glossy button, in six colors, with a bevelled top highlight and a leading icon. Hover lifts it with a soft glow while the icon tilts; press springs it down."
         component="bevel-button"
         code={bevelCode}
-        filename="components/bevel-button.tsx"
+        filename="components/ditherui/bevel-button.tsx"
         usageCode={bevelUsageCode}
         props={bevelProps}
         renderPreview={() => (
@@ -775,7 +775,7 @@ export function ButtonPage() {
         description="A solid rose button with a dark outline, a soft top highlight and a drop glow. Hover lifts it and brightens the glow; press springs it down."
         component="emboss-button"
         code={embossCode}
-        filename="components/emboss-button.tsx"
+        filename="components/ditherui/emboss-button.tsx"
         usageCode={embossUsageCode}
         props={embossProps}
         renderPreview={() => (
@@ -815,7 +815,7 @@ export function ButtonPage() {
         description="A gradient button with a solid outer ring and a dashed white line stitched just inside it, in six colors. Hover lifts it while the arrow slides forward; press springs it down."
         component="stitched-button"
         code={stitchedCode}
-        filename="components/stitched-button.tsx"
+        filename="components/ditherui/stitched-button.tsx"
         usageCode={stitchedUsageCode}
         props={stitchedProps}
         renderPreview={() => (
@@ -855,7 +855,7 @@ export function ButtonPage() {
         description="Hover and the label dissolves letter by letter into a blur while the icon slides up from the bottom edge — out of focus, then springing sharp at the center. Move away and everything blurs back. The width never changes, so nothing around it shifts."
         component="blur-hover-button"
         code={blurHoverCode}
-        filename="components/blur-hover-button.tsx"
+        filename="components/ditherui/blur-hover-button.tsx"
         usageCode={blurHoverUsageCode}
         props={blurHoverProps}
         renderPreview={() => (
@@ -874,7 +874,7 @@ export function ButtonPage() {
         description="A button whose label and icon swap on click. Pulse mode reverts back on its own (a confirmation like 'Copied!'); toggle mode stays swapped until clicked again (a persistent state like light/dark) — switch between them with the mode prop."
         component="action-swap-button"
         code={actionSwapCode}
-        filename="components/action-swap-button.tsx"
+        filename="components/ditherui/action-swap-button.tsx"
         usageCode={actionSwapUsageCode}
         props={actionSwapProps}
         renderPreview={() => (
@@ -954,7 +954,7 @@ export function ButtonPage() {
         description="A frosted-glass button with a translucent, blurred backdrop and a subtle press scale."
         component="glass-button"
         code={glassButtonCode}
-        filename="components/glass-button.tsx"
+        filename="components/ditherui/glass-button.tsx"
         usageCode={glassUsageCode}
         props={glassProps}
         previewClassName="bg-neutral-900"

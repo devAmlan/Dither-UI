@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { splitMatch, type SearchItem } from "@/lib/search"
 import { EmptyResultsFigure } from "@/components/empty-state-figures"
-import { Skeleton } from "@/components/motion-skeleton"
+import { Skeleton } from "@/components/ditherui/motion-skeleton"
 
 const SKELETON_ROWS = 3
 

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { CopyButton } from "@/components/copy-button"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { WorkspaceScene } from "@/components/workspace-scene"
 
 const StepId = { Name: "name", Team: "team", Review: "review" } as const

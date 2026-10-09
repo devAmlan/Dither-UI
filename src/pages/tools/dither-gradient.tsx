@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { SiteHeader } from "@/components/site-header"
-import { ColorField, ControlGroup, LibraryCard, ToolWorkspace } from "@/components/tool-shell"
+import { ColorField, ControlGroup, LibraryCard, ToolWorkspace, MoreTools } from "@/components/tool-shell"
 import { CanvasFill, ToolSpring } from "@/lib/tool-utils"
 import { parseHex } from "@/lib/dither-art"
 import {
@@ -272,6 +272,7 @@ export function DitherGradientPage() {
             </>
           }
         />
+        <MoreTools current="/tools/dither-gradient" />
       </main>
     </div>
   )

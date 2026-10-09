@@ -8,7 +8,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { RadioGroup, RadioGroupItem } from "@/components/motion-radio-group"
+import { RadioGroup, RadioGroupItem } from "@/components/ditherui/motion-radio-group"
 import { Label } from "@/components/ui/label"
 
 const radioGroupCode = `import * as React from "react"
@@ -81,7 +81,7 @@ function RadioGroupItem({
 
 export { RadioGroup, RadioGroupItem }`
 
-const radioGroupUsageCode = `import { RadioGroup, RadioGroupItem } from "@/components/motion-radio-group"
+const radioGroupUsageCode = `import { RadioGroup, RadioGroupItem } from "@/components/ditherui/motion-radio-group"
 import { Label } from "@/components/ui/label"
 
 export function Example() {
@@ -128,7 +128,7 @@ export function RadioGroupPage() {
         description="The shadcn Radio Group with a filled dot that shares a layout id across items, so it glides from one option to the next instead of popping in place."
         component="radio-group"
         code={radioGroupCode}
-        filename="components/motion-radio-group.tsx"
+        filename="components/ditherui/motion-radio-group.tsx"
         usageCode={radioGroupUsageCode}
         props={radioGroupProps}
         renderPreview={() => (

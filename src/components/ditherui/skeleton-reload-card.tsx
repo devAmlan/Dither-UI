@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/motion-skeleton"
+import { Skeleton } from "@/components/ditherui/motion-skeleton"
 
 const LoadMs = 1800
 

@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from "@/components/motion-dialog"
+} from "@/components/ditherui/motion-dialog"
 import { InputGroup, InputGroupAddon } from "@/components/ui/input-group"
 import {
   CommandList,

@@ -8,10 +8,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { ImageGeneration } from "@/components/image-generation"
-import imageGenerationCode from "@/components/image-generation.tsx?raw"
+import { ImageGeneration } from "@/components/ditherui/image-generation"
+import imageGenerationCode from "@/components/ditherui/image-generation.tsx?raw"
 
-const imageGenerationUsageCode = `import { ImageGeneration } from "@/components/image-generation"
+const imageGenerationUsageCode = `import { ImageGeneration } from "@/components/ditherui/image-generation"
 
 export function Example() {
   return <ImageGeneration prompt="a lone lighthouse on a cliff at golden hour" size="1024 × 1024" />
@@ -45,7 +45,7 @@ export function ImageGenerationPage() {
         description="A generation card laid out like a render job. A step bar (Compose, Render, Refine, Upscale) carries a sliding highlight with a shimmering active label and checkmarks on finished steps, next to a live percentage. Below, the scene is hidden under an ordered-dither cover: as progress climbs, pixels switch off against a Bayer threshold, left edge first, until the scene is fully revealed and settles into place. A hairline progress bar runs along the bottom edge; the footer holds the prompt, output size and a Replay button."
         component="image-generation"
         code={imageGenerationCode}
-        filename="components/image-generation.tsx"
+        filename="components/ditherui/image-generation.tsx"
         usageCode={imageGenerationUsageCode}
         props={imageGenerationProps}
         renderPreview={() => <ImageGeneration />}

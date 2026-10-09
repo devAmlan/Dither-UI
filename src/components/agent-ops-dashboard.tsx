@@ -11,7 +11,7 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Tabs, TabsList, TabsTrigger } from "@/components/motion-tabs"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ditherui/motion-tabs"
 import { AgentRoster } from "@/components/agent-ops-roster"
 import { AreaChart, GroupedBars } from "@/components/agent-ops-charts"
 import {

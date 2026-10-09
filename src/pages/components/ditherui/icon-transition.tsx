@@ -11,7 +11,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { IconTransition, type IconTransitionVariant } from "@/components/motion-icon-transition"
+import { IconTransition, type IconTransitionVariant } from "@/components/ditherui/motion-icon-transition"
 
 const iconTransitionCode = `import * as React from "react"
 import { AnimatePresence, motion, type TargetAndTransition } from "framer-motion"
@@ -69,7 +69,7 @@ function IconTransition({
 export { IconTransition }`
 
 const iconTransitionUsageCode = `import { MoonIcon, SunIcon } from "lucide-react"
-import { IconTransition } from "@/components/motion-icon-transition"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 export function Example() {
   const [dark, setDark] = React.useState(false)
@@ -144,7 +144,7 @@ export function IconTransitionPage() {
         description="Swaps one icon for another, with the swap style controlled entirely by the variant prop: an instant cut, a blur-to-sharp crossfade, or blur combined with a scale pop."
         component="icon-transition"
         code={iconTransitionCode}
-        filename="components/motion-icon-transition.tsx"
+        filename="components/ditherui/motion-icon-transition.tsx"
         usageCode={iconTransitionUsageCode}
         props={iconTransitionProps}
         renderPreview={() => (

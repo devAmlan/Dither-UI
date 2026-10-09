@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { MotionButton, type MotionButtonProps } from "@/components/motion-button"
+import { MotionButton, type MotionButtonProps } from "@/components/ditherui/motion-button"
 
 export type ActionSwapButtonProps = Omit<MotionButtonProps, "onClick"> & {
   /**

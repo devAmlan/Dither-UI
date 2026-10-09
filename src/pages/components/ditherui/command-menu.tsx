@@ -16,7 +16,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { CommandMenu } from "@/components/motion-command"
+import { CommandMenu } from "@/components/ditherui/motion-command"
 
 const commandCode = `import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
@@ -29,7 +29,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from "@/components/motion-dialog"
+} from "@/components/ditherui/motion-dialog"
 import { InputGroup, InputGroupAddon } from "@/components/ui/input-group"
 import {
   CommandList,
@@ -189,7 +189,7 @@ function CommandMenu({
 export { Command, CommandDialog, CommandInput, CommandMenu }`
 
 const commandUsageCode = `import { HomeIcon, SettingsIcon } from "lucide-react"
-import { CommandMenu } from "@/components/motion-command"
+import { CommandMenu } from "@/components/ditherui/motion-command"
 
 export function Example() {
   return (
@@ -236,7 +236,7 @@ export function CommandMenuPage() {
         description="A ⌘K palette that owns its own open state and keyboard shortcut — click the trigger or press Cmd/Ctrl+K. The single highest-perceived-craft feature a solo dev can ship in an afternoon."
         component="command"
         code={commandCode}
-        filename="components/motion-command.tsx"
+        filename="components/ditherui/motion-command.tsx"
         usageCode={commandUsageCode}
         props={commandProps}
         renderPreview={() => (

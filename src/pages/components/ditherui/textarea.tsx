@@ -8,7 +8,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Textarea } from "@/components/motion-textarea"
+import { Textarea } from "@/components/ditherui/motion-textarea"
 import { Label } from "@/components/ui/label"
 
 const textareaCode = `import * as React from "react"
@@ -68,7 +68,7 @@ function Textarea({ ref, className, autoResize = true, onInput, style, ...props 
 
 export { Textarea }`
 
-const textareaUsageCode = `import { Textarea } from "@/components/motion-textarea"
+const textareaUsageCode = `import { Textarea } from "@/components/ditherui/motion-textarea"
 import { Label } from "@/components/ui/label"
 
 export function Example() {
@@ -108,7 +108,7 @@ export function TextareaPage() {
         description="Grows with its content instead of scrolling, and the growth itself is a spring, not a snap — the auto-expanding field indie hackers reach for on feedback forms and prompt boxes."
         component="textarea"
         code={textareaCode}
-        filename="components/motion-textarea.tsx"
+        filename="components/ditherui/motion-textarea.tsx"
         usageCode={textareaUsageCode}
         props={textareaProps}
         renderPreview={() => (

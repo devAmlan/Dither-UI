@@ -9,11 +9,11 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Combobox } from "@/components/combobox"
-import comboboxCode from "@/components/combobox.tsx?raw"
+import { Combobox } from "@/components/ditherui/combobox"
+import comboboxCode from "@/components/ditherui/combobox.tsx?raw"
 
 const comboboxUsageCode = `import * as React from "react"
-import { Combobox } from "@/components/combobox"
+import { Combobox } from "@/components/ditherui/combobox"
 
 const frameworks = [
   { value: "next", label: "Next.js" },
@@ -70,7 +70,7 @@ export function ComboboxPage() {
         description="A searchable select for lists too long to scan by eye — timezones, countries, models — built on the same morphing popover shell as Popover, with the selected row checked automatically."
         component="combobox"
         code={comboboxCode}
-        filename="components/combobox.tsx"
+        filename="components/ditherui/combobox.tsx"
         usageCode={comboboxUsageCode}
         props={comboboxProps}
         renderPreview={() => (

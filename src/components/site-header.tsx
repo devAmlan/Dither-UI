@@ -6,6 +6,7 @@ import { MenuIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { XProfile } from "@/lib/site-links"
+import { DitherLogo } from "@/components/dither-logo"
 import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 
@@ -48,13 +49,8 @@ export function SiteHeader() {
 
   return (
     <header className="relative z-30 mx-auto flex max-w-screen-2xl items-center justify-between gap-4 px-4 py-5">
-      <Link to="/" className="group flex items-center gap-2 text-sm font-semibold tracking-tight">
-        <motion.span
-          whileHover={{ scale: 1.4 }}
-          transition={Spring}
-          className="size-2.5 rounded-full bg-chart-1"
-        />
-        DitherUI
+      <Link to="/" aria-label="DitherUI home">
+        <DitherLogo size="sm" />
       </Link>
 
       <nav aria-label="Main" className="flex items-center gap-1">

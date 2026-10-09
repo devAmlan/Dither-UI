@@ -12,7 +12,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/motion-command"
+} from "@/components/ditherui/motion-command"
 
 const GroupIcons: Record<string, LucideIcon> = {
   "AI Agents": BotIcon,

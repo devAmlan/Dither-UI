@@ -19,7 +19,7 @@ import {
 
 import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { IconTransition } from "@/components/motion-icon-transition"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const MODELS = ["Opus 4.8", "Sonnet 5", "Haiku 4.5"]
 const CARET_COLORS = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"]

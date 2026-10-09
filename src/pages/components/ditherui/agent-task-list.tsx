@@ -9,15 +9,15 @@ import {
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
-import { AgentTaskList, type AgentTask } from "@/components/agent-task-list"
-import { TextShimmer } from "@/components/text-shimmer"
+import { AgentTaskList, type AgentTask } from "@/components/ditherui/agent-task-list"
+import { TextShimmer } from "@/components/ditherui/text-shimmer"
 
 const agentTaskListCode = `import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { CheckCircle2Icon, CircleDashedIcon, LoaderIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { TextShimmer } from "@/components/text-shimmer"
+import { TextShimmer } from "@/components/ditherui/text-shimmer"
 
 export type AgentTaskStatus = "pending" | "in-progress" | "completed"
 
@@ -179,7 +179,7 @@ function AgentTaskList({
 
 export { AgentTaskList }`
 
-const agentTaskListUsageCode = `import { AgentTaskList, type AgentTask } from "@/components/agent-task-list"
+const agentTaskListUsageCode = `import { AgentTaskList, type AgentTask } from "@/components/ditherui/agent-task-list"
 
 const tasks: AgentTask[] = [
   { id: "1", title: "Read project files" },
@@ -228,7 +228,7 @@ function TextShimmer({ duration = 2000, className, style, ...props }: TextShimme
 
 export { TextShimmer }`
 
-const textShimmerUsageCode = `import { TextShimmer } from "@/components/text-shimmer"
+const textShimmerUsageCode = `import { TextShimmer } from "@/components/ditherui/text-shimmer"
 
 export function Example() {
   return <TextShimmer>Generating response…</TextShimmer>
@@ -262,7 +262,7 @@ export function AgentTaskListPage() {
         component="agent-task-list"
         slug="task-list"
         code={agentTaskListCode}
-        filename="components/agent-task-list.tsx"
+        filename="components/ditherui/agent-task-list.tsx"
         usageCode={agentTaskListUsageCode}
         props={agentTaskListProps}
         renderPreview={() => (
@@ -279,7 +279,7 @@ export function AgentTaskListPage() {
         description="A reusable shimmer-text effect for whatever's actively running — an in-progress task, a streaming response, a loading label. Built on the shimmer utility already shipped by this project's shadcn Tailwind layer."
         component="text-shimmer"
         code={textShimmerCode}
-        filename="components/text-shimmer.tsx"
+        filename="components/ditherui/text-shimmer.tsx"
         usageCode={textShimmerUsageCode}
         props={textShimmerProps}
         renderPreview={() => (

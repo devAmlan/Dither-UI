@@ -9,7 +9,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/motion-tabs"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ditherui/motion-tabs"
 
 const tabsCode = `import * as React from "react"
 import { Tabs as TabsPrimitive } from "radix-ui"
@@ -218,7 +218,7 @@ function TabsContent({
 export { Tabs, TabsList, TabsTrigger, TabsContent }`
 
 const tabsUsageCode = `import { InboxIcon, BellIcon } from "lucide-react"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/motion-tabs"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ditherui/motion-tabs"
 
 export function Example() {
   return (
@@ -268,7 +268,7 @@ export function TabsPage() {
         description="Tabs with an active-tab indicator that shares a layout id across triggers, so it glides to the newly selected tab instead of popping in place. Switch the indicator style with the variant prop."
         component="tabs"
         code={tabsCode}
-        filename="components/motion-tabs.tsx"
+        filename="components/ditherui/motion-tabs.tsx"
         usageCode={tabsUsageCode}
         props={tabsProps}
         renderPreview={() => (

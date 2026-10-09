@@ -9,9 +9,9 @@ import {
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
-import { PromptInput } from "@/components/prompt-input"
-import { PromptComposer } from "@/components/prompt-composer"
-import { PromptStudio } from "@/components/prompt-studio"
+import { PromptInput } from "@/components/ditherui/prompt-input"
+import { PromptComposer } from "@/components/ditherui/prompt-composer"
+import { PromptStudio } from "@/components/ditherui/prompt-studio"
 
 const promptInputCode = `import * as React from "react"
 import { ArrowUpIcon, ChevronDownIcon, MicIcon, PlusIcon } from "lucide-react"
@@ -23,7 +23,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/motion-dropdown-menu"
+} from "@/components/ditherui/motion-dropdown-menu"
 
 const models = ["Opus 4.8", "Sonnet 5", "Haiku 4.5"]
 
@@ -85,7 +85,7 @@ function PromptInput({ className, ...props }: PromptInputProps) {
 
 export { PromptInput }`
 
-const promptInputUsageCode = `import { PromptInput } from "@/components/prompt-input"
+const promptInputUsageCode = `import { PromptInput } from "@/components/ditherui/prompt-input"
 
 export function Example() {
   return <PromptInput />
@@ -116,7 +116,7 @@ import {
 
 import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { IconTransition } from "@/components/motion-icon-transition"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const MODELS = ["Opus 4.8", "Sonnet 5", "Haiku 4.5"]
 const CARET_COLORS = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"]
@@ -620,7 +620,7 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
 
 export { PromptComposer }`
 
-const promptComposerUsageCode = `import { PromptComposer } from "@/components/prompt-composer"
+const promptComposerUsageCode = `import { PromptComposer } from "@/components/ditherui/prompt-composer"
 
 export function Example() {
   return <PromptComposer />
@@ -889,7 +889,7 @@ function PromptStudio({ className, ...props }: PromptStudioProps) {
 
 export { PromptStudio }`
 
-const promptStudioUsageCode = `import { PromptStudio } from "@/components/prompt-studio"
+const promptStudioUsageCode = `import { PromptStudio } from "@/components/ditherui/prompt-studio"
 
 export function Example() {
   return <PromptStudio />
@@ -927,7 +927,7 @@ export function PromptInputPage() {
         component="prompt-input"
         slug="prompt-input-basic"
         code={promptInputCode}
-        filename="components/prompt-input.tsx"
+        filename="components/ditherui/prompt-input.tsx"
         usageCode={promptInputUsageCode}
         props={promptInputProps}
         renderPreview={() => (
@@ -942,7 +942,7 @@ export function PromptInputPage() {
         description="A card-style AI chat composer — a Private mode toggle tints the card violet (no explanatory text, the color says it), an empty focused field blinks a caret that cycles through four brand colors, a '+' button opens an Add context menu (files, screenshot, repo, database) that drops a removable chip in above the field, a toggleable Research pill, and a model dropdown that grows open from the trigger's corner (width and height together, no blur) rather than just fading in, a mic that 'records' with a pulsing ring and then appends a transcript, and an animated send/stop button."
         component="prompt-composer"
         code={promptComposerCode}
-        filename="components/prompt-composer.tsx"
+        filename="components/ditherui/prompt-composer.tsx"
         usageCode={promptComposerUsageCode}
         props={promptComposerProps}
         renderPreview={() => (
@@ -959,7 +959,7 @@ export function PromptInputPage() {
         description="A generation-focused prompt bar — mode, quality, and aspect-ratio pills each open a small dropdown that grows from its own corner, a two-line model picker shows a checkmark on the current selection, and the send button swaps to a stop icon while 'generating'."
         component="prompt-studio"
         code={promptStudioCode}
-        filename="components/prompt-studio.tsx"
+        filename="components/ditherui/prompt-studio.tsx"
         usageCode={promptStudioUsageCode}
         props={promptStudioProps}
         renderPreview={() => (

@@ -8,7 +8,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/motion-dropdown-menu"
+} from "@/components/ditherui/motion-dropdown-menu"
 
 const models = ["Opus 4.8", "Sonnet 5", "Haiku 4.5"]
 

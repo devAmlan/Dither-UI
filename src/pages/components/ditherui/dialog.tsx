@@ -23,8 +23,8 @@ import {
   FluidDialogBody,
   FluidDialogFooter,
   CenterMorphDialogContent,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 
@@ -197,8 +197,8 @@ const dialogUsageCode = `import {
   DialogDescription,
   DialogFooter,
   DialogClose,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 
@@ -345,8 +345,8 @@ const fluidDialogUsageCode = `import {
   FluidDialogHeader,
   FluidDialogBody,
   FluidDialogFooter,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 export function Example() {
   return (
@@ -444,8 +444,8 @@ const centerMorphDialogUsageCode = `import {
   DialogTitle,
   DialogDescription,
   CenterMorphDialogContent,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 export function Example() {
   return (
@@ -491,7 +491,7 @@ export function DialogPage() {
         component="dialog"
         slug="motion-dialog"
         code={dialogCode}
-        filename="components/motion-dialog.tsx"
+        filename="components/ditherui/motion-dialog.tsx"
         usageCode={dialogUsageCode}
         props={dialogProps}
         renderPreview={() => (
@@ -532,7 +532,7 @@ export function DialogPage() {
         description="A large-format dialog for content-heavy flows — fixed to 4/5 of the viewport, with a sticky header and footer flanking a scrollable body, so the title and actions stay put while the middle scrolls."
         component="fluid-dialog"
         code={fluidDialogCode}
-        filename="components/motion-dialog.tsx"
+        filename="components/ditherui/motion-dialog.tsx"
         usageCode={fluidDialogUsageCode}
         props={fluidDialogProps}
         renderPreview={() => (
@@ -576,7 +576,7 @@ export function DialogPage() {
         description="A composable modal whose full-size surface unfolds from its exact center toward every edge on open, then folds back the same way on close — via a clip-path inset instead of a scale/translate entrance."
         component="center-morph-dialog"
         code={centerMorphDialogCode}
-        filename="components/motion-dialog.tsx"
+        filename="components/ditherui/motion-dialog.tsx"
         usageCode={centerMorphDialogUsageCode}
         props={centerMorphDialogProps}
         renderPreview={() => (

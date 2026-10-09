@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ChevronDownIcon, VideoIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { AvatarStack } from "@/components/avatar-stack"
-import { ActionSwapButton } from "@/components/action-swap-button"
+import { AvatarStack } from "@/components/ditherui/avatar-stack"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
 
 const STARTS_IN_MS = 5 * 60 * 1000
 

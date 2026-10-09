@@ -1,0 +1,137 @@
+import * as React from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { CheckIcon, ChevronDownIcon } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { MorphPopover, MorphPopoverContent, MorphPopoverTrigger } from "@/components/ditherui/popover-morph"
+
+const SplitSpring = { type: "spring", stiffness: 500, damping: 30 } as const
+const LabelFade = { duration: 0.15 } as const
+
+export type SplitButtonOption = {
+  value: string
+  label: string
+  description?: string
+}
+
+export type SplitButtonProps = {
+  options: readonly SplitButtonOption[]
+  /** Selected option value. The main button shows its label. */
+  value: string
+  onValueChange: (value: string) => void
+  /** Runs when the main button is pressed, with the selected value. */
+  onAction: (value: string) => void
+  variant?: "default" | "outline" | "secondary"
+  disabled?: boolean
+  align?: "start" | "center" | "end"
+  className?: string
+}
+
+export function SplitButton({
+  options,
+  value,
+  onValueChange,
+  onAction,
+  variant = "default",
+  disabled = false,
+  align = "end",
+  className,
+}: SplitButtonProps) {
+  const [open, setOpen] = React.useState(false)
+  const highlightId = React.useId()
+  const selected = options.find((option) => option.value === value) ?? options[0]
+  if (!selected) return null
+
+  return (
+    <div className={cn("inline-flex items-stretch", className)}>
+      <Button
+        variant={variant}
+        disabled={disabled}
+        onClick={() => onAction(selected.value)}
+        className="rounded-r-none border-r-0"
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={selected.value}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={LabelFade}
+          >
+            {selected.label}
+          </motion.span>
+        </AnimatePresence>
+      </Button>
+
+      <span aria-hidden className="w-px self-stretch bg-background/30" />
+
+      <MorphPopover open={open} onOpenChange={setOpen}>
+        <MorphPopoverTrigger asChild>
+          <Button variant={variant} size="icon" disabled={disabled} aria-label="More options" className="rounded-l-none">
+            <motion.span animate={{ rotate: open ? 180 : 0 }} transition={SplitSpring} className="inline-flex">
+              <ChevronDownIcon />
+            </motion.span>
+          </Button>
+        </MorphPopoverTrigger>
+
+        <MorphPopoverContent align={align} sideOffset={6} className="w-60 gap-0.5 p-1">
+          <motion.div
+            role="listbox"
+            aria-label="Options"
+            initial={false}
+            animate={{ filter: open ? "blur(0px)" : "blur(8px)" }}
+            transition={{ duration: 0.28 }}
+            className="flex flex-col gap-0.5"
+          >
+            {options.map((option, index) => {
+              const active = option.value === selected.value
+              return (
+                <motion.button
+                  key={option.value}
+                  type="button"
+                  role="option"
+                  aria-selected={active}
+                  onClick={() => {
+                    onValueChange(option.value)
+                    setOpen(false)
+                  }}
+                  initial={false}
+                  animate={open ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: -6, filter: "blur(6px)" }}
+                  transition={{ ...SplitSpring, delay: open ? 0.05 + index * 0.04 : 0 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="relative flex cursor-pointer items-start gap-2 rounded-lg px-2 py-1.5 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  {active && (
+                    <motion.span
+                      layoutId={highlightId}
+                      transition={SplitSpring}
+                      className="absolute inset-0 rounded-lg bg-muted"
+                    />
+                  )}
+                  <span className="relative flex min-w-0 flex-1 flex-col">
+                    <span className="text-sm font-medium">{option.label}</span>
+                    {option.description && <span className="text-xs text-muted-foreground">{option.description}</span>}
+                  </span>
+                  <AnimatePresence initial={false}>
+                    {active && (
+                      <motion.span
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.5 }}
+                        transition={SplitSpring}
+                        className="relative mt-0.5 inline-flex"
+                      >
+                        <CheckIcon className="size-4" />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
+              )
+            })}
+          </motion.div>
+        </MorphPopoverContent>
+      </MorphPopover>
+    </div>
+  )
+}

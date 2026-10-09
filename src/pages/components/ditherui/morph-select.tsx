@@ -9,12 +9,12 @@ import {
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
-import { MorphSelect } from "@/components/morph-select"
-import morphSelectCode from "@/components/morph-select.tsx?raw"
-import { RoomBookingCard } from "@/components/room-booking-card"
-import roomBookingCardCode from "@/components/room-booking-card.tsx?raw"
+import { MorphSelect } from "@/components/ditherui/morph-select"
+import morphSelectCode from "@/components/ditherui/morph-select.tsx?raw"
+import { RoomBookingCard } from "@/components/ditherui/room-booking-card"
+import roomBookingCardCode from "@/components/ditherui/room-booking-card.tsx?raw"
 
-const morphSelectUsageCode = `import { MorphSelect } from "@/components/morph-select"
+const morphSelectUsageCode = `import { MorphSelect } from "@/components/ditherui/morph-select"
 
 const regions = [
   { label: "Frankfurt", value: "fra", group: "Europe" },
@@ -26,7 +26,7 @@ export function Example() {
   return <MorphSelect options={regions} placeholder="Pick a region" />
 }`
 
-const roomBookingUsageCode = `import { RoomBookingCard } from "@/components/room-booking-card"
+const roomBookingUsageCode = `import { RoomBookingCard } from "@/components/ditherui/room-booking-card"
 
 export function Example() {
   return <RoomBookingCard />
@@ -58,7 +58,7 @@ export function MorphSelectSections() {
         description="A select where the trigger itself morphs into the option list: one surface grows from button to a grouped, scrollable menu. Arrow keys, Enter, Escape and type-ahead work from the trigger. Options stagger in, a single highlight slides between them, and the chevron and checkmark spring."
         component="morph-select"
         code={morphSelectCode}
-        filename="components/morph-select.tsx"
+        filename="components/ditherui/morph-select.tsx"
         usageCode={morphSelectUsageCode}
         props={morphSelectProps}
         renderPreview={() => (
@@ -74,7 +74,7 @@ export function MorphSelectSections() {
         description="A meeting-room booking card. Room, duration and repeat are each a Morph Select — the trigger grows into a grouped, scrollable list with keyboard and type-ahead — and the choices roll up into a live summary line."
         component="room-booking-card"
         code={roomBookingCardCode}
-        filename="components/room-booking-card.tsx"
+        filename="components/ditherui/room-booking-card.tsx"
         usageCode={roomBookingUsageCode}
         props={[]}
         renderPreview={() => (

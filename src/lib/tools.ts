@@ -1,4 +1,4 @@
-import { ImageIcon, MousePointerClickIcon, PaletteIcon, SlidersHorizontalIcon, TypeIcon, UserRoundIcon, type LucideIcon } from "lucide-react"
+import { ImageIcon, PaletteIcon, SlidersHorizontalIcon, TypeIcon, UserRoundIcon, type LucideIcon } from "lucide-react"
 
 export type ToolEntry = {
   to:
@@ -7,7 +7,6 @@ export type ToolEntry = {
     | "/tools/spring-easing"
     | "/tools/dither-gradient"
     | "/tools/dither-avatar"
-    | "/tools/button-playground"
   title: string
   description: string
   icon: LucideIcon
@@ -43,11 +42,5 @@ export const Tools: readonly ToolEntry[] = [
     title: "Dither Avatar Maker",
     description: "Type a name or handle and get a unique pixel avatar. Download it as PNG or SVG.",
     icon: UserRoundIcon,
-  },
-  {
-    to: "/tools/button-playground",
-    title: "Animated Button Playground",
-    description: "Tune a button's color, radius, glow and hover motion, then copy the React and Tailwind code.",
-    icon: MousePointerClickIcon,
   },
 ]

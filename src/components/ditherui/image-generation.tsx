@@ -4,8 +4,8 @@ import { CheckIcon, RotateCcwIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { getBayerThreshold } from "@/lib/dither"
-import { MotionButton } from "@/components/motion-button"
-import { TextShimmer } from "@/components/text-shimmer"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { TextShimmer } from "@/components/ditherui/text-shimmer"
 
 const Phase = {
   Generating: "generating",

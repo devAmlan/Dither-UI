@@ -2,7 +2,7 @@ import * as React from "react"
 import { motion } from "framer-motion"
 import { MoonIcon, SunIcon } from "lucide-react"
 
-import { IconTransition } from "@/components/motion-icon-transition"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const Theme = { Light: "light", Dark: "dark" } as const
 type Theme = (typeof Theme)[keyof typeof Theme]

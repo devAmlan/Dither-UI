@@ -6,7 +6,7 @@ import { CalendarIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { MotionCalendar } from "@/components/motion-calendar"
+import { MotionCalendar } from "@/components/ditherui/motion-calendar"
 
 const CloseDelayMs = 600
 

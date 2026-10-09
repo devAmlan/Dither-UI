@@ -9,8 +9,8 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { Input } from "@/components/ui/input"
 
 const AuthMode = { SignUp: "signup", LogIn: "login" } as const
@@ -21,9 +21,24 @@ export type SplitAuthModalProps = {
   /** What fills the right-hand panel. Pass an <img> or any element; the default is a placeholder. */
   media?: React.ReactNode
   onGoogle?: () => void
+  /** Shows a GitHub button when provided. */
+  onGithub?: () => void
+  /** Set to false to hide the Google button (it is on by default). */
+  showGoogle?: boolean
+  /** Set to false to hide the email option. */
+  showEmail?: boolean
   /** Called with the email and password once the form is submitted. */
   onEmail?: (email: string, password: string) => void
+  /** Passwordless email: when set, the email step asks for the address only and calls this. Resolve with an error message to show it, or null on success. */
+  onMagicLink?: (email: string) => Promise<string | null>
   onForgotPassword?: () => void
+  /** Controlled open state. When set, the modal has no trigger button, so a route can open it on load. */
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  /** Overrides any of the sample copy. */
+  copy?: Partial<AuthCopy>
+  /** Replaces the integrations strip at the bottom of the left panel. */
+  footer?: React.ReactNode
   /** Shows a "switch to the other modal" line at the bottom; wire it to close this one and open the other. */
   onSwitch?: () => void
 }
@@ -31,7 +46,7 @@ export type SplitAuthModalProps = {
 export type SplitSignupModalProps = Omit<SplitAuthModalProps, "mode" | "onForgotPassword">
 export type SplitLoginModalProps = Omit<SplitAuthModalProps, "mode">
 
-type AuthCopy = {
+export type AuthCopy = {
   trigger: string
   badge: string
   title: React.ReactNode
@@ -99,6 +114,14 @@ const INTEGRATIONS = [
   { name: "Stripe", logo: <SiStripe /> },
 ] as const
 
+// Switching between sign-up and log-in slides the whole panel sideways: forward (to sign-up) moves left, back moves right.
+const SLIDE = { duration: 0.4, ease: [0.4, 0, 0.2, 1] } as const
+const slideVariants = {
+  enter: (direction: number) => ({ x: `${direction * 100}%` }),
+  center: { x: 0 },
+  exit: (direction: number) => ({ x: `${direction * -100}%` }),
+}
+
 const itemVariants = {
   hidden: { opacity: 0, y: 12 },
   visible: { opacity: 1, y: 0, transition: Spring },
@@ -128,174 +151,212 @@ function MediaPlaceholder() {
   )
 }
 
-/** A split auth modal on the center morph, in sign-up or login mode: the pitch, Google and email on the left, an image slot on the right. Choosing email collapses the Google button so the email field glides up, then reveals password and submit; a confirmation closes the modal. */
-function SplitAuthModal({ mode, media, onGoogle, onEmail, onForgotPassword, onSwitch }: SplitAuthModalProps) {
-  const copy = COPY[mode]
-  const [open, setOpen] = React.useState(false)
-  const [step, setStep] = React.useState<Step>(Step.Choose)
+type SplitAuthContentProps = SplitAuthModalProps & {
+  /** Called a moment after a successful submit, so the dialog can close itself. */
+  onSent?: () => void
+  /** True once the visitor has switched modes: the panel is already sliding in, so skip the staggered entrance. */
+  skipEntrance?: boolean
+}
+
+/** The split layout itself: the pitch, social and email sign-in on the left, an image slot on the right. */
+function SplitAuthContent({
+  mode,
+  media,
+  onGoogle,
+  onGithub,
+  showGoogle = true,
+  showEmail = true,
+  onEmail,
+  onMagicLink,
+  onForgotPassword,
+  onSwitch,
+  copy: copyOverrides,
+  footer,
+  onSent,
+  skipEntrance = false,
+}: SplitAuthContentProps) {
+  const copy = { ...COPY[mode], ...copyOverrides }
+  const passwordless = Boolean(onMagicLink)
+  const hasSocial = showGoogle || Boolean(onGithub)
+  const [step, setStep] = React.useState<Step>(hasSocial || !showEmail ? Step.Choose : Step.Email)
   const [email, setEmail] = React.useState("")
   const [password, setPassword] = React.useState("")
+  const [sending, setSending] = React.useState(false)
+  const [error, setError] = React.useState<string | null>(null)
   const closeTimer = React.useRef<number | undefined>(undefined)
-  const valid = EMAIL_RE.test(email) && password.length >= copy.minPassword
+  const valid = EMAIL_RE.test(email) && (passwordless || password.length >= copy.minPassword)
+  const titleClass = "text-3xl leading-tight font-semibold tracking-tight sm:text-5xl"
+  const descriptionClass = "text-base sm:text-lg"
 
   React.useEffect(() => () => window.clearTimeout(closeTimer.current), [])
 
-  function handleOpenChange(next: boolean) {
-    if (next) {
-      setStep(Step.Choose)
-      setEmail("")
-      setPassword("")
-    }
-    setOpen(next)
-  }
-
-  function handleSubmit(event: React.FormEvent) {
+  async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
-    if (!valid) return
-    onEmail?.(email, password)
+    if (!valid || sending) return
+    if (onMagicLink) {
+      setSending(true)
+      setError(null)
+      const failure = await onMagicLink(email)
+      setSending(false)
+      if (failure) {
+        setError(failure)
+        return
+      }
+    } else {
+      onEmail?.(email, password)
+    }
     setStep(Step.Sent)
-    closeTimer.current = window.setTimeout(() => setOpen(false), CLOSE_AFTER_SENT_MS)
+    // A magic link needs the visitor to go read their email, so its confirmation stays up.
+    if (onSent && !passwordless) closeTimer.current = window.setTimeout(onSent, CLOSE_AFTER_SENT_MS)
   }
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger asChild>
-        <MotionButton variant="outline">{copy.trigger}</MotionButton>
-      </DialogTrigger>
-      <CenterMorphDialogContent className="gap-0 p-0 sm:max-w-5xl">
-        <div className="grid sm:min-h-[38rem] sm:grid-cols-[1.15fr_1fr]">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            transition={{ staggerChildren: 0.07, delayChildren: 0.2 }}
-            className="flex flex-col gap-6 p-6 sm:p-10"
-          >
-            <motion.span
-              variants={itemVariants}
-              className="w-fit rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground"
-            >
-              {copy.badge}
-            </motion.span>
+    <div className="grid sm:min-h-[38rem] sm:grid-cols-[1.15fr_1fr]">
+      <motion.div
+        initial={skipEntrance ? false : "hidden"}
+        animate="visible"
+        transition={{ staggerChildren: 0.07, delayChildren: 0.2 }}
+        className="flex flex-col gap-6 p-6 sm:p-10"
+      >
+        <motion.span variants={itemVariants} className="w-fit rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground">
+          {copy.badge}
+        </motion.span>
 
-            <motion.div variants={itemVariants} className="grid gap-2">
-              <DialogTitle className="text-3xl leading-tight font-semibold tracking-tight sm:text-5xl">
-                {copy.title}
-              </DialogTitle>
-              <DialogDescription className="text-base sm:text-lg">
-                {copy.description}
-              </DialogDescription>
-            </motion.div>
+        <motion.div variants={itemVariants} className="grid gap-2">
+          <DialogTitle className={titleClass}>{copy.title}</DialogTitle>
+          <DialogDescription className={descriptionClass}>{copy.description}</DialogDescription>
+        </motion.div>
 
-            <motion.div variants={itemVariants}>
-              {/* Google collapses to nothing, so the email field below slides up into its place. */}
-              <AnimatePresence initial={false}>
-                {step === Step.Choose && (
-                  <motion.div
-                    key="google"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={COLLAPSE}
-                    className="overflow-hidden"
-                  >
-                    <div className="pb-2.5">
-                      <MotionButton ripple className="h-11 w-full gap-2.5 text-sm" onClick={onGoogle}>
-                        <SiGoogle className="size-4" />
-                        Continue with Google
-                      </MotionButton>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <AnimatePresence mode="popLayout" initial={false}>
-                {step === Step.Choose && (
-                  <motion.div key="choose" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
-                    <MotionButton variant="outline" className="h-11 w-full gap-2 text-sm" onClick={() => setStep(Step.Email)}>
-                      <MailIcon className="size-4" />
-                      Continue with email
+        <motion.div variants={itemVariants}>
+          {/* The social buttons collapse to nothing, so the email field below slides up into their place. */}
+          <AnimatePresence initial={false}>
+            {step === Step.Choose && hasSocial && (
+              <motion.div
+                key="social"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={COLLAPSE}
+                className="overflow-hidden"
+              >
+                <div className="space-y-2.5 pb-2.5">
+                  {showGoogle && (
+                    <MotionButton ripple className="h-11 w-full gap-2.5 text-sm" onClick={onGoogle}>
+                      <SiGoogle className="size-4" />
+                      Continue with Google
                     </MotionButton>
-                  </motion.div>
-                )}
-                {step === Step.Email && (
-                  <motion.form
-                    key="email"
-                    onSubmit={handleSubmit}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Input
-                      type="email"
-                      autoFocus
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@company.com"
-                      aria-label="Email address"
-                      autoComplete="email"
-                      className="h-11"
-                    />
-                    <Reveal delay={0.12}>
-                      <div className="-mx-1 px-1 pt-2.5 pb-1">
-                        <Input
-                          type="password"
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
-                          placeholder={copy.passwordPlaceholder}
-                          aria-label="Password"
-                          autoComplete={copy.passwordAutoComplete}
-                          className="h-11"
-                        />
-                        {mode === AuthMode.LogIn && (
-                          <button
-                            type="button"
-                            onClick={onForgotPassword}
-                            className="mt-2 ml-auto block text-xs text-muted-foreground outline-none transition-colors hover:text-foreground"
-                          >
-                            Forgot password?
-                          </button>
-                        )}
-                      </div>
-                    </Reveal>
-                    <Reveal delay={0.2}>
-                      <div className="pt-1.5">
-                        <MotionButton type="submit" ripple disabled={!valid} className="h-11 w-full text-sm">
-                          {copy.submit}
-                        </MotionButton>
-                      </div>
-                    </Reveal>
-                    <Reveal delay={0.28}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setStep(Step.Choose)
-                          setPassword("")
-                        }}
-                        className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground outline-none transition-colors hover:text-foreground"
-                      >
-                        <ArrowLeftIcon className="size-3.5" />
-                        Use another method
-                      </button>
-                    </Reveal>
-                  </motion.form>
-                )}
-                {step === Step.Sent && (
-                  <motion.p
-                    key="sent"
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={Spring}
-                    className="flex h-11 items-center justify-center gap-2 rounded-lg bg-status-good/10 text-sm font-medium text-status-good"
-                  >
-                    <CheckIcon className="size-4" />
-                    {copy.success(email)}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            </motion.div>
+                  )}
+                  {onGithub && (
+                    <MotionButton variant="outline" ripple className="h-11 w-full gap-2.5 text-sm" onClick={onGithub}>
+                      <SiGithub className="size-4" />
+                      Continue with GitHub
+                    </MotionButton>
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-            <motion.div variants={itemVariants} className="mt-auto grid gap-2.5 pt-2">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {step === Step.Choose && showEmail && (
+              <motion.div key="choose" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+                <MotionButton variant="outline" className="h-11 w-full gap-2 text-sm" onClick={() => setStep(Step.Email)}>
+                  <MailIcon className="size-4" />
+                  {passwordless ? "Continue with email link" : "Continue with email"}
+                </MotionButton>
+              </motion.div>
+            )}
+            {step === Step.Email && (
+              <motion.form
+                key="email"
+                onSubmit={handleSubmit}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Input
+                  type="email"
+                  autoFocus
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com"
+                  aria-label="Email address"
+                  autoComplete="email"
+                  className="h-11"
+                />
+                {!passwordless && (
+                  <Reveal delay={0.12}>
+                    <div className="-mx-1 px-1 pt-2.5 pb-1">
+                      <Input
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder={copy.passwordPlaceholder}
+                        aria-label="Password"
+                        autoComplete={copy.passwordAutoComplete}
+                        className="h-11"
+                      />
+                      {mode === AuthMode.LogIn && (
+                        <button
+                          type="button"
+                          onClick={onForgotPassword}
+                          className="mt-2 ml-auto block text-xs text-muted-foreground outline-none transition-colors hover:text-foreground"
+                        >
+                          Forgot password?
+                        </button>
+                      )}
+                    </div>
+                  </Reveal>
+                )}
+                <Reveal delay={passwordless ? 0.12 : 0.2}>
+                  <div className="pt-2.5">
+                    <MotionButton type="submit" ripple disabled={!valid || sending} className="h-11 w-full text-sm">
+                      {sending ? "Sending..." : copy.submit}
+                    </MotionButton>
+                    {error && (
+                      <p role="alert" className="pt-2 text-sm text-destructive">
+                        {error}
+                      </p>
+                    )}
+                  </div>
+                </Reveal>
+                {hasSocial && (
+                  <Reveal delay={passwordless ? 0.2 : 0.28}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStep(Step.Choose)
+                        setPassword("")
+                        setError(null)
+                      }}
+                      className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground outline-none transition-colors hover:text-foreground"
+                    >
+                      <ArrowLeftIcon className="size-3.5" />
+                      Use another method
+                    </button>
+                  </Reveal>
+                )}
+              </motion.form>
+            )}
+            {step === Step.Sent && (
+              <motion.p
+                key="sent"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={Spring}
+                className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-status-good/10 px-3 text-center text-sm font-medium text-status-good"
+              >
+                <CheckIcon className="size-4 shrink-0" />
+                {copy.success(email)}
+              </motion.p>
+            )}
+          </AnimatePresence>
+        </motion.div>
+
+        <motion.div variants={itemVariants} className="mt-auto grid gap-2.5 pt-2">
+          {footer ?? (
+            <>
               <p className="text-xs text-muted-foreground">Works with the tools you already use</p>
               <ul className="flex items-center justify-between gap-3 text-muted-foreground [&_svg]:size-5">
                 {INTEGRATIONS.map((tool) => (
@@ -304,24 +365,73 @@ function SplitAuthModal({ mode, media, onGoogle, onEmail, onForgotPassword, onSw
                   </li>
                 ))}
               </ul>
-              {onSwitch && (
-                <p className="pt-2 text-sm text-muted-foreground">
-                  {copy.switchPrompt}{" "}
-                  <button type="button" onClick={onSwitch} className="font-medium text-foreground underline-offset-4 outline-none hover:underline">
-                    {copy.switchAction}
-                  </button>
-                </p>
-              )}
-            </motion.div>
-          </motion.div>
+            </>
+          )}
+          {onSwitch && (
+            <p className="pt-2 text-sm text-muted-foreground">
+              {copy.switchPrompt}{" "}
+              <button type="button" onClick={onSwitch} className="font-medium text-foreground underline-offset-4 outline-none hover:underline">
+                {copy.switchAction}
+              </button>
+            </p>
+          )}
+        </motion.div>
+      </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1, transition: { delay: 0.25, duration: 0.4 } }}
-            className="hidden p-4 sm:block"
-          >
-            {media ?? <MediaPlaceholder />}
-          </motion.div>
+      <motion.div
+        initial={skipEntrance ? false : { opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1, transition: { delay: 0.25, duration: 0.4 } }}
+        className="hidden p-4 sm:block"
+      >
+        {media ?? <MediaPlaceholder />}
+      </motion.div>
+    </div>
+  )
+}
+
+/** A split auth modal on the center morph, in sign-up or login mode: the pitch, social and email sign-in on the left, an image slot on the right. Choosing email collapses the social buttons so the email field glides up, then reveals password (or just a magic-link submit) ; a confirmation closes the modal. */
+function SplitAuthModal({ open, onOpenChange, ...props }: SplitAuthModalProps) {
+  const [internalOpen, setInternalOpen] = React.useState(false)
+  const controlled = open !== undefined
+  const isOpen = open ?? internalOpen
+  const copy = { ...COPY[props.mode], ...props.copy }
+  const direction = props.mode === AuthMode.SignUp ? 1 : -1
+  // Remember whether the mode ever changed, so the first open plays the full entrance and later slides don't.
+  const [shownMode, setShownMode] = React.useState(props.mode)
+  const [switched, setSwitched] = React.useState(false)
+  if (props.mode !== shownMode) {
+    setShownMode(props.mode)
+    setSwitched(true)
+  }
+
+  function handleOpenChange(next: boolean) {
+    setInternalOpen(next)
+    onOpenChange?.(next)
+  }
+
+  return (
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+      {!controlled && (
+        <DialogTrigger asChild>
+          <MotionButton variant="outline">{copy.trigger}</MotionButton>
+        </DialogTrigger>
+      )}
+      <CenterMorphDialogContent className="gap-0 p-0 sm:max-w-5xl">
+        <div className="grid overflow-hidden">
+          <AnimatePresence initial={false} custom={direction}>
+            <motion.div
+              key={props.mode}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={SLIDE}
+              className="col-start-1 row-start-1"
+            >
+              <SplitAuthContent {...props} skipEntrance={switched} onSent={() => handleOpenChange(false)} />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </CenterMorphDialogContent>
     </Dialog>

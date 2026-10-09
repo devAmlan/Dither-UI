@@ -14,10 +14,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Select, type SelectOption } from "@/components/motion-select"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Select, type SelectOption } from "@/components/ditherui/motion-select"
 
 export type StepOption = {
   id: string

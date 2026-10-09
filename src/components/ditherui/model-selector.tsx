@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon, ChevronsUpDownIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/motion-command"
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ditherui/motion-command"
 import { DEFAULT_MODELS, LEVEL_ORDER, type ModelLevel, type ModelOption } from "@/lib/models"
 
 const SPRING = { type: "spring", stiffness: 500, damping: 34 } as const

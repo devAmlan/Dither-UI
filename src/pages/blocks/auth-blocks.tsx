@@ -42,8 +42,14 @@ export function Example() {
 const splitLoginModalProps = [
   { name: "media", type: "ReactNode", default: "placeholder" },
   { name: "onGoogle", type: "() => void", default: "—" },
+  { name: "showGoogle", type: "boolean", default: "true" },
+  { name: "onGithub", type: "() => void", default: "— (button hidden)" },
+  { name: "showEmail", type: "boolean", default: "true" },
   { name: "onEmail", type: "(email: string, password: string) => void", default: "—" },
+  { name: "onMagicLink", type: "(email: string) => Promise<string | null>", default: "— (passwordless when set)" },
   { name: "onForgotPassword", type: "() => void", default: "—" },
+  { name: "copy", type: "Partial<AuthCopy>", default: "—" },
+  { name: "footer", type: "ReactNode", default: "integrations strip" },
   { name: "onSwitch", type: "() => void", default: "—" },
 ]
 
@@ -61,9 +67,9 @@ import { CheckIcon, EyeIcon, EyeOffIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Checkbox } from "@/components/motion-checkbox"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Checkbox } from "@/components/ditherui/motion-checkbox"
 
 const EMAIL_RE = /^\\S+@\\S+\\.\\S+$/
 
@@ -336,10 +342,10 @@ import {
   DialogContent,
   DialogTitle,
   DialogDescription,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { AvatarStack } from "@/components/avatar-stack"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { AvatarStack } from "@/components/ditherui/avatar-stack"
 
 const EMAIL_RE = /^\\S+@\\S+\\.\\S+$/
 const OTP_LENGTH = 6

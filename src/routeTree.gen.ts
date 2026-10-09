@@ -19,6 +19,7 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as IsometricIllustrationsRouteImport } from './routes/isometric-illustrations'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ArchieveIndexRouteImport } from './routes/archieve.index'
 import { Route as ArchieveAgentConsoleRouteImport } from './routes/archieve.agent-console'
 import { Route as ArchieveAskInputRouteImport } from './routes/archieve.ask-input'
@@ -31,7 +32,6 @@ import { Route as ArchieveSketchPointerRouteImport } from './routes/archieve.ske
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsAsciiHalftoneRouteImport } from './routes/tools.ascii-halftone'
-import { Route as ToolsButtonPlaygroundRouteImport } from './routes/tools.button-playground'
 import { Route as ToolsDitherArtRouteImport } from './routes/tools.dither-art'
 import { Route as ToolsDitherAvatarRouteImport } from './routes/tools.dither-avatar'
 import { Route as ToolsDitherGradientRouteImport } from './routes/tools.dither-gradient'
@@ -68,6 +68,7 @@ import { Route as DocsComponentsChartRouteImport } from './routes/docs.component
 import { Route as DocsComponentsCheckboxRouteImport } from './routes/docs.components.checkbox'
 import { Route as DocsComponentsCitationsRouteImport } from './routes/docs.components.citations'
 import { Route as DocsComponentsCodeBlockRouteImport } from './routes/docs.components.code-block'
+import { Route as DocsComponentsColorPickerRouteImport } from './routes/docs.components.color-picker'
 import { Route as DocsComponentsComboboxRouteImport } from './routes/docs.components.combobox'
 import { Route as DocsComponentsCommandMenuRouteImport } from './routes/docs.components.command-menu'
 import { Route as DocsComponentsDatePickerRouteImport } from './routes/docs.components.date-picker'
@@ -93,6 +94,7 @@ import { Route as DocsComponentsReasoningTrailRouteImport } from './routes/docs.
 import { Route as DocsComponentsSelectRouteImport } from './routes/docs.components.select'
 import { Route as DocsComponentsSkeletonRouteImport } from './routes/docs.components.skeleton'
 import { Route as DocsComponentsSliderRouteImport } from './routes/docs.components.slider'
+import { Route as DocsComponentsSplitButtonRouteImport } from './routes/docs.components.split-button'
 import { Route as DocsComponentsSwitchRouteImport } from './routes/docs.components.switch'
 import { Route as DocsComponentsTableRouteImport } from './routes/docs.components.table'
 import { Route as DocsComponentsTabsRouteImport } from './routes/docs.components.tabs'
@@ -173,6 +175,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArchieveIndexRoute = ArchieveIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -231,11 +238,6 @@ const ToolsIndexRoute = ToolsIndexRouteImport.update({
 const ToolsAsciiHalftoneRoute = ToolsAsciiHalftoneRouteImport.update({
   id: '/tools/ascii-halftone',
   path: '/tools/ascii-halftone',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ToolsButtonPlaygroundRoute = ToolsButtonPlaygroundRouteImport.update({
-  id: '/tools/button-playground',
-  path: '/tools/button-playground',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToolsDitherArtRoute = ToolsDitherArtRouteImport.update({
@@ -426,6 +428,12 @@ const DocsComponentsCodeBlockRoute = DocsComponentsCodeBlockRouteImport.update({
   path: '/components/code-block',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsComponentsColorPickerRoute =
+  DocsComponentsColorPickerRouteImport.update({
+    id: '/components/color-picker',
+    path: '/components/color-picker',
+    getParentRoute: () => DocsRoute,
+  } as any)
 const DocsComponentsComboboxRoute = DocsComponentsComboboxRouteImport.update({
   id: '/components/combobox',
   path: '/components/combobox',
@@ -569,6 +577,12 @@ const DocsComponentsSliderRoute = DocsComponentsSliderRouteImport.update({
   path: '/components/slider',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsComponentsSplitButtonRoute =
+  DocsComponentsSplitButtonRouteImport.update({
+    id: '/components/split-button',
+    path: '/components/split-button',
+    getParentRoute: () => DocsRoute,
+  } as any)
 const DocsComponentsSwitchRoute = DocsComponentsSwitchRouteImport.update({
   id: '/components/switch',
   path: '/components/switch',
@@ -741,6 +755,7 @@ export interface FileRoutesByFullPath {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/signup': typeof SignupRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
@@ -750,7 +765,6 @@ export interface FileRoutesByFullPath {
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
-  '/tools/button-playground': typeof ToolsButtonPlaygroundRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
   '/tools/dither-gradient': typeof ToolsDitherGradientRoute
@@ -790,6 +804,7 @@ export interface FileRoutesByFullPath {
   '/docs/components/checkbox': typeof DocsComponentsCheckboxRoute
   '/docs/components/citations': typeof DocsComponentsCitationsRoute
   '/docs/components/code-block': typeof DocsComponentsCodeBlockRoute
+  '/docs/components/color-picker': typeof DocsComponentsColorPickerRoute
   '/docs/components/combobox': typeof DocsComponentsComboboxRoute
   '/docs/components/command-menu': typeof DocsComponentsCommandMenuRoute
   '/docs/components/date-picker': typeof DocsComponentsDatePickerRoute
@@ -815,6 +830,7 @@ export interface FileRoutesByFullPath {
   '/docs/components/select': typeof DocsComponentsSelectRoute
   '/docs/components/skeleton': typeof DocsComponentsSkeletonRoute
   '/docs/components/slider': typeof DocsComponentsSliderRoute
+  '/docs/components/split-button': typeof DocsComponentsSplitButtonRoute
   '/docs/components/switch': typeof DocsComponentsSwitchRoute
   '/docs/components/table': typeof DocsComponentsTableRoute
   '/docs/components/tabs': typeof DocsComponentsTabsRoute
@@ -854,6 +870,7 @@ export interface FileRoutesByTo {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/signup': typeof SignupRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
@@ -863,7 +880,6 @@ export interface FileRoutesByTo {
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
-  '/tools/button-playground': typeof ToolsButtonPlaygroundRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
   '/tools/dither-gradient': typeof ToolsDitherGradientRoute
@@ -903,6 +919,7 @@ export interface FileRoutesByTo {
   '/docs/components/checkbox': typeof DocsComponentsCheckboxRoute
   '/docs/components/citations': typeof DocsComponentsCitationsRoute
   '/docs/components/code-block': typeof DocsComponentsCodeBlockRoute
+  '/docs/components/color-picker': typeof DocsComponentsColorPickerRoute
   '/docs/components/combobox': typeof DocsComponentsComboboxRoute
   '/docs/components/command-menu': typeof DocsComponentsCommandMenuRoute
   '/docs/components/date-picker': typeof DocsComponentsDatePickerRoute
@@ -928,6 +945,7 @@ export interface FileRoutesByTo {
   '/docs/components/select': typeof DocsComponentsSelectRoute
   '/docs/components/skeleton': typeof DocsComponentsSkeletonRoute
   '/docs/components/slider': typeof DocsComponentsSliderRoute
+  '/docs/components/split-button': typeof DocsComponentsSplitButtonRoute
   '/docs/components/switch': typeof DocsComponentsSwitchRoute
   '/docs/components/table': typeof DocsComponentsTableRoute
   '/docs/components/tabs': typeof DocsComponentsTabsRoute
@@ -970,6 +988,7 @@ export interface FileRoutesById {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/signup': typeof SignupRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
@@ -979,7 +998,6 @@ export interface FileRoutesById {
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
-  '/tools/button-playground': typeof ToolsButtonPlaygroundRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
   '/tools/dither-gradient': typeof ToolsDitherGradientRoute
@@ -1019,6 +1037,7 @@ export interface FileRoutesById {
   '/docs/components/checkbox': typeof DocsComponentsCheckboxRoute
   '/docs/components/citations': typeof DocsComponentsCitationsRoute
   '/docs/components/code-block': typeof DocsComponentsCodeBlockRoute
+  '/docs/components/color-picker': typeof DocsComponentsColorPickerRoute
   '/docs/components/combobox': typeof DocsComponentsComboboxRoute
   '/docs/components/command-menu': typeof DocsComponentsCommandMenuRoute
   '/docs/components/date-picker': typeof DocsComponentsDatePickerRoute
@@ -1044,6 +1063,7 @@ export interface FileRoutesById {
   '/docs/components/select': typeof DocsComponentsSelectRoute
   '/docs/components/skeleton': typeof DocsComponentsSkeletonRoute
   '/docs/components/slider': typeof DocsComponentsSliderRoute
+  '/docs/components/split-button': typeof DocsComponentsSplitButtonRoute
   '/docs/components/switch': typeof DocsComponentsSwitchRoute
   '/docs/components/table': typeof DocsComponentsTableRoute
   '/docs/components/tabs': typeof DocsComponentsTabsRoute
@@ -1087,6 +1107,7 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/signup'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
     | '/archieve/breadcrumb'
@@ -1096,7 +1117,6 @@ export interface FileRouteTypes {
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
     | '/tools/ascii-halftone'
-    | '/tools/button-playground'
     | '/tools/dither-art'
     | '/tools/dither-avatar'
     | '/tools/dither-gradient'
@@ -1136,6 +1156,7 @@ export interface FileRouteTypes {
     | '/docs/components/checkbox'
     | '/docs/components/citations'
     | '/docs/components/code-block'
+    | '/docs/components/color-picker'
     | '/docs/components/combobox'
     | '/docs/components/command-menu'
     | '/docs/components/date-picker'
@@ -1161,6 +1182,7 @@ export interface FileRouteTypes {
     | '/docs/components/select'
     | '/docs/components/skeleton'
     | '/docs/components/slider'
+    | '/docs/components/split-button'
     | '/docs/components/switch'
     | '/docs/components/table'
     | '/docs/components/tabs'
@@ -1200,6 +1222,7 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/signup'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
     | '/archieve/breadcrumb'
@@ -1209,7 +1232,6 @@ export interface FileRouteTypes {
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
     | '/tools/ascii-halftone'
-    | '/tools/button-playground'
     | '/tools/dither-art'
     | '/tools/dither-avatar'
     | '/tools/dither-gradient'
@@ -1249,6 +1271,7 @@ export interface FileRouteTypes {
     | '/docs/components/checkbox'
     | '/docs/components/citations'
     | '/docs/components/code-block'
+    | '/docs/components/color-picker'
     | '/docs/components/combobox'
     | '/docs/components/command-menu'
     | '/docs/components/date-picker'
@@ -1274,6 +1297,7 @@ export interface FileRouteTypes {
     | '/docs/components/select'
     | '/docs/components/skeleton'
     | '/docs/components/slider'
+    | '/docs/components/split-button'
     | '/docs/components/switch'
     | '/docs/components/table'
     | '/docs/components/tabs'
@@ -1315,6 +1339,7 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/signup'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
     | '/archieve/breadcrumb'
@@ -1324,7 +1349,6 @@ export interface FileRouteTypes {
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
     | '/tools/ascii-halftone'
-    | '/tools/button-playground'
     | '/tools/dither-art'
     | '/tools/dither-avatar'
     | '/tools/dither-gradient'
@@ -1364,6 +1388,7 @@ export interface FileRouteTypes {
     | '/docs/components/checkbox'
     | '/docs/components/citations'
     | '/docs/components/code-block'
+    | '/docs/components/color-picker'
     | '/docs/components/combobox'
     | '/docs/components/command-menu'
     | '/docs/components/date-picker'
@@ -1389,6 +1414,7 @@ export interface FileRouteTypes {
     | '/docs/components/select'
     | '/docs/components/skeleton'
     | '/docs/components/slider'
+    | '/docs/components/split-button'
     | '/docs/components/switch'
     | '/docs/components/table'
     | '/docs/components/tabs'
@@ -1431,8 +1457,8 @@ export interface RootRouteChildren {
   IsometricIllustrationsRoute: typeof IsometricIllustrationsRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
+  SignupRoute: typeof SignupRoute
   ToolsAsciiHalftoneRoute: typeof ToolsAsciiHalftoneRoute
-  ToolsButtonPlaygroundRoute: typeof ToolsButtonPlaygroundRoute
   ToolsDitherArtRoute: typeof ToolsDitherArtRoute
   ToolsDitherAvatarRoute: typeof ToolsDitherAvatarRoute
   ToolsDitherGradientRoute: typeof ToolsDitherGradientRoute
@@ -1511,6 +1537,13 @@ declare module '@tanstack/react-router' {
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/archieve/': {
@@ -1595,13 +1628,6 @@ declare module '@tanstack/react-router' {
       path: '/tools/ascii-halftone'
       fullPath: '/tools/ascii-halftone'
       preLoaderRoute: typeof ToolsAsciiHalftoneRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tools/button-playground': {
-      id: '/tools/button-playground'
-      path: '/tools/button-playground'
-      fullPath: '/tools/button-playground'
-      preLoaderRoute: typeof ToolsButtonPlaygroundRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools/dither-art': {
@@ -1856,6 +1882,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsCodeBlockRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/components/color-picker': {
+      id: '/docs/components/color-picker'
+      path: '/components/color-picker'
+      fullPath: '/docs/components/color-picker'
+      preLoaderRoute: typeof DocsComponentsColorPickerRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/components/combobox': {
       id: '/docs/components/combobox'
       path: '/components/combobox'
@@ -2029,6 +2062,13 @@ declare module '@tanstack/react-router' {
       path: '/components/slider'
       fullPath: '/docs/components/slider'
       preLoaderRoute: typeof DocsComponentsSliderRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/components/split-button': {
+      id: '/docs/components/split-button'
+      path: '/components/split-button'
+      fullPath: '/docs/components/split-button'
+      preLoaderRoute: typeof DocsComponentsSplitButtonRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/switch': {
@@ -2298,6 +2338,7 @@ interface DocsRouteChildren {
   DocsComponentsCheckboxRoute: typeof DocsComponentsCheckboxRoute
   DocsComponentsCitationsRoute: typeof DocsComponentsCitationsRoute
   DocsComponentsCodeBlockRoute: typeof DocsComponentsCodeBlockRoute
+  DocsComponentsColorPickerRoute: typeof DocsComponentsColorPickerRoute
   DocsComponentsComboboxRoute: typeof DocsComponentsComboboxRoute
   DocsComponentsCommandMenuRoute: typeof DocsComponentsCommandMenuRoute
   DocsComponentsDatePickerRoute: typeof DocsComponentsDatePickerRoute
@@ -2323,6 +2364,7 @@ interface DocsRouteChildren {
   DocsComponentsSelectRoute: typeof DocsComponentsSelectRoute
   DocsComponentsSkeletonRoute: typeof DocsComponentsSkeletonRoute
   DocsComponentsSliderRoute: typeof DocsComponentsSliderRoute
+  DocsComponentsSplitButtonRoute: typeof DocsComponentsSplitButtonRoute
   DocsComponentsSwitchRoute: typeof DocsComponentsSwitchRoute
   DocsComponentsTableRoute: typeof DocsComponentsTableRoute
   DocsComponentsTabsRoute: typeof DocsComponentsTabsRoute
@@ -2387,6 +2429,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsComponentsCheckboxRoute: DocsComponentsCheckboxRoute,
   DocsComponentsCitationsRoute: DocsComponentsCitationsRoute,
   DocsComponentsCodeBlockRoute: DocsComponentsCodeBlockRoute,
+  DocsComponentsColorPickerRoute: DocsComponentsColorPickerRoute,
   DocsComponentsComboboxRoute: DocsComponentsComboboxRoute,
   DocsComponentsCommandMenuRoute: DocsComponentsCommandMenuRoute,
   DocsComponentsDatePickerRoute: DocsComponentsDatePickerRoute,
@@ -2412,6 +2455,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsComponentsSelectRoute: DocsComponentsSelectRoute,
   DocsComponentsSkeletonRoute: DocsComponentsSkeletonRoute,
   DocsComponentsSliderRoute: DocsComponentsSliderRoute,
+  DocsComponentsSplitButtonRoute: DocsComponentsSplitButtonRoute,
   DocsComponentsSwitchRoute: DocsComponentsSwitchRoute,
   DocsComponentsTableRoute: DocsComponentsTableRoute,
   DocsComponentsTabsRoute: DocsComponentsTabsRoute,
@@ -2456,8 +2500,8 @@ const rootRouteChildren: RootRouteChildren = {
   IsometricIllustrationsRoute: IsometricIllustrationsRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
+  SignupRoute: SignupRoute,
   ToolsAsciiHalftoneRoute: ToolsAsciiHalftoneRoute,
-  ToolsButtonPlaygroundRoute: ToolsButtonPlaygroundRoute,
   ToolsDitherArtRoute: ToolsDitherArtRoute,
   ToolsDitherAvatarRoute: ToolsDitherAvatarRoute,
   ToolsDitherGradientRoute: ToolsDitherGradientRoute,

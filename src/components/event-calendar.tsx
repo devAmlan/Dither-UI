@@ -5,7 +5,7 @@ import { CalendarXIcon, ChevronDownIcon, MapPinIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Calendar, CalendarDayButton } from "@/components/ui/calendar"
-import { AvatarStack } from "@/components/avatar-stack"
+import { AvatarStack } from "@/components/ditherui/avatar-stack"
 
 const EVENT_CATEGORIES = {
   meeting: {

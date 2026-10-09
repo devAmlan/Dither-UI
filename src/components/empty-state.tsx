@@ -2,7 +2,7 @@ import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { EmptyProjectsFigure, EmptyResultsFigure, InboxZeroFigure } from "@/components/empty-state-figures"
 
 type Scenario = {

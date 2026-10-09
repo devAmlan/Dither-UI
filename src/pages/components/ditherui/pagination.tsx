@@ -9,14 +9,14 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Pagination } from "@/components/motion-pagination"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/motion-table"
+import { Pagination } from "@/components/ditherui/motion-pagination"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ditherui/motion-table"
 
 const paginationCode = `import { motion } from "framer-motion"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 export type PaginationProps = {
   page: number
@@ -102,7 +102,7 @@ function Pagination({ page, totalPages, onPageChange, siblingCount = 1, classNam
 export { Pagination }`
 
 const paginationUsageCode = `import * as React from "react"
-import { Pagination } from "@/components/motion-pagination"
+import { Pagination } from "@/components/ditherui/motion-pagination"
 
 export function Example() {
   const [page, setPage] = React.useState(1)
@@ -153,7 +153,7 @@ export function PaginationPage() {
         description="Numbered pages with a shared layoutId pill sliding between the active number — the same technique behind the sidebar's active-tab highlight, applied here instead of a plain color swap."
         component="pagination"
         code={paginationCode}
-        filename="components/motion-pagination.tsx"
+        filename="components/ditherui/motion-pagination.tsx"
         usageCode={paginationUsageCode}
         props={paginationProps}
         renderPreview={() => (

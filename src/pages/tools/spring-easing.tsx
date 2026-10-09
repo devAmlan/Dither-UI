@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { SiteHeader } from "@/components/site-header"
-import { ControlGroup, LibraryCard, SliderRow } from "@/components/tool-shell"
+import { ControlGroup, LibraryCard, SliderRow, MoreTools } from "@/components/tool-shell"
 import { ToolSpring } from "@/lib/tool-utils"
 import {
   buildBezierCurve,
@@ -339,6 +339,7 @@ export function SpringEasingPage() {
           </div>
         </div>
 
+        <MoreTools current="/tools/spring-easing" />
       </main>
     </div>
   )

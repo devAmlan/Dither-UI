@@ -8,7 +8,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { AgentInlineDiff, type DiffLine } from "@/components/agent-inline-diff"
+import { AgentInlineDiff, type DiffLine } from "@/components/ditherui/agent-inline-diff"
 
 const agentInlineDiffCode = `import * as React from "react"
 import { CheckIcon, FileIcon, XIcon } from "lucide-react"
@@ -169,7 +169,7 @@ function AgentInlineDiff({ lines, lang = "tsx", filename, className }: AgentInli
 
 export { AgentInlineDiff }`
 
-const agentInlineDiffUsageCode = `import { AgentInlineDiff, type DiffLine } from "@/components/agent-inline-diff"
+const agentInlineDiffUsageCode = `import { AgentInlineDiff, type DiffLine } from "@/components/ditherui/agent-inline-diff"
 
 const lines: DiffLine[] = [
   { type: "context", content: "function total(items: Item[]) {" },
@@ -222,7 +222,7 @@ export function AgentInlineDiffPage() {
         description="Shows an agent's proposed code change as a colored inline diff — added and removed lines stagger in on mount, syntax highlighting comes from the shared Shiki highlighter, and Accept/Reject controls resolve the diff with an animated state change."
         component="agent-inline-diff"
         code={agentInlineDiffCode}
-        filename="components/agent-inline-diff.tsx"
+        filename="components/ditherui/agent-inline-diff.tsx"
         usageCode={agentInlineDiffUsageCode}
         props={agentInlineDiffProps}
         renderPreview={() => (

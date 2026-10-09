@@ -7,7 +7,7 @@ import { isCheckoutConfigured, openCheckout } from "@/lib/dodo-checkout"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
 import { DitherWaves } from "@/components/dither-waves"
 import { Button } from "@/components/ui/button"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 // ponytail: placeholder prices and perks (including the Hire me offer, which has no fixed price), edit here before launch.
 const Plan = {

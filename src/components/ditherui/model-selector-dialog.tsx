@@ -4,8 +4,8 @@ import { ArrowRightIcon, CheckIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { DEFAULT_MODELS, type ModelLevel, type ModelOption } from "@/lib/models"
-import { LevelGauge, ModelLogo } from "@/components/model-selector"
-import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/motion-command"
+import { LevelGauge, ModelLogo } from "@/components/ditherui/model-selector"
+import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ditherui/motion-command"
 
 const SPRING = { type: "spring", stiffness: 500, damping: 34 } as const
 

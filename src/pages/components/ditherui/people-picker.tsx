@@ -8,10 +8,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { MorphPeoplePicker } from "@/components/morph-people-picker"
-import morphPeoplePickerCode from "@/components/morph-people-picker.tsx?raw"
+import { MorphPeoplePicker } from "@/components/ditherui/morph-people-picker"
+import morphPeoplePickerCode from "@/components/ditherui/morph-people-picker.tsx?raw"
 
-const morphPeoplePickerUsageCode = `import { MorphPeoplePicker } from "@/components/morph-people-picker"
+const morphPeoplePickerUsageCode = `import { MorphPeoplePicker } from "@/components/ditherui/morph-people-picker"
 
 const people = [
   { id: "ava", name: "Ava Chen", role: "Design lead" },
@@ -54,7 +54,7 @@ export function PeoplePickerPage() {
         description="A Request review pill that morphs into a Pick reviewers panel: one surface grows from the button into the card and folds back. Picking someone sends a copy of their avatar flying from the list up into the header pill while their profile stays in its row; the header shows the first three and folds the rest into a +N chip, and un-picking sends the copy back, while a count badge on Send request rolls to each new number. Confirming shows Request sent and the panel folds back into the pill. Every label is a prop, so the same picker can assign, share or invite. Escape or the X closes it."
         component="morph-people-picker"
         code={morphPeoplePickerCode}
-        filename="components/morph-people-picker.tsx"
+        filename="components/ditherui/morph-people-picker.tsx"
         usageCode={morphPeoplePickerUsageCode}
         props={morphPeoplePickerProps}
         renderPreview={() => <MorphPeoplePicker />}

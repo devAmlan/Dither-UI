@@ -1,110 +1,153 @@
 import * as React from "react"
-import { DownloadIcon, ImageUpIcon } from "lucide-react"
-import { AnimatePresence, motion } from "framer-motion"
+import { CodeIcon, DownloadIcon, ImageUpIcon, RotateCcwIcon } from "lucide-react"
+import { motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
+import { ColorPicker } from "@/components/ditherui/motion-color-picker"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
-import { Slider } from "@/components/ui/slider"
-import { ColorField, CompareToggle, ControlGroup } from "@/components/tool-shell"
-import { BrandInk, BrandPaper, CanvasFill, loadImageFile, ToolSpring } from "@/lib/tool-utils"
+import { ControlGroup, ExploreLink, MoreTools, Segmented, SliderRow, ToolWorkspace } from "@/components/tool-shell"
+import { loadImageFile, ToolSpring } from "@/lib/tool-utils"
+import { ToolCodeDialog } from "@/components/tool-code-dialog"
 import { SiteHeader } from "@/components/site-header"
-import { DitherAlgorithm, ditherPixels, parseHex } from "@/lib/dither-art"
+import { parseHex } from "@/lib/dither-art"
+import { buildComponentCode, buildPropRows, ComponentFilename, UsageCode, UsageSteps } from "@/lib/dither-component-code"
+import { DitherRanges, DitherType, FitMode, ditherImage, getFitRect } from "@/lib/dither-image"
+import sampleUrl from "@/assets/lake-sunrise.png"
 
-const MAX_SOURCE_WIDTH = 1600
-const PIXEL_SIZE_RANGE = { min: 1, max: 8, default: 3 } as const
-const THRESHOLD_RANGE = { min: 20, max: 235, default: 128 } as const
-const DEFAULT_INK = BrandInk
-const DEFAULT_PAPER = BrandPaper
-
-const AlgorithmLabels: Record<DitherAlgorithm, string> = {
-  [DitherAlgorithm.FloydSteinberg]: "Floyd–Steinberg",
-  [DitherAlgorithm.Atkinson]: "Atkinson",
-  [DitherAlgorithm.Bayer]: "Bayer",
-  [DitherAlgorithm.Threshold]: "Threshold",
+type DitherConfig = {
+  type: DitherType
+  size: number
+  colorSteps: number
+  scale: number
+  brightness: number
+  contrast: number
+  fit: FitMode
+  back: string
+  front: string
+  highlight: string
+  originalColors: boolean
+  inverted: boolean
 }
 
-const AlgorithmOrder = [
-  DitherAlgorithm.FloydSteinberg,
-  DitherAlgorithm.Atkinson,
-  DitherAlgorithm.Bayer,
-  DitherAlgorithm.Threshold,
-] as const
+type Source = { image: CanvasImageSource; width: number; height: number }
 
-const AlgorithmHints: Record<DitherAlgorithm, string> = {
-  [DitherAlgorithm.FloydSteinberg]: "Smooth, classic",
-  [DitherAlgorithm.Atkinson]: "High contrast, Mac-style",
-  [DitherAlgorithm.Bayer]: "Crosshatch grid",
-  [DitherAlgorithm.Threshold]: "Flat, graphic",
+const DefaultConfig: DitherConfig = {
+  type: DitherType.Bayer8,
+  size: 2,
+  colorSteps: 2,
+  scale: 1,
+  brightness: 0,
+  contrast: 1,
+  fit: FitMode.Cover,
+  back: "#000c38",
+  front: "#94ffaf",
+  highlight: "#eaff94",
+  originalColors: false,
+  inverted: false,
 }
 
-const ColorPresets = [
-  { name: "Rose on cream", ink: "#f0706a", paper: "#fbe8a6" },
-  { name: "DitherUI", ink: DEFAULT_INK, paper: DEFAULT_PAPER },
-  { name: "Mono", ink: "#111111", paper: "#f4f1ea" },
-  { name: "Terminal", ink: "#0b3d1e", paper: "#7dff9b" },
-  { name: "Blueprint", ink: "#f2f6ff", paper: "#1d3fbf" },
-  { name: "Sunset", ink: "#3b1055", paper: "#ffb36b" },
+const Styles = [
+  { label: "Mint night", config: DefaultConfig },
+  { label: "Retro pop", config: { ...DefaultConfig, type: DitherType.Bayer4, size: 3, back: "#2b0f54", front: "#ff5fa2", highlight: "#ffe9a8" } },
+  { label: "Newsprint", config: { ...DefaultConfig, type: DitherType.Bayer2, size: 2.5, contrast: 1.3, back: "#111111", front: "#8a8a82", highlight: "#f4f1ea" } },
+  { label: "Film grain", config: { ...DefaultConfig, type: DitherType.Random, size: 1, back: "#000000", front: "#7a7a7a", highlight: "#ffffff" } },
+  { label: "True color", config: { ...DefaultConfig, type: DitherType.Bayer4, colorSteps: 4, originalColors: true } },
 ] as const
 
-const spring = ToolSpring
+const PatternOptions = [DitherType.Random, DitherType.Bayer2, DitherType.Bayer4, DitherType.Bayer8] as const
+const PatternLabels: Record<DitherType, string> = {
+  [DitherType.Random]: "Grain",
+  [DitherType.Bayer2]: "Fine",
+  [DitherType.Bayer4]: "Medium",
+  [DitherType.Bayer8]: "Coarse",
+}
+const FitOptions = [FitMode.Cover, FitMode.Contain, FitMode.Fill] as const
+const FitLabels: Record<FitMode, string> = { [FitMode.Cover]: "Cover", [FitMode.Contain]: "Contain", [FitMode.Fill]: "Stretch" }
+const SizeRange = DitherRanges.size
+const StepsRange = DitherRanges.colorSteps
+const ScaleRange = DitherRanges.scale
+const BrightnessRange = DitherRanges.brightness
+const ContrastRange = DitherRanges.contrast
+const MIN_STAGE_PX = 64
+
+function ToggleRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) {
+  return (
+    <label className="flex cursor-pointer items-center justify-between text-sm">
+      {label}
+      <Switch checked={checked} onCheckedChange={onChange} />
+    </label>
+  )
+}
 
 export function DitherArtPage() {
-  const [image, setImage] = React.useState<HTMLImageElement | null>(null)
-  const [algorithm, setAlgorithm] = React.useState<DitherAlgorithm>(DitherAlgorithm.FloydSteinberg)
-  const [pixelSize, setPixelSize] = React.useState<number>(PIXEL_SIZE_RANGE.default)
-  const [threshold, setThreshold] = React.useState<number>(THRESHOLD_RANGE.default)
-  const [invert, setInvert] = React.useState(false)
-  const [ink, setInk] = React.useState(DEFAULT_INK)
-  const [paper, setPaper] = React.useState(DEFAULT_PAPER)
+  const [config, setConfig] = React.useState<DitherConfig>(DefaultConfig)
+  const [upload, setUpload] = React.useState<Source | null>(null)
+  const [sample, setSample] = React.useState<Source | null>(null)
+  const [stage, setStage] = React.useState({ width: 0, height: 0 })
+  const [codeOpen, setCodeOpen] = React.useState(false)
   const [dragging, setDragging] = React.useState(false)
-  const [showOriginal, setShowOriginal] = React.useState(false)
+  const stageRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
 
+  const update = <K extends keyof DitherConfig>(key: K, value: DitherConfig[K]) => setConfig((current) => ({ ...current, [key]: value }))
+
+  React.useEffect(() => {
+    const img = new Image()
+    img.onload = () => setSample({ image: img, width: img.naturalWidth, height: img.naturalHeight })
+    img.src = sampleUrl
+  }, [])
+
+  React.useEffect(() => {
+    const node = stageRef.current
+    if (!node) return
+    const observer = new ResizeObserver(([entry]) => setStage({ width: entry.contentRect.width, height: entry.contentRect.height }))
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
   const loadFile = React.useCallback(async (file: File | undefined) => {
     const img = await loadImageFile(file)
-    if (img) {
-      setImage(img)
-    }
+    if (img) setUpload({ image: img, width: img.naturalWidth, height: img.naturalHeight })
   }, [])
 
   React.useEffect(() => {
     const canvas = canvasRef.current
-    if (!image || !canvas) return
-    const scale = Math.min(1, MAX_SOURCE_WIDTH / image.naturalWidth) / pixelSize
-    const width = Math.max(1, Math.round(image.naturalWidth * scale))
-    const height = Math.max(1, Math.round(image.naturalHeight * scale))
+    const source = upload ?? sample
+    if (!source || !canvas || stage.width < MIN_STAGE_PX) return
+    const width = Math.max(1, Math.round(stage.width / config.size))
+    const height = Math.max(1, Math.round(stage.height / config.size))
     canvas.width = width
     canvas.height = height
-    const ctx = canvas.getContext("2d")
+    const ctx = canvas.getContext("2d", { willReadFrequently: true })
     if (!ctx) return
-    if (showOriginal) {
-      const fullScale = Math.min(1, MAX_SOURCE_WIDTH / image.naturalWidth)
-      canvas.width = Math.round(image.naturalWidth * fullScale)
-      canvas.height = Math.round(image.naturalHeight * fullScale)
-      ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
-      return
-    }
-    ctx.drawImage(image, 0, 0, width, height)
-    const source = ctx.getImageData(0, 0, width, height)
-    const out = ditherPixels(source.data, width, height, {
-      algorithm,
-      threshold,
-      invert,
-      ink: parseHex(ink),
-      paper: parseHex(paper),
+    ctx.fillStyle = config.back
+    ctx.fillRect(0, 0, width, height)
+    const rect = getFitRect(config.fit, config.scale, source, { width, height })
+    ctx.drawImage(source.image, rect.x, rect.y, rect.width, rect.height)
+    const pixels = ctx.getImageData(0, 0, width, height)
+    const out = ditherImage(pixels.data, width, height, {
+      type: config.type,
+      colorSteps: config.colorSteps,
+      back: parseHex(config.back),
+      front: parseHex(config.front),
+      highlight: parseHex(config.highlight),
+      originalColors: config.originalColors,
+      inverted: config.inverted,
+      brightness: config.brightness,
+      contrast: config.contrast,
     })
     ctx.putImageData(new ImageData(out, width, height), 0, 0)
-  }, [image, algorithm, pixelSize, threshold, invert, ink, paper, showOriginal])
+  }, [upload, sample, stage, config])
 
   const handleDownload = () => {
     const canvas = canvasRef.current
     if (!canvas) return
     // Upscale with nearest-neighbour so the saved file keeps the chunky pixels.
     const big = document.createElement("canvas")
-    big.width = canvas.width * pixelSize
-    big.height = canvas.height * pixelSize
+    big.width = Math.round(canvas.width * config.size)
+    big.height = Math.round(canvas.height * config.size)
     const ctx = big.getContext("2d")
     if (!ctx) return
     ctx.imageSmoothingEnabled = false
@@ -119,185 +162,133 @@ export function DitherArtPage() {
     <div className="min-h-svh bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-screen-2xl space-y-6 px-4 py-6">
-        <h1 className="sr-only">Dither Art</h1>
-
-        <div className="@container"><div className="grid gap-6 @3xl:h-[calc(100svh-8rem)] @3xl:grid-cols-[1fr_320px]">
-          <div
-            onDragOver={(event) => {
-              event.preventDefault()
-              setDragging(true)
-            }}
-            onDragLeave={() => setDragging(false)}
-            onDrop={(event) => {
-              event.preventDefault()
-              setDragging(false)
-              loadFile(event.dataTransfer.files[0])
-            }}
-            className={cn(
-              "relative flex min-h-[28rem] items-center justify-center overflow-hidden rounded-2xl border bg-muted/40 p-4 transition-colors",
-              !image && "border-dashed",
-              dragging && "border-foreground bg-muted"
-            )}
-          >
-            <canvas
-              ref={canvasRef}
-              className={cn(CanvasFill, !showOriginal && "[image-rendering:pixelated]", !image && "hidden")}
-            />
-            {image && <CompareToggle showOriginal={showOriginal} onChange={setShowOriginal} />}
-            <AnimatePresence>
-              {!image && (
-                <motion.button
-                  type="button"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={spring}
-                  onClick={() => inputRef.current?.click()}
-                  className="flex cursor-pointer flex-col items-center gap-3 px-4 text-center text-sm text-muted-foreground"
-                >
-                  <span className="flex size-12 items-center justify-center rounded-2xl border bg-background">
-                    <ImageUpIcon className="size-6" />
-                  </span>
-                  <span className="text-balance text-xl font-semibold tracking-tight text-foreground">
-                    Turn any image into dithered pixel art
-                  </span>
-                  <span className="max-w-sm text-balance">
-                    Drop an image here or click to choose one. Pick an algorithm, tweak the pixels and colors, then download a PNG. Runs in your browser — nothing is uploaded.
-                  </span>
-                </motion.button>
-              )}
-            </AnimatePresence>
-            <input
-              ref={inputRef}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={(event) => loadFile(event.target.files?.[0])}
-            />
+        <div className="space-y-1">
+          <div className="flex items-center justify-between gap-4">
+            <h1 className="text-balance text-3xl font-semibold tracking-tight">Dither Art</h1>
+            <ExploreLink label="Explore DitherUI" size="sm" />
           </div>
+          <p className="max-w-xl text-sm text-muted-foreground">
+            Drop an image on the canvas or upload one, pick a style, then download the PNG. Runs in your browser — nothing is uploaded.
+          </p>
+        </div>
 
-          <div className="@3xl:relative">
-          <div className="flex flex-col rounded-2xl border bg-card @3xl:absolute @3xl:inset-0 @3xl:overflow-hidden">
-            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
-
-            <ControlGroup title="Algorithm">
-              <div className="grid grid-cols-2 gap-2">
-                {AlgorithmOrder.map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => setAlgorithm(item)}
-                    className={cn(
-                      "relative cursor-pointer rounded-lg border px-3 py-2 text-left transition-colors active:scale-[0.97]",
-                      algorithm !== item && "hover:bg-muted"
-                    )}
-                  >
-                    {algorithm === item && (
-                      <motion.span
-                        layoutId="dither-art-algorithm"
-                        className="absolute inset-0 rounded-lg bg-primary"
-                        transition={spring}
-                      />
-                    )}
-                    <span className={cn("relative block", algorithm === item && "text-primary-foreground")}>
-                      <span className="block text-sm font-medium">{AlgorithmLabels[item]}</span>
-                      <span className={cn("block text-xs", algorithm === item ? "text-primary-foreground/70" : "text-muted-foreground")}>
-                        {AlgorithmHints[item]}
-                      </span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </ControlGroup>
-
-            <ControlGroup title="Detail">
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span>Pixel size</span>
-                    <span className="text-muted-foreground tabular-nums">{pixelSize}px</span>
-                  </div>
-                  <Slider
-                    min={PIXEL_SIZE_RANGE.min}
-                    max={PIXEL_SIZE_RANGE.max}
-                    step={1}
-                    value={[pixelSize]}
-                    onValueChange={([value]) => setPixelSize(value)}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span>Threshold</span>
-                    <span className="text-muted-foreground tabular-nums">{threshold}</span>
-                  </div>
-                  <Slider
-                    min={THRESHOLD_RANGE.min}
-                    max={THRESHOLD_RANGE.max}
-                    step={1}
-                    value={[threshold]}
-                    onValueChange={([value]) => setThreshold(value)}
-                  />
-                </div>
-              </div>
-            </ControlGroup>
-
-            <ControlGroup title="Colors">
-              <div className="flex flex-wrap gap-2">
-                {ColorPresets.map((preset) => {
-                  const active = preset.ink === ink && preset.paper === paper
-                  return (
-                    <motion.button
-                      key={preset.name}
-                      type="button"
-                      aria-label={preset.name}
-                      title={preset.name}
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.92 }}
-                      transition={spring}
-                      onClick={() => {
-                        setInk(preset.ink)
-                        setPaper(preset.paper)
-                      }}
-                      className={cn(
-                        "relative size-8 cursor-pointer overflow-hidden rounded-full border ring-offset-2 ring-offset-card transition-shadow",
-                        active && "ring-2 ring-foreground"
-                      )}
-                      style={{ background: `linear-gradient(135deg, ${preset.ink} 50%, ${preset.paper} 50%)` }}
-                    />
-                  )
-                })}
-              </div>
-              <div className="flex gap-2">
-                <ColorField label="Ink" value={ink} onChange={setInk} />
-                <ColorField label="Paper" value={paper} onChange={setPaper} />
-              </div>
-              <label className="flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm">
-                Invert
-                <Switch checked={invert} onCheckedChange={setInvert} />
-              </label>
-            </ControlGroup>
+        <ToolWorkspace
+          hideScrollbar
+          preview={
+            <div
+              ref={stageRef}
+              onDragOver={(event) => {
+                event.preventDefault()
+                setDragging(true)
+              }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={(event) => {
+                event.preventDefault()
+                setDragging(false)
+                loadFile(event.dataTransfer.files[0])
+              }}
+              className={cn("absolute inset-0 transition-opacity", dragging && "opacity-60")}
+            >
+              <canvas ref={canvasRef} className="size-full [image-rendering:pixelated]" />
             </div>
-            <div className="space-y-2 border-t p-4">
-              <Button
-                  className="w-full bg-chart-1 font-medium text-background hover:bg-chart-1/90"
-                  disabled={!image || showOriginal}
-                  onClick={handleDownload}
-                >
+          }
+          controls={
+            <>
+              <ControlGroup title="Style">
+                <div className="flex flex-wrap gap-2">
+                  {Styles.map((style) => {
+                    const active = style.config.back === config.back && style.config.front === config.front && style.config.type === config.type
+                    return (
+                      <motion.button
+                        key={style.label}
+                        type="button"
+                        whileTap={{ scale: 0.94 }}
+                        transition={ToolSpring}
+                        onClick={() => setConfig(style.config)}
+                        className={cn(
+                          "flex cursor-pointer items-center gap-2 rounded-full border py-1 pr-3 pl-1.5 text-xs transition-colors hover:bg-muted",
+                          active && "border-chart-1 text-chart-1"
+                        )}
+                      >
+                        <span
+                          aria-hidden
+                          className="size-4 rounded-full border"
+                          style={{ background: `linear-gradient(135deg, ${style.config.back} 33%, ${style.config.front} 33% 66%, ${style.config.highlight} 66%)` }}
+                        />
+                        {style.label}
+                      </motion.button>
+                    )
+                  })}
+                </div>
+              </ControlGroup>
+
+              <ControlGroup title="Image">
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm" className="flex-1" onClick={() => inputRef.current?.click()}>
+                    <ImageUpIcon /> {upload ? "Replace image" : "Upload image"}
+                  </Button>
+                  {upload && (
+                    <Button variant="ghost" size="sm" aria-label="Back to the sample image" onClick={() => setUpload(null)}>
+                      <RotateCcwIcon />
+                    </Button>
+                  )}
+                </div>
+                <input ref={inputRef} type="file" accept="image/*" hidden onChange={(event) => loadFile(event.target.files?.[0])} />
+              </ControlGroup>
+
+              <ControlGroup title="Palette">
+                <div className="space-y-3">
+                  <ColorPicker label="Shadows" value={config.back} onValueChange={(hex) => update("back", hex)} />
+                  <ColorPicker label="Midtones" value={config.front} onValueChange={(hex) => update("front", hex)} />
+                  <ColorPicker label="Highlights" value={config.highlight} onValueChange={(hex) => update("highlight", hex)} />
+                  <ToggleRow label="Keep image colors" checked={config.originalColors} onChange={(checked) => update("originalColors", checked)} />
+                  <ToggleRow label="Invert" checked={config.inverted} onChange={(checked) => update("inverted", checked)} />
+                </div>
+              </ControlGroup>
+
+              <ControlGroup title="Pattern">
+                <Segmented value={config.type} options={PatternOptions} labels={PatternLabels} onChange={(value) => update("type", value)} />
+                <div className="space-y-4">
+                  <SliderRow label="Pixel size" value={config.size} display={`${config.size.toFixed(1)}px`} range={SizeRange} onChange={(value) => update("size", value)} />
+                  <SliderRow label="Tone levels" value={config.colorSteps} display={String(config.colorSteps)} range={StepsRange} onChange={(value) => update("colorSteps", value)} />
+                </div>
+              </ControlGroup>
+
+              <ControlGroup title="Adjust">
+                <div className="space-y-4">
+                  <SliderRow label="Brightness" value={config.brightness} display={`${Math.round(config.brightness * 100)}%`} range={BrightnessRange} onChange={(value) => update("brightness", value)} />
+                  <SliderRow label="Contrast" value={config.contrast} display={config.contrast.toFixed(2)} range={ContrastRange} onChange={(value) => update("contrast", value)} />
+                  <SliderRow label="Zoom" value={config.scale} display={`${config.scale.toFixed(2)}×`} range={ScaleRange} onChange={(value) => update("scale", value)} />
+                </div>
+                <Segmented value={config.fit} options={FitOptions} labels={FitLabels} onChange={(value) => update("fit", value)} />
+              </ControlGroup>
+            </>
+          }
+          actions={
+            <>
+              <Button className="w-full bg-chart-1 font-medium text-background hover:bg-chart-1/90" onClick={() => setCodeOpen(true)}>
+                <CodeIcon /> Get the code
+              </Button>
+              <Button variant="outline" className="w-full" onClick={handleDownload}>
                 <DownloadIcon /> Download PNG
               </Button>
-              {image && (
-                <Button className="w-full" variant="ghost" onClick={() => inputRef.current?.click()}>
-                  <ImageUpIcon /> Replace image
-                </Button>
-              )}
-            </div>
-          </div>
-          </div>
-        </div>
-        </div>
+            </>
+          }
+        />
 
+        <ToolCodeDialog
+          open={codeOpen}
+          onOpenChange={setCodeOpen}
+          title="Use this in your project"
+          description="One component, no package. Copy it and it renders with the settings you chose."
+          steps={UsageSteps}
+          usageCode={UsageCode}
+          componentCode={buildComponentCode(config)}
+          componentFilename={ComponentFilename}
+          props={buildPropRows(config)}
+        />
+
+        <MoreTools current="/tools/dither-art" />
       </main>
     </div>
   )

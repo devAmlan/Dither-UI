@@ -31,5 +31,6 @@ Every component gets exactly one docs page. Follow `src/pages/components/ditheru
    - Use `ComponentDocSection` (`src/components/component-doc-section.tsx`) for the preview/code tabs and device switcher — never build a custom toggle.
 3. **Wire the route**: create `src/routes/docs.components.<name>.tsx` with `createFileRoute('/docs/components/<name>')({ component: <Name>Page })` (the Start plugin regenerates `src/routeTree.gen.ts` on the next dev/build run).
 4. **Link it** from `src/components/app-sidebar.tsx` (add `{ title: "<Name>", url: "/docs/components/<name>" }` to the relevant group).
-5. **Animate it now**, not later — see the [add-motion](../add-motion/SKILL.md) skill. A static preview is only OK for an explicit "basic UI first" request, and must still get animated in the same conversation once approved.
-6. Verify with `tsc -b` / `pnpm lint` — never start the dev server (see project memory: no dev server).
+5. **Add the index-card preview**: register a small live demo for the component in the `previews` map in `src/components/section-previews.tsx`, keyed by the docs slug. Without it the Components index shows an empty card.
+6. **Animate it now**, not later — see the [add-motion](../add-motion/SKILL.md) skill. A static preview is only OK for an explicit "basic UI first" request, and must still get animated in the same conversation once approved.
+7. Verify with `tsc -b` / `pnpm lint` — never start the dev server (see project memory: no dev server).

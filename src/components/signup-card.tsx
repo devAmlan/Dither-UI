@@ -5,9 +5,9 @@ import { CheckIcon, EyeIcon, EyeOffIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Checkbox } from "@/components/motion-checkbox"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Checkbox } from "@/components/ditherui/motion-checkbox"
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/
 

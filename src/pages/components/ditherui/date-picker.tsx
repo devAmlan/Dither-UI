@@ -9,11 +9,11 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { DatePicker } from "@/components/motion-date-picker"
-import datePickerCode from "@/components/motion-date-picker.tsx?raw"
+import { DatePicker } from "@/components/ditherui/motion-date-picker"
+import datePickerCode from "@/components/ditherui/motion-date-picker.tsx?raw"
 
 const datePickerUsageCode = `import { useState } from "react"
-import { DatePicker } from "@/components/motion-date-picker"
+import { DatePicker } from "@/components/ditherui/motion-date-picker"
 
 export function Example() {
   const [today] = useState(() => new Date())
@@ -58,7 +58,7 @@ export function DatePickerPage() {
         description="A shadcn Popover and Button wrapping the animated calendar. Picking a day closes the popover."
         component="date-picker"
         code={datePickerCode}
-        filename="components/motion-date-picker.tsx"
+        filename="components/ditherui/motion-date-picker.tsx"
         usageCode={datePickerUsageCode}
         props={datePickerProps}
         renderPreview={() => <DatePickerPreview />}

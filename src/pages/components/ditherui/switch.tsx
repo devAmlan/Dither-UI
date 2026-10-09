@@ -8,7 +8,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Switch } from "@/components/motion-switch"
+import { Switch } from "@/components/ditherui/motion-switch"
 import { Label } from "@/components/ui/label"
 
 const switchCode = `import * as React from "react"
@@ -67,7 +67,7 @@ function Switch({
 
 export { Switch }`
 
-const switchUsageCode = `import { Switch } from "@/components/motion-switch"
+const switchUsageCode = `import { Switch } from "@/components/ditherui/motion-switch"
 import { Label } from "@/components/ui/label"
 
 export function Example() {
@@ -109,7 +109,7 @@ export function SwitchPage() {
         description="The shadcn Switch with a spring-driven thumb instead of a CSS transition, for a snappier, slightly bouncy toggle — plus a press-down squish on tap and a smoother track color fade."
         component="switch"
         code={switchCode}
-        filename="components/motion-switch.tsx"
+        filename="components/ditherui/motion-switch.tsx"
         usageCode={switchUsageCode}
         props={switchProps}
         renderPreview={() => (

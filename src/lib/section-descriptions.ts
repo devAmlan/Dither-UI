@@ -55,6 +55,8 @@ export const sectionDescriptions: Record<string, string> = {
   "/docs/components/calendar": "A month calendar with animated month changes.",
   "/docs/components/date-picker": "Pick a date from a popover calendar.",
   "/docs/components/time-picker": "Pick a time from a popover with rolling digits.",
+  "/docs/components/color-picker": "A swatch that unfolds into a saturation field, hue bar, hex input and presets.",
+  "/docs/components/split-button": "A primary action joined to a menu of alternatives.",
   "/docs/components/skeleton": "Shimmering placeholders for loading content.",
   "/docs/components/toast": "Stacked toast notifications with spring entrances.",
   "/docs/components/logo-marquee": "An infinite, seamless row of logos that pauses on hover.",

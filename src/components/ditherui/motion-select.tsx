@@ -8,7 +8,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/motion-dropdown-menu"
+} from "@/components/ditherui/motion-dropdown-menu"
 
 export type SelectOption = {
   label: string

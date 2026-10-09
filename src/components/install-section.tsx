@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { CopyButton } from "@/components/copy-button"
 import { CodeBlock } from "@/components/code-block"
+import { RegistryNamespace } from "@/lib/site-links"
 
 type Mode = "cli" | "manual"
 type PackageManager = "npm" | "pnpm" | "yarn" | "bun"
@@ -36,7 +37,7 @@ export function InstallSection({
   const [mode, setMode] = React.useState<Mode>("cli")
   const [pm, setPm] = React.useState<PackageManager>("pnpm")
 
-  const command = `${installPrefix[pm]} ${component}`
+  const command = `${installPrefix[pm]} ${RegistryNamespace}/${component}`
 
   return (
     <div className="space-y-4">
@@ -112,7 +113,7 @@ export function InstallSection({
             </div>
             <div className="px-4 py-3 font-mono text-sm">
               <span className="text-muted-foreground">$ </span>
-              {installPrefix[pm]} <span className="text-primary">{component}</span>
+              {installPrefix[pm]} <span className="text-primary">{RegistryNamespace}/{component}</span>
             </div>
           </motion.div>
         ) : (

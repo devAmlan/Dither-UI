@@ -10,7 +10,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@/components/motion-dialog"
+} from "@/components/ditherui/motion-dialog"
 
 export type SearchModalProps = {
   items?: SearchItem[]

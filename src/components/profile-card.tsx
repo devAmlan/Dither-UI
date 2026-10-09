@@ -4,8 +4,8 @@ import { BadgeCheckIcon, CheckIcon, MapPinIcon, UserPlusIcon } from "lucide-reac
 
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarBadge, AvatarFallback } from "@/components/ui/avatar"
-import { MotionButton } from "@/components/motion-button"
-import { IconTransition } from "@/components/motion-icon-transition"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const STATS = [
   { label: "Posts", value: 128 },

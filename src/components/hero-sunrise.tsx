@@ -4,9 +4,9 @@ import { ArrowRightIcon, PlayIcon, SunriseIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import sunriseImage from "@/assets/lake-sunrise.png"
-import { AvatarStack, type AvatarStackItem } from "@/components/avatar-stack"
+import { AvatarStack, type AvatarStackItem } from "@/components/ditherui/avatar-stack"
 import { HeroNavbar, type HeroNavLink } from "@/components/hero-navbar"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const NAV_LINKS: HeroNavLink[] = [
   { id: "ritual", label: "Ritual" },

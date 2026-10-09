@@ -10,7 +10,7 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { TextShimmer } from "@/components/text-shimmer"
+import { TextShimmer } from "@/components/ditherui/text-shimmer"
 
 export type AgentRunStep = {
   id: string

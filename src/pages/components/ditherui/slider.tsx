@@ -8,7 +8,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Slider } from "@/components/motion-slider"
+import { Slider } from "@/components/ditherui/motion-slider"
 
 const sliderCode = `import * as React from "react"
 import { Slider as SliderPrimitive } from "radix-ui"
@@ -69,7 +69,7 @@ function Slider({ className, defaultValue, value, min = 0, max = 100, ...props }
 
 export { Slider }`
 
-const sliderUsageCode = `import { Slider } from "@/components/motion-slider"
+const sliderUsageCode = `import { Slider } from "@/components/ditherui/motion-slider"
 
 export function Example() {
   return <Slider defaultValue={[40]} max={100} step={1} />
@@ -106,7 +106,7 @@ export function SliderPage() {
         description="The Radix Slider with a thumb that grows on drag and hover instead of staying a fixed size — pricing calculators, usage limits, filters."
         component="slider"
         code={sliderCode}
-        filename="components/motion-slider.tsx"
+        filename="components/ditherui/motion-slider.tsx"
         usageCode={sliderUsageCode}
         props={sliderProps}
         renderPreview={() => (

@@ -8,7 +8,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Checkbox } from "@/components/motion-checkbox"
+import { Checkbox } from "@/components/ditherui/motion-checkbox"
 import { Label } from "@/components/ui/label"
 
 const checkboxCode = `import * as React from "react"
@@ -79,7 +79,7 @@ function Checkbox({
 
 export { Checkbox }`
 
-const checkboxUsageCode = `import { Checkbox } from "@/components/motion-checkbox"
+const checkboxUsageCode = `import { Checkbox } from "@/components/ditherui/motion-checkbox"
 import { Label } from "@/components/ui/label"
 
 export function Example() {
@@ -120,7 +120,7 @@ export function CheckboxPage() {
         description="The shadcn Checkbox with a spring pop between checked, unchecked, and indeterminate states via Framer Motion."
         component="checkbox"
         code={checkboxCode}
-        filename="components/motion-checkbox.tsx"
+        filename="components/ditherui/motion-checkbox.tsx"
         usageCode={checkboxUsageCode}
         props={checkboxProps}
         renderPreview={() => (

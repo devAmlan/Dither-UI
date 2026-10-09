@@ -38,6 +38,7 @@ Animated React sections and complete Next.js templates — polished, responsive,
 - `src/routes/__root.tsx` — HTML shell, head tags, no-flash theme script
 - `src/routes/*.tsx` — one file per route; `docs.components.<name>.tsx` is `/docs/components/<name>`, and `docs.<group>.<parent>_.$sub.tsx` renders one item of a multi-item page
 - `src/components/ui/` — shadcn-generated components
+- `src/components/ditherui/` — DitherUI's own components (the ones with docs pages); import as `@/components/ditherui/<name>`. Install commands read `shadcn add @ditherui/<name>`
 - `src/lib/utils.ts` — shadcn's `cn` re-export
 - `src/index.css` — Tailwind + shadcn theme tokens
 - `src/assets/` — static assets bundled by Vite

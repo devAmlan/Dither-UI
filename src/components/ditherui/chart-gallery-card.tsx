@@ -3,8 +3,8 @@ import { motion } from "framer-motion"
 
 import { CodeBlock } from "@/components/code-block"
 import { CopyButton } from "@/components/copy-button"
-import { MotionButton } from "@/components/motion-button"
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ditherui/motion-dialog"
 
 const ENTER_STAGGER_S = 0.08
 

@@ -11,6 +11,11 @@ export const RampChars: Record<CharRamp, string> = {
   minimal: " .oO@",
 }
 
+export const AsciiRanges = {
+  cell: { min: 4, max: 20, step: 1 },
+  contrast: { min: 0.5, max: 3, step: 0.1 },
+} as const
+
 /** Monospace glyphs are about twice as tall as wide. */
 export const GLYPH_ASPECT = 2
 

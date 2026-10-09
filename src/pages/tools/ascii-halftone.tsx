@@ -1,15 +1,18 @@
 import * as React from "react"
-import { CheckIcon, CopyIcon, DownloadIcon, ImageUpIcon } from "lucide-react"
+import { CheckIcon, CodeIcon, CopyIcon, DownloadIcon, ImageUpIcon, RotateCcwIcon } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
-import { Slider } from "@/components/ui/slider"
+import { ColorPicker } from "@/components/ditherui/motion-color-picker"
+import { ToolCodeDialog } from "@/components/tool-code-dialog"
 import { SiteHeader } from "@/components/site-header"
-import { ColorField, CompareToggle, ControlGroup } from "@/components/tool-shell"
-import { BrandInk, BrandPaper, CanvasFill, loadImageFile, ToolSpring } from "@/lib/tool-utils"
+import { ControlGroup, ExploreLink, MoreTools, Segmented, SliderRow, ToolWorkspace } from "@/components/tool-shell"
+import { CanvasFill, loadImageFile, ToolSpring } from "@/lib/tool-utils"
+import sampleUrl from "@/assets/lake-sunrise.png"
 import {
+  AsciiRanges,
   buildAsciiText,
   buildDensityGrid,
   CharRamp,
@@ -19,63 +22,68 @@ import {
   pickChar,
   RampChars,
 } from "@/lib/ascii-halftone"
+import {
+  AsciiComponentFilename,
+  AsciiUsageCode,
+  AsciiUsageSteps,
+  buildAsciiComponentCode,
+  buildAsciiPropRows,
+} from "@/lib/ascii-component-code"
 
 const MAX_COLS = 220
 const OUTPUT_SCALE = 2
-const CELL_RANGE = { min: 4, max: 20, default: 8 } as const
-const CONTRAST_RANGE = { min: 0.5, max: 3, default: 1.4 } as const
 const COPIED_MS = 1500
-const DEFAULT_INK = BrandInk
-const DEFAULT_PAPER = BrandPaper
+const DEFAULT_CELL = 8
+const DEFAULT_CONTRAST = 1.4
 
+const ModeOrder = [ConvertMode.Ascii, ConvertMode.Halftone] as const
 const ModeLabels: Record<ConvertMode, string> = {
-  [ConvertMode.Ascii]: "ASCII",
-  [ConvertMode.Halftone]: "Halftone",
+  [ConvertMode.Ascii]: "ASCII text",
+  [ConvertMode.Halftone]: "Halftone dots",
 }
 
-const ModeHints: Record<ConvertMode, string> = {
-  [ConvertMode.Ascii]: "Text characters",
-  [ConvertMode.Halftone]: "Newspaper dots",
-}
-
+const RampOrder = [CharRamp.Classic, CharRamp.Blocks, CharRamp.Minimal] as const
 const RampLabels: Record<CharRamp, string> = {
   [CharRamp.Classic]: "Classic",
   [CharRamp.Blocks]: "Blocks",
   [CharRamp.Minimal]: "Minimal",
 }
 
-const ColorPresets = [
-  { name: "DitherUI", ink: DEFAULT_INK, paper: DEFAULT_PAPER },
-  { name: "Mono", ink: "#111111", paper: "#f4f1ea" },
-  { name: "Terminal", ink: "#7dff9b", paper: "#07130b" },
-  { name: "Newsprint", ink: "#1c1c1c", paper: "#e9e2d0" },
-  { name: "Rose on cream", ink: "#f0706a", paper: "#fbe8a6" },
-  { name: "Blueprint", ink: "#f2f6ff", paper: "#1d3fbf" },
+const Looks = [
+  { label: "Mint night", ink: "#34d399", paper: "#0c0c0c" },
+  { label: "Newsprint", ink: "#1c1c1c", paper: "#e9e2d0" },
+  { label: "Terminal", ink: "#7dff9b", paper: "#07130b" },
+  { label: "Blueprint", ink: "#f2f6ff", paper: "#1d3fbf" },
+  { label: "Rose cream", ink: "#f0706a", paper: "#fbe8a6" },
 ] as const
 
-const ModeOrder = [ConvertMode.Ascii, ConvertMode.Halftone] as const
-const RampOrder = [CharRamp.Classic, CharRamp.Blocks, CharRamp.Minimal] as const
-
 export function AsciiHalftonePage() {
-  const [image, setImage] = React.useState<HTMLImageElement | null>(null)
+  const [upload, setUpload] = React.useState<HTMLImageElement | null>(null)
+  const [sample, setSample] = React.useState<HTMLImageElement | null>(null)
   const [mode, setMode] = React.useState<ConvertMode>(ConvertMode.Ascii)
   const [ramp, setRamp] = React.useState<CharRamp>(CharRamp.Classic)
-  const [cell, setCell] = React.useState<number>(CELL_RANGE.default)
-  const [contrast, setContrast] = React.useState<number>(CONTRAST_RANGE.default)
+  const [cell, setCell] = React.useState<number>(DEFAULT_CELL)
+  const [contrast, setContrast] = React.useState<number>(DEFAULT_CONTRAST)
   const [invert, setInvert] = React.useState(false)
-  const [ink, setInk] = React.useState(DEFAULT_INK)
-  const [paper, setPaper] = React.useState(DEFAULT_PAPER)
+  const [ink, setInk] = React.useState<string>(Looks[0].ink)
+  const [paper, setPaper] = React.useState<string>(Looks[0].paper)
   const [dragging, setDragging] = React.useState(false)
-  const [showOriginal, setShowOriginal] = React.useState(false)
+  const [codeOpen, setCodeOpen] = React.useState(false)
   const [copied, setCopied] = React.useState(false)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
 
+  const image = upload ?? sample
+
+  React.useEffect(() => {
+    const img = new Image()
+    img.onload = () => setSample(img)
+    img.src = sampleUrl
+  }, [])
+
   const loadFile = React.useCallback(async (file: File | undefined) => {
     const img = await loadImageFile(file)
-    if (img) {
-      setImage(img)
-    }
+    if (img) setUpload(img)
   }, [])
 
   const cellHeight = mode === ConvertMode.Ascii ? cell * GLYPH_ASPECT : cell
@@ -106,10 +114,6 @@ export function AsciiHalftonePage() {
     const ch = cellHeight * OUTPUT_SCALE
     canvas.width = grid.cols * cw
     canvas.height = grid.rows * ch
-    if (showOriginal) {
-      ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
-      return
-    }
     ctx.fillStyle = paper
     ctx.fillRect(0, 0, canvas.width, canvas.height)
     ctx.fillStyle = ink
@@ -139,7 +143,7 @@ export function AsciiHalftonePage() {
       }
     }
     if (mode === ConvertMode.Ascii) ctx.restore()
-  }, [grid, image, mode, ramp, cell, cellHeight, ink, paper, showOriginal])
+  }, [grid, image, mode, ramp, cell, cellHeight, ink, paper])
 
   const handleDownload = () => {
     const canvas = canvasRef.current
@@ -156,14 +160,25 @@ export function AsciiHalftonePage() {
     window.setTimeout(() => setCopied(false), COPIED_MS)
   }
 
+  const codeSettings = { mode, ramp, cell, contrast, invert, ink, paper }
+
   return (
     <div className="min-h-svh bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-screen-2xl space-y-6 px-4 py-6">
-        <h1 className="sr-only">Image to ASCII &amp; Halftone</h1>
+        <div className="space-y-1">
+          <div className="flex items-center justify-between gap-4">
+            <h1 className="text-balance text-3xl font-semibold tracking-tight">Image to ASCII &amp; Halftone</h1>
+            <ExploreLink label="Explore DitherUI" size="sm" />
+          </div>
+          <p className="max-w-xl text-sm text-muted-foreground">
+            Drop an image on the canvas or upload one, pick a look, then download the PNG or copy the text. Runs in your browser — nothing is uploaded.
+          </p>
+        </div>
 
-        <div className="@container">
-          <div className="grid gap-6 @3xl:h-[calc(100svh-8rem)] @3xl:grid-cols-[1fr_320px]">
+        <ToolWorkspace
+          hideScrollbar
+          preview={
             <div
               onDragOver={(event) => {
                 event.preventDefault()
@@ -175,197 +190,121 @@ export function AsciiHalftonePage() {
                 setDragging(false)
                 loadFile(event.dataTransfer.files[0])
               }}
-              className={cn(
-                "relative flex min-h-[28rem] items-center justify-center overflow-hidden rounded-2xl border bg-muted/40 p-4 transition-colors",
-                !image && "border-dashed",
-                dragging && "border-foreground bg-muted"
-              )}
+              className={cn("absolute inset-0 transition-opacity", dragging && "opacity-60")}
             >
-              <canvas ref={canvasRef} className={cn(CanvasFill, !image && "hidden")} />
-              {image && <CompareToggle showOriginal={showOriginal} onChange={setShowOriginal} />}
-              <AnimatePresence>
-                {!image && (
-                  <motion.button
-                    type="button"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={ToolSpring}
-                    onClick={() => inputRef.current?.click()}
-                    className="flex cursor-pointer flex-col items-center gap-3 px-4 text-center text-sm text-muted-foreground"
-                  >
-                    <span className="flex size-12 items-center justify-center rounded-2xl border bg-background">
-                      <ImageUpIcon className="size-6" />
-                    </span>
-                    <span className="text-balance text-xl font-semibold tracking-tight text-foreground">
-                      Turn any image into ASCII or halftone art
-                    </span>
-                    <span className="max-w-sm text-balance">
-                      Drop an image here or click to choose one. Pick a style, tweak it, then download a PNG or copy the text. Runs in your browser — nothing is uploaded.
-                    </span>
-                  </motion.button>
-                )}
-              </AnimatePresence>
-              <input
-                ref={inputRef}
-                type="file"
-                accept="image/*"
-                hidden
-                onChange={(event) => loadFile(event.target.files?.[0])}
-              />
+              <canvas ref={canvasRef} className={CanvasFill} />
             </div>
+          }
+          controls={
+            <>
+              <ControlGroup title="Output">
+                <Segmented value={mode} options={ModeOrder} labels={ModeLabels} onChange={setMode} />
+                {mode === ConvertMode.Ascii && <Segmented value={ramp} options={RampOrder} labels={RampLabels} onChange={setRamp} />}
+              </ControlGroup>
 
-            <div className="@3xl:relative">
-            <div className="flex flex-col rounded-2xl border bg-card @3xl:absolute @3xl:inset-0 @3xl:overflow-hidden">
-              <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
-
-              <ControlGroup title="Style">
-                <div className="grid grid-cols-2 gap-2">
-                  {ModeOrder.map((item) => (
-                    <button
-                      key={item}
+              <ControlGroup title="Look">
+                <div className="flex flex-wrap gap-2">
+                  {Looks.map((look) => (
+                    <motion.button
+                      key={look.label}
                       type="button"
-                      onClick={() => setMode(item)}
+                      whileTap={{ scale: 0.94 }}
+                      transition={ToolSpring}
+                      onClick={() => {
+                        setInk(look.ink)
+                        setPaper(look.paper)
+                      }}
                       className={cn(
-                        "relative cursor-pointer rounded-lg border px-3 py-2 text-left transition-colors active:scale-[0.97]",
-                        mode !== item && "hover:bg-muted"
+                        "flex cursor-pointer items-center gap-2 rounded-full border py-1 pr-3 pl-1.5 text-xs transition-colors hover:bg-muted",
+                        look.ink === ink && look.paper === paper && "border-chart-1 text-chart-1"
                       )}
                     >
-                      {mode === item && (
-                        <motion.span
-                          layoutId="ascii-halftone-mode"
-                          className="absolute inset-0 rounded-lg bg-primary"
-                          transition={ToolSpring}
-                        />
-                      )}
-                      <span className={cn("relative block", mode === item && "text-primary-foreground")}>
-                        <span className="block text-sm font-medium">{ModeLabels[item]}</span>
-                        <span className={cn("block text-xs", mode === item ? "text-primary-foreground/70" : "text-muted-foreground")}>
-                          {ModeHints[item]}
-                        </span>
-                      </span>
-                    </button>
+                      <span
+                        aria-hidden
+                        className="size-4 rounded-full border"
+                        style={{ background: `linear-gradient(135deg, ${look.ink} 50%, ${look.paper} 50%)` }}
+                      />
+                      {look.label}
+                    </motion.button>
                   ))}
                 </div>
-                {mode === ConvertMode.Ascii && (
-                  <div className="flex gap-1 rounded-lg border p-1">
-                    {RampOrder.map((item) => (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => setRamp(item)}
-                        className="relative flex-1 cursor-pointer rounded-md px-2 py-1 text-xs"
-                      >
-                        {ramp === item && (
-                          <motion.span
-                            layoutId="ascii-halftone-ramp"
-                            className="absolute inset-0 rounded-md bg-muted"
-                            transition={ToolSpring}
-                          />
-                        )}
-                        <span className="relative">{RampLabels[item]}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
+              </ControlGroup>
+
+              <ControlGroup title="Image">
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm" className="flex-1" onClick={() => inputRef.current?.click()}>
+                    <ImageUpIcon /> {upload ? "Replace image" : "Upload image"}
+                  </Button>
+                  {upload && (
+                    <Button variant="ghost" size="sm" aria-label="Back to the sample image" onClick={() => setUpload(null)}>
+                      <RotateCcwIcon />
+                    </Button>
+                  )}
+                </div>
+                <input ref={inputRef} type="file" accept="image/*" hidden onChange={(event) => loadFile(event.target.files?.[0])} />
+              </ControlGroup>
+
+              <ControlGroup title="Palette">
+                <div className="space-y-3">
+                  <ColorPicker label="Ink" value={ink} onValueChange={setInk} />
+                  <ColorPicker label="Paper" value={paper} onValueChange={setPaper} />
+                  <label className="flex cursor-pointer items-center justify-between text-sm">
+                    Invert
+                    <Switch checked={invert} onCheckedChange={setInvert} />
+                  </label>
+                </div>
               </ControlGroup>
 
               <ControlGroup title="Detail">
                 <div className="space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Cell size</span>
-                      <span className="text-muted-foreground tabular-nums">{cell}px</span>
-                    </div>
-                    <Slider min={CELL_RANGE.min} max={CELL_RANGE.max} step={1} value={[cell]} onValueChange={([value]) => setCell(value)} />
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Contrast</span>
-                      <span className="text-muted-foreground tabular-nums">{contrast.toFixed(1)}×</span>
-                    </div>
-                    <Slider
-                      min={CONTRAST_RANGE.min}
-                      max={CONTRAST_RANGE.max}
-                      step={0.1}
-                      value={[contrast]}
-                      onValueChange={([value]) => setContrast(value)}
-                    />
-                  </div>
+                  <SliderRow label="Cell size" value={cell} display={`${cell}px`} range={AsciiRanges.cell} onChange={setCell} />
+                  <SliderRow label="Contrast" value={contrast} display={`${contrast.toFixed(1)}×`} range={AsciiRanges.contrast} onChange={setContrast} />
                 </div>
               </ControlGroup>
-
-              <ControlGroup title="Colors">
-                <div className="flex flex-wrap gap-2">
-                  {ColorPresets.map((preset) => (
-                    <motion.button
-                      key={preset.name}
-                      type="button"
-                      aria-label={preset.name}
-                      title={preset.name}
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.92 }}
-                      transition={ToolSpring}
-                      onClick={() => {
-                        setInk(preset.ink)
-                        setPaper(preset.paper)
-                      }}
-                      className={cn(
-                        "size-8 cursor-pointer rounded-full border ring-offset-2 ring-offset-card transition-shadow",
-                        preset.ink === ink && preset.paper === paper && "ring-2 ring-foreground"
-                      )}
-                      style={{ background: `linear-gradient(135deg, ${preset.ink} 50%, ${preset.paper} 50%)` }}
-                    />
-                  ))}
-                </div>
-                <div className="flex gap-2">
-                  <ColorField label="Ink" value={ink} onChange={setInk} />
-                  <ColorField label="Paper" value={paper} onChange={setPaper} />
-                </div>
-                <label className="flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm">
-                  Invert
-                  <Switch checked={invert} onCheckedChange={setInvert} />
-                </label>
-              </ControlGroup>
-              </div>
-              <div className="space-y-2 border-t p-4">
-                <Button
-                  className="w-full bg-chart-1 font-medium text-background hover:bg-chart-1/90"
-                  disabled={!image || showOriginal}
-                  onClick={handleDownload}
-                >
-                  <DownloadIcon /> Download PNG
+            </>
+          }
+          actions={
+            <>
+              <Button className="w-full bg-chart-1 font-medium text-background hover:bg-chart-1/90" onClick={() => setCodeOpen(true)}>
+                <CodeIcon /> Get the code
+              </Button>
+              <Button variant="outline" className="w-full" disabled={!image} onClick={handleDownload}>
+                <DownloadIcon /> Download PNG
+              </Button>
+              {mode === ConvertMode.Ascii && (
+                <Button className="w-full" variant="outline" disabled={!image} onClick={handleCopy}>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={copied ? "done" : "idle"}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.12 }}
+                      className="flex items-center gap-2"
+                    >
+                      {copied ? <CheckIcon /> : <CopyIcon />}
+                      {copied ? "Copied" : "Copy as text"}
+                    </motion.span>
+                  </AnimatePresence>
                 </Button>
-                {mode === ConvertMode.Ascii && (
-                  <Button className="w-full" variant="outline" disabled={!image} onClick={handleCopy}>
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.span
-                        key={copied ? "done" : "idle"}
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.12 }}
-                        className="flex items-center gap-2"
-                      >
-                        {copied ? <CheckIcon /> : <CopyIcon />}
-                        {copied ? "Copied" : "Copy as text"}
-                      </motion.span>
-                    </AnimatePresence>
-                  </Button>
-                )}
-                {image && (
-                  <Button className="w-full" variant="ghost" onClick={() => inputRef.current?.click()}>
-                    <ImageUpIcon /> Use your own image
-                  </Button>
-                )}
-              </div>
-            </div>
-            </div>
-          </div>
-        </div>
+              )}
+            </>
+          }
+        />
 
+        <ToolCodeDialog
+          open={codeOpen}
+          onOpenChange={setCodeOpen}
+          title="Use this in your project"
+          description="One component, no package. Copy it and it renders with the settings you chose."
+          steps={AsciiUsageSteps}
+          usageCode={AsciiUsageCode}
+          componentCode={buildAsciiComponentCode(codeSettings)}
+          componentFilename={AsciiComponentFilename}
+          props={buildAsciiPropRows(codeSettings)}
+        />
+
+        <MoreTools current="/tools/ascii-halftone" />
       </main>
     </div>
   )

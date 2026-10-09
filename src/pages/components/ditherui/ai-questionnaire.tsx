@@ -8,10 +8,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { AIQuestionnaire } from "@/components/ai-questionnaire"
-import aiQuestionnaireCode from "@/components/ai-questionnaire.tsx?raw"
+import { AIQuestionnaire } from "@/components/ditherui/ai-questionnaire"
+import aiQuestionnaireCode from "@/components/ditherui/ai-questionnaire.tsx?raw"
 
-const aiQuestionnaireUsageCode = `import { AIQuestionnaire } from "@/components/ai-questionnaire"
+const aiQuestionnaireUsageCode = `import { AIQuestionnaire } from "@/components/ditherui/ai-questionnaire"
 import { QuestionKind } from "@/lib/questionnaire"
 
 export function Example() {
@@ -67,7 +67,7 @@ export function AIQuestionnairePage() {
         description="A multi-step card an assistant uses to ask clarifying questions before it answers. Single- and multi-select questions slide in direction-aware, a segmented progress bar fills as you advance, and a shared highlight glides between options. Skip or go back at any time, then review every answer on a summary step — each with an edit button — before submitting."
         component="ai-questionnaire"
         code={aiQuestionnaireCode}
-        filename="components/ai-questionnaire.tsx"
+        filename="components/ditherui/ai-questionnaire.tsx"
         usageCode={aiQuestionnaireUsageCode}
         props={aiQuestionnaireProps}
         renderPreview={() => <AIQuestionnaire />}

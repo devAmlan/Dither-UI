@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ChevronsUpDownIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { MorphPopover, MorphPopoverTrigger, MorphPopoverContent } from "@/components/popover-morph"
-import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/motion-command"
+import { MorphPopover, MorphPopoverTrigger, MorphPopoverContent } from "@/components/ditherui/popover-morph"
+import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ditherui/motion-command"
 
 export type MultiSelectOption = { value: string; label: string }
 
@@ -135,7 +135,12 @@ function MultiSelect({
       <MorphPopoverContent className="w-(--radix-popover-trigger-width) min-w-56 p-0" align="start">
         <Command>
           <CommandInput placeholder={searchPlaceholder} />
-          <div className="flex items-center justify-between border-b px-3 py-1.5 text-xs text-muted-foreground">
+          <motion.div
+            initial={false}
+            animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
+            transition={{ type: "spring", stiffness: 400, damping: 30, delay: open ? 0.04 : 0 }}
+            className="flex items-center justify-between border-b px-3 py-1.5 text-xs text-muted-foreground"
+          >
             <span className="relative inline-flex h-4 overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
@@ -157,16 +162,16 @@ function MultiSelect({
             >
               {allSelected ? "Clear all" : "Select all"}
             </button>
-          </div>
+          </motion.div>
           <CommandList>
             <CommandEmpty>{emptyText}</CommandEmpty>
             <CommandGroup>
               {options.map((option, index) => (
                 <motion.div
                   key={option.value}
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 30, delay: index * 0.025 }}
+                  initial={false}
+                  animate={open ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 30, delay: open ? 0.06 + index * 0.03 : 0 }}
                 >
                   <CommandItem
                     value={option.label}

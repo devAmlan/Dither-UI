@@ -1,7 +1,7 @@
 import { motion } from "framer-motion"
 
 import { DitherWaves } from "@/components/dither-waves"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { isCheckoutConfigured, openCheckout } from "@/lib/dodo-checkout"
 
 /** A purchase card for the bottom of the sidebar: a dithered header, a one-line pitch and a full-width button that opens the hosted Dodo Payments checkout (disabled until VITE_DODO_PRODUCT_ID is set). Hidden when the sidebar collapses to icons. */

@@ -9,36 +9,36 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
-import { BasicBarChart } from "@/components/basic-bar-chart"
-import basicBarChartCode from "@/components/basic-bar-chart.tsx?raw"
-import { ChartStoryCard } from "@/components/chart-story-card"
-import { ChartGalleryCard } from "@/components/chart-gallery-card"
-import { CrosshatchBarChart } from "@/components/crosshatch-bar-chart"
-import crosshatchBarChartCode from "@/components/crosshatch-bar-chart.tsx?raw"
-import { DiagonalStripeBarChart } from "@/components/diagonal-stripe-bar-chart"
-import diagonalStripeBarChartCode from "@/components/diagonal-stripe-bar-chart.tsx?raw"
-import { DitherBarChart } from "@/components/dither-bar-chart"
-import ditherBarChartCode from "@/components/dither-bar-chart.tsx?raw"
-import { GradientBarChart } from "@/components/gradient-bar-chart"
-import gradientBarChartCode from "@/components/gradient-bar-chart.tsx?raw"
-import { CrosshatchAreaChart, type CrosshatchAreaDatum, type CrosshatchAreaSeries } from "@/components/crosshatch-area-chart"
-import crosshatchAreaChartCode from "@/components/crosshatch-area-chart.tsx?raw"
-import { StripedSolidBarChart, type StripedSolidBarDatum } from "@/components/striped-solid-bar-chart"
-import stripedSolidBarChartCode from "@/components/striped-solid-bar-chart.tsx?raw"
-import { DualAxisBarChart, type DualAxisBarDatum } from "@/components/dual-axis-bar-chart"
-import dualAxisBarChartCode from "@/components/dual-axis-bar-chart.tsx?raw"
-import { StripedStepAreaChart } from "@/components/striped-step-area-chart"
-import stripedStepAreaChartCode from "@/components/striped-step-area-chart.tsx?raw"
-import { LoadingBarChartCard } from "@/components/bar-chart-skeleton"
-import barChartSkeletonCode from "@/components/bar-chart-skeleton.tsx?raw"
-import { BasicPieChart, type BasicPieDatum } from "@/components/basic-pie-chart"
-import basicPieChartCode from "@/components/basic-pie-chart.tsx?raw"
-import { StepAreaChart } from "@/components/step-area-chart"
-import stepAreaChartCode from "@/components/step-area-chart.tsx?raw"
-import { LinearAreaChart } from "@/components/linear-area-chart"
-import linearAreaChartCode from "@/components/linear-area-chart.tsx?raw"
-import { Gradient3DBarChart } from "@/components/gradient-3d-bar-chart"
-import gradient3DBarChartCode from "@/components/gradient-3d-bar-chart.tsx?raw"
+import { BasicBarChart } from "@/components/ditherui/basic-bar-chart"
+import basicBarChartCode from "@/components/ditherui/basic-bar-chart.tsx?raw"
+import { ChartStoryCard } from "@/components/ditherui/chart-story-card"
+import { ChartGalleryCard } from "@/components/ditherui/chart-gallery-card"
+import { CrosshatchBarChart } from "@/components/ditherui/crosshatch-bar-chart"
+import crosshatchBarChartCode from "@/components/ditherui/crosshatch-bar-chart.tsx?raw"
+import { DiagonalStripeBarChart } from "@/components/ditherui/diagonal-stripe-bar-chart"
+import diagonalStripeBarChartCode from "@/components/ditherui/diagonal-stripe-bar-chart.tsx?raw"
+import { DitherBarChart } from "@/components/ditherui/dither-bar-chart"
+import ditherBarChartCode from "@/components/ditherui/dither-bar-chart.tsx?raw"
+import { GradientBarChart } from "@/components/ditherui/gradient-bar-chart"
+import gradientBarChartCode from "@/components/ditherui/gradient-bar-chart.tsx?raw"
+import { CrosshatchAreaChart, type CrosshatchAreaDatum, type CrosshatchAreaSeries } from "@/components/ditherui/crosshatch-area-chart"
+import crosshatchAreaChartCode from "@/components/ditherui/crosshatch-area-chart.tsx?raw"
+import { StripedSolidBarChart, type StripedSolidBarDatum } from "@/components/ditherui/striped-solid-bar-chart"
+import stripedSolidBarChartCode from "@/components/ditherui/striped-solid-bar-chart.tsx?raw"
+import { DualAxisBarChart, type DualAxisBarDatum } from "@/components/ditherui/dual-axis-bar-chart"
+import dualAxisBarChartCode from "@/components/ditherui/dual-axis-bar-chart.tsx?raw"
+import { StripedStepAreaChart } from "@/components/ditherui/striped-step-area-chart"
+import stripedStepAreaChartCode from "@/components/ditherui/striped-step-area-chart.tsx?raw"
+import { LoadingBarChartCard } from "@/components/ditherui/bar-chart-skeleton"
+import barChartSkeletonCode from "@/components/ditherui/bar-chart-skeleton.tsx?raw"
+import { BasicPieChart, type BasicPieDatum } from "@/components/ditherui/basic-pie-chart"
+import basicPieChartCode from "@/components/ditherui/basic-pie-chart.tsx?raw"
+import { StepAreaChart } from "@/components/ditherui/step-area-chart"
+import stepAreaChartCode from "@/components/ditherui/step-area-chart.tsx?raw"
+import { LinearAreaChart } from "@/components/ditherui/linear-area-chart"
+import linearAreaChartCode from "@/components/ditherui/linear-area-chart.tsx?raw"
+import { Gradient3DBarChart } from "@/components/ditherui/gradient-3d-bar-chart"
+import gradient3DBarChartCode from "@/components/ditherui/gradient-3d-bar-chart.tsx?raw"
 
 const visitors = [
   { label: "Jan", value: 186 },
@@ -94,37 +94,37 @@ const trafficShare: BasicPieDatum[] = [
 const barCharts = [
   {
     name: "Basic bar chart",
-    filename: "components/basic-bar-chart.tsx",
+    filename: "components/ditherui/basic-bar-chart.tsx",
     code: basicBarChartCode,
     preview: <ChartStoryCard title="Site Visitors" description="Unique visitors per month" change={12}><BasicBarChart data={visitors} seriesLabel="Visitors" /></ChartStoryCard>,
   },
   {
     name: "Bar chart loading state",
-    filename: "components/bar-chart-skeleton.tsx",
+    filename: "components/ditherui/bar-chart-skeleton.tsx",
     code: barChartSkeletonCode,
     preview: <LoadingBarChartCard data={visitors} />,
   },
   {
     name: "Diagonal stripe bar chart",
-    filename: "components/diagonal-stripe-bar-chart.tsx",
+    filename: "components/ditherui/diagonal-stripe-bar-chart.tsx",
     code: diagonalStripeBarChartCode,
     preview: <ChartStoryCard title="Weekly Sessions" description="Average sessions per active user" change={7}><DiagonalStripeBarChart data={visitors} seriesLabel="Sessions" /></ChartStoryCard>,
   },
   {
     name: "Crosshatch bar chart",
-    filename: "components/crosshatch-bar-chart.tsx",
+    filename: "components/ditherui/crosshatch-bar-chart.tsx",
     code: crosshatchBarChartCode,
     preview: <ChartStoryCard title="Support Tickets" description="Tickets opened each month" change={-8}><CrosshatchBarChart data={visitors} seriesLabel="Tickets" /></ChartStoryCard>,
   },
   {
     name: "Striped and solid bar chart",
-    filename: "components/striped-solid-bar-chart.tsx",
+    filename: "components/ditherui/striped-solid-bar-chart.tsx",
     code: stripedSolidBarChartCode,
     preview: <ChartStoryCard title="User Acquisition" description="Quarterly user growth tracking" change={-15}><StripedSolidBarChart data={acquisition} /></ChartStoryCard>,
   },
   {
     name: "Dual axis bar chart",
-    filename: "components/dual-axis-bar-chart.tsx",
+    filename: "components/ditherui/dual-axis-bar-chart.tsx",
     code: dualAxisBarChartCode,
     preview: (
       <ChartStoryCard title="Revenue vs Conversion" description="Monthly revenue against checkout conversion" change={11}>
@@ -134,19 +134,19 @@ const barCharts = [
   },
   {
     name: "Gradient bar chart",
-    filename: "components/gradient-bar-chart.tsx",
+    filename: "components/ditherui/gradient-bar-chart.tsx",
     code: gradientBarChartCode,
     preview: <ChartStoryCard title="Monthly Revenue" description="Recurring revenue in thousands" change={24}><GradientBarChart data={visitors} seriesLabel="Revenue" /></ChartStoryCard>,
   },
   {
     name: "3D gradient bar chart",
-    filename: "components/gradient-3d-bar-chart.tsx",
+    filename: "components/ditherui/gradient-3d-bar-chart.tsx",
     code: gradient3DBarChartCode,
     preview: <ChartStoryCard title="App Downloads" description="New installs across both stores" change={9}><Gradient3DBarChart data={visitors} seriesLabel="Downloads" /></ChartStoryCard>,
   },
   {
     name: "Dither bar chart",
-    filename: "components/dither-bar-chart.tsx",
+    filename: "components/ditherui/dither-bar-chart.tsx",
     code: ditherBarChartCode,
     preview: <ChartStoryCard title="API Requests" description="Requests served per month" change={5}><DitherBarChart data={visitors} seriesLabel="Requests" /></ChartStoryCard>,
   },
@@ -155,7 +155,7 @@ const barCharts = [
 const areaCharts = [
   {
     name: "Linear area chart",
-    filename: "components/linear-area-chart.tsx",
+    filename: "components/ditherui/linear-area-chart.tsx",
     code: linearAreaChartCode,
     preview: (
       <ChartStoryCard title="Daily Active Users" description="Users who opened the app each month" change={14}>
@@ -165,7 +165,7 @@ const areaCharts = [
   },
   {
     name: "Step area chart",
-    filename: "components/step-area-chart.tsx",
+    filename: "components/ditherui/step-area-chart.tsx",
     code: stepAreaChartCode,
     preview: (
       <ChartStoryCard title="Active Subscriptions" description="Paid seats, which only change on a plan event" change={6}>
@@ -175,7 +175,7 @@ const areaCharts = [
   },
   {
     name: "Striped step area chart",
-    filename: "components/striped-step-area-chart.tsx",
+    filename: "components/ditherui/striped-step-area-chart.tsx",
     code: stripedStepAreaChartCode,
     preview: (
       <ChartStoryCard title="Stock on Hand" description="Units in the warehouse, updated on each restock or sale batch" change={-4}>
@@ -185,7 +185,7 @@ const areaCharts = [
   },
   {
     name: "Crosshatch stacked area chart",
-    filename: "components/crosshatch-area-chart.tsx",
+    filename: "components/ditherui/crosshatch-area-chart.tsx",
     code: crosshatchAreaChartCode,
     preview: <ChartStoryCard title="Traffic Sources" description="Visits by channel, stacked" change={18}><CrosshatchAreaChart data={traffic} series={trafficSeries} /></ChartStoryCard>,
   },
@@ -208,7 +208,7 @@ function ChartGallery({ charts }: GalleryProps) {
 const pieCharts = [
   {
     name: "Pie chart",
-    filename: "components/basic-pie-chart.tsx",
+    filename: "components/ditherui/basic-pie-chart.tsx",
     code: basicPieChartCode,
     preview: <BasicPieChart data={trafficShare} />,
   },

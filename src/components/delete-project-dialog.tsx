@@ -9,8 +9,8 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 

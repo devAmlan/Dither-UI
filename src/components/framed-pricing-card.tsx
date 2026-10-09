@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon, SparklesIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { MotionButton } from "@/components/motion-button"
-import { Switch } from "@/components/motion-switch"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { Switch } from "@/components/ditherui/motion-switch"
 
 const FEATURES = [
   "Unlimited projects",

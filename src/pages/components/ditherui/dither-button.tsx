@@ -9,11 +9,11 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { DitherButton } from "@/components/dither-button"
-import ditherButtonCode from "@/components/dither-button.tsx?raw"
+import { DitherButton } from "@/components/ditherui/dither-button"
+import ditherButtonCode from "@/components/ditherui/dither-button.tsx?raw"
 
 const ditherButtonUsageCode = `import { ArrowRightIcon } from "lucide-react"
-import { DitherButton } from "@/components/dither-button"
+import { DitherButton } from "@/components/ditherui/dither-button"
 
 export function Example() {
   return <DitherButton icon={<ArrowRightIcon />}>Get started</DitherButton>
@@ -48,7 +48,7 @@ export function DitherButtonPage() {
         description="A square-cornered, hard-edged button. Hovering grows a dithered fill from the exact spot the pointer entered and follows it around, then shrinks away when you leave; the label stays crisp on top of it. Pressing sinks the button into its offset shadow. Needs lib/use-dither-spot.ts and lib/dither.ts, which the other dither components already share."
         component="dither-button"
         code={ditherButtonCode}
-        filename="components/dither-button.tsx"
+        filename="components/ditherui/dither-button.tsx"
         usageCode={ditherButtonUsageCode}
         props={ditherButtonProps}
         renderPreview={() => (

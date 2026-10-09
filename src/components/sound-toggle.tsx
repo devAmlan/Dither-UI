@@ -3,7 +3,7 @@ import { motion } from "framer-motion"
 import { Volume2Icon, VolumeXIcon } from "lucide-react"
 import { play, setEnabled } from "cuelume"
 
-import { IconTransition } from "@/components/motion-icon-transition"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const STORAGE_KEY = "ditherui-sound"
 const Off = "off"

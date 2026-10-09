@@ -34,7 +34,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/motion-dropdown-menu"
+} from "@/components/ditherui/motion-dropdown-menu"
 
 type Status = "neutral" | "good" | "bad" | "warn"
 
@@ -203,8 +203,8 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon, SparklesIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { MotionButton } from "@/components/motion-button"
-import { Switch } from "@/components/motion-switch"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { Switch } from "@/components/ditherui/motion-switch"
 
 const FEATURES = [
   "Unlimited projects",
@@ -318,8 +318,8 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ChevronDownIcon, VideoIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { AvatarStack } from "@/components/avatar-stack"
-import { ActionSwapButton } from "@/components/action-swap-button"
+import { AvatarStack } from "@/components/ditherui/avatar-stack"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
 
 const STARTS_IN_MS = 5 * 60 * 1000
 
@@ -667,8 +667,8 @@ import { SiLinear, SiNotion, SiObsidian, SiSupabase } from "@icons-pack/react-si
 import { CheckIcon, HashIcon, Loader2Icon, PlugIcon, RefreshCwIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { MotionButton } from "@/components/motion-button"
-import { IconTransition } from "@/components/motion-icon-transition"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const CONNECTORS = [
   {

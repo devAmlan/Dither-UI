@@ -34,7 +34,7 @@ import { Separator } from "@/components/ui/separator"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { Select, type SelectOption } from "@/components/motion-select"
+import { Select, type SelectOption } from "@/components/ditherui/motion-select"
 import { cn } from "@/lib/utils"
 import {
   Dialog,
@@ -48,10 +48,10 @@ import {
   FluidDialogContent,
   FluidDialogHeader,
   CenterMorphDialogContent,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Switch } from "@/components/motion-switch"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Switch } from "@/components/ditherui/motion-switch"
 import { DeleteProjectDialog } from "@/components/delete-project-dialog"
 import deleteProjectDialogCode from "@/components/delete-project-dialog.tsx?raw"
 
@@ -94,10 +94,10 @@ import {
   DialogDescription,
   DialogFooter,
   DialogClose,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Switch } from "@/components/motion-switch"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Switch } from "@/components/ditherui/motion-switch"
 
 const categories = [
   { key: "analytics", label: "Analytics", description: "Helps us understand how visitors use the site.", icon: <BarChart3Icon className="size-4" /> },
@@ -205,10 +205,10 @@ import {
   DialogDescription,
   DialogFooter,
   DialogClose,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Switch } from "@/components/motion-switch"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Switch } from "@/components/ditherui/motion-switch"
 import { Label } from "@/components/ui/label"
 
 export function ToolApprovalDialog() {
@@ -300,10 +300,10 @@ import {
   DialogDescription,
   DialogFooter,
   DialogClose,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Select, type SelectOption } from "@/components/motion-select"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Select, type SelectOption } from "@/components/ditherui/motion-select"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 
@@ -551,10 +551,10 @@ import {
   DialogDescription,
   FluidDialogContent,
   FluidDialogHeader,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Switch } from "@/components/motion-switch"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Switch } from "@/components/ditherui/motion-switch"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 

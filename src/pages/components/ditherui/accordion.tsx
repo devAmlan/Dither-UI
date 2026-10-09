@@ -14,8 +14,8 @@ import {
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
-} from "@/components/motion-accordion"
-import { FaqAccordion } from "@/components/faq-accordion"
+} from "@/components/ditherui/motion-accordion"
+import { FaqAccordion } from "@/components/ditherui/faq-accordion"
 
 const accordionCode = `import * as React from "react"
 import { Accordion as AccordionPrimitive } from "radix-ui"
@@ -158,7 +158,7 @@ const accordionUsageCode = `import {
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
-} from "@/components/motion-accordion"
+} from "@/components/ditherui/motion-accordion"
 
 export function Example() {
   return (
@@ -323,7 +323,7 @@ function FaqAccordion({ className }: FaqAccordionProps) {
 
 export { FaqAccordion }`
 
-const faqAccordionUsageCode = `import { FaqAccordion } from "@/components/faq-accordion"
+const faqAccordionUsageCode = `import { FaqAccordion } from "@/components/ditherui/faq-accordion"
 
 export function Example() {
   return <FaqAccordion />
@@ -361,7 +361,7 @@ export function AccordionPage() {
         component="accordion"
         slug="motion-accordion"
         code={accordionCode}
-        filename="components/motion-accordion.tsx"
+        filename="components/ditherui/motion-accordion.tsx"
         usageCode={accordionUsageCode}
         props={accordionProps}
         renderPreview={() => (
@@ -405,7 +405,7 @@ export function AccordionPage() {
         description="A dark, icon-led variant for support/FAQ sections — each row's icon pops up, tilts, and shifts to full color when its row opens, the trailing indicator morphs from a plus into a minus instead of rotating a chevron, and the open row's question bolds up while its answer blurs into focus and indents to sit under the question text rather than the icon."
         component="faq-accordion"
         code={faqAccordionCode}
-        filename="components/faq-accordion.tsx"
+        filename="components/ditherui/faq-accordion.tsx"
         usageCode={faqAccordionUsageCode}
         props={faqAccordionProps}
         renderPreview={() => <FaqAccordion className="w-full max-w-md" />}

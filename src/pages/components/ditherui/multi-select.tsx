@@ -9,10 +9,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { MultiSelect, type MultiSelectOption } from "@/components/multi-select"
-import multiSelectCode from "@/components/multi-select.tsx?raw"
-import { MultiSelectBlur } from "@/components/multi-select-blur"
-import multiSelectBlurCode from "@/components/multi-select-blur.tsx?raw"
+import { MultiSelect, type MultiSelectOption } from "@/components/ditherui/multi-select"
+import multiSelectCode from "@/components/ditherui/multi-select.tsx?raw"
+import { MultiSelectBlur } from "@/components/ditherui/multi-select-blur"
+import multiSelectBlurCode from "@/components/ditherui/multi-select-blur.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 const SKILLS: MultiSelectOption[] = [
@@ -27,7 +27,7 @@ const SKILLS: MultiSelectOption[] = [
 ]
 
 const multiSelectUsageCode = `import * as React from "react"
-import { MultiSelect } from "@/components/multi-select"
+import { MultiSelect } from "@/components/ditherui/multi-select"
 
 const skills = [
   { value: "react", label: "React" },
@@ -41,7 +41,7 @@ export function Example() {
 }`
 
 const multiSelectBlurUsageCode = `import * as React from "react"
-import { MultiSelectBlur } from "@/components/multi-select-blur"
+import { MultiSelectBlur } from "@/components/ditherui/multi-select-blur"
 
 const skills = [
   { value: "react", label: "React" },
@@ -105,7 +105,7 @@ export function MultiSelectPage() {
         description="A searchable dropdown that keeps several choices. Picked options become chips in the trigger that slide in and out on one line and can be removed with their own X (or Backspace on the closed field); extras beyond maxVisible fold into a +N chip. The list stays open while you pick, shows a live selected count that rolls to each new number, and has a Select all / Clear all shortcut."
         component="multi-select"
         code={multiSelectCode}
-        filename="components/multi-select.tsx"
+        filename="components/ditherui/multi-select.tsx"
         usageCode={multiSelectUsageCode}
         props={multiSelectProps}
         renderPreview={() => <MultiSelectDemo />}
@@ -118,7 +118,7 @@ export function MultiSelectPage() {
         description="A second variety of Multi Select. The list blurs into focus as it opens over a frosted-glass panel, and the options melt in one by one. Checkboxes draw their tick, labels nudge when picked, and chips blur in and out of the trigger with a spinning remove button. The trigger glows while open, and the footer has a rolling count, Clear, and a Done button that closes the list."
         component="multi-select-blur"
         code={multiSelectBlurCode}
-        filename="components/multi-select-blur.tsx"
+        filename="components/ditherui/multi-select-blur.tsx"
         usageCode={multiSelectBlurUsageCode}
         props={multiSelectProps}
         renderPreview={() => <MultiSelectBlurDemo />}

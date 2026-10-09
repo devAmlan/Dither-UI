@@ -8,7 +8,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { MentionInput, type MentionSource } from "@/components/motion-mention-input"
+import { MentionInput, type MentionSource } from "@/components/ditherui/motion-mention-input"
 
 const mentionInputCode = `import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
@@ -249,7 +249,7 @@ function MentionInput({ sources, placeholder, className, onChange }: MentionInpu
 
 export { MentionInput }`
 
-const mentionInputUsageCode = `import { MentionInput } from "@/components/motion-mention-input"
+const mentionInputUsageCode = `import { MentionInput } from "@/components/ditherui/motion-mention-input"
 
 const sources = [
   {
@@ -327,7 +327,7 @@ export function MentionInputPage() {
         description="A single-line input that turns @people and #channels into inline chips. The suggestion menu springs in, items stagger, and a shared highlight slides between options as you arrow through them."
         component="mention-input"
         code={mentionInputCode}
-        filename="components/motion-mention-input.tsx"
+        filename="components/ditherui/motion-mention-input.tsx"
         usageCode={mentionInputUsageCode}
         props={mentionInputProps}
         renderPreview={() => (

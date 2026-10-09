@@ -8,8 +8,8 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/motion-tooltip"
-import { MotionButton } from "@/components/motion-button"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ditherui/motion-tooltip"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const tooltipCode = `import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "radix-ui"
@@ -82,8 +82,8 @@ function TooltipContent({
 
 export { Tooltip, TooltipTrigger, TooltipContent }`
 
-const tooltipUsageCode = `import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/motion-tooltip"
-import { MotionButton } from "@/components/motion-button"
+const tooltipUsageCode = `import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ditherui/motion-tooltip"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 export function Example() {
   return (
@@ -126,7 +126,7 @@ export function TooltipPage() {
         description="A fast spring pop instead of the default CSS fade — small enough and frequent enough that the motion has to be instant, not a production."
         component="tooltip"
         code={tooltipCode}
-        filename="components/motion-tooltip.tsx"
+        filename="components/ditherui/motion-tooltip.tsx"
         usageCode={tooltipUsageCode}
         props={tooltipProps}
         renderPreview={() => (

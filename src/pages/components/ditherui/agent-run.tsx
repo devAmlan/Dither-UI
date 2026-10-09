@@ -8,12 +8,12 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { AgentRun, type AgentRunStep } from "@/components/agent-run"
-import { AgentRunApproval, type ApprovalDiffLine, type ApprovalStep } from "@/components/agent-run-approval"
+import { AgentRun, type AgentRunStep } from "@/components/ditherui/agent-run"
+import { AgentRunApproval, type ApprovalDiffLine, type ApprovalStep } from "@/components/ditherui/agent-run-approval"
 import { RunStepKind } from "@/lib/run-step-kind"
 import { Separator } from "@/components/ui/separator"
-import agentRunCode from "@/components/agent-run.tsx?raw"
-import agentRunApprovalCode from "@/components/agent-run-approval.tsx?raw"
+import agentRunCode from "@/components/ditherui/agent-run.tsx?raw"
+import agentRunApprovalCode from "@/components/ditherui/agent-run-approval.tsx?raw"
 
 const approvalSteps: ApprovalStep[] = [
   {
@@ -79,7 +79,7 @@ const approvalDiff: ApprovalDiffLine[] = [
   { number: 42, type: "context", content: "      return await gateway.charge(order, { idempotencyKey });" },
 ]
 
-const approvalUsageCode = `import { AgentRunApproval } from "@/components/agent-run-approval"
+const approvalUsageCode = `import { AgentRunApproval } from "@/components/ditherui/agent-run-approval"
 import { RunStepKind } from "@/lib/run-step-kind"
 
 const steps = [
@@ -124,7 +124,7 @@ const steps: AgentRunStep[] = [
   { id: "test", tool: "Run", target: "pnpm lint && pnpm build", output: "Lint passed\nBuild passed in 4.2s" },
 ]
 
-const agentRunUsageCode = `import { AgentRun } from "@/components/agent-run"
+const agentRunUsageCode = `import { AgentRun } from "@/components/ditherui/agent-run"
 
 const steps = [
   { id: "read", tool: "Read", target: "src/routes.tsx", output: "Read 364 lines" },
@@ -165,7 +165,7 @@ export function AgentRunPage() {
         component="agent-run"
         slug="run-timeline"
         code={agentRunCode}
-        filename="components/agent-run.tsx"
+        filename="components/ditherui/agent-run.tsx"
         usageCode={agentRunUsageCode}
         props={agentRunProps}
         renderPreview={() => <AgentRun name="Refactor agent" steps={steps} />}
@@ -178,7 +178,7 @@ export function AgentRunPage() {
         description="A chat-style agent run: a segmented progress rail, steps that open to show their live process while they run, then a final accordion that pauses on a diff for you to approve or reject."
         component="agent-run-approval"
         code={agentRunApprovalCode}
-        filename="components/agent-run-approval.tsx"
+        filename="components/ditherui/agent-run-approval.tsx"
         usageCode={approvalUsageCode}
         props={approvalProps}
         renderPreview={() => (

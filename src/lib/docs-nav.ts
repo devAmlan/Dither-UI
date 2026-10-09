@@ -87,6 +87,8 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Calendar", url: "/docs/components/calendar" },
         { title: "Date Picker", url: "/docs/components/date-picker" },
         { title: "Time Picker", url: "/docs/components/time-picker" },
+        { title: "Color Picker", url: "/docs/components/color-picker" },
+        { title: "Split Button", url: "/docs/components/split-button" },
         { title: "Skeleton", url: "/docs/components/skeleton" },
         { title: "Toast", url: "/docs/components/toast" },
         { title: "Logo Marquee", url: "/docs/components/logo-marquee" },

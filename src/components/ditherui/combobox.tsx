@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ChevronsUpDownIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { MorphPopover, MorphPopoverTrigger, MorphPopoverContent } from "@/components/popover-morph"
-import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/motion-command"
+import { MorphPopover, MorphPopoverTrigger, MorphPopoverContent } from "@/components/ditherui/popover-morph"
+import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ditherui/motion-command"
 
 export type ComboboxOption = { value: string; label: string }
 

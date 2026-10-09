@@ -32,6 +32,8 @@ const tabs: { id: PageToolbarTab; label: string }[] = [
   { id: "code", label: "Code" },
 ]
 
+import { RegistryNamespace } from "@/lib/site-links"
+
 type PackageManager = "npm" | "pnpm" | "yarn" | "bun"
 
 const packageManagers: PackageManager[] = ["npm", "pnpm", "yarn", "bun"]
@@ -97,7 +99,7 @@ export function PageToolbar({
     onDeviceChange?.(next)
   }
 
-  const command = `${installPrefix[pm]} ${component}`
+  const command = `${installPrefix[pm]} ${RegistryNamespace}/${component}`
 
   return (
     <LayoutGroup id={component}>
@@ -142,7 +144,7 @@ export function PageToolbar({
                 <span className="h-4 w-px shrink-0 bg-border" />
 
                 <code className="whitespace-nowrap text-sm text-muted-foreground">
-                  {installPrefix[pm]} <span className="text-primary">{component}</span>
+                  {installPrefix[pm]} <span className="text-primary">{RegistryNamespace}/{component}</span>
                 </code>
 
                 <ToolbarIconButton

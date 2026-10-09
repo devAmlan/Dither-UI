@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion"
 import { BarChart3Icon, CheckIcon, ChevronDownIcon, CodeIcon, FileTextIcon, ImageIcon, LayoutGridIcon, PaperclipIcon, PenLineIcon, SearchIcon, Trash2Icon, XIcon, type LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Progress } from "@/components/motion-progress"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/motion-dropdown-menu"
+import { Progress } from "@/components/ditherui/motion-progress"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ditherui/motion-dropdown-menu"
 
 const SPRING = { type: "spring", stiffness: 400, damping: 30 } as const
 const UPLOAD_TICK_MS = 120

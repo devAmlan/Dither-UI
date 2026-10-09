@@ -4,7 +4,7 @@ import { SiX } from "@icons-pack/react-simple-icons"
 
 import { isCheckoutConfigured, openCheckout } from "@/lib/dodo-checkout"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const FOOTER_LINKS = [
   { label: "Components", to: "/components" },

@@ -7,7 +7,7 @@ import { docsNav } from "@/lib/docs-nav"
 import { Section, getVariantCount } from "@/lib/section-descriptions"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
 import { DitherWaves } from "@/components/dither-waves"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const COUNT_UP_S = 1.4
 

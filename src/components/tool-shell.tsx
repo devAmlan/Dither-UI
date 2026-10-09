@@ -4,9 +4,9 @@ import { ArrowRightIcon, LayersIcon } from "lucide-react"
 import { motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { docsNav } from "@/lib/docs-nav"
+import { Tools, type ToolEntry } from "@/lib/tools"
 
 
 export function ControlGroup({ title, children }: { title: string; children: React.ReactNode }) {
@@ -65,7 +65,17 @@ export function CompareToggle({ showOriginal, onChange }: { showOriginal: boolea
  * Full-height tool layout: a preview card beside a controls card of the same height. The controls scroll inside
  * their card and the actions stay pinned to its bottom edge.
  */
-export function ToolWorkspace({ preview, controls, actions }: { preview: React.ReactNode; controls: React.ReactNode; actions: React.ReactNode }) {
+export function ToolWorkspace({
+  preview,
+  controls,
+  actions,
+  hideScrollbar = false,
+}: {
+  preview: React.ReactNode
+  controls: React.ReactNode
+  actions: React.ReactNode
+  hideScrollbar?: boolean
+}) {
   return (
     <div className="@container">
       <div className="grid gap-6 @3xl:h-[calc(100svh-8rem)] @3xl:grid-cols-[1fr_320px]">
@@ -74,7 +84,7 @@ export function ToolWorkspace({ preview, controls, actions }: { preview: React.R
         </div>
         <div className="@3xl:relative">
           <div className="flex flex-col rounded-2xl border bg-card @3xl:absolute @3xl:inset-0 @3xl:overflow-hidden">
-            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+            <div className={cn("min-h-0 flex-1 space-y-5 overflow-y-auto p-4", hideScrollbar && "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden")}>
             {controls}
             </div>
             <div className="space-y-2 border-t p-4">{actions}</div>
@@ -123,6 +133,31 @@ const LibraryStats = [
   { value: "1 / day", label: "New drops" },
 ] as const
 
+const ExploreLinkSizes = {
+  default: { link: "h-12 gap-4 pl-6 text-base", tile: "size-10", arrow: "size-5" },
+  sm: { link: "h-9 gap-3 pl-4 text-sm", tile: "size-7", arrow: "size-4" },
+} as const
+type ExploreLinkSize = keyof typeof ExploreLinkSizes
+
+/** Green stitched call-to-action with a black arrow tile; sends visitors to the component library docs. */
+export function ExploreLink({ label, size = "default", className }: { label: string; size?: ExploreLinkSize; className?: string }) {
+  const styles = ExploreLinkSizes[size]
+  return (
+    <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} transition={{ type: "spring", stiffness: 500, damping: 30 }} className={className}>
+      <Link
+        to="/docs"
+        className={cn("group relative flex items-center justify-between overflow-hidden rounded-xl border border-dashed border-chart-1/60 bg-chart-1 py-1 pr-1 font-semibold text-black shadow-[0_0_0_4px_color-mix(in_oklab,var(--chart-1)_20%,transparent)] transition-shadow hover:shadow-[0_0_0_6px_color-mix(in_oklab,var(--chart-1)_30%,transparent)]", styles.link)}
+      >
+        <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-white/40 transition-transform duration-700 ease-out group-hover:translate-x-[600%]" />
+        <span className="relative">{label}</span>
+        <span className={cn("relative flex items-center justify-center rounded-lg bg-black text-chart-1", styles.tile)}>
+          <ArrowRightIcon className={cn("transition-transform duration-200 group-hover:-rotate-45", styles.arrow)} />
+        </span>
+      </Link>
+    </motion.div>
+  )
+}
+
 /** Compact card that sends visitors from a free tool to the component library docs. */
 export function LibraryCard({ inline = false }: { inline?: boolean }) {
   return (
@@ -151,11 +186,72 @@ export function LibraryCard({ inline = false }: { inline?: boolean }) {
         ))}
       </dl>
       )}
-      <Button asChild className={cn("h-12 gap-2.5 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85 [&_svg]:size-5", inline ? "@2xl:ml-auto @2xl:w-auto" : "mt-auto w-full")}>
-        <Link to="/docs">
-          Explore the component library <ArrowRightIcon />
-        </Link>
-      </Button>
+      <ExploreLink label="Explore the component library" className={cn(inline ? "@2xl:ml-auto" : "mt-auto")} />
     </motion.div>
   )
 }
+
+/** "Explore other free tools" strip shown under every tool; `current` is left out of the list. */
+export function MoreTools({ current }: { current: ToolEntry["to"] }) {
+  const others = Tools.filter((tool) => tool.to !== current)
+  return (
+    <section className="space-y-4 pt-6">
+      <div className="flex items-end justify-between gap-4">
+        <h2 className="text-xl font-semibold tracking-tight">Explore more free tools</h2>
+        <Link to="/tools" className="text-sm font-medium text-chart-1 hover:underline">
+          View all
+        </Link>
+      </div>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {others.map((tool) => (
+          <li key={tool.to}>
+            <motion.div whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="h-full">
+              <Link to={tool.to} className="group flex h-full flex-col gap-3 rounded-2xl border bg-card p-4 transition-colors hover:bg-muted/50">
+                <span className="flex size-9 items-center justify-center rounded-xl border bg-background">
+                  <tool.icon className="size-4" />
+                </span>
+                <span className="text-sm font-semibold tracking-tight">{tool.title}</span>
+                <span className="mt-auto flex items-center gap-1.5 text-sm font-medium text-chart-1">
+                  Explore
+                  <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </motion.div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** Pill-highlight segmented control; `labels` maps each option value to its display text. */
+export function Segmented<T extends string>({
+  value,
+  options,
+  labels,
+  onChange,
+}: {
+  value: T
+  options: readonly T[]
+  labels: Record<T, string>
+  onChange: (value: T) => void
+}) {
+  const pillId = React.useId()
+  return (
+    <div className="flex gap-0.5 rounded-lg border bg-background/60 p-0.5">
+      {options.map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={value === option}
+          onClick={() => onChange(option)}
+          className="relative flex-1 cursor-pointer rounded-md px-2 py-1.5 text-xs transition-transform active:scale-95"
+        >
+          {value === option && <motion.span layoutId={pillId} className="absolute inset-0 rounded-md bg-primary" transition={{ type: "spring", stiffness: 500, damping: 30 }} />}
+          <span className={cn("relative", value === option ? "text-primary-foreground" : "text-muted-foreground")}>{labels[option]}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+

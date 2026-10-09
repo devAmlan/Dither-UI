@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ArrowBigUpIcon, CommandIcon, LockIcon, SearchIcon, type LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Switch } from "@/components/motion-switch"
+import { Switch } from "@/components/ditherui/motion-switch"
 
 const SEARCH_DEMOS = [
   { query: "invoice", results: ["Invoice #2041 — PDF", "billing@acme.co", "Pay invoice by Friday"] },

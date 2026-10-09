@@ -8,13 +8,13 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { ModelSelector } from "@/components/model-selector"
-import modelSelectorCode from "@/components/model-selector.tsx?raw"
-import { ModelSelectorDialog } from "@/components/model-selector-dialog"
-import modelSelectorDialogCode from "@/components/model-selector-dialog.tsx?raw"
+import { ModelSelector } from "@/components/ditherui/model-selector"
+import modelSelectorCode from "@/components/ditherui/model-selector.tsx?raw"
+import { ModelSelectorDialog } from "@/components/ditherui/model-selector-dialog"
+import modelSelectorDialogCode from "@/components/ditherui/model-selector-dialog.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
-const modelSelectorUsageCode = `import { ModelSelector } from "@/components/model-selector"
+const modelSelectorUsageCode = `import { ModelSelector } from "@/components/ditherui/model-selector"
 
 export function Example() {
   return (
@@ -25,7 +25,7 @@ export function Example() {
   )
 }`
 
-const modelSelectorDialogUsageCode = `import { ModelSelectorDialog } from "@/components/model-selector-dialog"
+const modelSelectorDialogUsageCode = `import { ModelSelectorDialog } from "@/components/ditherui/model-selector-dialog"
 
 export function Example() {
   return <ModelSelectorDialog defaultModelId="claude-opus" />
@@ -61,7 +61,7 @@ export function ModelSelectorPage() {
         component="model-selector"
         slug="model-selector-menu"
         code={modelSelectorCode}
-        filename="components/model-selector.tsx"
+        filename="components/ditherui/model-selector.tsx"
         usageCode={modelSelectorUsageCode}
         props={modelSelectorProps}
         renderPreview={() => (
@@ -78,7 +78,7 @@ export function ModelSelectorPage() {
         description="The command-menu take on the model picker: a button with a ⌘J hint opens a centered modal (press ⌘J or Ctrl+J from anywhere). Search and arrow through the models on the left while a detail pane on the right follows the highlighted row — big logo, provider, description and its own reasoning-effort levels, which you can set without leaving the keyboard-driven list. Enter picks the highlighted model and closes."
         component="model-selector-dialog"
         code={modelSelectorDialogCode}
-        filename="components/model-selector-dialog.tsx"
+        filename="components/ditherui/model-selector-dialog.tsx"
         usageCode={modelSelectorDialogUsageCode}
         props={modelSelectorProps}
         renderPreview={() => <ModelSelectorDialog />}

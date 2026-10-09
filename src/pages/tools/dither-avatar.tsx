@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { DitherAvatar } from "@/components/dither-avatar"
+import { DitherAvatar } from "@/components/ditherui/dither-avatar"
 import { SiteHeader } from "@/components/site-header"
-import { ControlGroup, ToolWorkspace } from "@/components/tool-shell"
+import { ControlGroup, ToolWorkspace, MoreTools } from "@/components/tool-shell"
 import { ToolSpring } from "@/lib/tool-utils"
 import {
   AvatarBackground,
@@ -200,6 +200,7 @@ export function DitherAvatarPage() {
             </>
           }
         />
+        <MoreTools current="/tools/dither-avatar" />
       </main>
     </div>
   )

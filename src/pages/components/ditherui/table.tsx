@@ -18,9 +18,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/motion-table"
-import { Checkbox } from "@/components/motion-checkbox"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/motion-table"
+import { Checkbox } from "@/components/ditherui/motion-checkbox"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const tableCode = `import { motion, type HTMLMotionProps } from "framer-motion"
 
@@ -71,9 +71,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/motion-table"
-import { Checkbox } from "@/components/motion-checkbox"
-import { MotionButton } from "@/components/motion-button"
+} from "@/components/ditherui/motion-table"
+import { Checkbox } from "@/components/ditherui/motion-checkbox"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const members = [
   { id: "1", name: "Ava Chen", email: "ava@ditherui.dev", role: "Admin" },
@@ -142,7 +142,7 @@ const stripedTableUsageCode = `import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/motion-table"
+} from "@/components/ditherui/motion-table"
 
 const members = [
   { id: "1", name: "Ava Chen", email: "ava@ditherui.dev", role: "Admin" },
@@ -250,7 +250,7 @@ export function TablePage() {
         component="table"
         slug="motion-table"
         code={tableCode}
-        filename="components/motion-table.tsx"
+        filename="components/ditherui/motion-table.tsx"
         usageCode={tableUsageCode}
         props={tableProps}
         renderPreview={() => (
@@ -328,7 +328,7 @@ export function TablePage() {
         description="A borderless, zebra-striped style for dense data — no outer box, alternating row tint instead of dividers. Rows fade and slide in with a staggered delay on mount."
         component="table-striped"
         code={tableCode}
-        filename="components/motion-table.tsx"
+        filename="components/ditherui/motion-table.tsx"
         usageCode={stripedTableUsageCode}
         props={stripedTableProps}
         renderPreview={() => (

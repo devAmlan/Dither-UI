@@ -8,7 +8,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Select } from "@/components/motion-select"
+import { Select } from "@/components/ditherui/motion-select"
 import { Separator } from "@/components/ui/separator"
 import { MorphSelectSections } from "@/pages/components/ditherui/morph-select"
 
@@ -22,7 +22,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/motion-dropdown-menu"
+} from "@/components/ditherui/motion-dropdown-menu"
 
 export type SelectOption = {
   label: string
@@ -88,7 +88,7 @@ function Select({
 
 export { Select }`
 
-const selectUsageCode = `import { Select } from "@/components/motion-select"
+const selectUsageCode = `import { Select } from "@/components/ditherui/motion-select"
 
 const frameworks = [
   { label: "Next.js", value: "next" },
@@ -138,7 +138,7 @@ export function SelectPage() {
         description="A dropdown select built on the same animated dropdown menu as the prompt input's model picker, with a spring-driven open/close and a checkmark for the active option."
         component="select"
         code={selectCode}
-        filename="components/motion-select.tsx"
+        filename="components/ditherui/motion-select.tsx"
         usageCode={selectUsageCode}
         props={selectProps}
         renderPreview={() => (

@@ -14,7 +14,7 @@ import { AnimatePresence, motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { MorphSelect, type MorphSelectOption } from "@/components/morph-select"
+import { MorphSelect, type MorphSelectOption } from "@/components/ditherui/morph-select"
 
 const iconClass = "size-4 text-muted-foreground"
 

@@ -8,9 +8,9 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Skeleton } from "@/components/motion-skeleton"
-import { SkeletonReloadCard } from "@/components/skeleton-reload-card"
-import skeletonReloadCardCode from "@/components/skeleton-reload-card.tsx?raw"
+import { Skeleton } from "@/components/ditherui/motion-skeleton"
+import { SkeletonReloadCard } from "@/components/ditherui/skeleton-reload-card"
+import skeletonReloadCardCode from "@/components/ditherui/skeleton-reload-card.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 const skeletonCode = `import { cn } from "@/lib/utils"
@@ -29,7 +29,7 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
 
 export { Skeleton }`
 
-const skeletonUsageCode = `import { Skeleton } from "@/components/motion-skeleton"
+const skeletonUsageCode = `import { Skeleton } from "@/components/ditherui/motion-skeleton"
 
 export function Example() {
   return (
@@ -68,7 +68,7 @@ export function SkeletonPage() {
         component="skeleton"
         slug="motion-skeleton"
         code={skeletonCode}
-        filename="components/motion-skeleton.tsx"
+        filename="components/ditherui/motion-skeleton.tsx"
         usageCode={skeletonUsageCode}
         props={skeletonProps}
         renderPreview={() => (
@@ -89,8 +89,8 @@ export function SkeletonPage() {
         description="Shows the skeleton on first render and on every reload, then crossfades into the real content."
         component="skeleton-reload-card"
         code={skeletonReloadCardCode}
-        filename="components/skeleton-reload-card.tsx"
-        usageCode={`import { SkeletonReloadCard } from "@/components/skeleton-reload-card"\n\nexport function Example() {\n  return <SkeletonReloadCard />\n}`}
+        filename="components/ditherui/skeleton-reload-card.tsx"
+        usageCode={`import { SkeletonReloadCard } from "@/components/ditherui/skeleton-reload-card"\n\nexport function Example() {\n  return <SkeletonReloadCard />\n}`}
         props={[]}
         renderPreview={() => <SkeletonReloadCard />}
       />

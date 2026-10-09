@@ -9,11 +9,11 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { MotionCalendar } from "@/components/motion-calendar"
-import calendarCode from "@/components/motion-calendar.tsx?raw"
+import { MotionCalendar } from "@/components/ditherui/motion-calendar"
+import calendarCode from "@/components/ditherui/motion-calendar.tsx?raw"
 
 const calendarUsageCode = `import { useState } from "react"
-import { MotionCalendar } from "@/components/motion-calendar"
+import { MotionCalendar } from "@/components/ditherui/motion-calendar"
 
 export function Example() {
   const [today] = useState(() => new Date())
@@ -57,7 +57,7 @@ export function CalendarPage() {
         description="A month grid with a sliding selection highlight, directional month transitions and a today marker."
         component="calendar"
         code={calendarCode}
-        filename="components/motion-calendar.tsx"
+        filename="components/ditherui/motion-calendar.tsx"
         usageCode={calendarUsageCode}
         props={calendarProps}
         renderPreview={() => <CalendarPreview />}

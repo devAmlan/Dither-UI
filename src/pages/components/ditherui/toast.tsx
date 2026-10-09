@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Toaster } from "@/components/ui/sonner"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const toastCode = `import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
@@ -48,7 +48,7 @@ export { Toaster }`
 
 const toastUsageCode = `import { toast } from "sonner"
 import { Toaster } from "@/components/ui/sonner"
-import { MotionButton } from "@/components/motion-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 // Mount once, near the root of your app (e.g. app/layout.tsx)
 export function AppRoot() {
