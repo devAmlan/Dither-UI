@@ -31,7 +31,7 @@ export type ChartStoryCardProps = {
 /** Gives a chart a use case: a titled card with a trend badge and a one-line description above it. */
 export function ChartStoryCard({ title, description, change, children, className }: ChartStoryCardProps) {
   return (
-    <div className={cn("w-full space-y-6 rounded-2xl border bg-card p-5 text-card-foreground", className)}>
+    <div className={cn("w-full space-y-6 rounded-2xl border bg-card p-5 shadow-sm text-card-foreground", className)}>
       <div>
         <div className="flex items-center gap-2">
           <h3 className="text-lg font-medium">{title}</h3>

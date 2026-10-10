@@ -56,16 +56,16 @@ function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, description = DEFAULT_
         )}
       </div>
 
-      <ul className="grid content-start gap-2 rounded-[2rem] border bg-card p-3">
+      <ul className="grid content-start gap-1.5">
         {items.map((item) => {
           const open = item.id === openId
           return (
-            <li key={item.id} className="relative rounded-2xl bg-muted/50">
+            <li key={item.id} className="relative rounded-xl bg-foreground/[0.04]">
               {open && (
                 <motion.span
                   layoutId={`${surfaceId}-surface`}
                   transition={reduceMotion ? Instant : SurfaceSpring}
-                  className="absolute inset-0 rounded-2xl bg-muted shadow-sm ring-1 ring-foreground/5"
+                  className="absolute inset-0 rounded-xl border bg-card shadow-sm"
                 />
               )}
               <button
@@ -74,7 +74,7 @@ function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, description = DEFAULT_
                 aria-controls={`${surfaceId}-${item.id}`}
                 onClick={() => setOpenId(open ? undefined : item.id)}
                 className={cn(
-                  "relative flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "relative flex w-full items-center justify-between gap-4 rounded-xl px-5 py-4 text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
                   !open && "hover:bg-foreground/5"
                 )}
               >
@@ -82,7 +82,7 @@ function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, description = DEFAULT_
                 <span
                   className={cn(
                     "flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors",
-                    open ? "border-foreground/15 bg-background text-foreground" : "border-transparent bg-background/60 text-muted-foreground"
+                    open ? "bg-background text-foreground shadow-sm" : "border-transparent bg-foreground/5 text-muted-foreground"
                   )}
                 >
                   <motion.span

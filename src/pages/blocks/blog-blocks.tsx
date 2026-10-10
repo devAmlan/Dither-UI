@@ -11,6 +11,8 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { BlogSection } from "@/components/blog-section"
 import { ArticleFeed } from "@/components/article-feed"
 import { FeaturedBlog } from "@/components/featured-blog"
+import { BlogReader } from "@/components/blog-reader"
+import blogReaderCode from "@/components/blog-reader.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 const blogSectionCode = `import * as React from "react"
@@ -195,6 +197,8 @@ export { BlogSection }`
 const blogSectionUsageCode = `import { BlogSection } from "@/components/blog-section"
 import { ArticleFeed } from "@/components/article-feed"
 import { FeaturedBlog } from "@/components/featured-blog"
+import { BlogReader } from "@/components/blog-reader"
+import blogReaderCode from "@/components/blog-reader.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 export function Example() {
@@ -422,6 +426,8 @@ export { FeaturedBlog }`
 
 const featuredBlogUsageCode = `import { ArticleFeed } from "@/components/article-feed"
 import { FeaturedBlog } from "@/components/featured-blog"
+import { BlogReader } from "@/components/blog-reader"
+import blogReaderCode from "@/components/blog-reader.tsx?raw"
 
 export function Example() {
   return <FeaturedBlog />
@@ -732,6 +738,17 @@ const articleFeedProps = [
   { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
 ]
 
+const blogReaderUsageCode = `import { BlogReader } from "@/components/blog-reader"
+
+export function Example() {
+  return <BlogReader />
+}`
+
+const blogReaderProps = [
+  { name: "posts", type: "Post[]", default: "four sample posts" },
+  { name: "className", type: "string", default: "—" },
+]
+
 export function BlogBlocksPage() {
   return (
     <div className="space-y-10">
@@ -789,6 +806,24 @@ export function BlogBlocksPage() {
         usageCode={articleFeedUsageCode}
         props={articleFeedProps}
         renderPreview={() => <ArticleFeed />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Blog Reader"
+        description="A blog grid that opens into a full article page. Click a card and its cover grows into the article hero with a shared-layout transition, the headline and paragraphs resolve in one after another. Back returns to the grid. Posts carry their own body, so swap in your CMS data."
+        component="blog-reader"
+        fullWidth
+        code={blogReaderCode}
+        filename="components/blog-reader.tsx"
+        usageCode={blogReaderUsageCode}
+        props={blogReaderProps}
+        renderPreview={() => (
+          <div className="mx-auto w-full max-w-4xl p-6">
+            <BlogReader />
+          </div>
+        )}
       />
     </div>
   )
