@@ -86,7 +86,7 @@ function ModelSelectorDialog({ models = DEFAULT_MODELS, modelId: modelIdProp, de
 
   return (
     <>
-      <motion.button {...props}
+      <motion.button data-slot="model-selector-dialog" {...props}
         type="button"
         onClick={show}
         whileTap={{ scale: 0.97 }}

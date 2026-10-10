@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils"
 
 const RadioGroupValueContext = React.createContext<string | undefined>(undefined)
 
+export type RadioGroupProps = React.ComponentProps<typeof RadioGroupPrimitive.Root>
+
 function RadioGroup({
   value,
   defaultValue,
@@ -13,7 +15,7 @@ function RadioGroup({
   children,
   className,
   ...props
-}: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
+}: RadioGroupProps) {
   const [internalValue, setInternalValue] = React.useState(defaultValue)
   const activeValue = value ?? internalValue
 
@@ -35,11 +37,13 @@ function RadioGroup({
   )
 }
 
+export type RadioGroupItemProps = React.ComponentProps<typeof RadioGroupPrimitive.Item>
+
 function RadioGroupItem({
   className,
   value,
   ...props
-}: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {
+}: RadioGroupItemProps) {
   const activeValue = React.useContext(RadioGroupValueContext)
   const isChecked = activeValue === value
 

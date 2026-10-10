@@ -236,7 +236,7 @@ export function AgentRunApproval({ prompt, steps, filename, diff, className, ...
   const segments = steps.length + 1
 
   return (
-    <div {...props} className={cn("w-full max-w-2xl space-y-4", className)}>
+    <div data-slot="agent-run-approval" {...props} className={cn("w-full max-w-2xl space-y-4", className)}>
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}

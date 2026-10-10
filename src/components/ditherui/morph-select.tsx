@@ -120,7 +120,7 @@ function MorphSelect({
 
   return (
     // Fixed-height slot keeps page layout still while the surface overlays what's below.
-    <div {...props} ref={rootRef} className={cn("relative w-full", open && "z-50", className)} style={{ height: ClosedHeight }}>
+    <div data-slot="morph-select" {...props} ref={rootRef} className={cn("relative w-full", open && "z-50", className)} style={{ height: ClosedHeight }}>
       <motion.div
         initial={false}
         animate={{

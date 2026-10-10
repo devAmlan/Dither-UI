@@ -132,7 +132,7 @@ function MultiSelectBlur({
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       <PopoverPrimitive.Trigger asChild>
-        <motion.button {...props}
+        <motion.button data-slot="multi-select-blur" {...props}
           type="button"
           role="combobox"
           aria-expanded={open}

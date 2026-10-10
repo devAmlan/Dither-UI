@@ -49,7 +49,7 @@ function Combobox({
   return (
     <MorphPopover open={open} onOpenChange={setOpen}>
       <MorphPopoverTrigger asChild>
-        <motion.button
+        <motion.button data-slot="combobox"
           {...props}
           type="button"
           whileTap={{ scale: 0.98 }}

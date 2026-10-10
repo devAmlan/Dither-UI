@@ -8,12 +8,14 @@ export { TooltipProvider } from "@/components/ui/tooltip"
 
 const TooltipOpenContext = React.createContext(false)
 
+export type TooltipProps = React.ComponentProps<typeof TooltipPrimitive.Root>
+
 function Tooltip({
   open,
   defaultOpen,
   onOpenChange,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Root>) {
+}: TooltipProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen ?? false)
   const isOpen = open ?? internalOpen
 
@@ -29,16 +31,20 @@ function Tooltip({
   )
 }
 
-function TooltipTrigger(props: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
+export type TooltipTriggerProps = React.ComponentProps<typeof TooltipPrimitive.Trigger>
+
+function TooltipTrigger(props: TooltipTriggerProps) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
+
+export type TooltipContentProps = React.ComponentProps<typeof TooltipPrimitive.Content>
 
 function TooltipContent({
   className,
   sideOffset = 6,
   children,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Content>) {
+}: TooltipContentProps) {
   const isOpen = React.useContext(TooltipOpenContext)
 
   return (

@@ -11,7 +11,9 @@ export {
   TableFooter,
 } from "@/components/ui/table"
 
-function TableBody({ className, ...props }: HTMLMotionProps<"tbody">) {
+export type TableBodyProps = HTMLMotionProps<"tbody">
+
+function TableBody({ className, ...props }: TableBodyProps) {
   return (
     <motion.tbody
       data-slot="table-body"
@@ -21,7 +23,9 @@ function TableBody({ className, ...props }: HTMLMotionProps<"tbody">) {
   )
 }
 
-function TableRow({ className, ...props }: HTMLMotionProps<"tr">) {
+export type TableRowProps = HTMLMotionProps<"tr">
+
+function TableRow({ className, ...props }: TableRowProps) {
   return (
     <motion.tr
       data-slot="table-row"

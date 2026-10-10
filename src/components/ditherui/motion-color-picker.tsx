@@ -181,7 +181,7 @@ export function ColorPicker({
   return (
     <MorphPopover>
       <MorphPopoverTrigger asChild>
-        <button {...props}
+        <button data-slot="color-picker" {...props}
           type="button"
           disabled={disabled}
           className={cn(

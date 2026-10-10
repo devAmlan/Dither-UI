@@ -141,3 +141,7 @@ agent-run-approval.tsx, combobox.tsx, skeleton-reload-card.tsx, agent-run.tsx, c
   - Reduced motion was already covered globally (`MotionConfig`) or by the components' own hooks; the new props add an explicit off switch.
   - Not changed: IconTransition (already has duration/delay/blur), chart components (their bar/area animations aren't exposed as effects), DitherButton's pointer spot.
   - Docs props tables updated; `skeleton` and `agent-task-list` (TextShimmer) docs pages now import source via `?raw` (TextShimmer's embedded copy had drifted).
+- 2026-10-11 — **Batch 5 done** (P2 sweep): `data-slot` added to the root of 33 components that lacked it (before `{...props}`, so a caller can override it); exported `XProps` types for every part of `agent-flow`, `ticket-flow-builder`, `apple-logo-icon`, `motion-radio-group`, `motion-table`, `motion-accordion`, `motion-tabs`, `motion-tooltip`, `motion-dialog`, `motion-dropdown-menu`.
+  - Skipped on purpose: chart components (their `ChartContainer` root already sets `data-slot="chart"`; overriding it would lose that hook), and the dither/gradient/pie bar shapes (inner renderers, not roots).
+  - Not done: `data-state` / `data-disabled` attributes (U8) and JSDoc on every non-native prop (U12) — left as follow-ups; the new props from batches 2–4 already carry JSDoc.
+  - Docs: `accordion`, `dropdown-menu`, `radio-group`, `table`, `tabs`, `tooltip` and the Action Swap section of `button` now import their source via `?raw`. `dialog` still embeds a deliberately trimmed excerpt of `motion-dialog.tsx`.

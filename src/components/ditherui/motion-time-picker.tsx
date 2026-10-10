@@ -128,7 +128,7 @@ export function MotionTimePanel({ now, value: valueProp, defaultValue, onValueCh
   const meridiem = getMeridiem(base.hour)
 
   return (
-    <div {...props} className={cn("w-[min(100%,22rem)] rounded-3xl border bg-card p-5", className)}>
+    <div data-slot="time-panel" {...props} className={cn("w-[min(100%,22rem)] rounded-3xl border bg-card p-5", className)}>
       <div className="mb-4 flex items-center justify-between">
         <div className="relative h-7 overflow-hidden text-base font-medium">
           {value ? <RollingTime time={value} /> : <span className="text-muted-foreground">Pick a time</span>}
@@ -213,7 +213,7 @@ export function TimePicker({ now, value: valueProp, defaultValue, onValueChange,
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button {...props}
+        <Button data-slot="time-picker" {...props}
           variant="outline"
           className={cn("w-60 justify-start gap-2 font-normal", !value && "text-muted-foreground", className)}
         >

@@ -73,7 +73,7 @@ function MultiSelect({
   return (
     <MorphPopover open={open} onOpenChange={setOpen}>
       <MorphPopoverTrigger asChild>
-        <motion.button {...props}
+        <motion.button data-slot="multi-select" {...props}
           type="button"
           role="combobox"
           aria-expanded={open}

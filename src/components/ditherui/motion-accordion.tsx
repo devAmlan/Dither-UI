@@ -10,11 +10,13 @@ type AccordionValue = string | string[] | undefined
 const AccordionValueContext = React.createContext<AccordionValue>(undefined)
 const AccordionItemOpenContext = React.createContext(false)
 
+export type AccordionProps = React.ComponentProps<typeof AccordionPrimitive.Root>
+
 function Accordion({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Root>) {
+}: AccordionProps) {
   const [mirroredValue, setMirroredValue] = React.useState<AccordionValue>(
     (props.value ?? props.defaultValue) as AccordionValue
   )
@@ -35,12 +37,14 @@ function Accordion({
   )
 }
 
+export type AccordionItemProps = React.ComponentProps<typeof AccordionPrimitive.Item>
+
 function AccordionItem({
   className,
   value,
   children,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Item>) {
+}: AccordionItemProps) {
   const activeValue = React.useContext(AccordionValueContext)
   const isOpen = Array.isArray(activeValue) ? activeValue.includes(value) : activeValue === value
 
@@ -58,11 +62,13 @@ function AccordionItem({
   )
 }
 
+export type AccordionTriggerProps = React.ComponentProps<typeof AccordionPrimitive.Trigger>
+
 function AccordionTrigger({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+}: AccordionTriggerProps) {
   const isOpen = React.useContext(AccordionItemOpenContext)
   const reduceMotion = useReducedMotion()
 
@@ -89,11 +95,13 @@ function AccordionTrigger({
   )
 }
 
+export type AccordionContentProps = React.ComponentProps<typeof AccordionPrimitive.Content>
+
 function AccordionContent({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+}: AccordionContentProps) {
   const isOpen = React.useContext(AccordionItemOpenContext)
   const reduceMotion = useReducedMotion()
   const innerRef = React.useRef<HTMLDivElement>(null)

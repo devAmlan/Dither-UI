@@ -47,7 +47,7 @@ function Select({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button {...props}
+        <Button data-slot="select" {...props}
           type="button"
           variant="outline"
           size="sm"

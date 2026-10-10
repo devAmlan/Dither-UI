@@ -77,7 +77,7 @@ export function AgentRun({ name, steps, stepMs = 1400, className, ...props }: Ag
   const progress = status === RunStatus.Done ? 1 : activeIndex / steps.length
 
   return (
-    <div {...props} className={cn("w-full max-w-md overflow-hidden rounded-2xl border bg-card", className)}>
+    <div data-slot="agent-run" {...props} className={cn("w-full max-w-md overflow-hidden rounded-2xl border bg-card", className)}>
       <div className="flex items-center gap-3 p-4">
         <div className="relative flex size-9 items-center justify-center rounded-full bg-muted text-sm font-medium">
           {running && (

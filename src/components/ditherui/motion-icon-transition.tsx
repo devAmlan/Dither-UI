@@ -45,7 +45,7 @@ function IconTransition({
 
   return (
     <AnimatePresence mode="popLayout" initial={animateOnMount}>
-      <motion.span {...props}
+      <motion.span data-slot="icon-transition" {...props}
         key={transitionKey}
         initial={initial}
         animate={animate}

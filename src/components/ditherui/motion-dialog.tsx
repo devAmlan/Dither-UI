@@ -7,13 +7,15 @@ import { cn } from "@/lib/utils"
 
 const DialogOpenContext = React.createContext(false)
 
+export type DialogProps = React.ComponentProps<typeof DialogPrimitive.Root>
+
 function Dialog({
   open,
   defaultOpen,
   onOpenChange,
   children,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root>) {
+}: DialogProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen ?? false)
   const isOpen = open ?? internalOpen
 
@@ -29,20 +31,26 @@ function Dialog({
   )
 }
 
-function DialogTrigger(props: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
+export type DialogTriggerProps = React.ComponentProps<typeof DialogPrimitive.Trigger>
+
+function DialogTrigger(props: DialogTriggerProps) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
-function DialogClose(props: React.ComponentProps<typeof DialogPrimitive.Close>) {
+export type DialogCloseProps = React.ComponentProps<typeof DialogPrimitive.Close>
+
+function DialogClose(props: DialogCloseProps) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
+
+export type DialogContentProps = React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }
 
 function DialogContent({
   className,
   children,
   showCloseButton = true,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
+}: DialogContentProps) {
   const isOpen = React.useContext(DialogOpenContext)
 
   return (
@@ -102,13 +110,17 @@ function DialogContent({
   )
 }
 
-function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+export type DialogHeaderProps = React.ComponentProps<"div">
+
+function DialogHeader({ className, ...props }: DialogHeaderProps) {
   return (
     <div data-slot="dialog-header" className={cn("flex flex-col gap-1.5 text-left", className)} {...props} />
   )
 }
 
-function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+export type DialogFooterProps = React.ComponentProps<"div">
+
+function DialogFooter({ className, ...props }: DialogFooterProps) {
   return (
     <div
       data-slot="dialog-footer"
@@ -121,10 +133,12 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+export type DialogTitleProps = React.ComponentProps<typeof DialogPrimitive.Title>
+
 function DialogTitle({
   className,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Title>) {
+}: DialogTitleProps) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
@@ -134,10 +148,12 @@ function DialogTitle({
   )
 }
 
+export type DialogDescriptionProps = React.ComponentProps<typeof DialogPrimitive.Description>
+
 function DialogDescription({
   className,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Description>) {
+}: DialogDescriptionProps) {
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
@@ -147,12 +163,14 @@ function DialogDescription({
   )
 }
 
+export type FluidDialogContentProps = React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }
+
 function FluidDialogContent({
   className,
   children,
   showCloseButton = true,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
+}: FluidDialogContentProps) {
   const isOpen = React.useContext(DialogOpenContext)
 
   return (
@@ -212,7 +230,9 @@ function FluidDialogContent({
   )
 }
 
-function FluidDialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+export type FluidDialogHeaderProps = React.ComponentProps<"div">
+
+function FluidDialogHeader({ className, ...props }: FluidDialogHeaderProps) {
   return (
     <div
       data-slot="fluid-dialog-header"
@@ -222,7 +242,9 @@ function FluidDialogHeader({ className, ...props }: React.ComponentProps<"div">)
   )
 }
 
-function FluidDialogBody({ className, ...props }: React.ComponentProps<"div">) {
+export type FluidDialogBodyProps = React.ComponentProps<"div">
+
+function FluidDialogBody({ className, ...props }: FluidDialogBodyProps) {
   return (
     <div
       data-slot="fluid-dialog-body"
@@ -232,7 +254,9 @@ function FluidDialogBody({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function FluidDialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+export type FluidDialogFooterProps = React.ComponentProps<"div">
+
+function FluidDialogFooter({ className, ...props }: FluidDialogFooterProps) {
   return (
     <div
       data-slot="fluid-dialog-footer"
@@ -251,12 +275,14 @@ function FluidDialogFooter({ className, ...props }: React.ComponentProps<"div">)
 const CENTER_MORPH_FOLDED_CLIP = "inset(50% round 28px)"
 const CENTER_MORPH_OPEN_CLIP = "inset(0% round 28px)"
 
+export type CenterMorphDialogContentProps = React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }
+
 function CenterMorphDialogContent({
   className,
   children,
   showCloseButton = true,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
+}: CenterMorphDialogContentProps) {
   const isOpen = React.useContext(DialogOpenContext)
 
   return (

@@ -65,7 +65,7 @@ export function MotionCalendar({
   }
 
   return (
-    <div {...props} className={cn("w-[min(100%,22rem)] rounded-3xl border bg-card p-5", className)}>
+    <div data-slot="calendar" {...props} className={cn("w-[min(100%,22rem)] rounded-3xl border bg-card p-5", className)}>
       <div className="mb-4 flex items-center justify-between">
         <div className="relative h-7 overflow-hidden">
           <AnimatePresence mode="popLayout" initial={false} custom={direction}>

@@ -77,7 +77,7 @@ export function DitherAvatar({ name, size = 48, animated = true, className, ...p
   const { color, rows } = buildGlyph(name)
 
   return (
-    <motion.svg {...props}
+    <motion.svg data-slot="dither-avatar" {...props}
       role="img"
       aria-label={name}
       viewBox={`0 0 ${COLS} ${ROWS}`}

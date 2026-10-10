@@ -226,7 +226,9 @@ function TicketEdgeLine({ id, data, ...rest }: EdgeProps<TicketEdge>) {
 const nodeTypes = { [FlowType.Node]: TicketStepCard }
 const edgeTypes = { [FlowType.Edge]: TicketEdgeLine }
 
-function TicketFlowCanvas({ className, ...props }: React.ComponentProps<"div">) {
+export type TicketFlowCanvasProps = React.ComponentProps<"div">
+
+function TicketFlowCanvas({ className, ...props }: TicketFlowCanvasProps) {
   const [nodes, setNodes, onNodesChange] = useNodesState<TicketNode>(initialNodes)
   const [edges, setEdges, onEdgesChange] = useEdgesState<TicketEdge>(initialEdges)
   const [running, setRunning] = React.useState(false)
@@ -349,10 +351,12 @@ function TicketFlowCanvas({ className, ...props }: React.ComponentProps<"div">) 
   )
 }
 
-export function TicketFlowBuilder(props: React.ComponentProps<"div">) {
+export type TicketFlowBuilderProps = React.ComponentProps<"div">
+
+export function TicketFlowBuilder(props: TicketFlowBuilderProps) {
   return (
     <ReactFlowProvider>
-      <TicketFlowCanvas {...props} />
+      <TicketFlowCanvas data-slot="ticket-flow-builder" {...props} />
     </ReactFlowProvider>
   )
 }

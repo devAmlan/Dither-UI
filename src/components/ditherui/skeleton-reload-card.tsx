@@ -26,7 +26,7 @@ export function SkeletonReloadCard({ className, ...props }: SkeletonReloadCardPr
   }
 
   return (
-    <div {...props} className={cn("w-full max-w-xs overflow-hidden rounded-2xl border bg-card", className)}>
+    <div data-slot="skeleton-reload-card" {...props} className={cn("w-full max-w-xs overflow-hidden rounded-2xl border bg-card", className)}>
       <AnimatePresence mode="wait" initial={false}>
         {phase === Phase.Loading ? (
           <motion.div

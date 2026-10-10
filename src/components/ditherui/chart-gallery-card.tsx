@@ -23,7 +23,7 @@ export type ChartGalleryCardProps = ChartGalleryCardOwnProps &
 
 export function ChartGalleryCard({ name, code, filename, index, children, className, ...props }: ChartGalleryCardProps) {
   return (
-    <motion.div
+    <motion.div data-slot="chart-gallery-card"
       {...props}
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}

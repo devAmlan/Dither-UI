@@ -67,7 +67,7 @@ function RoomBookingCard({ className, ...props }: RoomBookingCardProps) {
   ]
 
   return (
-    <div {...props} className={cn("mx-auto w-full max-w-xl rounded-3xl border bg-card p-6 text-card-foreground", className)}>
+    <div data-slot="room-booking-card" {...props} className={cn("mx-auto w-full max-w-xl rounded-3xl border bg-card p-6 text-card-foreground", className)}>
       <div className="flex items-center gap-3">
         <div className="flex size-10 items-center justify-center rounded-xl bg-muted">
           <CalendarClockIcon className="size-5" />

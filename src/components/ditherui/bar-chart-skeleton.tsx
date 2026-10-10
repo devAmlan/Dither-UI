@@ -26,7 +26,7 @@ export function BarChartSkeleton({ bars = BAR_HEIGHTS.length, className, ...prop
   const heights = Array.from({ length: bars }, (_, i) => BAR_HEIGHTS[i % BAR_HEIGHTS.length])
 
   return (
-    <div {...props} role="status" aria-label="Loading chart" className={cn("flex h-64 w-full flex-col", className)}>
+    <div data-slot="bar-chart-skeleton" {...props} role="status" aria-label="Loading chart" className={cn("flex h-64 w-full flex-col", className)}>
       <div className="flex flex-1 items-end gap-3 px-1 pb-2">
         {heights.map((h, i) => (
           <motion.div
@@ -73,7 +73,7 @@ export function LoadingBarChartCard({ data, className, ...props }: LoadingBarCha
   }
 
   return (
-    <div {...props} className={cn("w-full overflow-hidden rounded-2xl border bg-card text-card-foreground", className)}>
+    <div data-slot="loading-bar-chart-card" {...props} className={cn("w-full overflow-hidden rounded-2xl border bg-card text-card-foreground", className)}>
       <AnimatePresence mode="wait" initial={false}>
         {phase === Phase.Loading ? (
           <motion.div key="loading" exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="space-y-6 p-5">

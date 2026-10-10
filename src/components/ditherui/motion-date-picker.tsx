@@ -82,7 +82,7 @@ export function DatePicker({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button {...props}
+        <Button data-slot="date-picker" {...props}
           variant="outline"
           className={cn(
             "w-60 justify-start gap-2 font-normal",

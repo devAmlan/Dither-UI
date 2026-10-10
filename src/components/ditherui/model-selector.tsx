@@ -130,7 +130,7 @@ function ModelSelector({ models = DEFAULT_MODELS, modelId: modelIdProp, defaultM
 
   return (
     // The slot keeps the pill's size in the page flow; the surface behind it is what grows.
-    <div {...props} ref={slotRef} className={cn("relative inline-block h-fit self-start", open && "z-50", className)}>
+    <div data-slot="model-selector" {...props} ref={slotRef} className={cn("relative inline-block h-fit self-start", open && "z-50", className)}>
       <motion.div
         initial={false}
         animate={{

@@ -12,6 +12,8 @@ const TabsValueContext = React.createContext<string | undefined>(undefined)
 const TabsIdContext = React.createContext("")
 const TabsVariantContext = React.createContext<TabsVariant>("default")
 
+export type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>
+
 function Tabs({
   value,
   defaultValue,
@@ -20,7 +22,7 @@ function Tabs({
   className,
   orientation = "horizontal",
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Root>) {
+}: TabsProps) {
   const [internalValue, setInternalValue] = React.useState(defaultValue)
   const activeValue = value ?? internalValue
   const instanceId = React.useId()
@@ -46,11 +48,13 @@ function Tabs({
   )
 }
 
+export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List> & { variant?: TabsVariant }
+
 function TabsList({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.List> & { variant?: TabsVariant }) {
+}: TabsListProps) {
   return (
     <TabsVariantContext.Provider value={variant}>
       <TabsPrimitive.List
@@ -71,13 +75,15 @@ function TabsList({
   )
 }
 
+export type TabsTriggerProps = React.ComponentProps<typeof TabsPrimitive.Trigger> & { icon?: React.ReactNode }
+
 function TabsTrigger({
   className,
   value,
   children,
   icon,
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Trigger> & { icon?: React.ReactNode }) {
+}: TabsTriggerProps) {
   const activeValue = React.useContext(TabsValueContext)
   const variant = React.useContext(TabsVariantContext)
   const instanceId = React.useContext(TabsIdContext)
@@ -183,11 +189,13 @@ function TabsTrigger({
   )
 }
 
+export type TabsContentProps = React.ComponentProps<typeof TabsPrimitive.Content>
+
 function TabsContent({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Content>) {
+}: TabsContentProps) {
   return (
     <TabsPrimitive.Content data-slot="tabs-content" asChild {...props}>
       <motion.div

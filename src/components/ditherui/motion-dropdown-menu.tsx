@@ -55,13 +55,15 @@ const itemVariants = {
   },
 }
 
+export type DropdownMenuProps = React.ComponentProps<typeof DropdownMenuPrimitive.Root>
+
 function DropdownMenu({
   open,
   defaultOpen,
   onOpenChange,
   children,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
+}: DropdownMenuProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen ?? false)
   const isOpen = open ?? internalOpen
 
@@ -77,9 +79,13 @@ function DropdownMenu({
   )
 }
 
-function DropdownMenuTrigger(props: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
+export type DropdownMenuTriggerProps = React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>
+
+function DropdownMenuTrigger(props: DropdownMenuTriggerProps) {
   return <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
 }
+
+export type DropdownMenuContentProps = React.ComponentProps<typeof DropdownMenuPrimitive.Content>
 
 function DropdownMenuContent({
   className,
@@ -87,7 +93,7 @@ function DropdownMenuContent({
   sideOffset = 4,
   children,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
+}: DropdownMenuContentProps) {
   const isOpen = React.useContext(DropdownMenuOpenContext)
 
   return (

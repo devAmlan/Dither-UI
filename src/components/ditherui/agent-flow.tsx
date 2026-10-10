@@ -200,7 +200,9 @@ function AgentEdgeLine({ id, data, ...rest }: EdgeProps<AgentEdge>) {
 const nodeTypes = { [FlowType.Node]: AgentNodeCard }
 const edgeTypes = { [FlowType.Edge]: AgentEdgeLine }
 
-export function AgentFlow({ className, ...props }: React.ComponentProps<"div">) {
+export type AgentFlowProps = React.ComponentProps<"div">
+
+export function AgentFlow({ className, ...props }: AgentFlowProps) {
   const [nodes, setNodes, onNodesChange] = useNodesState<AgentNode>(initialNodes)
   const [edges, setEdges, onEdgesChange] = useEdgesState<AgentEdge>(initialEdges)
   const [mode, setMode] = React.useState<FlowMode>(FlowMode.Select)
@@ -245,7 +247,7 @@ export function AgentFlow({ className, ...props }: React.ComponentProps<"div">) 
   const current = nodes.find((n) => n.selected)
 
   return (
-    <div className={cn("w-full overflow-hidden rounded-2xl border bg-card text-card-foreground", className)} {...props}>
+    <div data-slot="agent-flow" className={cn("w-full overflow-hidden rounded-2xl border bg-card text-card-foreground", className)} {...props}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
         <div className="min-w-0">
           <p className="text-sm font-medium">
