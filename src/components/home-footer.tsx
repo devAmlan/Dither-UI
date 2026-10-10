@@ -103,7 +103,7 @@ export function HomeFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`DitherUI on X, @${XProfile.handle}`}
-              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 transition-colors hover:border-foreground/30 hover:text-foreground active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 transition-colors hover:border-foreground/30 hover:text-foreground active:scale-[0.96]"
             >
               <SiX className="size-3.5" /> @{XProfile.handle}
             </a>
@@ -117,7 +117,7 @@ export function HomeFooter() {
                     <li key={link.to}>
                       <Link to={link.to} className="group inline-flex items-center gap-1 py-0.5 transition-colors hover:text-foreground">
                         {link.label}
-                        <span className="-translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100">
+                        <span className="-translate-x-1 opacity-0 transition-[opacity,translate] group-hover:translate-x-0 group-hover:opacity-100">
                           &rarr;
                         </span>
                       </Link>

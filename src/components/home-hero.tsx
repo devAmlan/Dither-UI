@@ -15,9 +15,9 @@ import { HomeFooter } from "@/components/home-footer"
 import { DitherWaves } from "@/components/dither-waves"
 import { SiteHeader } from "@/components/site-header"
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } } }
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } } }
 const item = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 12 },
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 260, damping: 26 } },
 } as const
 

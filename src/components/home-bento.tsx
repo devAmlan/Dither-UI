@@ -69,7 +69,7 @@ const SECTIONS: BentoSection[] = [
   },
 ]
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } }
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } }
 const item = {
   hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 260, damping: 26 } },
@@ -108,7 +108,7 @@ export function HomeBento() {
         return (
           <section key={s.section} className="mx-auto max-w-screen-2xl px-4 py-14">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ type: "spring", stiffness: 200, damping: 26 }}

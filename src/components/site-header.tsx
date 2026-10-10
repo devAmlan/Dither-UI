@@ -85,7 +85,7 @@ export function SiteHeader() {
           rel="noopener noreferrer"
           aria-label={`DitherUI on X, @${XProfile.handle}`}
           whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.9 }}
+          whileTap={{ scale: 0.96 }}
           transition={Spring}
           className="flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
@@ -98,17 +98,17 @@ export function SiteHeader() {
           type="button"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          whileTap={{ scale: 0.9 }}
+          whileTap={{ scale: 0.96 }}
           onClick={() => setMenuOpen((open) => !open)}
           className="flex size-8 cursor-pointer items-center justify-center rounded-md outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={menuOpen ? "close" : "open"}
-              initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
-              transition={{ duration: 0.15 }}
+              initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+              transition={{ type: "spring", duration: 0.3, bounce: 0 }}
               className="flex"
             >
               {menuOpen ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}

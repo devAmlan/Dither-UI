@@ -34,7 +34,7 @@ export function MotionButton({
   onClick,
   ...props
 }: MotionButtonProps) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useReducedMotion() || props.disabled
   const [ripples, setRipples] = React.useState<Ripple[]>([])
   const nextId = React.useRef(0)
 
@@ -58,7 +58,7 @@ export function MotionButton({
       data-variant={variant}
       data-size={size}
       whileHover={reduceMotion ? undefined : { scale: 1.03 }}
-      whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.96 }}
       transition={pressTransition}
       onPointerDown={handlePointerDown}
       className={cn(buttonVariants({ variant, size, className }), ripple && "relative overflow-hidden")}
