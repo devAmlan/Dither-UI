@@ -81,6 +81,7 @@ import { Route as DocsComponentsDitherLoaderRouteImport } from './routes/docs.co
 import { Route as DocsComponentsDropdownMenuRouteImport } from './routes/docs.components.dropdown-menu'
 import { Route as DocsComponentsIconTransitionRouteImport } from './routes/docs.components.icon-transition'
 import { Route as DocsComponentsImageGenerationRouteImport } from './routes/docs.components.image-generation'
+import { Route as DocsComponentsLoadingRouteImport } from './routes/docs.components.loading'
 import { Route as DocsComponentsLogoMarqueeRouteImport } from './routes/docs.components.logo-marquee'
 import { Route as DocsComponentsMentionInputRouteImport } from './routes/docs.components.mention-input'
 import { Route as DocsComponentsModelSelectorRouteImport } from './routes/docs.components.model-selector'
@@ -509,6 +510,11 @@ const DocsComponentsImageGenerationRoute =
     path: '/components/image-generation',
     getParentRoute: () => DocsRoute,
   } as any)
+const DocsComponentsLoadingRoute = DocsComponentsLoadingRouteImport.update({
+  id: '/components/loading',
+  path: '/components/loading',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsComponentsLogoMarqueeRoute =
   DocsComponentsLogoMarqueeRouteImport.update({
     id: '/components/logo-marquee',
@@ -852,6 +858,7 @@ export interface FileRoutesByFullPath {
   '/docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/docs/components/icon-transition': typeof DocsComponentsIconTransitionRoute
   '/docs/components/image-generation': typeof DocsComponentsImageGenerationRoute
+  '/docs/components/loading': typeof DocsComponentsLoadingRoute
   '/docs/components/logo-marquee': typeof DocsComponentsLogoMarqueeRoute
   '/docs/components/mention-input': typeof DocsComponentsMentionInputRoute
   '/docs/components/model-selector': typeof DocsComponentsModelSelectorRoute
@@ -972,6 +979,7 @@ export interface FileRoutesByTo {
   '/docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/docs/components/icon-transition': typeof DocsComponentsIconTransitionRoute
   '/docs/components/image-generation': typeof DocsComponentsImageGenerationRoute
+  '/docs/components/loading': typeof DocsComponentsLoadingRoute
   '/docs/components/logo-marquee': typeof DocsComponentsLogoMarqueeRoute
   '/docs/components/mention-input': typeof DocsComponentsMentionInputRoute
   '/docs/components/model-selector': typeof DocsComponentsModelSelectorRoute
@@ -1095,6 +1103,7 @@ export interface FileRoutesById {
   '/docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/docs/components/icon-transition': typeof DocsComponentsIconTransitionRoute
   '/docs/components/image-generation': typeof DocsComponentsImageGenerationRoute
+  '/docs/components/loading': typeof DocsComponentsLoadingRoute
   '/docs/components/logo-marquee': typeof DocsComponentsLogoMarqueeRoute
   '/docs/components/mention-input': typeof DocsComponentsMentionInputRoute
   '/docs/components/model-selector': typeof DocsComponentsModelSelectorRoute
@@ -1219,6 +1228,7 @@ export interface FileRouteTypes {
     | '/docs/components/dropdown-menu'
     | '/docs/components/icon-transition'
     | '/docs/components/image-generation'
+    | '/docs/components/loading'
     | '/docs/components/logo-marquee'
     | '/docs/components/mention-input'
     | '/docs/components/model-selector'
@@ -1339,6 +1349,7 @@ export interface FileRouteTypes {
     | '/docs/components/dropdown-menu'
     | '/docs/components/icon-transition'
     | '/docs/components/image-generation'
+    | '/docs/components/loading'
     | '/docs/components/logo-marquee'
     | '/docs/components/mention-input'
     | '/docs/components/model-selector'
@@ -1461,6 +1472,7 @@ export interface FileRouteTypes {
     | '/docs/components/dropdown-menu'
     | '/docs/components/icon-transition'
     | '/docs/components/image-generation'
+    | '/docs/components/loading'
     | '/docs/components/logo-marquee'
     | '/docs/components/mention-input'
     | '/docs/components/model-selector'
@@ -2038,6 +2050,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsImageGenerationRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/components/loading': {
+      id: '/docs/components/loading'
+      path: '/components/loading'
+      fullPath: '/docs/components/loading'
+      preLoaderRoute: typeof DocsComponentsLoadingRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/components/logo-marquee': {
       id: '/docs/components/logo-marquee'
       path: '/components/logo-marquee'
@@ -2451,6 +2470,7 @@ interface DocsRouteChildren {
   DocsComponentsDropdownMenuRoute: typeof DocsComponentsDropdownMenuRoute
   DocsComponentsIconTransitionRoute: typeof DocsComponentsIconTransitionRoute
   DocsComponentsImageGenerationRoute: typeof DocsComponentsImageGenerationRoute
+  DocsComponentsLoadingRoute: typeof DocsComponentsLoadingRoute
   DocsComponentsLogoMarqueeRoute: typeof DocsComponentsLogoMarqueeRoute
   DocsComponentsMentionInputRoute: typeof DocsComponentsMentionInputRoute
   DocsComponentsModelSelectorRoute: typeof DocsComponentsModelSelectorRoute
@@ -2547,6 +2567,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsComponentsDropdownMenuRoute: DocsComponentsDropdownMenuRoute,
   DocsComponentsIconTransitionRoute: DocsComponentsIconTransitionRoute,
   DocsComponentsImageGenerationRoute: DocsComponentsImageGenerationRoute,
+  DocsComponentsLoadingRoute: DocsComponentsLoadingRoute,
   DocsComponentsLogoMarqueeRoute: DocsComponentsLogoMarqueeRoute,
   DocsComponentsMentionInputRoute: DocsComponentsMentionInputRoute,
   DocsComponentsModelSelectorRoute: DocsComponentsModelSelectorRoute,

@@ -52,6 +52,7 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Agent Run", url: "/docs/components/agent-run" },
         { title: "Agent Flow", url: "/docs/components/agent-flow" },
         { title: "Dither Loader", url: "/docs/components/dither-loader" },
+        { title: "Loader", url: "/docs/components/loading" },
         { title: "Citations", url: "/docs/components/citations" },
         { title: "Model Selector", url: "/docs/components/model-selector" },
         { title: "Reasoning Trail", url: "/docs/components/reasoning-trail" },

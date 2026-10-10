@@ -354,6 +354,11 @@
 .iso-glow { fill: var(--foreground); opacity: 0; transition: opacity 250ms ease-out; }
 .iso-glow.on { opacity: 0.12; }
 .iso-blink { animation: iso-blink 0.6s steps(1) infinite; }
+@keyframes loader-wave {
+  0%, 100% { transform: scale(0.15); opacity: 0.4; }
+  30%, 50% { transform: scale(1); opacity: 1; }
+}
+
 @keyframes iso-blink { 50% { opacity: 0.15; } }
 @media (prefers-reduced-motion: reduce) {
   .iso-press, .iso-rocker, .iso-face, .iso-glow { transition: none; }
