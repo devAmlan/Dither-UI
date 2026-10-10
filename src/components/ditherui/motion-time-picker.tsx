@@ -78,7 +78,7 @@ function Cell({ label, selected, onSelect, className }: CellProps) {
       type="button"
       onClick={onSelect}
       className={cn(
-        "relative mx-auto flex size-10 items-center justify-center rounded-full text-sm transition-colors active:scale-95",
+        "relative mx-auto flex size-10 items-center justify-center rounded-full text-sm transition-colors active:scale-[0.96]",
         !selected && "hover:bg-muted",
         className
       )}

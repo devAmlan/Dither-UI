@@ -199,7 +199,7 @@ export function ColorPicker({
             <span className="text-xs text-muted-foreground uppercase">{current}</span>
             <motion.span
               whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.92 }}
+              whileTap={{ scale: 0.96 }}
               transition={ThumbSpring}
               className="size-6 rounded-md border transition-colors"
               style={{ background: current }}
@@ -260,7 +260,7 @@ export function ColorPicker({
                 type="button"
                 aria-label={swatch}
                 onClick={() => commit(hexToHsv(swatch))}
-                className="relative size-7 cursor-pointer rounded-md border transition-transform outline-none hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90"
+                className="relative size-7 cursor-pointer rounded-md border transition-transform outline-none hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.96]"
                 style={{ background: swatch }}
               >
                 {active && (

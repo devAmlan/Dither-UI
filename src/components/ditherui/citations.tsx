@@ -82,7 +82,7 @@ export function CitationCard({ sources }: { sources: CitationSource[] }) {
               type="button"
               aria-label={step < 0 ? "Previous source" : "Next source"}
               onClick={() => turn(step)}
-              whileTap={{ scale: 0.85 }}
+              whileTap={{ scale: 0.96 }}
               transition={SPRING}
               className="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >

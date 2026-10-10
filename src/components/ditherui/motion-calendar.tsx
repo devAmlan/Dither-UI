@@ -85,7 +85,7 @@ export function MotionCalendar({
               key={label}
               type="button"
               aria-label={label}
-              whileTap={{ scale: 0.85 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => goTo(addMonths(month, step))}
               className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
@@ -121,7 +121,7 @@ export function MotionCalendar({
                   type="button"
                   onClick={() => select(day)}
                   className={cn(
-                    "relative mx-auto flex size-10 flex-col items-center justify-center rounded-full text-sm transition-colors active:scale-95",
+                    "relative mx-auto flex size-10 flex-col items-center justify-center rounded-full text-sm transition-colors active:scale-[0.96]",
                     inMonth ? "text-foreground" : "text-muted-foreground/40",
                     !selected && "hover:bg-muted"
                   )}

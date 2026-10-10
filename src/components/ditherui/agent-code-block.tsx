@@ -148,7 +148,7 @@ function AgentCodeBlock({
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 6 }}
-          whileTap={{ scale: 0.95 }}
+          whileTap={{ scale: 0.96 }}
           onClick={jumpToLatest}
           className="absolute inset-x-0 bottom-3 mx-auto w-fit rounded-full border bg-card px-3 py-1 text-xs font-medium shadow-md hover:bg-muted"
         >

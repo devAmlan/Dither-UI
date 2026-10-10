@@ -178,7 +178,7 @@ function ModelSelectorDialog({ models = DEFAULT_MODELS, defaultModelId, classNam
                               key={option}
                               type="button"
                               onClick={() => choose(highlighted, option, false)}
-                              className={cn("relative rounded-md py-1.5 text-xs font-medium transition-colors active:scale-95", highlightedLevel === option ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+                              className={cn("relative rounded-md py-1.5 text-xs font-medium transition-colors active:scale-[0.96]", highlightedLevel === option ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
                             >
                               {highlightedLevel === option && (
                                 <motion.span layoutId="model-dialog-level-pill" transition={SPRING} className="absolute inset-0 rounded-md bg-background shadow-sm" />

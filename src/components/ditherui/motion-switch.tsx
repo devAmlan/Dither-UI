@@ -32,7 +32,7 @@ function Switch({
       checked={resolvedChecked}
       onCheckedChange={handleCheckedChange}
       className={cn(
-        "relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-0.5 outline-none transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100",
+        "relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-0.5 outline-none transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 enabled:active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100",
         size === "sm" ? "h-3.5 w-6" : "h-5 w-9",
         resolvedChecked ? "bg-primary" : "bg-input",
         className

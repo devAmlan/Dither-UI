@@ -20,8 +20,16 @@ function subscribe(listener: () => void) {
 const getSnapshot = (): Theme => (document.documentElement.classList.contains("dark") ? Theme.Dark : Theme.Light)
 const getServerSnapshot = (): Theme => Theme.Dark
 
+const NO_TRANSITIONS_CSS = "*,*::before,*::after{transition:none!important}"
+
 function applyTheme(next: Theme) {
+  // Suspend every transition for the swap so colors change at once instead of smearing.
+  const style = document.createElement("style")
+  style.textContent = NO_TRANSITIONS_CSS
+  document.head.appendChild(style)
   document.documentElement.classList.toggle("dark", next === Theme.Dark)
+  void getComputedStyle(document.documentElement).color
+  requestAnimationFrame(() => style.remove())
   try {
     localStorage.setItem(STORAGE_KEY, next)
   } catch {

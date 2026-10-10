@@ -85,7 +85,7 @@ function DialogContent({
                   <motion.button
                     type="button"
                     whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.92 }}
+                    whileTap={{ scale: 0.96 }}
                     transition={{ type: "spring", stiffness: 500, damping: 30 }}
                     className="absolute top-4 right-4 flex size-7 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
@@ -195,7 +195,7 @@ function FluidDialogContent({
                   <motion.button
                     type="button"
                     whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.92 }}
+                    whileTap={{ scale: 0.96 }}
                     transition={{ type: "spring", stiffness: 500, damping: 30 }}
                     className="absolute top-4 right-4 z-10 flex size-7 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
@@ -226,7 +226,7 @@ function FluidDialogBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="fluid-dialog-body"
-      className={cn("flex-1 overflow-y-auto px-6 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className)}
+      className={cn("flex-1 overflow-y-auto overscroll-contain px-6 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className)}
       {...props}
     />
   )
@@ -292,7 +292,7 @@ function CenterMorphDialogContent({
                     animate={{ opacity: 1, scale: 1, transition: { delay: 0.18, duration: 0.2 } }}
                     exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.1 } }}
                     whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.92 }}
+                    whileTap={{ scale: 0.96 }}
                     className="absolute top-4 right-4 flex size-7 items-center justify-center rounded-full bg-foreground/5 text-muted-foreground outline-none transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
                     <XIcon className="size-4" />

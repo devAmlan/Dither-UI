@@ -109,14 +109,14 @@ function AgentInlineDiff({ lines, lang = "tsx", filename, className }: AgentInli
               <button
                 aria-label="Reject changes"
                 onClick={() => setStatus("rejected")}
-                className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-status-bad/10 hover:text-status-bad active:scale-95"
+                className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-status-bad/10 hover:text-status-bad active:scale-[0.96]"
               >
                 <XIcon className="size-3.5" />
               </button>
               <button
                 aria-label="Accept changes"
                 onClick={() => setStatus("accepted")}
-                className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-status-good/10 hover:text-status-good active:scale-95"
+                className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-status-good/10 hover:text-status-good active:scale-[0.96]"
               >
                 <CheckIcon className="size-3.5" />
               </button>

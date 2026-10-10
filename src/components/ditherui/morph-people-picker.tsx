@@ -172,7 +172,7 @@ function MorphPeoplePicker({
                   aria-label="Close"
                   onClick={handleClose}
                   whileHover={{ rotate: 90 }}
-                  whileTap={{ scale: 0.9 }}
+                  whileTap={{ scale: 0.96 }}
                   className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted outline-none"
                 >
                   <XIcon className="size-4" />

@@ -88,7 +88,7 @@ function TabsTrigger({
       <TabsPrimitive.Trigger value={value} asChild {...props}>
         <motion.button
           data-slot="tabs-trigger"
-          whileTap={{ scale: 0.94 }}
+          whileTap={{ scale: 0.96 }}
           className={cn(
             "relative inline-flex h-9 items-center justify-center rounded-full px-2.5 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
             isActive ? "text-accent-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",

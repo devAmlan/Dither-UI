@@ -110,7 +110,7 @@ function ImageTile({ gradient, index, total, dimmed, selected, onHover, onSelect
       variants={popVariants}
       animate={{ opacity: dimmed ? 0.45 : 1 }}
       whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+      whileTap={{ scale: 0.96 }}
       onHoverStart={() => onHover(true)}
       onHoverEnd={() => onHover(false)}
       onClick={onSelect}

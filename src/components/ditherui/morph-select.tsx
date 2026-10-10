@@ -158,7 +158,7 @@ function MorphSelect({
         <div
           id={`${id}-list`}
           role="listbox"
-          className="max-h-64 overflow-y-auto border-t p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="max-h-64 overflow-y-auto overscroll-contain border-t p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           onMouseLeave={() => setActive(resolvedValue ?? null)}
         >
           {options.map((o, i) => (

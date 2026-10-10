@@ -110,7 +110,7 @@ function IconTransitionTile({ variant, label }: { variant: IconTransitionVariant
         type="button"
         aria-label="Toggle icon"
         onClick={() => setDark((v) => !v)}
-        className="flex size-14 items-center justify-center rounded-xl border bg-background transition-colors hover:bg-muted active:scale-95"
+        className="flex size-14 items-center justify-center rounded-xl border bg-background transition-colors hover:bg-muted active:scale-[0.96]"
       >
         <IconTransition
           variant={variant}

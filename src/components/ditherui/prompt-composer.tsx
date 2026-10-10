@@ -326,7 +326,7 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
     <div
       data-slot="prompt-composer"
       className={cn(
-        "w-full rounded-3xl border bg-popover p-4 shadow-sm transition-all duration-300 focus-within:shadow-md",
+        "w-full rounded-3xl border bg-popover p-4 shadow-sm transition-[box-shadow] duration-300 focus-within:shadow-md",
         privateMode && "border-violet-500/30 ring-1 ring-violet-500/10",
         className
       )}

@@ -85,7 +85,7 @@ export function BasicPieChart({ data, colors = DefaultColors, className }: Basic
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               onBlur={() => setActive(null)}
-              whileTap={{ scale: 0.95 }}
+              whileTap={{ scale: 0.96 }}
               animate={{ scale: active === i ? 1.05 : 1, opacity: dimmed(i) ? DIM_OPACITY : 1 }}
               transition={transition}
               className="flex items-center gap-1.5 rounded-full px-2 py-1 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"

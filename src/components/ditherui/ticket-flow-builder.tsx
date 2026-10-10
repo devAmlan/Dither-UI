@@ -307,11 +307,11 @@ function TicketFlowCanvas({ className, ...props }: React.ComponentProps<"div">) 
             disabled={running || locked}
             onCreate={handleAddStep}
           >
-            <Button type="button" variant="outline" size="sm" disabled={running || locked} className="active:scale-95">
+            <Button type="button" variant="outline" size="sm" disabled={running || locked} className="enabled:active:scale-[0.96]">
               <PlusIcon /> Add step
             </Button>
           </AddStepDialog>
-          <Button type="button" size="sm" onClick={handleRun} disabled={running} className="active:scale-95">
+          <Button type="button" size="sm" onClick={handleRun} disabled={running} className="enabled:active:scale-[0.96]">
             {running ? <Loader2Icon className="animate-spin" /> : <PlayIcon />}
             {running ? "Running" : "Run flow"}
           </Button>

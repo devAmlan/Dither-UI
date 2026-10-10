@@ -50,7 +50,7 @@ function NumberedCitation({ text, sources = [], number }: NumberedCitationProps)
           type="button"
           aria-label={"Sources for note " + number}
           whileHover={{ scale: 1.15 }}
-          whileTap={{ scale: 0.9 }}
+          whileTap={{ scale: 0.96 }}
           transition={SPRING}
           className={cn(
             "mx-0.5 inline-flex size-4 items-center justify-center rounded-full text-[10px] leading-none font-semibold tabular-nums transition-colors",

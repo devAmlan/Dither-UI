@@ -111,7 +111,7 @@ function AiChartCard({
               type="button"
               onClick={() => handleSelect(r.key)}
               className={cn(
-                "relative rounded-full px-2.5 py-1 text-xs font-medium transition-colors active:scale-95",
+                "relative rounded-full px-2.5 py-1 text-xs font-medium transition-colors active:scale-[0.96]",
                 r.key === range.key ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               )}
             >

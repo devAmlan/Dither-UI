@@ -66,7 +66,7 @@ function Badge({ className, variant = "default", tag, onDismiss, children, ...pr
           type="button"
           onClick={onDismiss}
           whileHover={{ scale: 1.15 }}
-          whileTap={{ scale: 0.85 }}
+          whileTap={{ scale: 0.96 }}
           transition={{ type: "spring", stiffness: 500, damping: 30 }}
           className="ml-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-full outline-none hover:bg-black/10 dark:hover:bg-white/15"
         >

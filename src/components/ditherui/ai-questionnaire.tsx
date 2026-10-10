@@ -216,7 +216,7 @@ function AIQuestionnaire({ className, questions = DEFAULT_QUESTIONS, onComplete,
                           <p className="text-xs text-muted-foreground">{q.title}</p>
                           <p className="text-sm font-medium">{(answers[q.id] ?? []).map((id) => labelFor(q, id)).join(", ") || "Skipped"}</p>
                         </div>
-                        <button type="button" onClick={() => goTo(i)} aria-label={`Edit ${q.title}`} className="flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:scale-90">
+                        <button type="button" onClick={() => goTo(i)} aria-label={`Edit ${q.title}`} className="flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:scale-[0.96]">
                           <PencilIcon className="size-3.5" />
                         </button>
                       </motion.li>
@@ -249,14 +249,14 @@ function AIQuestionnaire({ className, questions = DEFAULT_QUESTIONS, onComplete,
             type="button"
             onClick={() => goTo(step - 1)}
             disabled={step === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground enabled:active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40"
           >
             <ArrowLeftIcon className="size-3.5" />
             Back
           </button>
           <div className="flex items-center gap-2">
             {!isSummary && (
-              <button type="button" onClick={() => goTo(step + 1)} className="rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground active:scale-95">
+              <button type="button" onClick={() => goTo(step + 1)} className="rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground active:scale-[0.96]">
                 Skip
               </button>
             )}
@@ -264,7 +264,7 @@ function AIQuestionnaire({ className, questions = DEFAULT_QUESTIONS, onComplete,
               type="button"
               onClick={isSummary ? submit : () => goTo(step + 1)}
               disabled={!isSummary && selected.length === 0}
-              whileTap={{ scale: 0.95 }}
+              whileTap={{ scale: 0.96 }}
               className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground transition-opacity disabled:pointer-events-none disabled:opacity-40"
             >
               {isSummary ? "Submit" : step === total - 1 ? "Review" : "Next"}

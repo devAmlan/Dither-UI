@@ -105,7 +105,7 @@ export function AgentRun({ name, steps, stepMs = 1400, className }: AgentRunProp
         </div>
         <motion.button
           type="button"
-          whileTap={{ scale: 0.9 }}
+          whileTap={{ scale: 0.96 }}
           whileHover={{ scale: 1.05 }}
           onClick={running ? stop : start}
           aria-label={running ? "Stop run" : "Start run"}

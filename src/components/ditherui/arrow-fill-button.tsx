@@ -82,8 +82,8 @@ export function ArrowFillButton({
         style={{ backgroundImage: `linear-gradient(${from}, ${to})` }}
         className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] ring-1 ring-white/20"
       >
-        <ArrowRightIcon className="absolute size-5 translate-x-0 opacity-100 transition-all duration-500 ease-out group-hover:translate-x-8 group-hover:opacity-0" />
-        <ArrowRightIcon className="absolute size-5 -translate-x-8 opacity-0 transition-all duration-500 ease-out group-hover:translate-x-0 group-hover:opacity-100" />
+        <ArrowRightIcon className="absolute size-5 translate-x-0 opacity-100 transition-[opacity,translate] duration-500 ease-out group-hover:translate-x-8 group-hover:opacity-0" />
+        <ArrowRightIcon className="absolute size-5 -translate-x-8 opacity-0 transition-[opacity,translate] duration-500 ease-out group-hover:translate-x-0 group-hover:opacity-100" />
       </span>
     </motion.button>
   )

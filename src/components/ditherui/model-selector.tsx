@@ -192,7 +192,7 @@ function ModelSelector({ models = DEFAULT_MODELS, defaultModelId, className, onC
                   key={option}
                   type="button"
                   onClick={() => selectLevel(option)}
-                  className={cn("relative rounded-md py-1.5 text-xs font-medium transition-colors active:scale-95", level === option ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+                  className={cn("relative rounded-md py-1.5 text-xs font-medium transition-colors active:scale-[0.96]", level === option ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
                 >
                   {level === option && (
                     <motion.span layoutId="model-level-pill" transition={SPRING} className="absolute inset-0 rounded-md bg-background shadow-sm" />

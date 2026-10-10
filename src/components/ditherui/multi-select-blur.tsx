@@ -153,7 +153,7 @@ function MultiSelectBlur({
                       role="button"
                       aria-label={`Remove ${o.label}`}
                       whileHover={{ rotate: 90, scale: 1.15 }}
-                      whileTap={{ scale: 0.85 }}
+                      whileTap={{ scale: 0.96 }}
                       transition={Spring}
                       onPointerDown={(e) => e.stopPropagation()}
                       onClick={(e) => {
@@ -240,7 +240,7 @@ function MultiSelectBlur({
                       </button>
                       <motion.button
                         type="button"
-                        whileTap={{ scale: 0.94 }}
+                        whileTap={{ scale: 0.96 }}
                         onClick={() => setOpen(false)}
                         className="cursor-pointer rounded-md bg-primary px-2.5 py-1 font-medium text-primary-foreground outline-none"
                       >

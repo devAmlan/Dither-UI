@@ -67,8 +67,8 @@ export function GradientButton({
           iconSizeClasses[size]
         )}
       >
-        <ArrowRightIcon className="absolute size-1/2 translate-x-0 opacity-100 transition-all duration-300 ease-out group-hover:translate-x-6 group-hover:opacity-0" />
-        <ArrowRightIcon className="absolute size-1/2 -translate-x-6 opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100" />
+        <ArrowRightIcon className="absolute size-1/2 translate-x-0 opacity-100 transition-[opacity,translate] duration-300 ease-out group-hover:translate-x-6 group-hover:opacity-0" />
+        <ArrowRightIcon className="absolute size-1/2 -translate-x-6 opacity-0 transition-[opacity,translate] duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100" />
       </span>
     </motion.button>
   )

@@ -255,7 +255,7 @@ export function AgentFlow({ className, ...props }: React.ComponentProps<"div">) 
             Next run: {urgent ? "urgent ticket" : "routine ticket"}
           </p>
         </div>
-        <Button size="sm" onClick={handleRun} disabled={running} className="active:scale-95">
+        <Button size="sm" onClick={handleRun} disabled={running} className="enabled:active:scale-[0.96]">
           {running ? <Loader2Icon className="animate-spin" /> : <PlayIcon />}
           {running ? "Running" : "Run flow"}
         </Button>
