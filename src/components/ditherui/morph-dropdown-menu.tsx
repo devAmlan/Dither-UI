@@ -118,7 +118,7 @@ function MorphDropdownMenu({
 
   return (
     // The slot keeps the trigger's size in the page flow; the surface behind it is what grows.
-    <div data-slot="morph-dropdown-menu" {...props} ref={slotRef} className={cn("relative inline-block h-fit self-start", open && "z-50", className)}>
+    <div data-slot="morph-dropdown-menu" data-state={open ? "open" : "closed"} {...props} ref={slotRef} className={cn("relative inline-block h-fit self-start", open && "z-50", className)}>
       <motion.div
         initial={false}
         animate={{

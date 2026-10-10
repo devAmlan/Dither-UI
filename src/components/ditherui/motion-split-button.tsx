@@ -75,7 +75,7 @@ export function SplitButton({
   if (!selected) return null
 
   return (
-    <div data-slot="split-button" {...props} className={cn("inline-flex items-stretch", className)}>
+    <div data-slot="split-button" data-state={open ? "open" : "closed"} data-disabled={isDisabled ? "" : undefined} {...props} className={cn("inline-flex items-stretch", className)}>
       <Button
         variant={variant}
         size={buttonSize.main}

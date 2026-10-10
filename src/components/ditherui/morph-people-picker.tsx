@@ -131,7 +131,7 @@ function MorphPeoplePicker({
 
   return (
     // A roomy fixed-height stage, so the surface grows around its own center instead of pushing the page.
-    <div data-slot="morph-people-picker" {...props} className={cn("flex min-h-[30rem] items-center justify-center", className)}>
+    <div data-slot="morph-people-picker" data-state={open ? "open" : "closed"} {...props} className={cn("flex min-h-[30rem] items-center justify-center", className)}>
       <motion.div
         layout
         transition={Spring}

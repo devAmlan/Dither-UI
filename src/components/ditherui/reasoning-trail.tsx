@@ -231,7 +231,7 @@ function ReasoningTrail({ className, steps = DEFAULT_STEPS, stepMs = STEP_MS, op
   const reached = steps.slice(0, Math.min(active + 1, steps.length))
 
   return (
-    <div data-slot="reasoning-trail" className={cn("w-full max-w-lg overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-sm", className)} {...props}>
+    <div data-slot="reasoning-trail" data-state={open ? "open" : "closed"} className={cn("w-full max-w-lg overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-sm", className)} {...props}>
       <div className="flex items-center">
         <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex flex-1 items-center gap-3 px-4 py-3 text-left">
           <span className="flex size-7 shrink-0 items-center justify-center">

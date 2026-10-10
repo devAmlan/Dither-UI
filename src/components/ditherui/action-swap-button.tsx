@@ -60,6 +60,7 @@ function ActionSwapButton({
   return (
     <MotionButton
       data-slot="action-swap-button"
+      data-state={active ? "active" : "idle"}
       onClick={handleClick}
       className={cn("overflow-hidden", className, active && activeClassName)}
       {...props}
