@@ -1,10 +1,16 @@
 import * as React from "react"
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowRightIcon, LoaderCircleIcon } from "lucide-react"
 
 import { play } from "cuelume"
 
 import { cn } from "@/lib/utils"
+
+const SizeStyles = {
+  sm: { root: "h-12 gap-6 pl-5 text-sm [--fill-x:calc(100%-1.5rem)]", tile: "size-9" },
+  md: { root: "h-15 gap-8 pl-7 text-base [--fill-x:calc(100%-1.875rem)]", tile: "size-12" },
+  lg: { root: "h-[4.5rem] gap-10 pl-9 text-lg [--fill-x:calc(100%-2.125rem)]", tile: "size-14" },
+} as const
 
 export type ArrowFillButtonProps = Omit<HTMLMotionProps<"button">, "children"> & {
   /** Label shown at rest. */
@@ -15,6 +21,10 @@ export type ArrowFillButtonProps = Omit<HTMLMotionProps<"button">, "children"> &
   from?: string
   /** Gradient end for the arrow tile. */
   to?: string
+  /** Control size. */
+  size?: "sm" | "md" | "lg"
+  /** Show a spinner, disable the button and set `aria-busy`. */
+  loading?: boolean
 }
 
 // Record where the pointer crossed the edge so the fill grows from (and
@@ -29,6 +39,9 @@ export function ArrowFillButton({
   className,
   from = "#8b64ff",
   to = "#6232e0",
+  size = "md",
+  loading = false,
+  disabled,
   children,
   hoverLabel = children,
   onPointerEnter,
@@ -41,7 +54,7 @@ export function ArrowFillButton({
   return (
     <motion.button
       data-slot="arrow-fill-button"
-      whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+      whileTap={reduceMotion || disabled || loading ? undefined : { scale: 0.96 }}
       transition={{ type: "spring", stiffness: 500, damping: 30 }}
       onPointerEnter={(event) => {
         setFillOrigin(event)
@@ -52,8 +65,9 @@ export function ArrowFillButton({
         onPointerLeave?.(event)
       }}
       className={cn(
-        "group relative inline-flex h-15 shrink-0 items-center justify-between gap-8 cursor-pointer overflow-hidden rounded-xl bg-neutral-900 py-1.5 pr-1.5 pl-7 text-base font-medium text-white ring-1 ring-white/10 outline-none",
-        "[--fill-x:calc(100%-1.875rem)] [--fill-y:50%]",
+        "group relative inline-flex shrink-0 items-center justify-between cursor-pointer overflow-hidden rounded-xl bg-neutral-900 py-1.5 pr-1.5 font-medium text-white ring-1 ring-white/10 outline-none disabled:pointer-events-none disabled:opacity-50",
+        SizeStyles[size].root,
+        "[--fill-y:50%]",
         "transition-colors duration-500 hover:text-neutral-900 focus-visible:text-neutral-900 focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className
       )}
@@ -61,6 +75,8 @@ export function ArrowFillButton({
         play("tap")
         onClick?.(event)
       }}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     >
       <span
@@ -80,10 +96,16 @@ export function ArrowFillButton({
       </span>
       <span
         style={{ backgroundImage: `linear-gradient(${from}, ${to})` }}
-        className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] ring-1 ring-white/20"
+        className={cn("relative flex shrink-0 items-center justify-center overflow-hidden rounded-md text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] ring-1 ring-white/20", SizeStyles[size].tile)}
       >
+        {loading ? (
+          <LoaderCircleIcon aria-hidden className="absolute size-5 animate-spin" />
+        ) : (
+          <>
         <ArrowRightIcon className="absolute size-5 translate-x-0 opacity-100 transition-[opacity,translate] duration-500 ease-out group-hover:translate-x-8 group-hover:opacity-0" />
         <ArrowRightIcon className="absolute size-5 -translate-x-8 opacity-0 transition-[opacity,translate] duration-500 ease-out group-hover:translate-x-0 group-hover:opacity-100" />
+          </>
+        )}
       </span>
     </motion.button>
   )

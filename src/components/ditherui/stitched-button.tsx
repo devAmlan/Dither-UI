@@ -1,6 +1,6 @@
 import * as React from "react"
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowRightIcon, LoaderCircleIcon } from "lucide-react"
 
 import { play } from "cuelume"
 
@@ -17,10 +17,20 @@ const ColorStyles = {
 
 export type StitchedColor = keyof typeof ColorStyles
 
+const SizeStyles = {
+  sm: "px-5 py-2 text-sm",
+  md: "px-7 py-3 text-base",
+  lg: "px-9 py-4 text-lg",
+} as const
+
 export type StitchedButtonProps = Omit<HTMLMotionProps<"button">, "children"> & {
   children: React.ReactNode
   /** Color theme of the button. */
   color?: StitchedColor
+  /** Control size. */
+  size?: "sm" | "md" | "lg"
+  /** Show a spinner, disable the button and set `aria-busy`. */
+  loading?: boolean
 }
 
 const springTransition = { type: "spring", stiffness: 500, damping: 30 } as const
@@ -29,6 +39,9 @@ export function StitchedButton({
   className,
   type = "button",
   color = "violet",
+  size = "md",
+  loading = false,
+  disabled,
   children,
   onClick,
   ...props
@@ -40,8 +53,8 @@ export function StitchedButton({
       data-slot="stitched-button"
       type={type}
       initial="rest"
-      whileHover={reduceMotion ? undefined : "hover"}
-      whileTap={reduceMotion ? undefined : "tap"}
+      whileHover={reduceMotion || disabled || loading ? undefined : "hover"}
+      whileTap={reduceMotion || disabled || loading ? undefined : "tap"}
       variants={{
         rest: { y: 0, scale: 1 },
         hover: { y: -1 },
@@ -49,9 +62,10 @@ export function StitchedButton({
       }}
       transition={springTransition}
       className={cn(
-        "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl border-4 bg-gradient-to-b px-7 py-3 text-base font-medium text-white",
+        "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl border-4 bg-gradient-to-b font-medium text-white",
         "shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] transition-[filter,box-shadow] duration-200",
         "hover:brightness-110 focus-visible:ring-3 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+        SizeStyles[size],
         ColorStyles[color],
         className
       )}
@@ -59,12 +73,15 @@ export function StitchedButton({
         play("tap")
         onClick?.(event)
       }}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     >
       <span
         aria-hidden
         className="pointer-events-none absolute inset-[1px] rounded-xl border border-dashed border-white/70"
       />
+      {loading && <LoaderCircleIcon aria-hidden className="size-4 animate-spin" />}
       {children}
       <motion.span
         className="flex size-4 items-center justify-center [&>svg]:size-full"

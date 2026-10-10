@@ -1,5 +1,6 @@
 import * as React from "react"
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
+import { LoaderCircleIcon } from "lucide-react"
 
 import { play } from "cuelume"
 
@@ -16,12 +17,22 @@ const ColorStyles = {
 
 export type BevelColor = keyof typeof ColorStyles
 
+const SizeStyles = {
+  sm: "px-4 py-2 text-xs",
+  md: "px-5 py-2.5 text-sm",
+  lg: "px-6 py-3 text-base",
+} as const
+
 export type BevelButtonProps = Omit<HTMLMotionProps<"button">, "children"> & {
   children: React.ReactNode
   /** Color theme of the button. */
   color?: BevelColor
   /** Icon shown before the label. */
   icon?: React.ReactNode
+  /** Control size. */
+  size?: "sm" | "md" | "lg"
+  /** Show a spinner, disable the button and set `aria-busy`. */
+  loading?: boolean
 }
 
 const springTransition = { type: "spring", stiffness: 500, damping: 30 } as const
@@ -31,6 +42,9 @@ export function BevelButton({
   type = "button",
   color = "emerald",
   icon,
+  size = "md",
+  loading = false,
+  disabled,
   children,
   onClick,
   ...props
@@ -42,8 +56,8 @@ export function BevelButton({
       data-slot="bevel-button"
       type={type}
       initial="rest"
-      whileHover={reduceMotion ? undefined : "hover"}
-      whileTap={reduceMotion ? undefined : "tap"}
+      whileHover={reduceMotion || disabled || loading ? undefined : "hover"}
+      whileTap={reduceMotion || disabled || loading ? undefined : "tap"}
       variants={{
         rest: { y: 0, scale: 1 },
         hover: { y: -1 },
@@ -51,9 +65,10 @@ export function BevelButton({
       }}
       transition={springTransition}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border bg-gradient-to-b px-5 py-2.5 text-sm font-semibold text-white",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border bg-gradient-to-b font-semibold text-white",
         "shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_1px_2px_rgb(0_0_0/0.2)] transition-[filter,box-shadow] duration-200",
         "hover:brightness-110 focus-visible:ring-3 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+        SizeStyles[size],
         ColorStyles[color],
         className
       )}
@@ -61,9 +76,11 @@ export function BevelButton({
         play("tap")
         onClick?.(event)
       }}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     >
-      {icon && (
+      {loading ? <LoaderCircleIcon aria-hidden className="size-4 animate-spin" /> : icon && (
         <motion.span
           className="flex size-4 items-center justify-center [&>svg]:size-full"
           variants={{

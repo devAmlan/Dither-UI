@@ -1,40 +1,50 @@
 import * as React from "react"
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
+import { LoaderCircleIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
 export type GlassButtonProps = HTMLMotionProps<"button"> & {
-  size?: "default" | "sm" | "lg"
+  /** Control size. `"default"` is a deprecated alias of `"md"`. */
+  size?: "sm" | "md" | "lg" | "default"
+  /** Show a spinner, disable the button and set `aria-busy`. */
+  loading?: boolean
 }
 
-const sizeClasses: Record<NonNullable<GlassButtonProps["size"]>, string> = {
+const sizeClasses = {
   sm: "px-5 py-2.5 text-sm",
-  default: "px-6 py-3.5 text-base",
+  md: "px-6 py-3.5 text-base",
   lg: "px-8 py-4 text-lg",
-}
+} as const
 
 export function GlassButton({
   className,
-  size = "default",
+  size = "md",
+  loading = false,
+  disabled,
   type = "button",
   children,
   ...props
 }: GlassButtonProps) {
   const reduceMotion = useReducedMotion()
+  const resolvedSize = size === "default" ? "md" : size
+  const idle = !disabled && !loading
 
   return (
     <motion.button
       data-slot="glass-button"
       type={type}
       style={{ transformPerspective: 600 }}
-      whileHover={reduceMotion ? undefined : { scale: 0.975 }}
-      whileTap={reduceMotion ? undefined : { scale: 0.95, rotateX: 25 }}
+      whileHover={reduceMotion || !idle ? undefined : { scale: 0.975 }}
+      whileTap={reduceMotion || !idle ? undefined : { scale: 0.96, rotateX: 25 }}
       transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
       className={cn(
-        "glass-liquid-btn relative cursor-pointer rounded-full border-none outline-none",
-        sizeClasses[size],
+        "glass-liquid-btn relative cursor-pointer rounded-full border-none outline-none disabled:pointer-events-none disabled:opacity-50",
+        sizeClasses[resolvedSize],
         className
       )}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     >
       <style>{`
@@ -133,6 +143,7 @@ export function GlassButton({
         }
       `}</style>
       <span className="glass-liquid-text relative block font-medium tracking-tight text-neutral-800 select-none">
+        {loading && <LoaderCircleIcon aria-hidden className="mr-2 inline size-[1em] animate-spin align-[-0.125em]" />}
         {children as React.ReactNode}
       </span>
       <span className="glass-liquid-shine" />

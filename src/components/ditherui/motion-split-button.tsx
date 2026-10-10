@@ -1,6 +1,6 @@
 import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { CheckIcon, ChevronDownIcon } from "lucide-react"
+import { CheckIcon, ChevronDownIcon, LoaderCircleIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -8,6 +8,13 @@ import { MorphPopover, MorphPopoverContent, MorphPopoverTrigger } from "@/compon
 
 const SplitSpring = { type: "spring", stiffness: 500, damping: 30 } as const
 const LabelFade = { duration: 0.15 } as const
+
+// The main button keeps its current "default" look at md; the chevron button matches its height.
+const ButtonSizes = {
+  sm: { main: "sm", icon: "icon-sm" },
+  md: { main: "default", icon: "icon" },
+  lg: { main: "lg", icon: "icon-lg" },
+} as const
 
 export type SplitButtonOption = {
   value: string
@@ -25,6 +32,10 @@ type SplitButtonOwnProps = {
   variant?: "default" | "outline" | "secondary"
   disabled?: boolean
   align?: "start" | "center" | "end"
+  /** Control size. */
+  size?: "sm" | "md" | "lg"
+  /** Show a spinner on the main button and disable both halves. */
+  loading?: boolean
   className?: string
 }
 
@@ -38,10 +49,14 @@ export function SplitButton({
   variant = "default",
   disabled = false,
   align = "end",
+  size = "md",
+  loading = false,
   className,
   ...props
 }: SplitButtonProps) {
   const [open, setOpen] = React.useState(false)
+  const isDisabled = disabled || loading
+  const buttonSize = ButtonSizes[size]
   const highlightId = React.useId()
   const selected = options.find((option) => option.value === value) ?? options[0]
   if (!selected) return null
@@ -50,10 +65,13 @@ export function SplitButton({
     <div {...props} className={cn("inline-flex items-stretch", className)}>
       <Button
         variant={variant}
-        disabled={disabled}
+        size={buttonSize.main}
+        disabled={isDisabled}
+        aria-busy={loading || undefined}
         onClick={() => onAction(selected.value)}
         className="rounded-r-none border-r-0"
       >
+        {loading && <LoaderCircleIcon aria-hidden className="animate-spin" />}
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={selected.value}
@@ -71,7 +89,7 @@ export function SplitButton({
 
       <MorphPopover open={open} onOpenChange={setOpen}>
         <MorphPopoverTrigger asChild>
-          <Button variant={variant} size="icon" disabled={disabled} aria-label="More options" className="rounded-l-none">
+          <Button variant={variant} size={buttonSize.icon} disabled={isDisabled} aria-label="More options" className="rounded-l-none">
             <motion.span animate={{ rotate: open ? 180 : 0 }} transition={SplitSpring} className="inline-flex">
               <ChevronDownIcon />
             </motion.span>

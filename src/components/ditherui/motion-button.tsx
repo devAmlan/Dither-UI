@@ -6,17 +6,24 @@ import {
   type HTMLMotionProps,
 } from "framer-motion"
 import { type VariantProps } from "class-variance-authority"
+import { LoaderCircleIcon } from "lucide-react"
 
 import { play } from "cuelume"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
+type ButtonVariantProps = VariantProps<typeof buttonVariants>
+
 export type MotionButtonProps = HTMLMotionProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
+  Omit<ButtonVariantProps, "size"> & {
     ref?: React.Ref<HTMLButtonElement>
+    /** Control size. `"md"` is the default size, the same as `"default"`. */
+    size?: ButtonVariantProps["size"] | "md"
     /** Spawn a ripple from the press point. Off by default. */
     ripple?: boolean
+    /** Show a spinner, disable the button and set `aria-busy`. */
+    loading?: boolean
   }
 
 type Ripple = { id: number; x: number; y: number; size: number }
@@ -27,14 +34,18 @@ export function MotionButton({
   ref,
   className,
   variant = "default",
-  size = "default",
+  size = "md",
   ripple = false,
+  loading = false,
+  disabled,
   onPointerDown,
   children,
   onClick,
   ...props
 }: MotionButtonProps) {
-  const reduceMotion = useReducedMotion() || props.disabled
+  const isDisabled = disabled || loading
+  const reduceMotion = useReducedMotion() || isDisabled
+  const resolvedSize = size === "md" ? "default" : size
   const [ripples, setRipples] = React.useState<Ripple[]>([])
   const nextId = React.useRef(0)
 
@@ -56,16 +67,18 @@ export function MotionButton({
       ref={ref}
       data-slot="button"
       data-variant={variant}
-      data-size={size}
+      data-size={resolvedSize}
       whileHover={reduceMotion ? undefined : { scale: 1.03 }}
       whileTap={reduceMotion ? undefined : { scale: 0.96 }}
       transition={pressTransition}
       onPointerDown={handlePointerDown}
-      className={cn(buttonVariants({ variant, size, className }), ripple && "relative overflow-hidden")}
+      className={cn(buttonVariants({ variant, size: resolvedSize, className }), ripple && "relative overflow-hidden")}
       onClick={(event) => {
         play("tap")
         onClick?.(event)
       }}
+      disabled={isDisabled}
+      aria-busy={loading || undefined}
       {...props}
     >
       {ripple && !reduceMotion && (
@@ -87,6 +100,7 @@ export function MotionButton({
           </AnimatePresence>
         </span>
       )}
+      {loading && <LoaderCircleIcon aria-hidden className="animate-spin" />}
       {children as React.ReactNode}
     </motion.button>
   )

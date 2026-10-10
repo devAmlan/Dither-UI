@@ -37,101 +37,8 @@ import {
   UserCheckIcon,
   UserPlusIcon,
 } from "lucide-react"
+import buttonCode from "@/components/ditherui/motion-button.tsx?raw"
 // import { GlassButton } from "@/components/ditherui/glass-button" // WIP, revisit later
-
-const buttonCode = `import * as React from "react"
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  type HTMLMotionProps,
-} from "framer-motion"
-import { type VariantProps } from "class-variance-authority"
-
-import { play } from "cuelume"
-
-import { cn } from "@/lib/utils"
-import { buttonVariants } from "@/components/ui/button"
-
-export type MotionButtonProps = HTMLMotionProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    ref?: React.Ref<HTMLButtonElement>
-    /** Spawn a ripple from the press point. Off by default. */
-    ripple?: boolean
-  }
-
-type Ripple = { id: number; x: number; y: number; size: number }
-
-const pressTransition = { type: "spring", stiffness: 500, damping: 30 } as const
-
-export function MotionButton({
-  ref,
-  className,
-  variant = "default",
-  size = "default",
-  ripple = false,
-  onPointerDown,
-  children,
-  onClick,
-  ...props
-}: MotionButtonProps) {
-  const reduceMotion = useReducedMotion()
-  const [ripples, setRipples] = React.useState<Ripple[]>([])
-  const nextId = React.useRef(0)
-
-  function handlePointerDown(event: React.PointerEvent<HTMLButtonElement>) {
-    if (ripple && !reduceMotion) {
-      const rect = event.currentTarget.getBoundingClientRect()
-      const size = Math.max(rect.width, rect.height) * 2
-      nextId.current += 1
-      setRipples((prev) => [
-        ...prev,
-        { id: nextId.current, x: event.clientX - rect.left, y: event.clientY - rect.top, size },
-      ])
-    }
-    onPointerDown?.(event)
-  }
-
-  return (
-    <motion.button
-      ref={ref}
-      data-slot="button"
-      data-variant={variant}
-      data-size={size}
-      whileHover={reduceMotion ? undefined : { scale: 1.03 }}
-      whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-      transition={pressTransition}
-      onPointerDown={handlePointerDown}
-      className={cn(buttonVariants({ variant, size, className }), ripple && "relative overflow-hidden")}
-      onClick={(event) => {
-        play("tap")
-        onClick?.(event)
-      }}
-      {...props}
-    >
-      {ripple && !reduceMotion && (
-        <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-          <AnimatePresence>
-            {ripples.map((r) => (
-              <motion.span
-                key={r.id}
-                className="absolute rounded-full bg-current/25"
-                style={{ left: r.x, top: r.y, width: r.size, height: r.size, x: "-50%", y: "-50%" }}
-                initial={{ scale: 0, opacity: 0.4 }}
-                animate={{ scale: 1, opacity: 0 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                onAnimationComplete={() =>
-                  setRipples((prev) => prev.filter((x) => x.id !== r.id))
-                }
-              />
-            ))}
-          </AnimatePresence>
-        </span>
-      )}
-      {children as React.ReactNode}
-    </motion.button>
-  )
-}`
 
 const usageCode = `import { MotionButton } from "@/components/ditherui/motion-button"
 
@@ -147,8 +54,9 @@ export function Example() {
 
 const motionProps = [
   { name: "variant", type: '"default" | "outline" | "secondary" | "ghost" | "destructive" | "link"', default: '"default"' },
-  { name: "size", type: '"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"', default: '"default"' },
+  { name: "size", type: '"md" | "default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"', default: '"md"' },
   { name: "ripple", type: "boolean", default: "false" },
+  { name: "loading", type: "boolean", default: "false" },
 ]
 
 const gradientPresets = [
@@ -253,7 +161,8 @@ export function Example() {
 }
 
 const gradientProps = [
-  { name: "size", type: '"default" | "sm" | "lg"', default: '"default"' },
+  { name: "size", type: '"sm" | "md" | "lg" | "default"', default: '"md"' },
+  { name: "loading", type: "boolean", default: "false" },
   { name: "from", type: "string", default: '"#f97316"' },
   { name: "to", type: "string", default: '"#ec4899"' },
 ]
@@ -541,6 +450,8 @@ export function Example() {
 const blurHoverProps = [
   { name: "icon", type: "React.ReactNode", default: "—" },
   { name: "children", type: "string", default: "—" },
+  { name: "size", type: '"sm" | "md" | "lg"', default: '"md"' },
+  { name: "loading", type: "boolean", default: "false" },
 ]
 
 const bevelUsageCode = `import { LayersIcon } from "lucide-react"
@@ -568,6 +479,8 @@ const bevelProps = [
   { name: "color", type: '"emerald" | "blue" | "violet" | "rose" | "amber" | "slate"', default: '"emerald"' },
   { name: "icon", type: "React.ReactNode", default: "—" },
   { name: "children", type: "React.ReactNode", default: "—" },
+  { name: "size", type: '"sm" | "md" | "lg"', default: '"md"' },
+  { name: "loading", type: "boolean", default: "false" },
 ]
 
 const embossUsageCode = `import { EmbossButton } from "@/components/ditherui/emboss-button"
@@ -588,6 +501,8 @@ const embossSwatches: { color: EmbossColor; swatch: string }[] = [
 const embossProps = [
   { name: "color", type: '"rose" | "blue" | "emerald" | "violet" | "amber" | "slate"', default: '"rose"' },
   { name: "children", type: "React.ReactNode", default: "—" },
+  { name: "size", type: '"sm" | "md" | "lg"', default: '"md"' },
+  { name: "loading", type: "boolean", default: "false" },
 ]
 
 const stitchedUsageCode = `import { StitchedButton } from "@/components/ditherui/stitched-button"
@@ -608,10 +523,14 @@ const stitchedSwatches: { color: StitchedColor; swatch: string }[] = [
 const stitchedProps = [
   { name: "color", type: '"violet" | "orange" | "blue" | "emerald" | "rose" | "slate"', default: '"violet"' },
   { name: "children", type: "React.ReactNode", default: "—" },
+  { name: "size", type: '"sm" | "md" | "lg"', default: '"md"' },
+  { name: "loading", type: "boolean", default: "false" },
 ]
 
 const arrowFillProps = [
   { name: "hoverLabel", type: "ReactNode", default: "children" },
+  { name: "size", type: '"sm" | "md" | "lg"', default: '"md"' },
+  { name: "loading", type: "boolean", default: "false" },
   { name: "from", type: "string", default: '"#8b64ff"' },
   { name: "to", type: "string", default: '"#6232e0"' },
 ]

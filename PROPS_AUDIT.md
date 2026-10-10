@@ -91,17 +91,19 @@ Add `& React.ComponentProps<"<root>">`, spread `...props` on the root, `classNam
 - [x] apple-logo-icon.tsx — AppleLogoIcon (false positive: spreads native svg props, which carry `className`)
 
 ### P1 — Action components
-- [ ] arrow-fill-button.tsx: no disabled, no variant, no size
-- [ ] bevel-button.tsx: no variant, no size
-- [ ] blur-hover-button.tsx: no disabled, no variant, no size
-- [ ] emboss-button.tsx: no variant, no size
-- [ ] glass-button.tsx: no disabled, no variant
-- [ ] gradient-button.tsx: no disabled, no variant
-- [ ] stitched-button.tsx: no variant, no size
-- [ ] motion-split-button.tsx: no size
-- [ ] action-swap-button.tsx: no disabled, no variant, no size
-- [ ] dither-button.tsx: no variant
-- [ ] motion-button.tsx: no variant
+- [x] arrow-fill-button.tsx: no disabled, no variant, no size
+- [x] bevel-button.tsx: no variant, no size
+- [x] blur-hover-button.tsx: no disabled, no variant, no size
+- [x] emboss-button.tsx: no variant, no size
+- [x] glass-button.tsx: no disabled, no variant
+- [x] gradient-button.tsx: no disabled, no variant
+- [x] stitched-button.tsx: no variant, no size
+- [x] motion-split-button.tsx: no size
+- [x] action-swap-button.tsx: no disabled, no variant, no size
+- [x] dither-button.tsx: no variant
+- [x] motion-button.tsx: no variant
+
+Batch 2 outcome: all 11 gained `size` (`sm|md|lg`, `default` kept as a deprecated alias on gradient/glass/motion-button) and `loading` (spinner + `disabled` + `aria-busy`); press/hover motion is off while disabled or loading. `variant` is **not** added to the bespoke styled buttons (bevel, emboss, stitched, arrow-fill, blur-hover, gradient, glass): each is a single visual style whose `color`/`from`/`to` props already cover theming. `disabled` already worked through the native-props spread. `fullWidth` and `asChild` skipped: `className="w-full"` covers the first, and motion elements make `asChild` awkward.
 
 ### P1 — Hardcoded colors (U4)
 - [ ] morph-dropdown-menu.tsx (2 literals)
@@ -127,3 +129,4 @@ agent-run-approval.tsx, combobox.tsx, skeleton-reload-card.tsx, agent-run.tsx, c
 - 2026-10-10 — Phases 0–3 done, no fixes applied yet.
 - 2026-10-10 — **Batch 1 done** (U1/U2, 41 components): each now exports `XProps = XOwnProps & Omit<ComponentProps<root>, keyof XOwnProps>`, spreads `...props` on its root (the trigger for popover-based pickers) and merges `className` last. `tsc -b`, lint and build pass. Skipped: `ModelLogo`/`LevelGauge` (internal helpers), `apple-logo-icon` (already spreads). Added `src/lib/use-controllable-state.ts` for batch 3. Doc pages that embedded a hand-copied source string for an edited component now import the real file with `?raw` (color-picker, split-button, agent-inline-diff, avatar, code-block, mention-input, pagination, accordion[faq], select, icon-transition); `icon-transition`'s embedded copy had already drifted.
 - Decisions recorded: size scale `sm|md|lg` (existing `default` kept as a deprecated alias), `asChild` for polymorphism, shared `useControllableState`.
+- 2026-10-10 — **Batch 2 done** (Action): `size` + `loading` on arrow-fill, bevel, blur-hover, emboss, glass, gradient, stitched, split, dither, motion-button (action-swap inherits from motion-button). Defaults preserve today's look. Docs props tables updated; `button` docs page now imports motion-button via `?raw`. `tsc -b`, lint, build pass.

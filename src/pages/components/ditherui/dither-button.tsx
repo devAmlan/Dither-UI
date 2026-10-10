@@ -23,6 +23,7 @@ const ditherButtonProps = [
   { name: "children", type: "React.ReactNode", default: "—" },
   { name: "size", type: '"sm" | "md" | "lg"', default: '"md"' },
   { name: "icon", type: "React.ReactNode", default: "—" },
+  { name: "loading", type: "boolean", default: "false" },
   { name: "...button props", type: "React.ComponentProps<\"button\">", default: "—" },
 ]
 

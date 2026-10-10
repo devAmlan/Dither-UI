@@ -35,6 +35,8 @@ const splitButtonProps = [
   { name: "variant", type: '"default" | "outline" | "secondary"', default: '"default"' },
   { name: "align", type: '"start" | "center" | "end"', default: '"end"' },
   { name: "disabled", type: "boolean", default: "false" },
+  { name: "size", type: '"sm" | "md" | "lg"', default: '"md"' },
+  { name: "loading", type: "boolean", default: "false" },
   { name: "className", type: "string", default: "—" },
 ]
 

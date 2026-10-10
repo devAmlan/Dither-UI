@@ -1,5 +1,6 @@
 import * as React from "react"
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
+import { LoaderCircleIcon } from "lucide-react"
 
 import { play } from "cuelume"
 
@@ -10,7 +11,17 @@ export type BlurHoverButtonProps = Omit<HTMLMotionProps<"button">, "children"> &
   icon: React.ReactNode
   /** Label that dissolves letter by letter on hover. */
   children: string
+  /** Control size. */
+  size?: "sm" | "md" | "lg"
+  /** Show a spinner, disable the button and set `aria-busy`. */
+  loading?: boolean
 }
+
+const SizeStyles = {
+  sm: "h-11 px-6 text-base [&_svg]:size-5",
+  md: "h-14 px-8 text-lg [&_svg]:size-6",
+  lg: "h-16 px-10 text-xl [&_svg]:size-7",
+} as const
 
 const iconSpring = { type: "spring", stiffness: 320, damping: 18 } as const
 
@@ -28,6 +39,9 @@ export function BlurHoverButton({
   icon,
   children,
   className,
+  size = "md",
+  loading = false,
+  disabled,
   onPointerEnter,
   onPointerLeave,
   onFocus,
@@ -37,12 +51,13 @@ export function BlurHoverButton({
 }: BlurHoverButtonProps) {
   const reduceMotion = useReducedMotion()
   const [active, setActive] = React.useState(false)
+  const shownIcon = loading ? <LoaderCircleIcon aria-hidden className="animate-spin" /> : icon
 
   return (
     <motion.button
       data-slot="blur-hover-button"
       type="button"
-      whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+      whileTap={reduceMotion || disabled || loading ? undefined : { scale: 0.96 }}
       transition={{ type: "spring", stiffness: 380, damping: 32 }}
       onPointerEnter={(event) => {
         setActive(true)
@@ -61,13 +76,16 @@ export function BlurHoverButton({
         onBlur?.(event)
       }}
       className={cn(
-        "relative inline-flex h-14 cursor-pointer items-center justify-center rounded-2xl bg-[radial-gradient(120%_160%_at_15%_0%,var(--color-neutral-500),transparent_55%),linear-gradient(135deg,var(--color-neutral-950),var(--color-neutral-800)_55%,var(--color-neutral-900))] px-8 text-lg font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-10px_18px_rgb(0_0_0/0.4)] ring-1 ring-white/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-6",
+        "relative inline-flex cursor-pointer items-center justify-center rounded-2xl bg-[radial-gradient(120%_160%_at_15%_0%,var(--color-neutral-500),transparent_55%),linear-gradient(135deg,var(--color-neutral-950),var(--color-neutral-800)_55%,var(--color-neutral-900))] font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-10px_18px_rgb(0_0_0/0.4)] ring-1 ring-white/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+        SizeStyles[size],
         className
       )}
       onClick={(event) => {
         play("tap")
         onClick?.(event)
       }}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     >
       {/* Emerging icon sits first in the DOM so it rises beneath the resting content. */}
@@ -82,7 +100,7 @@ export function BlurHoverButton({
         transition={active ? { ...iconSpring, delay: 0.12 } : { duration: 0.2 }}
         className="absolute inset-0 flex items-center justify-center"
       >
-        {icon}
+        {shownIcon}
       </motion.span>
 
       <span className="relative inline-flex items-center gap-3 whitespace-nowrap">
@@ -92,7 +110,7 @@ export function BlurHoverButton({
           transition={{ duration: 0.25 }}
           className="flex"
         >
-          {icon}
+          {shownIcon}
         </motion.span>
         <motion.span
           initial={false}

@@ -1,4 +1,5 @@
 import * as React from "react"
+import { LoaderCircleIcon } from "lucide-react"
 import { play } from "cuelume"
 
 import { cn } from "@/lib/utils"
@@ -22,6 +23,8 @@ export type DitherButtonProps = Omit<React.ComponentProps<"button">, "children">
   size?: DitherButtonSize
   /** Icon shown before the label. */
   icon?: React.ReactNode
+  /** Show a spinner, disable the button and set `aria-busy`. */
+  loading?: boolean
 }
 
 /** A square-cornered button: hover grows a dithered fill from wherever the pointer enters, and a press sinks it into its hard shadow. */
@@ -30,6 +33,8 @@ export function DitherButton({
   type = "button",
   size = Size.Md,
   icon,
+  loading = false,
+  disabled,
   children,
   onClick,
   onPointerEnter,
@@ -66,6 +71,8 @@ export function DitherButton({
         play("tap")
         onClick?.(event)
       }}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     >
       <canvas
@@ -74,7 +81,7 @@ export function DitherButton({
         className="pointer-events-none absolute inset-0 size-full text-foreground opacity-35 [image-rendering:pixelated]"
       />
       <span className="relative flex items-center gap-[inherit] [&>svg]:size-4">
-        {icon}
+        {loading ? <LoaderCircleIcon aria-hidden className="animate-spin" /> : icon}
         {children}
       </span>
     </button>

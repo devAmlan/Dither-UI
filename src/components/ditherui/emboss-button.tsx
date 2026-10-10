@@ -1,5 +1,6 @@
 import * as React from "react"
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
+import { LoaderCircleIcon } from "lucide-react"
 
 import { play } from "cuelume"
 
@@ -16,10 +17,20 @@ const ColorStyles = {
 
 export type EmbossColor = keyof typeof ColorStyles
 
+const SizeStyles = {
+  sm: "h-8 px-4 text-xs",
+  md: "h-10 px-[22px] text-sm",
+  lg: "h-12 px-7 text-base",
+} as const
+
 export type EmbossButtonProps = HTMLMotionProps<"button"> & {
   children: React.ReactNode
   /** Color theme of the button. */
   color?: EmbossColor
+  /** Control size. */
+  size?: "sm" | "md" | "lg"
+  /** Show a spinner, disable the button and set `aria-busy`. */
+  loading?: boolean
 }
 
 const springTransition = { type: "spring", stiffness: 500, damping: 30 } as const
@@ -28,6 +39,9 @@ export function EmbossButton({
   className,
   type = "button",
   color = "rose",
+  size = "md",
+  loading = false,
+  disabled,
   children,
   onClick,
   ...props
@@ -38,13 +52,14 @@ export function EmbossButton({
     <motion.button
       data-slot="emboss-button"
       type={type}
-      whileHover={reduceMotion ? undefined : { y: -1 }}
-      whileTap={reduceMotion ? undefined : { y: 1, scale: 0.98 }}
+      whileHover={reduceMotion || disabled || loading ? undefined : { y: -1 }}
+      whileTap={reduceMotion || disabled || loading ? undefined : { y: 1, scale: 0.98 }}
       transition={springTransition}
       className={cn(
-        "inline-flex h-10 font-sans shrink-0 cursor-pointer items-center justify-center rounded-lg border px-[22px] text-sm font-normal text-white",
+        "inline-flex font-sans shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border font-normal text-white",
         "transition-[background-color,box-shadow] duration-200",
         "focus-visible:ring-3 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+        SizeStyles[size],
         ColorStyles[color],
         className
       )}
@@ -52,8 +67,11 @@ export function EmbossButton({
         play("tap")
         onClick?.(event)
       }}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     >
+      {loading && <LoaderCircleIcon aria-hidden className="size-4 animate-spin" />}
       {children}
     </motion.button>
   )
