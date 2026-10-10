@@ -239,7 +239,7 @@ function FramedPricingCard({ className, ...props }: FramedPricingCardProps) {
     <div
       data-slot="framed-pricing-card"
       className={cn(
-        "group relative w-full max-w-sm rounded-[28px] border border-border/60 p-1.5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/40",
+        "group relative w-full max-w-sm rounded-[28px] border border-border/60 p-1.5 transition-[translate,border-color] duration-200 hover:-translate-y-1 hover:border-primary/40",
         className
       )}
       {...props}
@@ -367,7 +367,7 @@ function MeetingCard({ className, ...props }: MeetingCardProps) {
     <div
       data-slot="meeting-card"
       className={cn(
-        "relative w-full max-w-sm overflow-hidden rounded-2xl border bg-background shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md",
+        "relative w-full max-w-sm overflow-hidden rounded-2xl border bg-background shadow-sm transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-md",
         className
       )}
       {...props}
@@ -580,7 +580,7 @@ function AgentScoreCard({ className, ...props }: AgentScoreCardProps) {
     <div
       data-slot="agent-score-card"
       className={cn(
-        "group relative w-full max-w-md rounded-[28px] border border-border/60 p-1.5 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/40",
+        "group relative w-full max-w-md rounded-[28px] border border-border/60 p-1.5 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-violet-400/40",
         className
       )}
       {...props}
@@ -776,7 +776,7 @@ function ConnectorsCard({ className, ...props }: ConnectorsCardProps) {
           type="button"
           onClick={replay}
           whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileTap={{ scale: 0.96 }}
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
           className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >

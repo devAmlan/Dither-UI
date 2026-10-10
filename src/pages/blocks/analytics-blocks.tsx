@@ -975,7 +975,7 @@ function ApiUptimeDashboard({ className, ...props }: ApiUptimeDashboardProps) {
             type="button"
             aria-pressed={live}
             onClick={() => setLive((prev) => !prev)}
-            whileTap={{ scale: 0.95 }}
+            whileTap={{ scale: 0.96 }}
             className={cn(
               "flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors",
               live ? "bg-foreground text-background" : "bg-background text-muted-foreground"

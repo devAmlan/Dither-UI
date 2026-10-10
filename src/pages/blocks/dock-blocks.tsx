@@ -110,7 +110,7 @@ function DockIcon({ app, index, mouseX }: { app: DockApp; index: number; mouseX:
         aria-label={app.name}
         style={{ width: size, height: size }}
         animate={controls}
-        whileTap={{ scale: 0.9 }}
+        whileTap={{ scale: 0.96 }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onClick={handleClick}

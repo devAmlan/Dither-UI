@@ -383,7 +383,7 @@ export function InviteCollaboratorsDialog() {
           </MotionButton>
         </div>
 
-        <div className="max-h-48 space-y-1 overflow-y-auto">
+        <div className="max-h-48 space-y-1 overflow-y-auto overscroll-contain">
           <AnimatePresence initial={false}>
             {invites.map((invite, i) => (
               <motion.div
@@ -679,7 +679,7 @@ export function ProfileSettingsDialog() {
             })}
           </nav>
 
-          <div className="flex-1 overflow-y-auto p-6">
+          <div className="flex-1 overflow-y-auto overscroll-contain p-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={tab}
@@ -1237,7 +1237,7 @@ export function DialogBlocksPage() {
                 </MotionButton>
               </div>
 
-              <div className="max-h-48 space-y-1 overflow-y-auto">
+              <div className="max-h-48 space-y-1 overflow-y-auto overscroll-contain">
                 <AnimatePresence initial={false}>
                   {invites.map((invite, i) => (
                     <motion.div
@@ -1350,7 +1350,7 @@ export function DialogBlocksPage() {
                   })}
                 </nav>
 
-                <div className="flex-1 overflow-y-auto p-6">
+                <div className="flex-1 overflow-y-auto overscroll-contain p-6">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={settingsTab}

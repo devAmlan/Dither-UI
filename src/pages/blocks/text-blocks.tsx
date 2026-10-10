@@ -143,7 +143,7 @@ function AnnotatedText() {
         type="button"
         onClick={() => setReplayKey((k) => k + 1)}
         whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        whileTap={{ scale: 0.96 }}
         transition={hoverSpring}
         className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       >
