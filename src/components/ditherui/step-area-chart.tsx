@@ -12,11 +12,13 @@ import {
 export type StepAreaDatum = { label: string; value: number }
 
 type StepAreaChartOwnProps = {
+  /** The data points to plot. */
   data: StepAreaDatum[]
   /** Series name shown in the tooltip. */
   seriesLabel?: string
   /** Any CSS color, usually a chart token. */
   color?: string
+  /** Extra classes for the root element. */
   className?: string
 }
 

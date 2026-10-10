@@ -11,10 +11,15 @@ const ENTER_STAGGER_S = 0.08
 
 /** One tile of a docs gallery: a live preview, then a footer with the name, a copy button and a View code dialog. */
 type ChartGalleryCardOwnProps = {
+  /** Chart name shown in the footer. */
   name: string
+  /** Source code shown in the code dialog. */
   code: string
+  /** File name shown in the code dialog. */
   filename: string
+  /** Position in the gallery; staggers the entrance. */
   index: number
+  /** The chart to display. */
   children: React.ReactNode
 }
 

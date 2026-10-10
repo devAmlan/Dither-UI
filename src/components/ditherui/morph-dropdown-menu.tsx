@@ -19,6 +19,7 @@ export type MorphMenuItem = {
 type MorphDropdownMenuOwnProps = {
   /** What the closed button shows. The chevron is added for you. */
   trigger: React.ReactNode
+  /** Menu entries; each is a selectable item. */
   items: MorphMenuItem[]
   /** Shown at the top of the open menu, under the trigger row. */
   header?: React.ReactNode
@@ -26,11 +27,13 @@ type MorphDropdownMenuOwnProps = {
   openWidth?: number
   /** Which edge of the trigger the surface stays pinned to while it widens. */
   align?: "start" | "end"
+  /** Extra classes for the root element. */
   className?: string
   /** Controlled open state. */
   open?: boolean
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
+  /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void
 }
 

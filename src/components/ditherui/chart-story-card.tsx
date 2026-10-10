@@ -20,11 +20,15 @@ function ChangeBadge({ change }: { change: number }) {
 }
 
 type ChartStoryCardOwnProps = {
+  /** Heading of the card. */
   title: string
+  /** Supporting line under the heading. */
   description: string
   /** Percent change shown in the badge; negative reads as bad, positive as good. */
   change: number
+  /** The chart to display. */
   children: React.ReactNode
+  /** Extra classes for the root element. */
   className?: string
 }
 

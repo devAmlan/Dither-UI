@@ -21,12 +21,15 @@ const Direction = { Prev: -1, Next: 1 } as const
 type Direction = (typeof Direction)[keyof typeof Direction]
 
 type MotionCalendarOwnProps = {
+  /** The date treated as today. */
   today: Date
   /** Controlled selected date. */
   value?: Date
   /** Initial selected date when uncontrolled. */
   defaultValue?: Date
+  /** Called with the next value when it changes. */
   onValueChange?: (date: Date) => void
+  /** Extra classes for the root element. */
   className?: string
 }
 

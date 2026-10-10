@@ -15,6 +15,7 @@ const BLOCKS = Array.from({ length: GRID * GRID }, (_, i) => ({
 }))
 
 export type LoaderProps = React.ComponentProps<"div"> & {
+  /** Visual style of the loader. */
   variant?: LoaderVariant
   /** Rendered size in px of the whole cube. */
   size?: number

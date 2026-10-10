@@ -24,6 +24,7 @@ const SizeStyles = {
 } as const
 
 export type EmbossButtonProps = HTMLMotionProps<"button"> & {
+  /** Label content. */
   children: React.ReactNode
   /** Color theme of the button. */
   color?: EmbossColor

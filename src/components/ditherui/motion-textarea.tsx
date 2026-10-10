@@ -4,9 +4,11 @@ import { motion, type HTMLMotionProps } from "framer-motion"
 import { cn } from "@/lib/utils"
 
 export type TextareaProps = Omit<HTMLMotionProps<"textarea">, "onInput"> & {
+  /** Ref to the underlying textarea. */
   ref?: React.Ref<HTMLTextAreaElement>
   /** Grows with content instead of scrolling. On by default. */
   autoResize?: boolean
+  /** Called on every input event, after the height is measured. */
   onInput?: React.FormEventHandler<HTMLTextAreaElement>
 }
 

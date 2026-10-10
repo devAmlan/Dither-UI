@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon, ChevronDownIcon, ImageIcon, PlusIcon, SendIcon, SquareIcon, VideoIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { Button } from "@/components/ui/button"
 
 const MODES = [
@@ -136,14 +137,31 @@ function PillMenu({
   )
 }
 
-export type PromptStudioProps = React.ComponentProps<"div">
+type PromptStudioOwnProps = {
+  /** Controlled prompt text. */
+  value?: string
+  /** Initial prompt text when uncontrolled. */
+  defaultValue?: string
+  /** Called with the next prompt text. */
+  onValueChange?: (value: string) => void
+  /** Controlled model key. */
+  model?: string
+  /** Initial model key when uncontrolled. */
+  defaultModel?: string
+  /** Called with the next model. */
+  onModelChange?: (model: string) => void
+  /** Fires with the prompt text when a generation starts. */
+  onSend?: (text: string) => void
+}
 
-function PromptStudio({ className, ...props }: PromptStudioProps) {
-  const [text, setText] = React.useState("")
+export type PromptStudioProps = PromptStudioOwnProps & Omit<React.ComponentProps<"div">, keyof PromptStudioOwnProps>
+
+function PromptStudio({ value, defaultValue = "", onValueChange, model: modelProp, defaultModel, onModelChange, onSend, className, ...props }: PromptStudioProps) {
+  const [text, setText] = useControllableState<string>({ value, defaultValue, onChange: onValueChange })
   const [mode, setMode] = React.useState(MODES[0].key)
   const [quality, setQuality] = React.useState(QUALITIES[0].key)
   const [ratio, setRatio] = React.useState(RATIOS[0].key)
-  const [model, setModel] = React.useState(MODELS[1].key)
+  const [model, setModel] = useControllableState<string>({ value: modelProp, defaultValue: defaultModel ?? MODELS[1].key, onChange: onModelChange })
   const [status, setStatus] = React.useState<"idle" | "generating">("idle")
 
   const textareaRef = React.useRef<HTMLTextAreaElement>(null)
@@ -162,6 +180,7 @@ function PromptStudio({ className, ...props }: PromptStudioProps) {
       return
     }
     if (!text.trim()) return
+    onSend?.(text)
     setStatus("generating")
     window.setTimeout(() => {
       setStatus("idle")

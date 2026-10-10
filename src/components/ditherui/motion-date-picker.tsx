@@ -43,18 +43,23 @@ function RollingDate({ date }: { date: Date }) {
 }
 
 type DatePickerOwnProps = {
+  /** The date treated as today. */
   today: Date
   /** Controlled selected date. */
   value?: Date
   /** Initial selected date when uncontrolled. */
   defaultValue?: Date
+  /** Called with the next value when it changes. */
   onValueChange?: (date: Date) => void
+  /** Text shown while nothing is entered or selected. */
   placeholder?: string
+  /** Extra classes for the root element. */
   className?: string
   /** Controlled open state. */
   open?: boolean
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
+  /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void
 }
 

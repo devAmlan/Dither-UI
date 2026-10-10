@@ -12,12 +12,15 @@ const FOLLOW_THRESHOLD = 48
 type AgentCodeBlockOwnProps = {
   /** Full code so far — pass a growing string as tokens stream in. */
   code: string
+  /** Language used for syntax highlighting. */
   lang?: string
+  /** File name shown in the header. */
   filename?: string
   /** 1-indexed lines to keep in focus; other lines dim. */
   focusedLines?: number[]
   /** Shows a "Generating" pulse in the header and keeps the view pinned to the newest line. */
   streaming?: boolean
+  /** Extra classes for the root element. */
   className?: string
 }
 

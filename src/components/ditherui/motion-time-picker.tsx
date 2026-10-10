@@ -105,14 +105,17 @@ function Cell({ label, selected, onSelect, className }: CellProps) {
 }
 
 type MotionTimePanelOwnProps = {
+  /** The time treated as now; the Now button jumps to it. */
   now: Date
   /** Controlled time. */
   value?: TimeValue
   /** Initial time when uncontrolled. */
   defaultValue?: TimeValue
+  /** Called with the next value when it changes. */
   onValueChange?: (time: TimeValue) => void
   /** Fires when the minute is picked, i.e. the time is complete. */
   onComplete?: () => void
+  /** Extra classes for the root element. */
   className?: string
 }
 
@@ -185,18 +188,23 @@ export function MotionTimePanel({ now, value: valueProp, defaultValue, onValueCh
 }
 
 type TimePickerOwnProps = {
+  /** The time treated as now; the Now button jumps to it. */
   now: Date
   /** Controlled time. */
   value?: TimeValue
   /** Initial time when uncontrolled. */
   defaultValue?: TimeValue
+  /** Called with the next value when it changes. */
   onValueChange?: (time: TimeValue) => void
+  /** Text shown while nothing is entered or selected. */
   placeholder?: string
+  /** Extra classes for the root element. */
   className?: string
   /** Controlled open state. */
   open?: boolean
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
+  /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void
 }
 

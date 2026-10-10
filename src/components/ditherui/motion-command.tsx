@@ -99,13 +99,17 @@ export type CommandMenuGroup = {
  * actual command list.
  */
 export type CommandMenuProps = {
+  /** Command groups, each with a heading and items. */
   groups: CommandMenuGroup[]
+  /** Text shown while nothing is entered or selected. */
   placeholder?: string
+  /** Extra classes for the search trigger. */
   triggerClassName?: string
   /** Controlled open state. */
   open?: boolean
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
+  /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void
 }
 

@@ -61,12 +61,15 @@ const DEFAULT_RANGES: AiChartRange[] = [
 ]
 
 export type AiChartCardProps = React.ComponentProps<"div"> & {
+  /** The request shown as the user's message. */
   prompt?: string
+  /** Selectable ranges, each with its own data and insight. */
   ranges?: AiChartRange[]
   /** Controlled range key. */
   range?: string
   /** Initial range key when uncontrolled. Defaults to the first range. */
   defaultRange?: string
+  /** Called with the new range key. */
   onRangeChange?: (key: string) => void
 }
 

@@ -19,7 +19,9 @@ const SIZE_CLASSES: Record<DitherButtonSize, string> = {
 }
 
 export type DitherButtonProps = Omit<React.ComponentProps<"button">, "children"> & {
+  /** Label content. */
   children: React.ReactNode
+  /** Control size. */
   size?: DitherButtonSize
   /** Icon shown before the label. */
   icon?: React.ReactNode

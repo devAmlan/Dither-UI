@@ -31,7 +31,9 @@ const COLOR_CLASSES: Record<DitherColor, string> = {
 }
 
 export type DitherOrbProps = {
+  /** Dither pattern drawn in the orb. */
   pattern?: DitherPattern
+  /** Orb color. */
   color?: DitherColor
   /** Rendered size in px; a multiple of 14 keeps the dither pixels crisp. */
   size?: number
@@ -39,6 +41,7 @@ export type DitherOrbProps = {
   speed?: number
   /** Freeze on a still frame. */
   paused?: boolean
+  /** Extra classes for the root element. */
   className?: string
 }
 
@@ -80,7 +83,9 @@ export function DitherOrb({ pattern = DitherPattern.Orb, color = DitherColor.Vio
 export type DitherLoaderProps = React.ComponentProps<"div"> & {
   /** Status lines that cycle while thinking. */
   phrases?: string[]
+  /** Dither pattern drawn in the orb. */
   pattern?: DitherPattern
+  /** Orb color. */
   color?: DitherColor
   /** Milliseconds each phrase stays before the next. */
   interval?: number

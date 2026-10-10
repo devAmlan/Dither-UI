@@ -13,9 +13,11 @@ import {
 export type BasicPieDatum = { label: string; value: number }
 
 export type BasicPieChartProps = {
+  /** The data points to plot. */
   data: BasicPieDatum[]
   /** Any CSS colors, one per slice in order; falls back to the chart tokens. */
   colors?: string[]
+  /** Extra classes for the root element. */
   className?: string
 }
 

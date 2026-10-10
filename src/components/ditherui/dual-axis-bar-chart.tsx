@@ -15,6 +15,7 @@ import {
 export type DualAxisBarDatum = { label: string; primary: number; secondary: number }
 
 type DualAxisBarChartOwnProps = {
+  /** The data points to plot. */
   data: DualAxisBarDatum[]
   /** Series on the left axis. */
   primaryLabel?: string
@@ -22,9 +23,13 @@ type DualAxisBarChartOwnProps = {
   secondaryLabel?: string
   /** Any CSS color, usually a chart token. */
   primaryColor?: string
+  /** Color of the secondary series. */
   secondaryColor?: string
+  /** Formats the primary value in the tooltip. */
   formatPrimary?: (value: number) => string
+  /** Formats the secondary value in the tooltip. */
   formatSecondary?: (value: number) => string
+  /** Extra classes for the root element. */
   className?: string
 }
 

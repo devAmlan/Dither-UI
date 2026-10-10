@@ -5,10 +5,15 @@ import { cn } from "@/lib/utils"
 import { MotionButton } from "@/components/ditherui/motion-button"
 
 type PaginationOwnProps = {
+  /** Current page, 1-based. */
   page: number
+  /** Total number of pages. */
   totalPages: number
+  /** Called with the page to go to. */
   onPageChange: (page: number) => void
+  /** Pages shown on each side of the current one. */
   siblingCount?: number
+  /** Extra classes for the root element. */
   className?: string
 }
 

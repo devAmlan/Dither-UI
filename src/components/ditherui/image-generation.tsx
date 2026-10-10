@@ -78,6 +78,7 @@ function getActiveStep(progress: number) {
 }
 
 export type ImageGenerationProps = React.ComponentProps<"div"> & {
+  /** The prompt shown in the header and caption. */
   prompt?: string
   /** Shown in the footer badge, e.g. "1024 × 1024" */
   size?: string

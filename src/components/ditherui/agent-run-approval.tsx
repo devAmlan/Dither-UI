@@ -98,9 +98,13 @@ const Spring = { type: "spring", stiffness: 300, damping: 30 } as const
 type AgentRunApprovalOwnProps = {
   /** the request the agent is working on, shown as the chat message above the run */
   prompt: string
+  /** The agent's steps, played in order. */
   steps: ApprovalStep[]
+  /** File the diff applies to. */
   filename: string
+  /** Diff lines shown at the approval step. */
   diff: ApprovalDiffLine[]
+  /** Extra classes for the root element. */
   className?: string
 }
 

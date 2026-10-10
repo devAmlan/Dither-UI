@@ -8,6 +8,7 @@ import { useControllableState } from "@/lib/use-controllable-state"
 export type PickerPerson = { id: string; name: string; role: string }
 
 type MorphPeoplePickerOwnProps = {
+  /** People to choose from. */
   people?: PickerPerson[]
   /** Label on the closed pill. */
   triggerLabel?: string
@@ -15,19 +16,23 @@ type MorphPeoplePickerOwnProps = {
   panelTitle?: string
   /** Label on the confirm button, and what it flips to once pressed. */
   confirmLabel?: string
+  /** Label the confirm button shows once pressed. */
   doneLabel?: string
   /** Called with the chosen ids when the confirm button is pressed, just before the panel folds back into the pill. */
   onConfirm?: (ids: string[]) => void
+  /** Extra classes for the root element. */
   className?: string
   /** Controlled chosen person ids. */
   value?: string[]
   /** Initial chosen ids when uncontrolled. */
   defaultValue?: string[]
+  /** Called with the chosen person ids. */
   onValueChange?: (ids: string[]) => void
   /** Controlled open state. */
   open?: boolean
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
+  /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void
 }
 

@@ -9,14 +9,17 @@ export type LogoMarqueeItem = {
 }
 
 type LogoMarqueeOwnProps = {
+  /** Logos to scroll. */
   items: LogoMarqueeItem[]
   /** Seconds for one full loop; larger is slower. */
   duration?: number
   /** Scroll left to right instead of right to left. */
   reverse?: boolean
+  /** Pause the scroll while the pointer is over it. */
   pauseOnHover?: boolean
   /** Freeze the scroll. */
   paused?: boolean
+  /** Extra classes for the root element. */
   className?: string
 }
 

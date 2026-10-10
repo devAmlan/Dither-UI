@@ -79,6 +79,7 @@ function NumberedCitation({ text, sources = [], number }: NumberedCitationProps)
 }
 
 export type CitationsNumberedProps = React.ComponentProps<"p"> & {
+  /** Text segments, each optionally carrying sources. */
   segments?: CitationSegment[]
 }
 

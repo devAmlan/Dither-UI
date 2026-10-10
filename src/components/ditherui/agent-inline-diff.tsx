@@ -11,9 +11,13 @@ export type DiffLine = {
 }
 
 type AgentInlineDiffOwnProps = {
+  /** Diff lines, each added, removed or unchanged. */
   lines: DiffLine[]
+  /** Language used for syntax highlighting. */
   lang?: string
+  /** File name shown in the header. */
   filename?: string
+  /** Extra classes for the root element. */
   className?: string
 }
 

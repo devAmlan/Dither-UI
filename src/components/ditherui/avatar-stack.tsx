@@ -29,8 +29,11 @@ function getInitials(name: string) {
 }
 
 type AvatarStackOwnProps = {
+  /** The people to show. */
   items: AvatarStackItem[]
+  /** Avatars shown before the rest collapse into a +N chip. */
   max?: number
+  /** Extra classes for the root element. */
   className?: string
 }
 

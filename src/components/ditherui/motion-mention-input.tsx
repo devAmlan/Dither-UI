@@ -22,9 +22,13 @@ export type MentionSource = {
 export type Mention = { trigger: string; id: string; label: string }
 
 type MentionInputOwnProps = {
+  /** Mention sources, each with a trigger character and its items. */
   sources: MentionSource[]
+  /** Text shown while nothing is entered or selected. */
   placeholder?: string
+  /** Extra classes for the root element. */
   className?: string
+  /** Called with the text and its mentions on every edit. */
   onChange?: (value: string, mentions: Mention[]) => void
 }
 

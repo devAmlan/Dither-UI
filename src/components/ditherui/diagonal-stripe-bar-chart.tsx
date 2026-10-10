@@ -13,11 +13,13 @@ import {
 export type DiagonalStripeBarDatum = { label: string; value: number }
 
 type DiagonalStripeBarChartOwnProps = {
+  /** The data points to plot. */
   data: DiagonalStripeBarDatum[]
   /** Series name shown in the tooltip. */
   seriesLabel?: string
   /** Any CSS color, usually a chart token. */
   color?: string
+  /** Extra classes for the root element. */
   className?: string
 }
 

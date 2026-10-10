@@ -82,6 +82,7 @@ type FaqAccordionOwnProps = {
   value?: string
   /** Initial open item id when uncontrolled. Defaults to the last question. */
   defaultValue?: string
+  /** Called with the next value when it changes. */
   onValueChange?: (value: string) => void
 }
 

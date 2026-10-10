@@ -13,11 +13,13 @@ import {
 export type BasicBarDatum = { label: string; value: number }
 
 type BasicBarChartOwnProps = {
+  /** The data points to plot. */
   data: BasicBarDatum[]
   /** Series name shown in the tooltip. */
   seriesLabel?: string
   /** Any CSS color, usually a chart token. */
   color?: string
+  /** Extra classes for the root element. */
   className?: string
 }
 

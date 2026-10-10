@@ -190,6 +190,7 @@ function Citation({ text, sources = [] }: CitationSegment) {
 }
 
 export type CitationsProps = React.ComponentProps<"p"> & {
+  /** Text segments, each optionally carrying sources. */
   segments?: CitationSegment[]
 }
 

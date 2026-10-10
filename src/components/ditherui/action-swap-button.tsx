@@ -13,9 +13,13 @@ export type ActionSwapButtonProps = Omit<MotionButtonProps, "onClick"> & {
    * on every click and stays there — for persistent states like light/dark.
    */
   mode?: "pulse" | "toggle"
+  /** Label shown in the idle state. */
   idleLabel: React.ReactNode
+  /** Label shown in the active state. */
   activeLabel: React.ReactNode
+  /** Icon shown before the idle label. */
   idleIcon?: React.ReactNode
+  /** Icon shown before the active label. */
   activeIcon?: React.ReactNode
   /** Milliseconds to hold the active state before reverting to idle. Only used in "pulse" mode. */
   resetAfter?: number
@@ -25,7 +29,9 @@ export type ActionSwapButtonProps = Omit<MotionButtonProps, "onClick"> & {
   active?: boolean
   /** Initial active state when uncontrolled. */
   defaultActive?: boolean
+  /** Called when the active state changes. */
   onActiveChange?: (active: boolean) => void
+  /** Called when the button is clicked, after the state swaps. */
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
 }
 

@@ -13,11 +13,13 @@ import {
 export type CrosshatchBarDatum = { label: string; value: number }
 
 type CrosshatchBarChartOwnProps = {
+  /** The data points to plot. */
   data: CrosshatchBarDatum[]
   /** Series name shown in the tooltip. */
   seriesLabel?: string
   /** Any CSS color, usually a chart token. */
   color?: string
+  /** Extra classes for the root element. */
   className?: string
 }
 

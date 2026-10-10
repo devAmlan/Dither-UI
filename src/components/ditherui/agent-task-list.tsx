@@ -13,6 +13,7 @@ export type AgentTask = {
 }
 
 export type AgentTaskListProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** The tasks to list, in order. */
   tasks: AgentTask[]
   /** ms spent "working" on each task before moving to the next */
   stepDuration?: number

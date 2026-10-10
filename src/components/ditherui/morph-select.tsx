@@ -14,15 +14,21 @@ export type MorphSelectOption = {
 }
 
 type MorphSelectOwnProps = {
+  /** The choices to pick from. */
   options: MorphSelectOption[]
+  /** Controlled selected value. */
   value?: string
+  /** Initial value when uncontrolled. */
   defaultValue?: string
+  /** Called with the next value when it changes. */
   onValueChange?: (value: string) => void
+  /** Text shown while nothing is entered or selected. */
   placeholder?: string
   /** Width in px the surface grows to when open (never narrower than the trigger). */
   openWidth?: number
   /** Which edge of the trigger the surface stays pinned to while it widens. */
   align?: "start" | "end"
+  /** Extra classes for the root element. */
   className?: string
 }
 

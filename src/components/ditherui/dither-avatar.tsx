@@ -66,6 +66,7 @@ type DitherAvatarOwnProps = {
   size?: number
   /** Pop in on mount and respond to hover. */
   animated?: boolean
+  /** Extra classes for the root element. */
   className?: string
 }
 

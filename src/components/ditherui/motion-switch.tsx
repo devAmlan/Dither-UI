@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 
 export type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
+  /** Switch size. */
   size?: "sm" | "default"
 }
 

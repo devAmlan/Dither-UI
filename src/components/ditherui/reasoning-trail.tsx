@@ -193,6 +193,7 @@ function ImageTiles({ images }: { images: string[] }) {
 }
 
 export type ReasoningTrailProps = React.ComponentProps<"div"> & {
+  /** Reasoning steps, played in order. */
   steps?: TrailStep[]
   /** Milliseconds each step stays active before the next begins. */
   stepMs?: number
@@ -200,6 +201,7 @@ export type ReasoningTrailProps = React.ComponentProps<"div"> & {
   open?: boolean
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
+  /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void
 }
 

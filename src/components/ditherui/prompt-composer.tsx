@@ -18,6 +18,7 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
@@ -261,13 +262,30 @@ function Chip({ item, onRemove }: { item: ContextItem; onRemove: () => void }) {
   )
 }
 
-export type PromptComposerProps = React.ComponentProps<"div">
+type PromptComposerOwnProps = {
+  /** Controlled text. */
+  value?: string
+  /** Initial text when uncontrolled. */
+  defaultValue?: string
+  /** Called with the next text. */
+  onValueChange?: (value: string) => void
+  /** Controlled model. */
+  model?: string
+  /** Initial model when uncontrolled. Defaults to the first model. */
+  defaultModel?: string
+  /** Called with the next model. */
+  onModelChange?: (model: string) => void
+  /** Fires with the text when a send starts. */
+  onSend?: (text: string) => void
+}
 
-function PromptComposer({ className, ...props }: PromptComposerProps) {
-  const [text, setText] = React.useState("")
+export type PromptComposerProps = PromptComposerOwnProps & Omit<React.ComponentProps<"div">, keyof PromptComposerOwnProps>
+
+function PromptComposer({ value, defaultValue = "", onValueChange, model: modelProp, defaultModel, onModelChange, onSend, className, ...props }: PromptComposerProps) {
+  const [text, setText] = useControllableState<string>({ value, defaultValue, onChange: onValueChange })
   const [focused, setFocused] = React.useState(false)
   const [privateMode, setPrivateMode] = React.useState(false)
-  const [model, setModel] = React.useState(MODELS[0])
+  const [model, setModel] = useControllableState<string>({ value: modelProp, defaultValue: defaultModel ?? MODELS[0], onChange: onModelChange })
   const [research, setResearch] = React.useState(false)
   const [recording, setRecording] = React.useState(false)
   const [contextItems, setContextItems] = React.useState<ContextItem[]>([])
@@ -315,6 +333,7 @@ function PromptComposer({ className, ...props }: PromptComposerProps) {
       return
     }
     if (!text.trim()) return
+    onSend?.(text)
     setStatus("streaming")
     window.setTimeout(() => {
       setStatus("idle")

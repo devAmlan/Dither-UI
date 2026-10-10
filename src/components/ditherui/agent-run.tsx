@@ -32,10 +32,13 @@ const TickMs = 100
 const Spring = { type: "spring", stiffness: 400, damping: 30 } as const
 
 type AgentRunOwnProps = {
+  /** Name of the agent, shown in the header. */
   name: string
+  /** The steps the run walks through. */
   steps: AgentRunStep[]
   /** ms each step stays "running" before the next starts */
   stepMs?: number
+  /** Extra classes for the root element. */
   className?: string
 }
 

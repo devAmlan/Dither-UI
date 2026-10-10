@@ -10,19 +10,25 @@ import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, Command
 export type ComboboxOption = { value: string; label: string }
 
 type ComboboxOwnProps = {
+  /** The choices to pick from. */
   options: ComboboxOption[]
   /** Controlled selected value. */
   value?: string
   /** Initial selected value when uncontrolled. */
   defaultValue?: string
+  /** Called with the next value when it changes. */
   onValueChange?: (value: string) => void
+  /** Text shown while nothing is entered or selected. */
   placeholder?: string
+  /** Placeholder for the search field. */
   searchPlaceholder?: string
+  /** Text shown when the search matches nothing. */
   emptyText?: string
   /** Controlled open state. */
   open?: boolean
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
+  /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void
 }
 

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, PencilIcon, SparklesIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { QuestionKind, type Answers, type Question, type QuestionOption } from "@/lib/questionnaire"
 
 const SPRING = { type: "spring", stiffness: 380, damping: 32 } as const
@@ -123,16 +124,44 @@ function OptionRow({ option, kind, selected, onSelect, ringId }: {
   )
 }
 
-export type AIQuestionnaireProps = Omit<React.ComponentProps<"div">, "onSubmit"> & {
+type AIQuestionnaireOwnProps = {
+  /** The questions to ask, one per step. */
   questions?: Question[]
+  /** Fires when the answers are submitted from the summary step. */
   onComplete?: (answers: Answers) => void
+  /** Controlled answers, keyed by question id. */
+  value?: Answers
+  /** Initial answers when uncontrolled. */
+  defaultValue?: Answers
+  /** Called with the next value when it changes. */
+  onValueChange?: (answers: Answers) => void
+  /** Controlled step index; one past the last question is the summary. */
+  step?: number
+  /** Initial step when uncontrolled. */
+  defaultStep?: number
+  /** Called with the next step index. */
+  onStepChange?: (step: number) => void
 }
 
-function AIQuestionnaire({ className, questions = DEFAULT_QUESTIONS, onComplete, ...props }: AIQuestionnaireProps) {
+export type AIQuestionnaireProps = AIQuestionnaireOwnProps &
+  Omit<React.ComponentProps<"div">, keyof AIQuestionnaireOwnProps | "onSubmit">
+
+function AIQuestionnaire({
+  className,
+  questions = DEFAULT_QUESTIONS,
+  onComplete,
+  value,
+  defaultValue,
+  onValueChange,
+  step: stepProp,
+  defaultStep = 0,
+  onStepChange,
+  ...props
+}: AIQuestionnaireProps) {
   const ringId = React.useId()
-  const [step, setStep] = React.useState(0)
+  const [step, setStep] = useControllableState({ value: stepProp, defaultValue: defaultStep, onChange: onStepChange })
   const [direction, setDirection] = React.useState(1)
-  const [answers, setAnswers] = React.useState<Answers>({})
+  const [answers, setAnswers] = useControllableState<Answers>({ value, defaultValue: defaultValue ?? {}, onChange: onValueChange })
   const [submitted, setSubmitted] = React.useState(false)
 
   const total = questions.length

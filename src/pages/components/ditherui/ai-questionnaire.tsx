@@ -42,6 +42,12 @@ export function Example() {
 const aiQuestionnaireProps = [
   { name: "questions", type: "{ id: string; title: string; description?: string; kind: 'single' | 'multiple'; options: { id: string; label: string; hint?: string }[] }[]", default: "sample questions" },
   { name: "onComplete", type: "(answers: Record<string, string[]>) => void", default: "—" },
+  { name: "value", type: "Record<string, string[]>", default: "—" },
+  { name: "defaultValue", type: "Record<string, string[]>", default: "{}" },
+  { name: "onValueChange", type: "(answers: Record<string, string[]>) => void", default: "—" },
+  { name: "step", type: "number", default: "—" },
+  { name: "defaultStep", type: "number", default: "0" },
+  { name: "onStepChange", type: "(step: number) => void", default: "—" },
   { name: "className", type: "string", default: "—" },
 ]
 

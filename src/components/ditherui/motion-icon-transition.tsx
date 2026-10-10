@@ -6,14 +6,21 @@ import { cn } from "@/lib/utils"
 export type IconTransitionVariant = "direct" | "blur" | "blur-scale"
 
 type IconTransitionOwnProps = {
+  /** The icon to show. */
   icon: React.ReactNode
+  /** Change this to play the transition to a new icon. */
   transitionKey: React.Key
+  /** Transition style. */
   variant?: IconTransitionVariant
+  /** Blur in px at the start and end of the transition. */
   blur?: number
+  /** Seconds one transition takes. */
   duration?: number
+  /** Seconds to wait before the transition starts. */
   delay?: number
   /** Play the enter transition for the icon present on mount too, instead of only on later key changes. */
   animateOnMount?: boolean
+  /** Extra classes for the root element. */
   className?: string
 }
 

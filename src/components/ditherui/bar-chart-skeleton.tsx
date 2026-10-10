@@ -15,7 +15,9 @@ const RISE_STAGGER_S = 0.07
 const LOAD_MS = 2000
 
 type BarChartSkeletonOwnProps = {
+  /** How many skeleton bars to draw. */
   bars?: number
+  /** Extra classes for the root element. */
   className?: string
 }
 

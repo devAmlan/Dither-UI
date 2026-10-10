@@ -25,22 +25,29 @@ function toggleValue(values: string[], value: string) {
 }
 
 type MultiSelectOwnProps = {
+  /** The choices to pick from. */
   options: MultiSelectOption[]
   /** Controlled selected values. */
   value?: string[]
   /** Initial selected values when uncontrolled. */
   defaultValue?: string[]
+  /** Called with the next value when it changes. */
   onValueChange?: (value: string[]) => void
   /** Controlled open state. */
   open?: boolean
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
+  /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void
+  /** Text shown while nothing is entered or selected. */
   placeholder?: string
+  /** Placeholder for the search field. */
   searchPlaceholder?: string
+  /** Text shown when the search matches nothing. */
   emptyText?: string
   /** Chips shown in the trigger before the rest collapse into a "+N" chip. */
   maxVisible?: number
+  /** Extra classes for the root element. */
   className?: string
 }
 

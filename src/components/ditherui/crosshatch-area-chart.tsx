@@ -24,9 +24,11 @@ export type CrosshatchAreaSeries = {
 }
 
 type CrosshatchAreaChartOwnProps = {
+  /** The data points to plot. */
   data: CrosshatchAreaDatum[]
   /** Listed bottom to top in the stack. */
   series: CrosshatchAreaSeries[]
+  /** Extra classes for the root element. */
   className?: string
 }
 

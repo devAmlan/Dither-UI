@@ -11,6 +11,7 @@ const TagVariant = "tag"
 type BaseVariant = NonNullable<VariantProps<typeof badgeVariants>["variant"]>
 
 export type BadgeProps = HTMLMotionProps<"span"> & {
+  /** Visual style of the badge. */
   variant?: BaseVariant | typeof TagVariant
   /** For variant "tag": the solid pill on the left, e.g. an avatar and a name. */
   tag?: ReactNode

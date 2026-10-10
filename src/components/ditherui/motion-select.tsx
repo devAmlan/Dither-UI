@@ -16,11 +16,17 @@ export type SelectOption = {
 }
 
 type SelectOwnProps = {
+  /** The choices to pick from. */
   options: SelectOption[]
+  /** Controlled selected value. */
   value?: string
+  /** Initial value when uncontrolled. */
   defaultValue?: string
+  /** Called with the next value when it changes. */
   onValueChange?: (value: string) => void
+  /** Text shown while nothing is entered or selected. */
   placeholder?: string
+  /** Extra classes for the root element. */
   className?: string
 }
 

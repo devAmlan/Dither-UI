@@ -24,26 +24,33 @@ export type SplitButtonOption = {
 }
 
 type SplitButtonOwnProps = {
+  /** The actions in the menu. */
   options: readonly SplitButtonOption[]
   /** Controlled selected option value. The main button shows its label. */
   value?: string
   /** Initial selected value when uncontrolled. Defaults to the first option. */
   defaultValue?: string
+  /** Called with the next value when it changes. */
   onValueChange?: (value: string) => void
   /** Controlled open state. */
   open?: boolean
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
+  /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void
   /** Runs when the main button is pressed, with the selected value. */
   onAction: (value: string) => void
+  /** Button style. */
   variant?: "default" | "outline" | "secondary"
+  /** Disable both halves. */
   disabled?: boolean
+  /** Which edge of the main button the menu aligns to. */
   align?: "start" | "center" | "end"
   /** Control size. */
   size?: "sm" | "md" | "lg"
   /** Show a spinner on the main button and disable both halves. */
   loading?: boolean
+  /** Extra classes for the root element. */
   className?: string
 }
 

@@ -13,12 +13,15 @@ import {
 export type StripedSolidBarDatum = { label: string; striped: number; solid: number }
 
 type StripedSolidBarChartOwnProps = {
+  /** The data points to plot. */
   data: StripedSolidBarDatum[]
   /** Names shown in the tooltip. */
   stripedLabel?: string
+  /** Legend label for the solid series. */
   solidLabel?: string
   /** Any CSS color, usually a chart token. The solid bars use it softened. */
   color?: string
+  /** Extra classes for the root element. */
   className?: string
 }
 

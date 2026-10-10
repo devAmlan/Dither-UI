@@ -33,17 +33,21 @@ function Rating({ value }: { value: number }) {
 }
 
 type ModelSelectorDialogOwnProps = {
+  /** Models offered in the picker. */
   models?: ModelOption[]
   /** Controlled model id. */
   modelId?: string
   /** Initial model id when uncontrolled. Defaults to the first model. */
   defaultModelId?: string
+  /** Extra classes for the root element. */
   className?: string
   /** Controlled open state. */
   open?: boolean
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
+  /** Called when the open state changes. */
   onOpenChange?: (open: boolean) => void
+  /** Called when the model or effort level changes. */
   onChange?: (model: ModelOption, level: ModelLevel | null) => void
 }
 

@@ -24,6 +24,7 @@ const SizeStyles = {
 } as const
 
 export type StitchedButtonProps = Omit<HTMLMotionProps<"button">, "children"> & {
+  /** Label content. */
   children: React.ReactNode
   /** Color theme of the button. */
   color?: StitchedColor

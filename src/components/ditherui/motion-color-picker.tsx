@@ -134,12 +134,17 @@ type ColorPickerOwnProps = {
   value?: string
   /** Initial color when uncontrolled. Defaults to the first swatch. */
   defaultValue?: string
+  /** Called with the next value when it changes. */
   onValueChange?: (hex: string) => void
   /** Shown on the left of the trigger row. */
   label?: string
+  /** Preset colors offered below the picker. */
   swatches?: readonly string[]
+  /** Disable the trigger. */
   disabled?: boolean
+  /** Which edge of the trigger the panel aligns to. */
   align?: "start" | "center" | "end"
+  /** Extra classes for the root element. */
   className?: string
 }
 
