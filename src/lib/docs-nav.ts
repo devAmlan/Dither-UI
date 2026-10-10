@@ -26,6 +26,7 @@ export const SUB_PAGE_PARENTS = {
     "blog-blocks",
     "hero-blocks",
     "faq-blocks",
+    "feedback-blocks",
     "search-blocks",
     "feature-blocks",
     "dashboard-blocks",
@@ -56,6 +57,8 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Reasoning Trail", url: "/docs/components/reasoning-trail" },
         { title: "AI Questionnaire", url: "/docs/components/ai-questionnaire" },
         { title: "Image Generation", url: "/docs/components/image-generation" },
+        { title: "AI Chart Card", url: "/docs/components/ai-chart-card" },
+        { title: "Thinking Text", url: "/docs/components/thinking-text" },
       ],
     },
     {
@@ -64,6 +67,7 @@ export const docsNav: { navMain: NavGroup[] } = {
       items: [
         { title: "Button", url: "/docs/components/button" },
         { title: "Dither Button", url: "/docs/components/dither-button" },
+        { title: "Pixel Burst", url: "/docs/components/pixel-burst" },
         { title: "Dither Avatar", url: "/docs/components/dither-avatar" },
         { title: "Avatar", url: "/docs/components/avatar" },
         { title: "Select", url: "/docs/components/select" },
@@ -113,6 +117,7 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Feature Blocks", url: "/docs/blocks/feature-blocks" },
         { title: "Form Blocks", url: "/docs/blocks/form-blocks" },
         { title: "FAQ Blocks", url: "/docs/blocks/faq-blocks" },
+        { title: "Feedback Blocks", url: "/docs/blocks/feedback-blocks" },
         { title: "Search Blocks", url: "/docs/blocks/search-blocks" },
         { title: "Blog Blocks", url: "/docs/blocks/blog-blocks" },
         { title: "Analytics Blocks", url: "/docs/blocks/analytics-blocks" },

@@ -8,6 +8,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { SuggestedComponents } from "@/components/suggested-components"
 import { DocsSearch } from "@/components/docs-search"
 import { SoundToggle } from "@/components/sound-toggle"
 import { AuthButton } from "@/components/auth-button"
@@ -38,18 +39,21 @@ const isSubPage = (pathname: string) => {
 
 export function DocsLayout() {
   const { pathname } = useLocation()
+  // /docs/<components|blocks>/<page>[/<sub>] -> the page's own url; other docs routes get no suggestions.
+  const [, group, page] = pathname.split("/").filter(Boolean)
+  const pageUrl = (group === SubPageGroup.Components || group === SubPageGroup.Blocks) && page ? `/docs/${group}/${page}` : null
 
   return (
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset className="min-w-0">
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-3 backdrop-blur sm:gap-4 sm:px-4">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="h-4" />
           <Link to="/" className="font-medium">
             DitherUI
           </Link>
-          <nav className="ml-4 flex items-center gap-4 text-sm text-muted-foreground">
+          <nav className="ml-4 hidden items-center gap-4 text-sm text-muted-foreground md:flex">
             {topNav.map((item, i) => (
               <a
                 key={item}
@@ -70,9 +74,10 @@ export function DocsLayout() {
           variants={PageVariants}
           initial="hidden"
           animate="show"
-          className={cn("min-w-0 flex flex-1 flex-col gap-6 p-6", isSubPage(pathname) && "[&>div>nav]:hidden [&>div>[data-slot=separator]]:hidden [&>div>div:has(>h1)]:hidden")}
+          className={cn("min-w-0 flex flex-1 flex-col gap-6 p-4 sm:p-6", isSubPage(pathname) && "[&>div>nav]:hidden [&>div>[data-slot=separator]]:hidden [&>div>div:has(>h1)]:hidden")}
         >
           <Outlet />
+          {pageUrl && <SuggestedComponents pageUrl={pageUrl} />}
         </motion.div>
       </SidebarInset>
     </SidebarProvider>

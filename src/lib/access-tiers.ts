@@ -10,6 +10,7 @@ export const pageAccess: Record<string, Access> = {
   button: Access.Mixed,
   "dither-button": Access.Premium,
   "dither-avatar": Access.Premium,
+  "pixel-burst": Access.Free,
   avatar: Access.Free,
   select: Access.Free,
   "morph-select": Access.Premium,
@@ -64,6 +65,8 @@ export const pageAccess: Record<string, Access> = {
   "ask-input": Access.Premium,
   "ai-questionnaire": Access.Premium,
   "image-generation": Access.Premium,
+  "ai-chart-card": Access.Premium,
+  "thinking-text": Access.Free,
   // Blocks
   "dialog-blocks": Access.Mixed,
   "schedule-blocks": Access.Mixed,
@@ -80,6 +83,7 @@ export const pageAccess: Record<string, Access> = {
   "blog-blocks": Access.Mixed,
   "analytics-blocks": Access.Mixed,
   "dashboard-blocks": Access.Mixed,
+  "feedback-blocks": Access.Mixed,
   // Dither Stack extras (the rest are listed above)
   "hero-dither": Access.Premium,
   "feature-dither": Access.Premium,
@@ -106,6 +110,7 @@ export const freeSections: Record<string, readonly string[]> = {
   "calendar-blocks": ["full-calendar"],
   "hero-blocks": ["hero-section"],
   "faq-blocks": ["faq-morph"],
+  "feedback-blocks": ["helpful-vote"],
   "search-blocks": ["expanding-search"],
   "feature-blocks": ["feature-cards"],
   "blog-blocks": ["blog-section"],

@@ -42,7 +42,8 @@ export function HomeDitherStack() {
       >
         {items.map((entry) => (
           <motion.li key={entry.url} variants={item} className="h-full">
-            <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:bg-accent/40 focus-within:ring-3 focus-within:ring-ring/50">
+            <div className="bezel-frame h-full">
+            <div className="bezel-surface group relative flex h-full flex-col overflow-hidden transition-colors focus-within:ring-3 focus-within:ring-ring/50">
               <SectionPreview url={entry.url} />
               <div className="flex flex-1 flex-col p-4">
                 <span className="flex items-start justify-between gap-2">
@@ -53,6 +54,7 @@ export function HomeDitherStack() {
                 </span>
                 <span className="mt-1 text-sm text-muted-foreground">{entry.description}</span>
               </div>
+            </div>
             </div>
           </motion.li>
         ))}

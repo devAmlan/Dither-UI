@@ -1,15 +1,23 @@
 import { motion } from "framer-motion"
 import { Link } from "@tanstack/react-router"
-import { SiX } from "@icons-pack/react-simple-icons"
+import { SiFramer, SiReact, SiShadcnui, SiTailwindcss, SiTypescript, SiX } from "@icons-pack/react-simple-icons"
 import { ArrowUpRightIcon, InfinityIcon } from "lucide-react"
 
+import { Bezel } from "@/components/bezel"
 import { docsNav } from "@/lib/docs-nav"
 import { Section, sectionBlurbs } from "@/lib/section-descriptions"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
 
 const SECTIONS = [Section.Components, Section.Agents, Section.Blocks, Section.Dither] as const
 
-const STACK = ["React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion", "shadcn/ui"] as const
+// Brand colors come from the icon set; Framer and shadcn/ui are black, so they follow the text color to stay visible in dark mode.
+const STACK = [
+  { name: "React 19", icon: SiReact, color: "default" },
+  { name: "TypeScript", icon: SiTypescript, color: "default" },
+  { name: "Tailwind CSS v4", icon: SiTailwindcss, color: "default" },
+  { name: "Framer Motion", icon: SiFramer, color: "currentColor" },
+  { name: "shadcn/ui", icon: SiShadcnui, color: "currentColor" },
+] as const
 
 const STEPS = [
   { title: "Browse", body: "Open any page for a live preview, its props table and the full source." },
@@ -34,16 +42,19 @@ export function DocsHome() {
           Animated React sections and complete templates, polished, responsive and ready to own. Instead of building every screen from scratch, copy a
           finished component or block, drop it in, and make it yours. Every one ships with motion and micro-interactions already built in.
         </p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {STACK.map((tech) => (
-            <li key={tech} className="rounded-full border bg-card px-3 py-1 text-xs text-muted-foreground">
-              {tech}
+        <ul className="mt-4 flex flex-wrap gap-2.5">
+          {STACK.map(({ name, icon: Icon, color }) => (
+            <li key={name} className="bezel-chip flex items-center gap-2 rounded-full! py-1.5 pr-4 pl-3 text-sm text-foreground/80">
+              <Icon className="size-4" color={color} />
+              {name}
             </li>
           ))}
         </ul>
       </motion.div>
 
-      <motion.div variants={item} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-chart-1/40 bg-chart-1/10 p-5">
+      <motion.div variants={item}>
+        <Bezel>
+        <div className="bezel-surface flex flex-wrap items-center justify-between gap-4 p-5">
         <div className="flex min-w-0 items-start gap-3">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-chart-1 text-black">
             <InfinityIcon className="size-4" />
@@ -63,6 +74,8 @@ export function DocsHome() {
         >
           <SiX className="size-3.5" /> Follow @{XProfile.handle}
         </motion.a>
+        </div>
+        </Bezel>
       </motion.div>
 
       <motion.section variants={item} className="space-y-4">
@@ -74,9 +87,10 @@ export function DocsHome() {
             return (
               <motion.li key={section} whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }}>
                 {first && (
+                  <Bezel className="h-full">
                   <Link
                     to={first.url}
-                    className="group flex h-full flex-col rounded-xl border bg-card p-4 transition-colors hover:border-chart-1/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                    className="bezel-surface group flex h-full flex-col p-4 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                   >
                     <span className="flex items-center justify-between">
                       <span className="font-medium">{section}</span>
@@ -85,6 +99,7 @@ export function DocsHome() {
                     <span className="mt-1 text-sm text-muted-foreground">{sectionBlurbs[section]}</span>
                     <span className="mt-3 text-xs font-medium text-chart-1">{items.length} pages</span>
                   </Link>
+                  </Bezel>
                 )}
               </motion.li>
             )
@@ -96,10 +111,14 @@ export function DocsHome() {
         <h2 className="text-xl font-semibold tracking-tight">How it works</h2>
         <ol className="grid gap-4 sm:grid-cols-3">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="rounded-xl border bg-card p-4">
-              <span className="flex size-7 items-center justify-center rounded-full bg-muted text-xs font-medium tabular-nums">{i + 1}</span>
-              <p className="mt-3 font-medium">{step.title}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
+            <li key={step.title}>
+              <Bezel className="h-full">
+                <div className="bezel-surface h-full p-4">
+                  <span className="bezel-chip flex size-7 items-center justify-center rounded-full! text-xs font-medium tabular-nums">{i + 1}</span>
+                  <p className="mt-3 font-medium">{step.title}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
+                </div>
+              </Bezel>
             </li>
           ))}
         </ol>

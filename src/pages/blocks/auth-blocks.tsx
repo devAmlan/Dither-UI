@@ -11,6 +11,8 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { SignupCard } from "@/components/signup-card"
 import { JoinCard } from "@/components/join-card"
+import { LogoutDialog } from "@/components/logout-dialog"
+import logoutDialogCode from "@/components/logout-dialog.tsx?raw"
 import { SplitLoginModal, SplitSignupModal } from "@/components/split-auth-modal"
 import splitAuthModalCode from "@/components/split-auth-modal.tsx?raw"
 
@@ -627,6 +629,18 @@ const joinCardProps = [
   { name: "memberCount", type: "number", default: "1855" },
 ]
 
+const logoutDialogUsageCode = `import { LogoutDialog } from "@/components/logout-dialog"
+
+export function Example() {
+  return <LogoutDialog email="maya@acme.com" onSignOut={() => authClient.signOut()} />
+}`
+
+const logoutDialogProps = [
+  { name: "email", type: "string", default: '"maya@acme.com"' },
+  { name: "onSignOut", type: "() => void", default: "— (called as the dialog closes)" },
+  { name: "trigger", type: "ReactNode", default: "outline Sign out button" },
+]
+
 export function AuthBlocksPage() {
   return (
     <div className="space-y-10">
@@ -700,6 +714,19 @@ export function AuthBlocksPage() {
         usageCode={splitLoginModalUsageCode}
         props={splitLoginModalProps}
         renderPreview={() => <SplitLoginModal />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Logout Dialog"
+        description="A sign-out confirmation on the Motion Dialog. A warning badge springs in with a slow pulse ring and an arrow that keeps nudging out, the account email sits under the copy so it is clear which session is ending, and the footer is a full-bleed split by dividers: Stay signed in on the left, Sign out on the right. Sign out spins, flips to a green Signed out confirmation, then the dialog closes by itself and calls onSignOut."
+        component="logout-dialog"
+        code={logoutDialogCode}
+        filename="components/logout-dialog.tsx"
+        usageCode={logoutDialogUsageCode}
+        props={logoutDialogProps}
+        renderPreview={() => <LogoutDialog />}
       />
     </div>
   )

@@ -4,6 +4,7 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { AnimatePresence } from "framer-motion"
 
 import { PageToolbar, type PageToolbarTab, type PreviewDevice } from "@/components/page-toolbar"
+import { Bezel } from "@/components/bezel"
 import { CodeBlock } from "@/components/code-block"
 import { DevicePreview } from "@/components/device-preview"
 import { InstallSection } from "@/components/install-section"
@@ -88,7 +89,7 @@ export function ComponentDocSection({
       )}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
             {hasSubPages && !sub && (
               <Link
@@ -112,24 +113,29 @@ export function ComponentDocSection({
 
       <AnimatePresence mode="wait" initial={false}>
         {tab === "code" ? (
-          <CodeBlock key="code" code={code} filename={filename} />
+          <Bezel key="code">
+            <CodeBlock code={code} filename={filename} className="bezel-surface" />
+          </Bezel>
         ) : tab === "preview" ? (
-          <div
-            key="preview"
-            className={cn(
-              "relative flex min-h-64 items-center justify-center rounded-xl border",
-              fullWidth && device === "desktop" ? "overflow-hidden" : "p-8",
-              previewClassName ?? "bg-muted/30"
-            )}
-          >
-            <DevicePreview device={device} fullWidth={fullWidth}>
-              {renderPreview(device)}
-            </DevicePreview>
-          </div>
+          <Bezel key="preview">
+            <div
+              className={cn(
+                "bezel-surface flex min-h-64 items-center justify-center",
+                fullWidth && device === "desktop" ? "overflow-hidden" : "p-4 sm:p-8",
+                previewClassName
+              )}
+            >
+              <DevicePreview device={device} fullWidth={fullWidth}>
+                {renderPreview(device)}
+              </DevicePreview>
+            </div>
+          </Bezel>
         ) : (
           <div key="usage" className="space-y-3">
             <h3 className="text-lg font-semibold">Usage</h3>
-            <CodeBlock code={usageCode} filename="app/page.tsx" />
+            <Bezel>
+              <CodeBlock code={usageCode} filename="app/page.tsx" className="bezel-surface" />
+            </Bezel>
           </div>
         )}
       </AnimatePresence>
@@ -138,23 +144,25 @@ export function ComponentDocSection({
 
       <div className="space-y-3">
         <h3 className="text-lg font-semibold">Props</h3>
-        <div className="overflow-hidden rounded-xl border">
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] gap-4 border-b bg-muted/40 px-4 py-2 text-xs font-medium text-muted-foreground uppercase">
-            <span>Prop</span>
-            <span>Type</span>
-            <span>Default</span>
-          </div>
-          {props.map((prop) => (
-            <div
-              key={prop.name}
-              className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] gap-4 border-b px-4 py-3 text-sm last:border-b-0"
-            >
-              <code className="font-mono text-foreground">{prop.name}</code>
-              <code className="font-mono text-xs break-words text-muted-foreground">{prop.type}</code>
-              <code className="font-mono text-xs text-muted-foreground">{prop.default}</code>
+        <Bezel>
+          <div className="bezel-surface overflow-hidden">
+            <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] gap-4 border-b bg-muted/40 px-4 py-2 text-xs sm:grid font-medium text-muted-foreground uppercase">
+              <span>Prop</span>
+              <span>Type</span>
+              <span>Default</span>
             </div>
-          ))}
+            {props.map((prop) => (
+              <div
+                key={prop.name}
+                className="grid gap-1 border-b px-4 py-3 text-sm last:border-b-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] sm:gap-4"
+              >
+                <code className="font-mono text-foreground">{prop.name}</code>
+                <code className="font-mono text-xs break-words text-muted-foreground">{prop.type}</code>
+                <code className="font-mono text-xs text-muted-foreground">{prop.default}</code>
+              </div>
+            ))}
         </div>
+        </Bezel>
       </div>
     </div>
   )

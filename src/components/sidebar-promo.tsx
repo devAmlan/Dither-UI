@@ -11,19 +11,21 @@ export function SidebarPromo() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 260, damping: 26, delay: 0.2 }}
-      className="mx-2 mb-2 overflow-hidden rounded-xl border bg-card group-data-[collapsible=icon]:hidden"
+      className="bezel-frame mx-2 mb-2 group-data-[collapsible=icon]:hidden"
     >
-      <div className="relative h-24 border-b bg-muted/30">
-        <DitherWaves className="text-chart-1 opacity-50" />
-      </div>
-      <div className="space-y-3 p-4">
-        <div className="space-y-1">
-          <p className="font-heading text-base font-semibold">Build faster with All-Access</p>
-          <p className="text-sm text-muted-foreground">Every component, block and template, yours to own with a one-time payment.</p>
+      <div className="bezel-surface overflow-hidden">
+        <div className="relative h-24 border-b bg-muted/30">
+          <DitherWaves className="text-chart-1 opacity-50" />
         </div>
-        <MotionButton ripple className="h-9 w-full" disabled={!isCheckoutConfigured} onClick={openCheckout}>
-          Get All-Access
-        </MotionButton>
+        <div className="space-y-3 p-4">
+          <div className="space-y-1">
+            <p className="font-heading text-base font-semibold">Build faster with All-Access</p>
+            <p className="text-sm text-muted-foreground">Every component, block and template, yours to own with a one-time payment.</p>
+          </div>
+          <MotionButton ripple className="h-9 w-full" disabled={!isCheckoutConfigured} onClick={openCheckout}>
+            Get All-Access
+          </MotionButton>
+        </div>
       </div>
     </motion.div>
   )

@@ -12,7 +12,7 @@ function TextShimmer({ duration = 2000, className, style, ...props }: TextShimme
     <span
       data-slot="text-shimmer"
       style={{ "--shimmer-duration": `${duration}ms`, ...style } as React.CSSProperties}
-      className={cn("shimmer inline-block text-foreground", className)}
+      className={cn("shimmer inline-block", className)}
       {...props}
     />
   )

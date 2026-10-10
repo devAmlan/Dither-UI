@@ -78,20 +78,23 @@ const item = {
 function BentoTile({ tile }: { tile: Tile }) {
   return (
     <motion.li variants={item} className={cn("min-h-60", tile.className)}>
+      <div className="bezel-frame h-full">
       <Link
         to={tile.url}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-chart-1/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.99]"
+        className="bezel-surface group relative flex h-full flex-col overflow-hidden focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.99]"
       >
         <DitherSpotlight className="text-chart-1 opacity-60" />
         {/* Preview only: the landing page never shows source, and the tile is one big link so the demo itself is not interactive. */}
-        <div className="pointer-events-none relative flex-1 [&>div]:h-full [&>div]:rounded-none [&>div]:border-0 [&>div]:bg-transparent">
+        <div className="pointer-events-none relative min-h-0 flex-1 overflow-hidden [&>div]:h-full [&>div]:rounded-none [&>div]:border-0 [&>div]:bg-transparent">
           <SectionPreview url={tile.url} />
         </div>
-        <div className="relative flex items-center justify-between border-t bg-card/80 px-4 py-3 backdrop-blur">
-          <span className="text-sm font-medium">{tile.title}</span>
-          <ArrowUpRightIcon className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-chart-1" />
+        {/* Fixed height and shrink-0, so a tall preview can never squeeze the footer: every card's footer is identical. */}
+        <div className="relative flex h-12 shrink-0 items-center justify-between border-t bg-card/80 px-4 backdrop-blur">
+          <span className="truncate text-sm font-medium">{tile.title}</span>
+          <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-chart-1" />
         </div>
       </Link>
+      </div>
     </motion.li>
   )
 }

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router"
 import { ArrowRightIcon, SparklesIcon } from "lucide-react"
 
 import { MotionButton } from "@/components/ditherui/motion-button"
+import { Bezel } from "@/components/bezel"
 import { AgentFlow } from "@/components/ditherui/agent-flow"
 import { HomeDitherStack } from "@/components/home-dither-stack"
 import { PricingSection } from "@/components/pricing-section"
@@ -68,7 +69,7 @@ export function HomeHero() {
           {/* Whatever sits in this frame is the day's drop. Preview only, the landing page never shows source. */}
           <Link
             to="/docs/components/agent-flow"
-            className="group mb-4 flex w-fit items-center gap-2 rounded-full border border-chart-1/40 bg-chart-1/10 py-1 pr-3 pl-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="bezel-chip group mb-4 flex w-fit items-center gap-2 rounded-full! py-1 pr-3 pl-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="relative flex size-2">
               <motion.span
@@ -82,7 +83,9 @@ export function HomeHero() {
             <span className="text-muted-foreground">Agent Flow</span>
             <ArrowRightIcon className="size-3.5 text-chart-1 transition-transform group-hover:translate-x-0.5" />
           </Link>
-          <AgentFlow />
+          <Bezel>
+            <AgentFlow className="bezel-surface rounded-xl! bg-background!" />
+          </Bezel>
         </motion.div>
       </main>
       </div>

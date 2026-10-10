@@ -14,11 +14,11 @@ import imageGenerationCode from "@/components/ditherui/image-generation.tsx?raw"
 const imageGenerationUsageCode = `import { ImageGeneration } from "@/components/ditherui/image-generation"
 
 export function Example() {
-  return <ImageGeneration prompt="a lone lighthouse on a cliff at golden hour" size="1024 × 1024" />
+  return <ImageGeneration prompt="a misty mountain range under a full moon" size="1024 × 1024" />
 }`
 
 const imageGenerationProps = [
-  { name: "prompt", type: "string", default: '"a lone lighthouse on a cliff at golden hour"' },
+  { name: "prompt", type: "string", default: '"a misty mountain range under a full moon"' },
   { name: "size", type: "string", default: '"1024 × 1024"' },
   { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
 ]

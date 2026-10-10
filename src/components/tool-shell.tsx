@@ -4,6 +4,7 @@ import { ArrowRightIcon, LayersIcon } from "lucide-react"
 import { motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
+import { Bezel } from "@/components/bezel"
 import { Slider } from "@/components/ui/slider"
 import { docsNav } from "@/lib/docs-nav"
 import { Tools, type ToolEntry } from "@/lib/tools"
@@ -40,7 +41,7 @@ export function CompareToggle({ showOriginal, onChange }: { showOriginal: boolea
     { label: "Original", original: true },
   ] as const
   return (
-    <div className="absolute top-3 right-3 z-10 flex gap-0.5 rounded-full border bg-background/80 p-0.5 text-xs font-medium backdrop-blur">
+    <div className="bezel-frame-sm absolute top-3 right-3 z-10 flex rounded-full! text-xs font-medium backdrop-blur">
       {options.map((option) => (
         <button
           key={option.label}
@@ -50,9 +51,9 @@ export function CompareToggle({ showOriginal, onChange }: { showOriginal: boolea
           className="relative cursor-pointer rounded-full px-3 py-1"
         >
           {showOriginal === option.original && (
-            <motion.span layoutId={pillId} className="absolute inset-0 rounded-full bg-primary" transition={{ type: "spring", stiffness: 500, damping: 30 }} />
+            <motion.span layoutId={pillId} className="bezel-chip absolute inset-0 rounded-full!" transition={{ type: "spring", stiffness: 500, damping: 30 }} />
           )}
-          <span className={showOriginal === option.original ? "relative text-primary-foreground" : "relative text-muted-foreground"}>
+          <span className={showOriginal === option.original ? "relative text-foreground" : "relative text-muted-foreground"}>
             {option.label}
           </span>
         </button>
@@ -79,16 +80,20 @@ export function ToolWorkspace({
   return (
     <div className="@container">
       <div className="grid gap-6 @3xl:h-[calc(100svh-8rem)] @3xl:grid-cols-[1fr_320px]">
-        <div className="relative flex min-h-[28rem] items-center justify-center overflow-hidden rounded-2xl border bg-muted/40 p-4">
-          {preview}
-        </div>
-        <div className="@3xl:relative">
-          <div className="flex flex-col rounded-2xl border bg-card @3xl:absolute @3xl:inset-0 @3xl:overflow-hidden">
-            <div className={cn("min-h-0 flex-1 space-y-5 overflow-y-auto p-4", hideScrollbar && "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden")}>
-            {controls}
-            </div>
-            <div className="space-y-2 border-t p-4">{actions}</div>
+        <Bezel>
+          <div className="bezel-surface relative flex h-full min-h-[28rem] items-center justify-center overflow-hidden p-4">
+            {preview}
           </div>
+        </Bezel>
+        <div className="@3xl:relative">
+          <Bezel className="flex flex-col @3xl:absolute @3xl:inset-0">
+            <div className="bezel-surface flex min-h-0 flex-1 flex-col overflow-hidden">
+              <div className={cn("min-h-0 flex-1 space-y-5 overflow-y-auto p-4", hideScrollbar && "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden")}>
+                {controls}
+              </div>
+              <div className="space-y-2 border-t p-4">{actions}</div>
+            </div>
+          </Bezel>
         </div>
       </div>
     </div>
@@ -165,9 +170,10 @@ export function LibraryCard({ inline = false }: { inline?: boolean }) {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 300, damping: 28, delay: 0.15 }}
-      className={cn("flex gap-3 rounded-2xl border bg-card p-4", inline ? "flex-col @2xl:flex-row @2xl:items-center @2xl:gap-5" : "flex-1 flex-col")}
+      className={cn("bezel-frame", !inline && "flex flex-1 flex-col")}
     >
-      <span className="flex size-9 items-center justify-center rounded-xl border bg-background">
+      <div className={cn("bezel-surface flex gap-3 p-4", inline ? "flex-col @2xl:flex-row @2xl:items-center @2xl:gap-5" : "flex-1 flex-col")}>
+      <span className="bezel-chip flex size-9 items-center justify-center rounded-xl!">
         <LayersIcon className="size-4 text-chart-1" />
       </span>
       <div className="space-y-1">
@@ -179,7 +185,7 @@ export function LibraryCard({ inline = false }: { inline?: boolean }) {
       {!inline && (
       <dl className="mt-2 grid grid-cols-3 gap-2">
         {LibraryStats.map((stat) => (
-          <div key={stat.label} className="rounded-xl border bg-background px-2 py-3 text-center">
+          <div key={stat.label} className="bezel-chip rounded-xl! px-2 py-3 text-center">
             <dd className="text-lg font-semibold tracking-tight text-chart-1">{stat.value}</dd>
             <dt className="text-xs text-muted-foreground">{stat.label}</dt>
           </div>
@@ -187,6 +193,7 @@ export function LibraryCard({ inline = false }: { inline?: boolean }) {
       </dl>
       )}
       <ExploreLink label="Explore the component library" className={cn(inline ? "@2xl:ml-auto" : "mt-auto")} />
+      </div>
     </motion.div>
   )
 }
@@ -206,8 +213,9 @@ export function MoreTools({ current }: { current: ToolEntry["to"] }) {
         {others.map((tool) => (
           <li key={tool.to}>
             <motion.div whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 400, damping: 28 }} className="h-full">
-              <Link to={tool.to} className="group flex h-full flex-col gap-3 rounded-2xl border bg-card p-4 transition-colors hover:bg-muted/50">
-                <span className="flex size-9 items-center justify-center rounded-xl border bg-background">
+              <Bezel className="h-full">
+              <Link to={tool.to} className="bezel-surface group flex h-full flex-col gap-3 p-4 transition-colors">
+                <span className="bezel-chip flex size-9 items-center justify-center rounded-xl!">
                   <tool.icon className="size-4" />
                 </span>
                 <span className="text-sm font-semibold tracking-tight">{tool.title}</span>
@@ -216,6 +224,7 @@ export function MoreTools({ current }: { current: ToolEntry["to"] }) {
                   <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
+              </Bezel>
             </motion.div>
           </li>
         ))}
@@ -238,17 +247,17 @@ export function Segmented<T extends string>({
 }) {
   const pillId = React.useId()
   return (
-    <div className="flex gap-0.5 rounded-lg border bg-background/60 p-0.5">
+    <div className="bezel-frame-sm flex">
       {options.map((option) => (
         <button
           key={option}
           type="button"
           aria-pressed={value === option}
           onClick={() => onChange(option)}
-          className="relative flex-1 cursor-pointer rounded-md px-2 py-1.5 text-xs transition-transform active:scale-95"
+          className="relative flex-1 cursor-pointer rounded-lg px-2 py-1 text-xs transition-transform active:scale-95"
         >
-          {value === option && <motion.span layoutId={pillId} className="absolute inset-0 rounded-md bg-primary" transition={{ type: "spring", stiffness: 500, damping: 30 }} />}
-          <span className={cn("relative", value === option ? "text-primary-foreground" : "text-muted-foreground")}>{labels[option]}</span>
+          {value === option && <motion.span layoutId={pillId} className="bezel-chip absolute inset-0" transition={{ type: "spring", stiffness: 500, damping: 30 }} />}
+          <span className={cn("relative", value === option ? "text-foreground" : "text-muted-foreground")}>{labels[option]}</span>
         </button>
       ))}
     </div>

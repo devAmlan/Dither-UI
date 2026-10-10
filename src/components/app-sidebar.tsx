@@ -81,7 +81,7 @@ function NavGroupIndicator({
       <motion.span
         aria-hidden
         style={{ top, height, opacity }}
-        className="pointer-events-none absolute inset-x-2.5 z-0 rounded-lg bg-linear-to-r from-sidebar-primary/15 via-sidebar-accent to-sidebar-accent shadow-sm ring-1 ring-sidebar-primary/25"
+        className="bezel-chip pointer-events-none absolute inset-x-2.5 z-0"
       >
       </motion.span>
       {items.map((item) => {
@@ -98,7 +98,7 @@ function NavGroupIndicator({
                 className="absolute right-full top-1/2 -translate-y-1/2 overflow-visible"
               >
                 <motion.path
-                  d={`M ${LINE_X} 0 C ${LINE_X} 11, 4 ${BRANCH_H / 2}, ${BRANCH_W} ${BRANCH_H / 2}`}
+                  d={`M ${LINE_X} 0 C ${LINE_X} 11, 4 ${BRANCH_H / 2}, ${BRANCH_W + 1} ${BRANCH_H / 2}`}
                   fill="none"
                   strokeWidth={1.5}
                   strokeLinecap="round"
@@ -121,7 +121,7 @@ function NavGroupIndicator({
             <SidebarMenuSubButton
               asChild
               isActive={isActive}
-              className="relative z-10 text-muted-foreground data-[size=md]:text-[14px] transition-colors duration-300 hover:text-sidebar-foreground data-active:bg-transparent data-active:font-medium data-active:text-sidebar-foreground"
+              className="relative z-10 -translate-x-0 rounded-lg text-muted-foreground focus-visible:ring-inset data-[size=md]:text-[14px] transition-colors duration-300 hover:text-sidebar-foreground data-active:bg-transparent data-active:font-medium data-active:text-sidebar-foreground"
             >
               <Link to={item.url} data-nav-url={item.url}>
                 <motion.span
@@ -178,7 +178,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   className="flex items-center justify-between px-2 py-1.5 text-xs font-medium tracking-wider text-muted-foreground uppercase"
                 >
                   {item.title}
-                  <span className="rounded-full bg-sidebar-accent px-1.5 py-0.5 text-[10px] tracking-normal tabular-nums">
+                  <span className="bezel-chip rounded-full! px-1.5 py-0.5 text-[10px] tracking-normal tabular-nums">
                     {item.items.length}
                   </span>
                 </motion.div>

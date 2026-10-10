@@ -55,15 +55,16 @@ export function HomeDailyDrops() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-80px" }}
-        className="relative overflow-hidden rounded-3xl border border-chart-1/50 bg-card shadow-[0_0_0_1px_var(--chart-1)]"
+        className="bezel-frame"
       >
+        <div className="bezel-surface overflow-hidden">
         <DitherWaves className="text-chart-1 opacity-25 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
         <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 h-48 w-2/3 -translate-x-1/2 rounded-full bg-chart-1/20 blur-3xl" />
 
         <div className="relative px-6 py-14 text-center sm:px-12">
           <motion.span
             variants={item}
-            className="inline-flex items-center gap-2 rounded-full border border-chart-1/40 bg-background/70 px-3 py-1 text-xs font-medium backdrop-blur"
+            className="bezel-chip inline-flex items-center gap-2 rounded-full! px-3 py-1 text-xs font-medium"
           >
             <span className="relative flex size-2">
               <motion.span
@@ -86,13 +87,11 @@ export function HomeDailyDrops() {
             DitherUI is not a snapshot. We ship a fresh component and a fresh block daily, openly, and you can watch every one land on X.
           </motion.p>
 
-          <motion.ul
-            variants={item}
-            className="mx-auto mt-10 grid max-w-3xl divide-y divide-chart-1/25 rounded-2xl border border-chart-1/40 bg-background/60 backdrop-blur sm:grid-cols-3 sm:divide-x sm:divide-y-0"
-          >
+          <motion.div variants={item} className="bezel-frame mx-auto mt-10 max-w-3xl">
+          <ul className="bezel-surface grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {stats.map(({ noun, chip, value, variants }) => (
               <li key={noun} className="relative px-6 py-6">
-                <span className="absolute top-4 right-4 rounded-full border border-chart-1/40 bg-chart-1/10 px-2.5 py-0.5 text-xs font-medium tabular-nums">
+                <span className="bezel-chip absolute top-4 right-4 rounded-full! px-2.5 py-0.5 text-xs font-medium tabular-nums">
                   {variants} variants
                 </span>
                 <p className="text-5xl font-semibold tracking-tight text-chart-1">
@@ -104,7 +103,8 @@ export function HomeDailyDrops() {
                 </p>
               </li>
             ))}
-          </motion.ul>
+          </ul>
+          </motion.div>
 
           <motion.p variants={item} className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2.5 text-sm sm:text-base">
             <InfinityIcon className="mt-0.5 size-4 shrink-0 text-chart-1" />
@@ -123,6 +123,7 @@ export function HomeDailyDrops() {
               <SiX /> Follow @{XProfile.handle} on X
             </MotionButton>
           </motion.div>
+        </div>
         </div>
       </motion.div>
     </section>

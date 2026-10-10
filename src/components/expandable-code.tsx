@@ -53,7 +53,7 @@ export function ExpandableCode({ children }: { children: React.ReactNode }) {
               setAnimated(true)
               setExpanded(true)
             }}
-            className="rounded-lg bg-muted px-4 py-1.5 text-sm font-medium shadow-sm hover:bg-muted/70"
+            className="bezel-chip rounded-lg! px-4 py-1.5 text-sm font-medium transition-colors hover:text-foreground active:scale-95"
           >
             Expand Code
           </button>

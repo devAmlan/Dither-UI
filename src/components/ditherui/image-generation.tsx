@@ -26,24 +26,52 @@ const STEPS = [
 
 const DITHER_CELL_PX = 3
 
-/** Pure: covers the frame in dither pixels; `coverage` 1→0 uncovers it, left edge first. */
-function drawCover(ctx: CanvasRenderingContext2D, cols: number, rows: number, coverage: number) {
+const EDGE_BAND = 0.22
+const NOISE_MIX = 0.35
+
+/** Deterministic per-pixel noise in [0, 1) (integer hash), so the grain is stable between frames. */
+function getPixelNoise(x: number, y: number) {
+  let h = Math.imul(x, 374761393) + Math.imul(y, 668265263)
+  h = Math.imul(h ^ (h >>> 13), 1274126177)
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296
+}
+
+/**
+ * Pure: covers the frame in dither pixels; `coverage` 1→0 uncovers it along a wavy diagonal front.
+ * Bayer gives the ordered structure, hash noise breaks up the grid, and pixels near the front
+ * are drawn in `edgeColor` so the reveal reads as a glowing leading edge.
+ */
+function drawCover(
+  ctx: CanvasRenderingContext2D,
+  cols: number,
+  rows: number,
+  coverage: number,
+  coverColor: string,
+  edgeColor: string
+) {
   ctx.clearRect(0, 0, cols, rows)
-  ctx.fillStyle = getComputedStyle(ctx.canvas).color
   for (let y = 0; y < rows; y += 1) {
+    const wave = 0.05 * Math.sin((y / rows) * 7)
     for (let x = 0; x < cols; x += 1) {
-      const level = 1.3 * coverage - 0.3 * (1 - x / cols)
-      if (getBayerThreshold(x, y) < level) ctx.fillRect(x, y, 1, 1)
+      const pos = 0.75 * (x / cols) + 0.25 * (y / rows) + wave
+      const level = 1.5 * coverage - 0.5 * (1 - pos)
+      const threshold = (1 - NOISE_MIX) * getBayerThreshold(x, y) + NOISE_MIX * getPixelNoise(x, y)
+      if (threshold >= level) continue
+      ctx.fillStyle = level - threshold < EDGE_BAND ? edgeColor : coverColor
+      ctx.fillRect(x, y, 1, 1)
     }
   }
 }
 
-// Golden-hour sky with a low sun, and a cliff rising from the lower left.
+// Night sky with a full moon and three layered mountain ridges.
 const SceneClassName =
-  "bg-[radial-gradient(circle_at_68%_62%,_oklch(0.95_0.12_90)_0%,_oklch(0.85_0.15_70)_8%,_transparent_38%),linear-gradient(to_bottom,_oklch(0.55_0.1_265),_oklch(0.72_0.14_40)_55%,_oklch(0.85_0.13_75)_70%)]"
-const CliffClassName =
-  "bg-[linear-gradient(to_bottom,_oklch(0.3_0.04_40),_oklch(0.16_0.03_30))] [clip-path:polygon(0_38%,18%_34%,36%_46%,48%_62%,60%_100%,0_100%)]"
-const SeaClassName = "bg-[linear-gradient(to_bottom,_oklch(0.6_0.1_50),_oklch(0.28_0.06_250))]"
+  "bg-[radial-gradient(circle_at_70%_28%,_oklch(0.97_0.03_95)_0%,_oklch(0.9_0.05_95)_6%,_oklch(0.6_0.1_280/0.35)_16%,_transparent_40%),linear-gradient(to_bottom,_oklch(0.2_0.07_275),_oklch(0.38_0.12_295)_60%,_oklch(0.55_0.13_340))]"
+const RidgeFarClassName =
+  "bg-[linear-gradient(to_bottom,_oklch(0.42_0.09_300),_oklch(0.3_0.07_290))] [clip-path:polygon(0_55%,14%_38%,28%_52%,44%_30%,60%_50%,76%_36%,100%_56%,100%_100%,0_100%)]"
+const RidgeMidClassName =
+  "bg-[linear-gradient(to_bottom,_oklch(0.3_0.07_290),_oklch(0.2_0.05_280))] [clip-path:polygon(0_62%,18%_46%,34%_60%,52%_40%,70%_58%,86%_44%,100%_60%,100%_100%,0_100%)]"
+const RidgeNearClassName =
+  "bg-[linear-gradient(to_bottom,_oklch(0.18_0.04_275),_oklch(0.1_0.03_270))] [clip-path:polygon(0_72%,22%_58%,40%_70%,62%_54%,82%_68%,100%_60%,100%_100%,0_100%)]"
 
 function getActiveStep(progress: number) {
   return STEPS.reduce((active, step, i) => (progress >= step.at ? i : active), 0)
@@ -56,7 +84,7 @@ export type ImageGenerationProps = React.ComponentProps<"div"> & {
 }
 
 function ImageGeneration({
-  prompt = "a lone lighthouse on a cliff at golden hour",
+  prompt = "a misty mountain range under a full moon",
   size = "1024 × 1024",
   className,
   ...props
@@ -86,7 +114,8 @@ function ImageGeneration({
     if (!canvas || !ctx) return
     canvas.width = Math.ceil(canvas.clientWidth / DITHER_CELL_PX)
     canvas.height = Math.ceil(canvas.clientHeight / DITHER_CELL_PX)
-    drawCover(ctx, canvas.width, canvas.height, 1 - progress / 100)
+    const style = getComputedStyle(canvas)
+    drawCover(ctx, canvas.width, canvas.height, 1 - progress / 100, style.color, style.getPropertyValue("--dither-edge"))
   }, [progress])
 
   function handleReplay() {
@@ -145,17 +174,16 @@ function ImageGeneration({
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className={cn("absolute inset-0", SceneClassName)}
         >
-          <div className={cn("absolute inset-x-0 bottom-0 h-[30%]", SeaClassName)} />
-          <div className={cn("absolute inset-x-0 bottom-0 h-[62%]", CliffClassName)} />
-          <div className="absolute bottom-[50%] left-[17%] h-[26%] w-[6%] bg-[oklch(0.95_0.02_60)] [clip-path:polygon(18%_0,82%_0,100%_100%,0_100%)]" />
-          <div className="absolute bottom-[75%] left-[18.5%] size-[3%] rounded-full bg-[oklch(0.95_0.15_95)] shadow-[0_0_24px_8px_oklch(0.9_0.15_90)]" />
+          <div className={cn("absolute inset-x-0 bottom-0 h-[70%]", RidgeFarClassName)} />
+          <div className={cn("absolute inset-x-0 bottom-0 h-[55%]", RidgeMidClassName)} />
+          <div className={cn("absolute inset-x-0 bottom-0 h-[40%]", RidgeNearClassName)} />
         </motion.div>
 
         {/* Ordered-dither cover: pixels switch off against a Bayer threshold as progress rises. */}
         <canvas
           ref={coverRef}
           aria-hidden
-          className="pointer-events-none absolute inset-0 size-full text-muted [image-rendering:pixelated]"
+          className="pointer-events-none absolute inset-0 size-full text-muted [--dither-edge:var(--color-foreground)] [image-rendering:pixelated]"
         />
 
         <div className="absolute inset-x-0 bottom-0 h-0.5 bg-foreground/10">

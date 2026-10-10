@@ -47,6 +47,7 @@ import { Route as DocsBlocksDialogBlocksRouteImport } from './routes/docs.blocks
 import { Route as DocsBlocksEmptyStateBlocksRouteImport } from './routes/docs.blocks.empty-state-blocks'
 import { Route as DocsBlocksFaqBlocksRouteImport } from './routes/docs.blocks.faq-blocks'
 import { Route as DocsBlocksFeatureBlocksRouteImport } from './routes/docs.blocks.feature-blocks'
+import { Route as DocsBlocksFeedbackBlocksRouteImport } from './routes/docs.blocks.feedback-blocks'
 import { Route as DocsBlocksFormBlocksRouteImport } from './routes/docs.blocks.form-blocks'
 import { Route as DocsBlocksHeroBlocksRouteImport } from './routes/docs.blocks.hero-blocks'
 import { Route as DocsBlocksListBlocksRouteImport } from './routes/docs.blocks.list-blocks'
@@ -57,6 +58,7 @@ import { Route as DocsComponentsAgentFlowRouteImport } from './routes/docs.compo
 import { Route as DocsComponentsAgentInlineDiffRouteImport } from './routes/docs.components.agent-inline-diff'
 import { Route as DocsComponentsAgentRunRouteImport } from './routes/docs.components.agent-run'
 import { Route as DocsComponentsAgentTaskListRouteImport } from './routes/docs.components.agent-task-list'
+import { Route as DocsComponentsAiChartCardRouteImport } from './routes/docs.components.ai-chart-card'
 import { Route as DocsComponentsAiQuestionnaireRouteImport } from './routes/docs.components.ai-questionnaire'
 import { Route as DocsComponentsAreaChartRouteImport } from './routes/docs.components.area-chart'
 import { Route as DocsComponentsAvatarRouteImport } from './routes/docs.components.avatar'
@@ -87,6 +89,7 @@ import { Route as DocsComponentsMultiSelectRouteImport } from './routes/docs.com
 import { Route as DocsComponentsPaginationRouteImport } from './routes/docs.components.pagination'
 import { Route as DocsComponentsPeoplePickerRouteImport } from './routes/docs.components.people-picker'
 import { Route as DocsComponentsPieChartRouteImport } from './routes/docs.components.pie-chart'
+import { Route as DocsComponentsPixelBurstRouteImport } from './routes/docs.components.pixel-burst'
 import { Route as DocsComponentsProgressRouteImport } from './routes/docs.components.progress'
 import { Route as DocsComponentsPromptInputRouteImport } from './routes/docs.components.prompt-input'
 import { Route as DocsComponentsRadioGroupRouteImport } from './routes/docs.components.radio-group'
@@ -99,6 +102,7 @@ import { Route as DocsComponentsSwitchRouteImport } from './routes/docs.componen
 import { Route as DocsComponentsTableRouteImport } from './routes/docs.components.table'
 import { Route as DocsComponentsTabsRouteImport } from './routes/docs.components.tabs'
 import { Route as DocsComponentsTextareaRouteImport } from './routes/docs.components.textarea'
+import { Route as DocsComponentsThinkingTextRouteImport } from './routes/docs.components.thinking-text'
 import { Route as DocsComponentsTimePickerRouteImport } from './routes/docs.components.time-picker'
 import { Route as DocsComponentsToastRouteImport } from './routes/docs.components.toast'
 import { Route as DocsComponentsTooltipRouteImport } from './routes/docs.components.tooltip'
@@ -111,6 +115,7 @@ import { Route as DocsBlocksDashboardBlocksSubRouteImport } from './routes/docs.
 import { Route as DocsBlocksDialogBlocksSubRouteImport } from './routes/docs.blocks.dialog-blocks_.$sub'
 import { Route as DocsBlocksFaqBlocksSubRouteImport } from './routes/docs.blocks.faq-blocks_.$sub'
 import { Route as DocsBlocksFeatureBlocksSubRouteImport } from './routes/docs.blocks.feature-blocks_.$sub'
+import { Route as DocsBlocksFeedbackBlocksSubRouteImport } from './routes/docs.blocks.feedback-blocks_.$sub'
 import { Route as DocsBlocksHeroBlocksSubRouteImport } from './routes/docs.blocks.hero-blocks_.$sub'
 import { Route as DocsBlocksScheduleBlocksSubRouteImport } from './routes/docs.blocks.schedule-blocks_.$sub'
 import { Route as DocsBlocksSearchBlocksSubRouteImport } from './routes/docs.blocks.search-blocks_.$sub'
@@ -319,6 +324,12 @@ const DocsBlocksFeatureBlocksRoute = DocsBlocksFeatureBlocksRouteImport.update({
   path: '/blocks/feature-blocks',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsBlocksFeedbackBlocksRoute =
+  DocsBlocksFeedbackBlocksRouteImport.update({
+    id: '/blocks/feedback-blocks',
+    path: '/blocks/feedback-blocks',
+    getParentRoute: () => DocsRoute,
+  } as any)
 const DocsBlocksFormBlocksRoute = DocsBlocksFormBlocksRouteImport.update({
   id: '/blocks/form-blocks',
   path: '/blocks/form-blocks',
@@ -370,6 +381,12 @@ const DocsComponentsAgentTaskListRoute =
   DocsComponentsAgentTaskListRouteImport.update({
     id: '/components/agent-task-list',
     path: '/components/agent-task-list',
+    getParentRoute: () => DocsRoute,
+  } as any)
+const DocsComponentsAiChartCardRoute =
+  DocsComponentsAiChartCardRouteImport.update({
+    id: '/components/ai-chart-card',
+    path: '/components/ai-chart-card',
     getParentRoute: () => DocsRoute,
   } as any)
 const DocsComponentsAiQuestionnaireRoute =
@@ -539,6 +556,12 @@ const DocsComponentsPieChartRoute = DocsComponentsPieChartRouteImport.update({
   path: '/components/pie-chart',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsComponentsPixelBurstRoute =
+  DocsComponentsPixelBurstRouteImport.update({
+    id: '/components/pixel-burst',
+    path: '/components/pixel-burst',
+    getParentRoute: () => DocsRoute,
+  } as any)
 const DocsComponentsProgressRoute = DocsComponentsProgressRouteImport.update({
   id: '/components/progress',
   path: '/components/progress',
@@ -603,6 +626,12 @@ const DocsComponentsTextareaRoute = DocsComponentsTextareaRouteImport.update({
   path: '/components/textarea',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsComponentsThinkingTextRoute =
+  DocsComponentsThinkingTextRouteImport.update({
+    id: '/components/thinking-text',
+    path: '/components/thinking-text',
+    getParentRoute: () => DocsRoute,
+  } as any)
 const DocsComponentsTimePickerRoute =
   DocsComponentsTimePickerRouteImport.update({
     id: '/components/time-picker',
@@ -667,6 +696,12 @@ const DocsBlocksFeatureBlocksSubRoute =
   DocsBlocksFeatureBlocksSubRouteImport.update({
     id: '/blocks/feature-blocks_/$sub',
     path: '/blocks/feature-blocks/$sub',
+    getParentRoute: () => DocsRoute,
+  } as any)
+const DocsBlocksFeedbackBlocksSubRoute =
+  DocsBlocksFeedbackBlocksSubRouteImport.update({
+    id: '/blocks/feedback-blocks_/$sub',
+    path: '/blocks/feedback-blocks/$sub',
     getParentRoute: () => DocsRoute,
   } as any)
 const DocsBlocksHeroBlocksSubRoute = DocsBlocksHeroBlocksSubRouteImport.update({
@@ -783,6 +818,7 @@ export interface FileRoutesByFullPath {
   '/docs/blocks/empty-state-blocks': typeof DocsBlocksEmptyStateBlocksRoute
   '/docs/blocks/faq-blocks': typeof DocsBlocksFaqBlocksRoute
   '/docs/blocks/feature-blocks': typeof DocsBlocksFeatureBlocksRoute
+  '/docs/blocks/feedback-blocks': typeof DocsBlocksFeedbackBlocksRoute
   '/docs/blocks/form-blocks': typeof DocsBlocksFormBlocksRoute
   '/docs/blocks/hero-blocks': typeof DocsBlocksHeroBlocksRoute
   '/docs/blocks/list-blocks': typeof DocsBlocksListBlocksRoute
@@ -793,6 +829,7 @@ export interface FileRoutesByFullPath {
   '/docs/components/agent-inline-diff': typeof DocsComponentsAgentInlineDiffRoute
   '/docs/components/agent-run': typeof DocsComponentsAgentRunRoute
   '/docs/components/agent-task-list': typeof DocsComponentsAgentTaskListRoute
+  '/docs/components/ai-chart-card': typeof DocsComponentsAiChartCardRoute
   '/docs/components/ai-questionnaire': typeof DocsComponentsAiQuestionnaireRoute
   '/docs/components/area-chart': typeof DocsComponentsAreaChartRoute
   '/docs/components/avatar': typeof DocsComponentsAvatarRoute
@@ -823,6 +860,7 @@ export interface FileRoutesByFullPath {
   '/docs/components/pagination': typeof DocsComponentsPaginationRoute
   '/docs/components/people-picker': typeof DocsComponentsPeoplePickerRoute
   '/docs/components/pie-chart': typeof DocsComponentsPieChartRoute
+  '/docs/components/pixel-burst': typeof DocsComponentsPixelBurstRoute
   '/docs/components/progress': typeof DocsComponentsProgressRoute
   '/docs/components/prompt-input': typeof DocsComponentsPromptInputRoute
   '/docs/components/radio-group': typeof DocsComponentsRadioGroupRoute
@@ -835,6 +873,7 @@ export interface FileRoutesByFullPath {
   '/docs/components/table': typeof DocsComponentsTableRoute
   '/docs/components/tabs': typeof DocsComponentsTabsRoute
   '/docs/components/textarea': typeof DocsComponentsTextareaRoute
+  '/docs/components/thinking-text': typeof DocsComponentsThinkingTextRoute
   '/docs/components/time-picker': typeof DocsComponentsTimePickerRoute
   '/docs/components/toast': typeof DocsComponentsToastRoute
   '/docs/components/tooltip': typeof DocsComponentsTooltipRoute
@@ -847,6 +886,7 @@ export interface FileRoutesByFullPath {
   '/docs/blocks/dialog-blocks/$sub': typeof DocsBlocksDialogBlocksSubRoute
   '/docs/blocks/faq-blocks/$sub': typeof DocsBlocksFaqBlocksSubRoute
   '/docs/blocks/feature-blocks/$sub': typeof DocsBlocksFeatureBlocksSubRoute
+  '/docs/blocks/feedback-blocks/$sub': typeof DocsBlocksFeedbackBlocksSubRoute
   '/docs/blocks/hero-blocks/$sub': typeof DocsBlocksHeroBlocksSubRoute
   '/docs/blocks/schedule-blocks/$sub': typeof DocsBlocksScheduleBlocksSubRoute
   '/docs/blocks/search-blocks/$sub': typeof DocsBlocksSearchBlocksSubRoute
@@ -898,6 +938,7 @@ export interface FileRoutesByTo {
   '/docs/blocks/empty-state-blocks': typeof DocsBlocksEmptyStateBlocksRoute
   '/docs/blocks/faq-blocks': typeof DocsBlocksFaqBlocksRoute
   '/docs/blocks/feature-blocks': typeof DocsBlocksFeatureBlocksRoute
+  '/docs/blocks/feedback-blocks': typeof DocsBlocksFeedbackBlocksRoute
   '/docs/blocks/form-blocks': typeof DocsBlocksFormBlocksRoute
   '/docs/blocks/hero-blocks': typeof DocsBlocksHeroBlocksRoute
   '/docs/blocks/list-blocks': typeof DocsBlocksListBlocksRoute
@@ -908,6 +949,7 @@ export interface FileRoutesByTo {
   '/docs/components/agent-inline-diff': typeof DocsComponentsAgentInlineDiffRoute
   '/docs/components/agent-run': typeof DocsComponentsAgentRunRoute
   '/docs/components/agent-task-list': typeof DocsComponentsAgentTaskListRoute
+  '/docs/components/ai-chart-card': typeof DocsComponentsAiChartCardRoute
   '/docs/components/ai-questionnaire': typeof DocsComponentsAiQuestionnaireRoute
   '/docs/components/area-chart': typeof DocsComponentsAreaChartRoute
   '/docs/components/avatar': typeof DocsComponentsAvatarRoute
@@ -938,6 +980,7 @@ export interface FileRoutesByTo {
   '/docs/components/pagination': typeof DocsComponentsPaginationRoute
   '/docs/components/people-picker': typeof DocsComponentsPeoplePickerRoute
   '/docs/components/pie-chart': typeof DocsComponentsPieChartRoute
+  '/docs/components/pixel-burst': typeof DocsComponentsPixelBurstRoute
   '/docs/components/progress': typeof DocsComponentsProgressRoute
   '/docs/components/prompt-input': typeof DocsComponentsPromptInputRoute
   '/docs/components/radio-group': typeof DocsComponentsRadioGroupRoute
@@ -950,6 +993,7 @@ export interface FileRoutesByTo {
   '/docs/components/table': typeof DocsComponentsTableRoute
   '/docs/components/tabs': typeof DocsComponentsTabsRoute
   '/docs/components/textarea': typeof DocsComponentsTextareaRoute
+  '/docs/components/thinking-text': typeof DocsComponentsThinkingTextRoute
   '/docs/components/time-picker': typeof DocsComponentsTimePickerRoute
   '/docs/components/toast': typeof DocsComponentsToastRoute
   '/docs/components/tooltip': typeof DocsComponentsTooltipRoute
@@ -962,6 +1006,7 @@ export interface FileRoutesByTo {
   '/docs/blocks/dialog-blocks/$sub': typeof DocsBlocksDialogBlocksSubRoute
   '/docs/blocks/faq-blocks/$sub': typeof DocsBlocksFaqBlocksSubRoute
   '/docs/blocks/feature-blocks/$sub': typeof DocsBlocksFeatureBlocksSubRoute
+  '/docs/blocks/feedback-blocks/$sub': typeof DocsBlocksFeedbackBlocksSubRoute
   '/docs/blocks/hero-blocks/$sub': typeof DocsBlocksHeroBlocksSubRoute
   '/docs/blocks/schedule-blocks/$sub': typeof DocsBlocksScheduleBlocksSubRoute
   '/docs/blocks/search-blocks/$sub': typeof DocsBlocksSearchBlocksSubRoute
@@ -1016,6 +1061,7 @@ export interface FileRoutesById {
   '/docs/blocks/empty-state-blocks': typeof DocsBlocksEmptyStateBlocksRoute
   '/docs/blocks/faq-blocks': typeof DocsBlocksFaqBlocksRoute
   '/docs/blocks/feature-blocks': typeof DocsBlocksFeatureBlocksRoute
+  '/docs/blocks/feedback-blocks': typeof DocsBlocksFeedbackBlocksRoute
   '/docs/blocks/form-blocks': typeof DocsBlocksFormBlocksRoute
   '/docs/blocks/hero-blocks': typeof DocsBlocksHeroBlocksRoute
   '/docs/blocks/list-blocks': typeof DocsBlocksListBlocksRoute
@@ -1026,6 +1072,7 @@ export interface FileRoutesById {
   '/docs/components/agent-inline-diff': typeof DocsComponentsAgentInlineDiffRoute
   '/docs/components/agent-run': typeof DocsComponentsAgentRunRoute
   '/docs/components/agent-task-list': typeof DocsComponentsAgentTaskListRoute
+  '/docs/components/ai-chart-card': typeof DocsComponentsAiChartCardRoute
   '/docs/components/ai-questionnaire': typeof DocsComponentsAiQuestionnaireRoute
   '/docs/components/area-chart': typeof DocsComponentsAreaChartRoute
   '/docs/components/avatar': typeof DocsComponentsAvatarRoute
@@ -1056,6 +1103,7 @@ export interface FileRoutesById {
   '/docs/components/pagination': typeof DocsComponentsPaginationRoute
   '/docs/components/people-picker': typeof DocsComponentsPeoplePickerRoute
   '/docs/components/pie-chart': typeof DocsComponentsPieChartRoute
+  '/docs/components/pixel-burst': typeof DocsComponentsPixelBurstRoute
   '/docs/components/progress': typeof DocsComponentsProgressRoute
   '/docs/components/prompt-input': typeof DocsComponentsPromptInputRoute
   '/docs/components/radio-group': typeof DocsComponentsRadioGroupRoute
@@ -1068,6 +1116,7 @@ export interface FileRoutesById {
   '/docs/components/table': typeof DocsComponentsTableRoute
   '/docs/components/tabs': typeof DocsComponentsTabsRoute
   '/docs/components/textarea': typeof DocsComponentsTextareaRoute
+  '/docs/components/thinking-text': typeof DocsComponentsThinkingTextRoute
   '/docs/components/time-picker': typeof DocsComponentsTimePickerRoute
   '/docs/components/toast': typeof DocsComponentsToastRoute
   '/docs/components/tooltip': typeof DocsComponentsTooltipRoute
@@ -1080,6 +1129,7 @@ export interface FileRoutesById {
   '/docs/blocks/dialog-blocks_/$sub': typeof DocsBlocksDialogBlocksSubRoute
   '/docs/blocks/faq-blocks_/$sub': typeof DocsBlocksFaqBlocksSubRoute
   '/docs/blocks/feature-blocks_/$sub': typeof DocsBlocksFeatureBlocksSubRoute
+  '/docs/blocks/feedback-blocks_/$sub': typeof DocsBlocksFeedbackBlocksSubRoute
   '/docs/blocks/hero-blocks_/$sub': typeof DocsBlocksHeroBlocksSubRoute
   '/docs/blocks/schedule-blocks_/$sub': typeof DocsBlocksScheduleBlocksSubRoute
   '/docs/blocks/search-blocks_/$sub': typeof DocsBlocksSearchBlocksSubRoute
@@ -1135,6 +1185,7 @@ export interface FileRouteTypes {
     | '/docs/blocks/empty-state-blocks'
     | '/docs/blocks/faq-blocks'
     | '/docs/blocks/feature-blocks'
+    | '/docs/blocks/feedback-blocks'
     | '/docs/blocks/form-blocks'
     | '/docs/blocks/hero-blocks'
     | '/docs/blocks/list-blocks'
@@ -1145,6 +1196,7 @@ export interface FileRouteTypes {
     | '/docs/components/agent-inline-diff'
     | '/docs/components/agent-run'
     | '/docs/components/agent-task-list'
+    | '/docs/components/ai-chart-card'
     | '/docs/components/ai-questionnaire'
     | '/docs/components/area-chart'
     | '/docs/components/avatar'
@@ -1175,6 +1227,7 @@ export interface FileRouteTypes {
     | '/docs/components/pagination'
     | '/docs/components/people-picker'
     | '/docs/components/pie-chart'
+    | '/docs/components/pixel-burst'
     | '/docs/components/progress'
     | '/docs/components/prompt-input'
     | '/docs/components/radio-group'
@@ -1187,6 +1240,7 @@ export interface FileRouteTypes {
     | '/docs/components/table'
     | '/docs/components/tabs'
     | '/docs/components/textarea'
+    | '/docs/components/thinking-text'
     | '/docs/components/time-picker'
     | '/docs/components/toast'
     | '/docs/components/tooltip'
@@ -1199,6 +1253,7 @@ export interface FileRouteTypes {
     | '/docs/blocks/dialog-blocks/$sub'
     | '/docs/blocks/faq-blocks/$sub'
     | '/docs/blocks/feature-blocks/$sub'
+    | '/docs/blocks/feedback-blocks/$sub'
     | '/docs/blocks/hero-blocks/$sub'
     | '/docs/blocks/schedule-blocks/$sub'
     | '/docs/blocks/search-blocks/$sub'
@@ -1250,6 +1305,7 @@ export interface FileRouteTypes {
     | '/docs/blocks/empty-state-blocks'
     | '/docs/blocks/faq-blocks'
     | '/docs/blocks/feature-blocks'
+    | '/docs/blocks/feedback-blocks'
     | '/docs/blocks/form-blocks'
     | '/docs/blocks/hero-blocks'
     | '/docs/blocks/list-blocks'
@@ -1260,6 +1316,7 @@ export interface FileRouteTypes {
     | '/docs/components/agent-inline-diff'
     | '/docs/components/agent-run'
     | '/docs/components/agent-task-list'
+    | '/docs/components/ai-chart-card'
     | '/docs/components/ai-questionnaire'
     | '/docs/components/area-chart'
     | '/docs/components/avatar'
@@ -1290,6 +1347,7 @@ export interface FileRouteTypes {
     | '/docs/components/pagination'
     | '/docs/components/people-picker'
     | '/docs/components/pie-chart'
+    | '/docs/components/pixel-burst'
     | '/docs/components/progress'
     | '/docs/components/prompt-input'
     | '/docs/components/radio-group'
@@ -1302,6 +1360,7 @@ export interface FileRouteTypes {
     | '/docs/components/table'
     | '/docs/components/tabs'
     | '/docs/components/textarea'
+    | '/docs/components/thinking-text'
     | '/docs/components/time-picker'
     | '/docs/components/toast'
     | '/docs/components/tooltip'
@@ -1314,6 +1373,7 @@ export interface FileRouteTypes {
     | '/docs/blocks/dialog-blocks/$sub'
     | '/docs/blocks/faq-blocks/$sub'
     | '/docs/blocks/feature-blocks/$sub'
+    | '/docs/blocks/feedback-blocks/$sub'
     | '/docs/blocks/hero-blocks/$sub'
     | '/docs/blocks/schedule-blocks/$sub'
     | '/docs/blocks/search-blocks/$sub'
@@ -1367,6 +1427,7 @@ export interface FileRouteTypes {
     | '/docs/blocks/empty-state-blocks'
     | '/docs/blocks/faq-blocks'
     | '/docs/blocks/feature-blocks'
+    | '/docs/blocks/feedback-blocks'
     | '/docs/blocks/form-blocks'
     | '/docs/blocks/hero-blocks'
     | '/docs/blocks/list-blocks'
@@ -1377,6 +1438,7 @@ export interface FileRouteTypes {
     | '/docs/components/agent-inline-diff'
     | '/docs/components/agent-run'
     | '/docs/components/agent-task-list'
+    | '/docs/components/ai-chart-card'
     | '/docs/components/ai-questionnaire'
     | '/docs/components/area-chart'
     | '/docs/components/avatar'
@@ -1407,6 +1469,7 @@ export interface FileRouteTypes {
     | '/docs/components/pagination'
     | '/docs/components/people-picker'
     | '/docs/components/pie-chart'
+    | '/docs/components/pixel-burst'
     | '/docs/components/progress'
     | '/docs/components/prompt-input'
     | '/docs/components/radio-group'
@@ -1419,6 +1482,7 @@ export interface FileRouteTypes {
     | '/docs/components/table'
     | '/docs/components/tabs'
     | '/docs/components/textarea'
+    | '/docs/components/thinking-text'
     | '/docs/components/time-picker'
     | '/docs/components/toast'
     | '/docs/components/tooltip'
@@ -1431,6 +1495,7 @@ export interface FileRouteTypes {
     | '/docs/blocks/dialog-blocks_/$sub'
     | '/docs/blocks/faq-blocks_/$sub'
     | '/docs/blocks/feature-blocks_/$sub'
+    | '/docs/blocks/feedback-blocks_/$sub'
     | '/docs/blocks/hero-blocks_/$sub'
     | '/docs/blocks/schedule-blocks_/$sub'
     | '/docs/blocks/search-blocks_/$sub'
@@ -1735,6 +1800,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsBlocksFeatureBlocksRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/blocks/feedback-blocks': {
+      id: '/docs/blocks/feedback-blocks'
+      path: '/blocks/feedback-blocks'
+      fullPath: '/docs/blocks/feedback-blocks'
+      preLoaderRoute: typeof DocsBlocksFeedbackBlocksRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/blocks/form-blocks': {
       id: '/docs/blocks/form-blocks'
       path: '/blocks/form-blocks'
@@ -1803,6 +1875,13 @@ declare module '@tanstack/react-router' {
       path: '/components/agent-task-list'
       fullPath: '/docs/components/agent-task-list'
       preLoaderRoute: typeof DocsComponentsAgentTaskListRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/components/ai-chart-card': {
+      id: '/docs/components/ai-chart-card'
+      path: '/components/ai-chart-card'
+      fullPath: '/docs/components/ai-chart-card'
+      preLoaderRoute: typeof DocsComponentsAiChartCardRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/ai-questionnaire': {
@@ -2015,6 +2094,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsPieChartRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/components/pixel-burst': {
+      id: '/docs/components/pixel-burst'
+      path: '/components/pixel-burst'
+      fullPath: '/docs/components/pixel-burst'
+      preLoaderRoute: typeof DocsComponentsPixelBurstRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/components/progress': {
       id: '/docs/components/progress'
       path: '/components/progress'
@@ -2099,6 +2185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsTextareaRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/components/thinking-text': {
+      id: '/docs/components/thinking-text'
+      path: '/components/thinking-text'
+      fullPath: '/docs/components/thinking-text'
+      preLoaderRoute: typeof DocsComponentsThinkingTextRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/components/time-picker': {
       id: '/docs/components/time-picker'
       path: '/components/time-picker'
@@ -2181,6 +2274,13 @@ declare module '@tanstack/react-router' {
       path: '/blocks/feature-blocks/$sub'
       fullPath: '/docs/blocks/feature-blocks/$sub'
       preLoaderRoute: typeof DocsBlocksFeatureBlocksSubRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/blocks/feedback-blocks_/$sub': {
+      id: '/docs/blocks/feedback-blocks_/$sub'
+      path: '/blocks/feedback-blocks/$sub'
+      fullPath: '/docs/blocks/feedback-blocks/$sub'
+      preLoaderRoute: typeof DocsBlocksFeedbackBlocksSubRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/blocks/hero-blocks_/$sub': {
@@ -2317,6 +2417,7 @@ interface DocsRouteChildren {
   DocsBlocksEmptyStateBlocksRoute: typeof DocsBlocksEmptyStateBlocksRoute
   DocsBlocksFaqBlocksRoute: typeof DocsBlocksFaqBlocksRoute
   DocsBlocksFeatureBlocksRoute: typeof DocsBlocksFeatureBlocksRoute
+  DocsBlocksFeedbackBlocksRoute: typeof DocsBlocksFeedbackBlocksRoute
   DocsBlocksFormBlocksRoute: typeof DocsBlocksFormBlocksRoute
   DocsBlocksHeroBlocksRoute: typeof DocsBlocksHeroBlocksRoute
   DocsBlocksListBlocksRoute: typeof DocsBlocksListBlocksRoute
@@ -2327,6 +2428,7 @@ interface DocsRouteChildren {
   DocsComponentsAgentInlineDiffRoute: typeof DocsComponentsAgentInlineDiffRoute
   DocsComponentsAgentRunRoute: typeof DocsComponentsAgentRunRoute
   DocsComponentsAgentTaskListRoute: typeof DocsComponentsAgentTaskListRoute
+  DocsComponentsAiChartCardRoute: typeof DocsComponentsAiChartCardRoute
   DocsComponentsAiQuestionnaireRoute: typeof DocsComponentsAiQuestionnaireRoute
   DocsComponentsAreaChartRoute: typeof DocsComponentsAreaChartRoute
   DocsComponentsAvatarRoute: typeof DocsComponentsAvatarRoute
@@ -2357,6 +2459,7 @@ interface DocsRouteChildren {
   DocsComponentsPaginationRoute: typeof DocsComponentsPaginationRoute
   DocsComponentsPeoplePickerRoute: typeof DocsComponentsPeoplePickerRoute
   DocsComponentsPieChartRoute: typeof DocsComponentsPieChartRoute
+  DocsComponentsPixelBurstRoute: typeof DocsComponentsPixelBurstRoute
   DocsComponentsProgressRoute: typeof DocsComponentsProgressRoute
   DocsComponentsPromptInputRoute: typeof DocsComponentsPromptInputRoute
   DocsComponentsRadioGroupRoute: typeof DocsComponentsRadioGroupRoute
@@ -2369,6 +2472,7 @@ interface DocsRouteChildren {
   DocsComponentsTableRoute: typeof DocsComponentsTableRoute
   DocsComponentsTabsRoute: typeof DocsComponentsTabsRoute
   DocsComponentsTextareaRoute: typeof DocsComponentsTextareaRoute
+  DocsComponentsThinkingTextRoute: typeof DocsComponentsThinkingTextRoute
   DocsComponentsTimePickerRoute: typeof DocsComponentsTimePickerRoute
   DocsComponentsToastRoute: typeof DocsComponentsToastRoute
   DocsComponentsTooltipRoute: typeof DocsComponentsTooltipRoute
@@ -2381,6 +2485,7 @@ interface DocsRouteChildren {
   DocsBlocksDialogBlocksSubRoute: typeof DocsBlocksDialogBlocksSubRoute
   DocsBlocksFaqBlocksSubRoute: typeof DocsBlocksFaqBlocksSubRoute
   DocsBlocksFeatureBlocksSubRoute: typeof DocsBlocksFeatureBlocksSubRoute
+  DocsBlocksFeedbackBlocksSubRoute: typeof DocsBlocksFeedbackBlocksSubRoute
   DocsBlocksHeroBlocksSubRoute: typeof DocsBlocksHeroBlocksSubRoute
   DocsBlocksScheduleBlocksSubRoute: typeof DocsBlocksScheduleBlocksSubRoute
   DocsBlocksSearchBlocksSubRoute: typeof DocsBlocksSearchBlocksSubRoute
@@ -2408,6 +2513,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsBlocksEmptyStateBlocksRoute: DocsBlocksEmptyStateBlocksRoute,
   DocsBlocksFaqBlocksRoute: DocsBlocksFaqBlocksRoute,
   DocsBlocksFeatureBlocksRoute: DocsBlocksFeatureBlocksRoute,
+  DocsBlocksFeedbackBlocksRoute: DocsBlocksFeedbackBlocksRoute,
   DocsBlocksFormBlocksRoute: DocsBlocksFormBlocksRoute,
   DocsBlocksHeroBlocksRoute: DocsBlocksHeroBlocksRoute,
   DocsBlocksListBlocksRoute: DocsBlocksListBlocksRoute,
@@ -2418,6 +2524,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsComponentsAgentInlineDiffRoute: DocsComponentsAgentInlineDiffRoute,
   DocsComponentsAgentRunRoute: DocsComponentsAgentRunRoute,
   DocsComponentsAgentTaskListRoute: DocsComponentsAgentTaskListRoute,
+  DocsComponentsAiChartCardRoute: DocsComponentsAiChartCardRoute,
   DocsComponentsAiQuestionnaireRoute: DocsComponentsAiQuestionnaireRoute,
   DocsComponentsAreaChartRoute: DocsComponentsAreaChartRoute,
   DocsComponentsAvatarRoute: DocsComponentsAvatarRoute,
@@ -2448,6 +2555,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsComponentsPaginationRoute: DocsComponentsPaginationRoute,
   DocsComponentsPeoplePickerRoute: DocsComponentsPeoplePickerRoute,
   DocsComponentsPieChartRoute: DocsComponentsPieChartRoute,
+  DocsComponentsPixelBurstRoute: DocsComponentsPixelBurstRoute,
   DocsComponentsProgressRoute: DocsComponentsProgressRoute,
   DocsComponentsPromptInputRoute: DocsComponentsPromptInputRoute,
   DocsComponentsRadioGroupRoute: DocsComponentsRadioGroupRoute,
@@ -2460,6 +2568,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsComponentsTableRoute: DocsComponentsTableRoute,
   DocsComponentsTabsRoute: DocsComponentsTabsRoute,
   DocsComponentsTextareaRoute: DocsComponentsTextareaRoute,
+  DocsComponentsThinkingTextRoute: DocsComponentsThinkingTextRoute,
   DocsComponentsTimePickerRoute: DocsComponentsTimePickerRoute,
   DocsComponentsToastRoute: DocsComponentsToastRoute,
   DocsComponentsTooltipRoute: DocsComponentsTooltipRoute,
@@ -2472,6 +2581,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsBlocksDialogBlocksSubRoute: DocsBlocksDialogBlocksSubRoute,
   DocsBlocksFaqBlocksSubRoute: DocsBlocksFaqBlocksSubRoute,
   DocsBlocksFeatureBlocksSubRoute: DocsBlocksFeatureBlocksSubRoute,
+  DocsBlocksFeedbackBlocksSubRoute: DocsBlocksFeedbackBlocksSubRoute,
   DocsBlocksHeroBlocksSubRoute: DocsBlocksHeroBlocksSubRoute,
   DocsBlocksScheduleBlocksSubRoute: DocsBlocksScheduleBlocksSubRoute,
   DocsBlocksSearchBlocksSubRoute: DocsBlocksSearchBlocksSubRoute,

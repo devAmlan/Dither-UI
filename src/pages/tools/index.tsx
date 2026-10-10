@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
 import { motion } from "framer-motion"
 
+import { Bezel } from "@/components/bezel"
 import { SiteHeader } from "@/components/site-header"
 import { Tools } from "@/lib/tools"
 import { ToolSpring } from "@/lib/tool-utils"
@@ -30,11 +31,12 @@ export function ToolsIndexPage() {
           {Tools.map((tool) => (
             <motion.li key={tool.to} variants={staggerItem}>
               <motion.div whileHover={{ y: -4 }} transition={ToolSpring} className="h-full">
+                <Bezel className="h-full">
                 <Link
                   to={tool.to}
-                  className="group flex h-full flex-col gap-4 rounded-2xl border bg-card p-5 transition-colors hover:bg-muted/50"
+                  className="bezel-surface group flex h-full flex-col gap-4 p-5 transition-colors"
                 >
-                  <span className="flex size-10 items-center justify-center rounded-xl border bg-background">
+                  <span className="bezel-chip flex size-10 items-center justify-center rounded-xl!">
                     <tool.icon className="size-5" />
                   </span>
                   <span className="space-y-1">
@@ -46,6 +48,7 @@ export function ToolsIndexPage() {
                     <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>
+                </Bezel>
               </motion.div>
             </motion.li>
           ))}

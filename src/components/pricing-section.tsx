@@ -2,7 +2,6 @@ import { motion } from "framer-motion"
 import { Link } from "@tanstack/react-router"
 import { CheckIcon, InfinityIcon } from "lucide-react"
 
-import { cn } from "@/lib/utils"
 import { isCheckoutConfigured, openCheckout } from "@/lib/dodo-checkout"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
 import { DitherWaves } from "@/components/dither-waves"
@@ -61,8 +60,10 @@ function PlanCard({ plan, featured, children }: { plan: (typeof Plan)[keyof type
       variants={item}
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 400, damping: 28 }}
-      className={cn("relative flex flex-col overflow-hidden rounded-2xl border bg-card", featured && "border-chart-1/50 shadow-[0_0_0_1px_var(--chart-1)]")}
+      className="bezel-frame flex flex-col"
+      style={featured ? { borderColor: "color-mix(in oklab, var(--chart-1) 55%, transparent)" } : undefined}
     >
+      <div className="bezel-surface relative flex flex-1 flex-col overflow-hidden">
       {featured && (
         <div className="relative h-14 border-b bg-muted/30">
           <DitherWaves className="text-chart-1 opacity-50" />
@@ -80,6 +81,7 @@ function PlanCard({ plan, featured, children }: { plan: (typeof Plan)[keyof type
         </p>
         {children}
         <PerkList perks={plan.perks} />
+      </div>
       </div>
     </motion.div>
   )
@@ -122,8 +124,9 @@ function HireCard() {
       variants={item}
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 400, damping: 28 }}
-      className="flex flex-col gap-6 rounded-2xl border bg-card p-6 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between lg:gap-10"
+      className="bezel-frame lg:col-span-2"
     >
+      <div className="bezel-surface flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
       <div className="lg:w-64 lg:shrink-0">
         <h3 className="font-heading text-xl font-semibold">{plan.name}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{plan.blurb}</p>
@@ -142,6 +145,7 @@ function HireCard() {
           Message me on X
         </a>
       </Button>
+      </div>
     </motion.div>
   )
 }

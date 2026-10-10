@@ -26,7 +26,7 @@ function DevicePreview({ device, fullWidth = false, className, children }: Devic
       animate={{ width: isMobile ? PHONE_WIDTH : "100%" }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
       className={cn(
-        "flex min-h-40",
+        "flex min-h-40 max-w-full",
         isMobile &&
           "max-h-[44rem] overflow-y-auto overscroll-contain rounded-2xl border bg-background shadow-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         className

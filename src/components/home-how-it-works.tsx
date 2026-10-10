@@ -41,14 +41,16 @@ export function HomeHowItWorks() {
             variants={item}
             whileHover={{ y: -4 }}
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
-            className="relative rounded-2xl border bg-card p-6"
+            className="bezel-frame"
           >
+            <div className="bezel-surface relative p-6">
             <span className="absolute top-5 right-6 text-5xl font-semibold text-muted-foreground/20 tabular-nums">{i + 1}</span>
             <span className="flex size-10 items-center justify-center rounded-xl bg-chart-1/15 text-chart-1">
               <Icon className="size-5" />
             </span>
             <h3 className="mt-5 text-lg font-medium">{title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{body}</p>
+            </div>
           </motion.li>
         ))}
       </motion.ol>
