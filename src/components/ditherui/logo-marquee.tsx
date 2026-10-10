@@ -8,7 +8,7 @@ export type LogoMarqueeItem = {
   logo: React.ReactNode
 }
 
-export type LogoMarqueeProps = {
+type LogoMarqueeOwnProps = {
   items: LogoMarqueeItem[]
   /** Seconds for one full loop; larger is slower. */
   duration?: number
@@ -18,10 +18,12 @@ export type LogoMarqueeProps = {
   className?: string
 }
 
+export type LogoMarqueeProps = LogoMarqueeOwnProps & Omit<React.ComponentProps<"div">, keyof LogoMarqueeOwnProps>
+
 const GROUPS = [0, 1] as const
 
 /** A row of logos that scrolls forever: after the last logo the first follows with no gap, the edges fade out, hovering pauses it, and each logo lights up under the pointer. Respects reduced motion by standing still. */
-function LogoMarquee({ items, duration = 30, reverse = false, pauseOnHover = true, className }: LogoMarqueeProps) {
+function LogoMarquee({ items, duration = 30, reverse = false, pauseOnHover = true, className, ...props }: LogoMarqueeProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const groupRef = React.useRef<HTMLUListElement>(null)
   // How many times `items` repeats inside one group; grown until a group is at least as wide as the container, which is what makes the loop gapless.
@@ -42,7 +44,7 @@ function LogoMarquee({ items, duration = 30, reverse = false, pauseOnHover = tru
   }, [repeat, items])
 
   return (
-    <div
+    <div {...props}
       ref={rootRef}
       data-slot="logo-marquee"
       className={cn("group relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]", className)}

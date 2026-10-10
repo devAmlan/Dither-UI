@@ -15,7 +15,7 @@ export type SplitButtonOption = {
   description?: string
 }
 
-export type SplitButtonProps = {
+type SplitButtonOwnProps = {
   options: readonly SplitButtonOption[]
   /** Selected option value. The main button shows its label. */
   value: string
@@ -28,6 +28,8 @@ export type SplitButtonProps = {
   className?: string
 }
 
+export type SplitButtonProps = SplitButtonOwnProps & Omit<React.ComponentProps<"div">, keyof SplitButtonOwnProps>
+
 export function SplitButton({
   options,
   value,
@@ -37,6 +39,7 @@ export function SplitButton({
   disabled = false,
   align = "end",
   className,
+  ...props
 }: SplitButtonProps) {
   const [open, setOpen] = React.useState(false)
   const highlightId = React.useId()
@@ -44,7 +47,7 @@ export function SplitButton({
   if (!selected) return null
 
   return (
-    <div className={cn("inline-flex items-stretch", className)}>
+    <div {...props} className={cn("inline-flex items-stretch", className)}>
       <Button
         variant={variant}
         disabled={disabled}

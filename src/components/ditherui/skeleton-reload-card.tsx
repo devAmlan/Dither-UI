@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ditherui/motion-skeleton"
 
@@ -8,7 +9,9 @@ const LoadMs = 1800
 const Phase = { Loading: "loading", Ready: "ready" } as const
 type Phase = (typeof Phase)[keyof typeof Phase]
 
-export function SkeletonReloadCard() {
+export type SkeletonReloadCardProps = React.ComponentProps<"div">
+
+export function SkeletonReloadCard({ className, ...props }: SkeletonReloadCardProps) {
   const [phase, setPhase] = useState<Phase>(Phase.Loading)
   const [run, setRun] = useState(0)
 
@@ -23,7 +26,7 @@ export function SkeletonReloadCard() {
   }
 
   return (
-    <div className="w-full max-w-xs overflow-hidden rounded-2xl border bg-card">
+    <div {...props} className={cn("w-full max-w-xs overflow-hidden rounded-2xl border bg-card", className)}>
       <AnimatePresence mode="wait" initial={false}>
         {phase === Phase.Loading ? (
           <motion.div

@@ -59,7 +59,7 @@ function buildGlyph(name: string) {
   return { color, rows }
 }
 
-export type DitherAvatarProps = {
+type DitherAvatarOwnProps = {
   /** Seeds the pattern and color. */
   name: string
   /** Height in px; the width follows the glyph's proportions. */
@@ -67,13 +67,15 @@ export type DitherAvatarProps = {
   className?: string
 }
 
+export type DitherAvatarProps = DitherAvatarOwnProps & Omit<React.ComponentProps<typeof motion.svg>, keyof DitherAvatarOwnProps>
+
 /** A pixel-art avatar made from a name: mirrored solid cells plus checker-dithered ones that flip phase on hover. */
-export function DitherAvatar({ name, size = 48, className }: DitherAvatarProps) {
+export function DitherAvatar({ name, size = 48, className, ...props }: DitherAvatarProps) {
   const reduceMotion = useReducedMotion()
   const { color, rows } = buildGlyph(name)
 
   return (
-    <motion.svg
+    <motion.svg {...props}
       role="img"
       aria-label={name}
       viewBox={`0 0 ${COLS} ${ROWS}`}

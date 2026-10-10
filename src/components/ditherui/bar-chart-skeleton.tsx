@@ -14,17 +14,19 @@ const LABEL_ROW = "h-7"
 const RISE_STAGGER_S = 0.07
 const LOAD_MS = 2000
 
-export type BarChartSkeletonProps = {
+type BarChartSkeletonOwnProps = {
   bars?: number
   className?: string
 }
 
+export type BarChartSkeletonProps = BarChartSkeletonOwnProps & Omit<React.ComponentProps<"div">, keyof BarChartSkeletonOwnProps>
+
 /** The placeholder for a bar chart: bars rise in one after another and shimmer, with label stubs underneath. Same height as the real chart so nothing jumps when data arrives. */
-export function BarChartSkeleton({ bars = BAR_HEIGHTS.length, className }: BarChartSkeletonProps) {
+export function BarChartSkeleton({ bars = BAR_HEIGHTS.length, className, ...props }: BarChartSkeletonProps) {
   const heights = Array.from({ length: bars }, (_, i) => BAR_HEIGHTS[i % BAR_HEIGHTS.length])
 
   return (
-    <div role="status" aria-label="Loading chart" className={cn("flex h-64 w-full flex-col", className)}>
+    <div {...props} role="status" aria-label="Loading chart" className={cn("flex h-64 w-full flex-col", className)}>
       <div className="flex flex-1 items-end gap-3 px-1 pb-2">
         {heights.map((h, i) => (
           <motion.div
@@ -54,7 +56,9 @@ const Phase = { Loading: "loading", Ready: "ready" } as const
 type Phase = (typeof Phase)[keyof typeof Phase]
 
 /** A chart card that shows skeleton placeholders for its heading and bars, then crossfades to the real chart once the data has "loaded". Reload replays it. */
-export function LoadingBarChartCard({ data }: { data: BasicBarDatum[] }) {
+export type LoadingBarChartCardProps = { data: BasicBarDatum[] } & Omit<React.ComponentProps<"div">, "data">
+
+export function LoadingBarChartCard({ data, className, ...props }: LoadingBarChartCardProps) {
   const [phase, setPhase] = React.useState<Phase>(Phase.Loading)
   const [run, setRun] = React.useState(0)
 
@@ -69,7 +73,7 @@ export function LoadingBarChartCard({ data }: { data: BasicBarDatum[] }) {
   }
 
   return (
-    <div className="w-full overflow-hidden rounded-2xl border bg-card text-card-foreground">
+    <div {...props} className={cn("w-full overflow-hidden rounded-2xl border bg-card text-card-foreground", className)}>
       <AnimatePresence mode="wait" initial={false}>
         {phase === Phase.Loading ? (
           <motion.div key="loading" exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="space-y-6 p-5">

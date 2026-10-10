@@ -76,14 +76,15 @@ function FaqAccordionContent({ isOpen, children }: { isOpen: boolean; children: 
   )
 }
 
-export type FaqAccordionProps = { className?: string }
+export type FaqAccordionProps = Omit<React.ComponentProps<"div">, "defaultValue" | "dir">
 
-function FaqAccordion({ className }: FaqAccordionProps) {
+function FaqAccordion({ className, ...props }: FaqAccordionProps) {
   const [value, setValue] = React.useState<string | undefined>(FAQS[FAQS.length - 1].id)
   const reduceMotion = useReducedMotion()
 
   return (
     <AccordionPrimitive.Root
+      {...props}
       type="single"
       collapsible
       value={value}

@@ -42,7 +42,7 @@ function RollingDate({ date }: { date: Date }) {
   )
 }
 
-type DatePickerProps = {
+type DatePickerOwnProps = {
   today: Date
   value?: Date
   onValueChange?: (date: Date) => void
@@ -50,19 +50,22 @@ type DatePickerProps = {
   className?: string
 }
 
+export type DatePickerProps = DatePickerOwnProps & Omit<React.ComponentProps<typeof Button>, keyof DatePickerOwnProps>
+
 export function DatePicker({
   today,
   value,
   onValueChange,
   placeholder = "Pick a date",
   className,
+  ...props
 }: DatePickerProps) {
   const [open, setOpen] = useState(false)
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
+        <Button {...props}
           variant="outline"
           className={cn(
             "w-60 justify-start gap-2 font-normal",

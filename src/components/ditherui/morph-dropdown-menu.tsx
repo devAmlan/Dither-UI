@@ -15,7 +15,7 @@ export type MorphMenuItem = {
   onSelect?: () => void
 }
 
-export type MorphDropdownMenuProps = {
+type MorphDropdownMenuOwnProps = {
   /** What the closed button shows. The chevron is added for you. */
   trigger: React.ReactNode
   items: MorphMenuItem[]
@@ -28,6 +28,8 @@ export type MorphDropdownMenuProps = {
   className?: string
 }
 
+export type MorphDropdownMenuProps = MorphDropdownMenuOwnProps & Omit<React.ComponentProps<"div">, keyof MorphDropdownMenuOwnProps>
+
 const Spring = { type: "spring", stiffness: 240, damping: 30, mass: 0.9 } as const
 const DefaultOpenWidth = 264
 
@@ -39,6 +41,7 @@ function MorphDropdownMenu({
   openWidth = DefaultOpenWidth,
   align = "start",
   className,
+  ...props
 }: MorphDropdownMenuProps) {
   const [open, setOpen] = React.useState(false)
   const [active, setActive] = React.useState<string | null>(null)
@@ -106,7 +109,7 @@ function MorphDropdownMenu({
 
   return (
     // The slot keeps the trigger's size in the page flow; the surface behind it is what grows.
-    <div ref={slotRef} className={cn("relative inline-block h-fit self-start", open && "z-50", className)}>
+    <div {...props} ref={slotRef} className={cn("relative inline-block h-fit self-start", open && "z-50", className)}>
       <motion.div
         initial={false}
         animate={{

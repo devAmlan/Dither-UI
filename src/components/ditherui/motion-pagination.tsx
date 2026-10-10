@@ -4,13 +4,15 @@ import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-re
 import { cn } from "@/lib/utils"
 import { MotionButton } from "@/components/ditherui/motion-button"
 
-export type PaginationProps = {
+type PaginationOwnProps = {
   page: number
   totalPages: number
   onPageChange: (page: number) => void
   siblingCount?: number
   className?: string
 }
+
+export type PaginationProps = PaginationOwnProps & Omit<React.ComponentProps<"nav">, keyof PaginationOwnProps>
 
 /** [1, "…", 4, 5, 6, "…", 20] — first, last, and a window around `page`. */
 function buildPageList(page: number, totalPages: number, siblingCount: number) {
@@ -30,11 +32,11 @@ function buildPageList(page: number, totalPages: number, siblingCount: number) {
   return pages
 }
 
-function Pagination({ page, totalPages, onPageChange, siblingCount = 1, className }: PaginationProps) {
+function Pagination({ page, totalPages, onPageChange, siblingCount = 1, className, ...props }: PaginationProps) {
   const pages = buildPageList(page, totalPages, siblingCount)
 
   return (
-    <nav role="navigation" aria-label="pagination" data-slot="pagination" className={cn("flex items-center gap-0.5", className)}>
+    <nav {...props} role="navigation" aria-label="pagination" data-slot="pagination" className={cn("flex items-center gap-0.5", className)}>
       <MotionButton
         variant="ghost"
         size="icon"

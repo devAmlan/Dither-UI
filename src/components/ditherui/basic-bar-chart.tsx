@@ -12,7 +12,7 @@ import {
 
 export type BasicBarDatum = { label: string; value: number }
 
-export type BasicBarChartProps = {
+type BasicBarChartOwnProps = {
   data: BasicBarDatum[]
   /** Series name shown in the tooltip. */
   seriesLabel?: string
@@ -20,6 +20,8 @@ export type BasicBarChartProps = {
   color?: string
   className?: string
 }
+
+export type BasicBarChartProps = BasicBarChartOwnProps & Omit<Omit<React.ComponentProps<typeof ChartContainer>, "config" | "children">, keyof BasicBarChartOwnProps>
 
 const DIM_OPACITY = 0.35
 const GROW_MS = 700
@@ -30,13 +32,14 @@ export function BasicBarChart({
   seriesLabel = "Value",
   color = "var(--chart-1)",
   className,
+  ...props
 }: BasicBarChartProps) {
   const reduceMotion = useReducedMotion()
   const [active, setActive] = React.useState<number | null>(null)
   const config = { value: { label: seriesLabel, color } } satisfies ChartConfig
 
   return (
-    <ChartContainer config={config} className={cn("h-64 w-full", className)}>
+    <ChartContainer {...props} config={config} className={cn("h-64 w-full", className)}>
       <BarChart data={data} margin={{ top: 8, left: 4, right: 4 }} onMouseLeave={() => setActive(null)}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} />

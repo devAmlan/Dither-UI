@@ -12,7 +12,7 @@ import {
 
 export type StripedStepAreaDatum = { label: string; value: number }
 
-export type StripedStepAreaChartProps = {
+type StripedStepAreaChartOwnProps = {
   data: StripedStepAreaDatum[]
   /** Series name shown in the tooltip. */
   seriesLabel?: string
@@ -20,6 +20,8 @@ export type StripedStepAreaChartProps = {
   color?: string
   className?: string
 }
+
+export type StripedStepAreaChartProps = StripedStepAreaChartOwnProps & Omit<Omit<React.ComponentProps<typeof ChartContainer>, "config" | "children">, keyof StripedStepAreaChartOwnProps>
 
 const STRIPE_TILE = 8
 const STRIPE_WIDTH = 4
@@ -48,6 +50,7 @@ export function StripedStepAreaChart({
   seriesLabel = "Value",
   color = "var(--chart-3)",
   className,
+  ...props
 }: StripedStepAreaChartProps) {
   const reduceMotion = useReducedMotion()
   const uid = React.useId().replace(/:/g, "")
@@ -55,7 +58,7 @@ export function StripedStepAreaChart({
   const config = { value: { label: seriesLabel, color } } satisfies ChartConfig
 
   return (
-    <ChartContainer config={config} className={cn("h-64 w-full", className)}>
+    <ChartContainer {...props} config={config} className={cn("h-64 w-full", className)}>
       <AreaChart
         data={data}
         margin={{ top: 8, left: 4, right: 4 }}

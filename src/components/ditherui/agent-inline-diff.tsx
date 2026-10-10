@@ -10,14 +10,16 @@ export type DiffLine = {
   content: string
 }
 
-export type AgentInlineDiffProps = {
+type AgentInlineDiffOwnProps = {
   lines: DiffLine[]
   lang?: string
   filename?: string
   className?: string
 }
 
-function AgentInlineDiff({ lines, lang = "tsx", filename, className }: AgentInlineDiffProps) {
+export type AgentInlineDiffProps = AgentInlineDiffOwnProps & Omit<React.ComponentProps<"div">, keyof AgentInlineDiffOwnProps>
+
+function AgentInlineDiff({ lines, lang = "tsx", filename, className, ...props }: AgentInlineDiffProps) {
   const [html, setHtml] = React.useState<string | null>(null)
   const [status, setStatus] = React.useState<"pending" | "accepted" | "rejected">("pending")
 
@@ -63,7 +65,7 @@ function AgentInlineDiff({ lines, lang = "tsx", filename, className }: AgentInli
   const fileName = filename ? filename.split("/").pop() : null
 
   return (
-    <div
+    <div {...props}
       data-slot="agent-inline-diff"
       data-status={status}
       className={cn(

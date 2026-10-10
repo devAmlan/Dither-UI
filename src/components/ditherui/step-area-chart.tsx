@@ -11,7 +11,7 @@ import {
 
 export type StepAreaDatum = { label: string; value: number }
 
-export type StepAreaChartProps = {
+type StepAreaChartOwnProps = {
   data: StepAreaDatum[]
   /** Series name shown in the tooltip. */
   seriesLabel?: string
@@ -19,6 +19,8 @@ export type StepAreaChartProps = {
   color?: string
   className?: string
 }
+
+export type StepAreaChartProps = StepAreaChartOwnProps & Omit<Omit<React.ComponentProps<typeof ChartContainer>, "config" | "children">, keyof StepAreaChartOwnProps>
 
 const FILL_OPACITY = 0.18
 const GROW_MS = 900
@@ -29,12 +31,13 @@ export function StepAreaChart({
   seriesLabel = "Value",
   color = "var(--chart-2)",
   className,
+  ...props
 }: StepAreaChartProps) {
   const reduceMotion = useReducedMotion()
   const config = { value: { label: seriesLabel, color } } satisfies ChartConfig
 
   return (
-    <ChartContainer config={config} className={cn("h-64 w-full", className)}>
+    <ChartContainer {...props} config={config} className={cn("h-64 w-full", className)}>
       <AreaChart data={data} margin={{ top: 8, left: 4, right: 4 }}>
         <CartesianGrid vertical={false} strokeDasharray="3 4" />
         <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} />

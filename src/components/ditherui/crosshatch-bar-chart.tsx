@@ -12,7 +12,7 @@ import {
 
 export type CrosshatchBarDatum = { label: string; value: number }
 
-export type CrosshatchBarChartProps = {
+type CrosshatchBarChartOwnProps = {
   data: CrosshatchBarDatum[]
   /** Series name shown in the tooltip. */
   seriesLabel?: string
@@ -20,6 +20,8 @@ export type CrosshatchBarChartProps = {
   color?: string
   className?: string
 }
+
+export type CrosshatchBarChartProps = CrosshatchBarChartOwnProps & Omit<Omit<React.ComponentProps<typeof ChartContainer>, "config" | "children">, keyof CrosshatchBarChartOwnProps>
 
 const TILE = 8
 const LINE_WIDTH = 1.25
@@ -46,6 +48,7 @@ export function CrosshatchBarChart({
   seriesLabel = "Value",
   color = "var(--chart-2)",
   className,
+  ...props
 }: CrosshatchBarChartProps) {
   const reduceMotion = useReducedMotion()
   const uid = React.useId().replace(/:/g, "")
@@ -53,7 +56,7 @@ export function CrosshatchBarChart({
   const config = { value: { label: seriesLabel, color } } satisfies ChartConfig
 
   return (
-    <ChartContainer config={config} className={cn("h-64 w-full", className)}>
+    <ChartContainer {...props} config={config} className={cn("h-64 w-full", className)}>
       <BarChart data={data} margin={{ top: 8, left: 0, right: 0 }} barCategoryGap="18%" onMouseLeave={() => setActive(null)}>
         <defs>
           <HatchPattern id={`${uid}-hatch`} color="var(--color-value)" />

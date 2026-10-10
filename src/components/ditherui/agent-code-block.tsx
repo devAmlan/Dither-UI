@@ -9,7 +9,7 @@ import { getHighlighter, LANG_LABELS, SHIKI_THEME } from "@/lib/shiki-highlighte
 // How close to the bottom (px) counts as "at the bottom" for auto-follow.
 const FOLLOW_THRESHOLD = 48
 
-export type AgentCodeBlockProps = {
+type AgentCodeBlockOwnProps = {
   /** Full code so far — pass a growing string as tokens stream in. */
   code: string
   lang?: string
@@ -21,6 +21,8 @@ export type AgentCodeBlockProps = {
   className?: string
 }
 
+export type AgentCodeBlockProps = AgentCodeBlockOwnProps & Omit<React.ComponentProps<"div">, keyof AgentCodeBlockOwnProps>
+
 function AgentCodeBlock({
   code,
   lang = "tsx",
@@ -28,6 +30,7 @@ function AgentCodeBlock({
   focusedLines,
   streaming = false,
   className,
+  ...props
 }: AgentCodeBlockProps) {
   const [html, setHtml] = React.useState<string | null>(null)
   const scrollRef = React.useRef<HTMLDivElement>(null)
@@ -87,7 +90,7 @@ function AgentCodeBlock({
   const fileName = filename ? filename.split("/").pop() : null
 
   return (
-    <div
+    <div {...props}
       data-slot="agent-code-block"
       className={cn("relative overflow-hidden rounded-xl border bg-card font-mono text-[13px]", className)}
     >

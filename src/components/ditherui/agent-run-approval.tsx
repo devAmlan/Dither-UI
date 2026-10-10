@@ -95,7 +95,7 @@ const LogLineDelay = 0.32
 const ConfirmMs = 900
 const Spring = { type: "spring", stiffness: 300, damping: 30 } as const
 
-type AgentRunApprovalProps = {
+type AgentRunApprovalOwnProps = {
   /** the request the agent is working on, shown as the chat message above the run */
   prompt: string
   steps: ApprovalStep[]
@@ -103,6 +103,8 @@ type AgentRunApprovalProps = {
   diff: ApprovalDiffLine[]
   className?: string
 }
+
+export type AgentRunApprovalProps = AgentRunApprovalOwnProps & Omit<React.ComponentProps<"div">, keyof AgentRunApprovalOwnProps>
 
 function formatSeconds(ms: number) {
   return `${(ms / 1000).toFixed(1)}s`
@@ -177,7 +179,7 @@ function StepLog({ step, active }: { step: ApprovalStep; active: boolean }) {
   )
 }
 
-export function AgentRunApproval({ prompt, steps, filename, diff, className }: AgentRunApprovalProps) {
+export function AgentRunApproval({ prompt, steps, filename, diff, className, ...props }: AgentRunApprovalProps) {
   const [phase, setPhase] = useState<Phase>(Phase.Running)
   const [done, setDone] = useState(0)
   const [elapsed, setElapsed] = useState(0)
@@ -234,7 +236,7 @@ export function AgentRunApproval({ prompt, steps, filename, diff, className }: A
   const segments = steps.length + 1
 
   return (
-    <div className={cn("w-full max-w-2xl space-y-4", className)}>
+    <div {...props} className={cn("w-full max-w-2xl space-y-4", className)}>
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}

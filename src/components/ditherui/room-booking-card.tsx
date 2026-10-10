@@ -54,7 +54,9 @@ type Field = {
 }
 
 /** A meeting-room booking card: three Morph Selects whose choices roll up into live summary chips. */
-function RoomBookingCard() {
+export type RoomBookingCardProps = React.ComponentProps<"div">
+
+function RoomBookingCard({ className, ...props }: RoomBookingCardProps) {
   const [room, setRoom] = React.useState("atlas")
   const [duration, setDuration] = React.useState("30")
   const [repeat, setRepeat] = React.useState("never")
@@ -65,7 +67,7 @@ function RoomBookingCard() {
   ]
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-3xl border bg-card p-6 text-card-foreground">
+    <div {...props} className={cn("mx-auto w-full max-w-xl rounded-3xl border bg-card p-6 text-card-foreground", className)}>
       <div className="flex items-center gap-3">
         <div className="flex size-10 items-center justify-center rounded-xl bg-muted">
           <CalendarClockIcon className="size-5" />

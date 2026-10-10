@@ -23,12 +23,14 @@ export type CrosshatchAreaSeries = {
   color: string
 }
 
-export type CrosshatchAreaChartProps = {
+type CrosshatchAreaChartOwnProps = {
   data: CrosshatchAreaDatum[]
   /** Listed bottom to top in the stack. */
   series: CrosshatchAreaSeries[]
   className?: string
 }
+
+export type CrosshatchAreaChartProps = CrosshatchAreaChartOwnProps & Omit<Omit<React.ComponentProps<typeof ChartContainer>, "config" | "children">, keyof CrosshatchAreaChartOwnProps>
 
 const TILE = 8
 const LINE_WIDTH = 1.25
@@ -51,7 +53,7 @@ function HatchPattern({ id, color }: { id: string; color: string }) {
 }
 
 /** A stacked area chart whose layers are filled with a crosshatch pattern in each series' color; hover a layer and the others dim. */
-export function CrosshatchAreaChart({ data, series, className }: CrosshatchAreaChartProps) {
+export function CrosshatchAreaChart({ data, series, className, ...props }: CrosshatchAreaChartProps) {
   const reduceMotion = useReducedMotion()
   const uid = React.useId().replace(/:/g, "")
   const [active, setActive] = React.useState<string | null>(null)
@@ -60,7 +62,7 @@ export function CrosshatchAreaChart({ data, series, className }: CrosshatchAreaC
   ) satisfies ChartConfig
 
   return (
-    <ChartContainer config={config} className={cn("h-72 w-full", className)}>
+    <ChartContainer {...props} config={config} className={cn("h-72 w-full", className)}>
       <AreaChart data={data} margin={{ top: 8, left: 4, right: 4 }} onMouseLeave={() => setActive(null)}>
         <defs>
           {series.map((s) => (

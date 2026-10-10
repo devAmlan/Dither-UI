@@ -12,7 +12,7 @@ import {
 
 export type StripedSolidBarDatum = { label: string; striped: number; solid: number }
 
-export type StripedSolidBarChartProps = {
+type StripedSolidBarChartOwnProps = {
   data: StripedSolidBarDatum[]
   /** Names shown in the tooltip. */
   stripedLabel?: string
@@ -21,6 +21,8 @@ export type StripedSolidBarChartProps = {
   color?: string
   className?: string
 }
+
+export type StripedSolidBarChartProps = StripedSolidBarChartOwnProps & Omit<Omit<React.ComponentProps<typeof ChartContainer>, "config" | "children">, keyof StripedSolidBarChartOwnProps>
 
 const STRIPE_TILE = 6
 const STRIPE_WIDTH = 2
@@ -52,6 +54,7 @@ export function StripedSolidBarChart({
   solidLabel = "Activated",
   color = "var(--chart-1)",
   className,
+  ...props
 }: StripedSolidBarChartProps) {
   const reduceMotion = useReducedMotion()
   const uid = React.useId().replace(/:/g, "")
@@ -63,7 +66,7 @@ export function StripedSolidBarChart({
   const opacityOf = (index: number) => (active === null || active === index ? 1 : DIM_OPACITY)
 
   return (
-    <ChartContainer config={config} className={cn("h-48 w-full", className)}>
+    <ChartContainer {...props} config={config} className={cn("h-48 w-full", className)}>
       <BarChart
         data={data}
         margin={{ top: 4, left: 0, right: 0 }}

@@ -31,15 +31,17 @@ function Rating({ value }: { value: number }) {
   )
 }
 
-export type ModelSelectorDialogProps = {
+type ModelSelectorDialogOwnProps = {
   models?: ModelOption[]
   defaultModelId?: string
   className?: string
   onChange?: (model: ModelOption, level: ModelLevel | null) => void
 }
 
+export type ModelSelectorDialogProps = ModelSelectorDialogOwnProps & Omit<React.ComponentProps<typeof motion.button>, keyof ModelSelectorDialogOwnProps>
+
 /** Command-menu style model picker: a ⌘J modal with search on the left and a live detail pane on the right. */
-function ModelSelectorDialog({ models = DEFAULT_MODELS, defaultModelId, className, onChange }: ModelSelectorDialogProps) {
+function ModelSelectorDialog({ models = DEFAULT_MODELS, defaultModelId, className, onChange, ...props }: ModelSelectorDialogProps) {
   const [open, setOpen] = React.useState(false)
   const [modelId, setModelId] = React.useState(defaultModelId ?? models[0].id)
   const model = models.find((m) => m.id === modelId) ?? models[0]
@@ -75,7 +77,7 @@ function ModelSelectorDialog({ models = DEFAULT_MODELS, defaultModelId, classNam
 
   return (
     <>
-      <motion.button
+      <motion.button {...props}
         type="button"
         onClick={show}
         whileTap={{ scale: 0.97 }}

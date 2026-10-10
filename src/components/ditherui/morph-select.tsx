@@ -13,7 +13,7 @@ export type MorphSelectOption = {
   icon?: React.ReactNode
 }
 
-export type MorphSelectProps = {
+type MorphSelectOwnProps = {
   options: MorphSelectOption[]
   value?: string
   defaultValue?: string
@@ -25,6 +25,8 @@ export type MorphSelectProps = {
   align?: "start" | "end"
   className?: string
 }
+
+export type MorphSelectProps = MorphSelectOwnProps & Omit<React.ComponentProps<"div">, keyof MorphSelectOwnProps>
 
 const Spring = { type: "spring", stiffness: 240, damping: 30, mass: 0.9 } as const
 const ClosedHeight = 48
@@ -41,6 +43,7 @@ function MorphSelect({
   openWidth = DefaultOpenWidth,
   align = "start",
   className,
+  ...props
 }: MorphSelectProps) {
   const [internalValue, setInternalValue] = React.useState(defaultValue)
   const [open, setOpen] = React.useState(false)
@@ -117,7 +120,7 @@ function MorphSelect({
 
   return (
     // Fixed-height slot keeps page layout still while the surface overlays what's below.
-    <div ref={rootRef} className={cn("relative w-full", open && "z-50", className)} style={{ height: ClosedHeight }}>
+    <div {...props} ref={rootRef} className={cn("relative w-full", open && "z-50", className)} style={{ height: ClosedHeight }}>
       <motion.div
         initial={false}
         animate={{

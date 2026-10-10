@@ -12,7 +12,7 @@ import {
 
 export type LinearAreaDatum = { label: string; value: number }
 
-export type LinearAreaChartProps = {
+type LinearAreaChartOwnProps = {
   data: LinearAreaDatum[]
   /** Series name shown in the tooltip. */
   seriesLabel?: string
@@ -20,6 +20,8 @@ export type LinearAreaChartProps = {
   color?: string
   className?: string
 }
+
+export type LinearAreaChartProps = LinearAreaChartOwnProps & Omit<Omit<React.ComponentProps<typeof ChartContainer>, "config" | "children">, keyof LinearAreaChartOwnProps>
 
 const FILL_TOP_OPACITY = 0.4
 const FILL_BOTTOM_OPACITY = 0.02
@@ -31,13 +33,14 @@ export function LinearAreaChart({
   seriesLabel = "Value",
   color = "var(--chart-1)",
   className,
+  ...props
 }: LinearAreaChartProps) {
   const reduceMotion = useReducedMotion()
   const gradientId = `${React.useId().replace(/:/g, "")}-fill`
   const config = { value: { label: seriesLabel, color } } satisfies ChartConfig
 
   return (
-    <ChartContainer config={config} className={cn("h-64 w-full", className)}>
+    <ChartContainer {...props} config={config} className={cn("h-64 w-full", className)}>
       <AreaChart data={data} margin={{ top: 8, left: 4, right: 4 }}>
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">

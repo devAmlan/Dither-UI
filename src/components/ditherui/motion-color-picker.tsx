@@ -128,7 +128,7 @@ function Thumb({ left, top, color }: { left: string; top: string; color: string 
   )
 }
 
-export type ColorPickerProps = {
+type ColorPickerOwnProps = {
   /** Current color as "#rrggbb". */
   value: string
   onValueChange: (hex: string) => void
@@ -140,6 +140,8 @@ export type ColorPickerProps = {
   className?: string
 }
 
+export type ColorPickerProps = ColorPickerOwnProps & Omit<React.ComponentProps<"button">, keyof ColorPickerOwnProps>
+
 export function ColorPicker({
   value,
   onValueChange,
@@ -148,6 +150,7 @@ export function ColorPicker({
   disabled = false,
   align = "end",
   className,
+  ...props
 }: ColorPickerProps) {
   const ringId = React.useId()
   const [hsv, setHsv] = React.useState(() => hexToHsv(value))
@@ -173,7 +176,7 @@ export function ColorPicker({
   return (
     <MorphPopover>
       <MorphPopoverTrigger asChild>
-        <button
+        <button {...props}
           type="button"
           disabled={disabled}
           className={cn(

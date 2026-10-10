@@ -104,7 +104,7 @@ function Cell({ label, selected, onSelect, className }: CellProps) {
   )
 }
 
-type MotionTimePanelProps = {
+type MotionTimePanelOwnProps = {
   now: Date
   value?: TimeValue
   onValueChange?: (time: TimeValue) => void
@@ -113,12 +113,14 @@ type MotionTimePanelProps = {
   className?: string
 }
 
-export function MotionTimePanel({ now, value, onValueChange, onComplete, className }: MotionTimePanelProps) {
+export type MotionTimePanelProps = MotionTimePanelOwnProps & Omit<React.ComponentProps<"div">, keyof MotionTimePanelOwnProps>
+
+export function MotionTimePanel({ now, value, onValueChange, onComplete, className, ...props }: MotionTimePanelProps) {
   const base: TimeValue = value ?? { hour: 9, minute: 0 }
   const meridiem = getMeridiem(base.hour)
 
   return (
-    <div className={cn("w-[min(100%,22rem)] rounded-3xl border bg-card p-5", className)}>
+    <div {...props} className={cn("w-[min(100%,22rem)] rounded-3xl border bg-card p-5", className)}>
       <div className="mb-4 flex items-center justify-between">
         <div className="relative h-7 overflow-hidden text-base font-medium">
           {value ? <RollingTime time={value} /> : <span className="text-muted-foreground">Pick a time</span>}
@@ -174,7 +176,7 @@ export function MotionTimePanel({ now, value, onValueChange, onComplete, classNa
   )
 }
 
-type TimePickerProps = {
+type TimePickerOwnProps = {
   now: Date
   value?: TimeValue
   onValueChange?: (time: TimeValue) => void
@@ -182,13 +184,15 @@ type TimePickerProps = {
   className?: string
 }
 
-export function TimePicker({ now, value, onValueChange, placeholder = "Pick a time", className }: TimePickerProps) {
+export type TimePickerProps = TimePickerOwnProps & Omit<React.ComponentProps<typeof Button>, keyof TimePickerOwnProps>
+
+export function TimePicker({ now, value, onValueChange, placeholder = "Pick a time", className, ...props }: TimePickerProps) {
   const [open, setOpen] = useState(false)
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
+        <Button {...props}
           variant="outline"
           className={cn("w-60 justify-start gap-2 font-normal", !value && "text-muted-foreground", className)}
         >

@@ -82,7 +82,7 @@ function CheckBox({ checked }: { checked: boolean }) {
   )
 }
 
-export type MultiSelectBlurProps = {
+type MultiSelectBlurOwnProps = {
   options: MultiSelectBlurOption[]
   value: string[]
   onValueChange: (value: string[]) => void
@@ -94,6 +94,8 @@ export type MultiSelectBlurProps = {
   className?: string
 }
 
+export type MultiSelectBlurProps = MultiSelectBlurOwnProps & Omit<React.ComponentProps<typeof motion.button>, keyof MultiSelectBlurOwnProps>
+
 /** Multi Select, second variety: the list blurs into focus on open, options melt in one by one, checkboxes draw their tick, and the footer keeps a rolling count with Clear and Done. */
 function MultiSelectBlur({
   options,
@@ -104,6 +106,7 @@ function MultiSelectBlur({
   emptyText = "No results found.",
   maxVisible = 2,
   className,
+  ...props
 }: MultiSelectBlurProps) {
   const [open, setOpen] = React.useState(false)
   const selected = value
@@ -115,7 +118,7 @@ function MultiSelectBlur({
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       <PopoverPrimitive.Trigger asChild>
-        <motion.button
+        <motion.button {...props}
           type="button"
           role="combobox"
           aria-expanded={open}

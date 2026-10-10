@@ -8,6 +8,17 @@ import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, Command
 
 export type ComboboxOption = { value: string; label: string }
 
+type ComboboxOwnProps = {
+  options: ComboboxOption[]
+  value?: string
+  onValueChange: (value: string) => void
+  placeholder?: string
+  searchPlaceholder?: string
+  emptyText?: string
+}
+
+export type ComboboxProps = ComboboxOwnProps & Omit<React.ComponentProps<typeof motion.button>, keyof ComboboxOwnProps>
+
 function Combobox({
   options,
   value,
@@ -16,15 +27,8 @@ function Combobox({
   searchPlaceholder = "Search...",
   emptyText = "No results found.",
   className,
-}: {
-  options: ComboboxOption[]
-  value?: string
-  onValueChange: (value: string) => void
-  placeholder?: string
-  searchPlaceholder?: string
-  emptyText?: string
-  className?: string
-}) {
+  ...props
+}: ComboboxProps) {
   const [open, setOpen] = React.useState(false)
   const selected = options.find((option) => option.value === value)
 
@@ -32,6 +36,7 @@ function Combobox({
     <MorphPopover open={open} onOpenChange={setOpen}>
       <MorphPopoverTrigger asChild>
         <motion.button
+          {...props}
           type="button"
           whileTap={{ scale: 0.98 }}
           role="combobox"

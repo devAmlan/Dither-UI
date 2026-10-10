@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 export type PickerPerson = { id: string; name: string; role: string }
 
-export type MorphPeoplePickerProps = {
+type MorphPeoplePickerOwnProps = {
   people?: PickerPerson[]
   /** Label on the closed pill. */
   triggerLabel?: string
@@ -19,6 +19,8 @@ export type MorphPeoplePickerProps = {
   onConfirm?: (ids: string[]) => void
   className?: string
 }
+
+export type MorphPeoplePickerProps = MorphPeoplePickerOwnProps & Omit<React.ComponentProps<"div">, keyof MorphPeoplePickerOwnProps>
 
 const DEFAULT_PEOPLE: PickerPerson[] = [
   { id: "ava", name: "Ava Chen", role: "Design lead" },
@@ -74,6 +76,7 @@ function MorphPeoplePicker({
   doneLabel = "Request sent",
   onConfirm,
   className,
+  ...props
 }: MorphPeoplePickerProps) {
   const [open, setOpen] = React.useState(false)
   const [selected, setSelected] = React.useState<string[]>([])
@@ -111,7 +114,7 @@ function MorphPeoplePicker({
 
   return (
     // A roomy fixed-height stage, so the surface grows around its own center instead of pushing the page.
-    <div className={cn("flex min-h-[30rem] items-center justify-center", className)}>
+    <div {...props} className={cn("flex min-h-[30rem] items-center justify-center", className)}>
       <motion.div
         layout
         transition={Spring}

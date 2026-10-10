@@ -21,12 +21,14 @@ export type MentionSource = {
 
 export type Mention = { trigger: string; id: string; label: string }
 
-export type MentionInputProps = {
+type MentionInputOwnProps = {
   sources: MentionSource[]
   placeholder?: string
   className?: string
   onChange?: (value: string, mentions: Mention[]) => void
 }
+
+export type MentionInputProps = MentionInputOwnProps & Omit<React.ComponentProps<"div">, keyof MentionInputOwnProps>
 
 type ActiveQuery = {
   source: MentionSource
@@ -68,7 +70,7 @@ function readMentions(root: HTMLElement): Mention[] {
   }))
 }
 
-function MentionInput({ sources, placeholder, className, onChange }: MentionInputProps) {
+function MentionInput({ sources, placeholder, className, onChange, ...props }: MentionInputProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const [active, setActive] = React.useState<ActiveQuery | null>(null)
   const [highlighted, setHighlighted] = React.useState(0)
@@ -140,7 +142,7 @@ function MentionInput({ sources, placeholder, className, onChange }: MentionInpu
 
   return (
     <div className="relative">
-      <div
+      <div {...props}
         ref={rootRef}
         role="combobox"
         aria-expanded={isOpen}

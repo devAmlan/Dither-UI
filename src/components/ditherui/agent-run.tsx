@@ -31,7 +31,7 @@ const StatusLabels: Record<RunStatus, string> = {
 const TickMs = 100
 const Spring = { type: "spring", stiffness: 400, damping: 30 } as const
 
-type AgentRunProps = {
+type AgentRunOwnProps = {
   name: string
   steps: AgentRunStep[]
   /** ms each step stays "running" before the next starts */
@@ -39,7 +39,9 @@ type AgentRunProps = {
   className?: string
 }
 
-export function AgentRun({ name, steps, stepMs = 1400, className }: AgentRunProps) {
+export type AgentRunProps = AgentRunOwnProps & Omit<React.ComponentProps<"div">, keyof AgentRunOwnProps>
+
+export function AgentRun({ name, steps, stepMs = 1400, className, ...props }: AgentRunProps) {
   const [status, setStatus] = useState<RunStatus>(RunStatus.Idle)
   const [activeIndex, setActiveIndex] = useState(0)
   const [elapsed, setElapsed] = useState(0)
@@ -75,7 +77,7 @@ export function AgentRun({ name, steps, stepMs = 1400, className }: AgentRunProp
   const progress = status === RunStatus.Done ? 1 : activeIndex / steps.length
 
   return (
-    <div className={cn("w-full max-w-md overflow-hidden rounded-2xl border bg-card", className)}>
+    <div {...props} className={cn("w-full max-w-md overflow-hidden rounded-2xl border bg-card", className)}>
       <div className="flex items-center gap-3 p-4">
         <div className="relative flex size-9 items-center justify-center rounded-full bg-muted text-sm font-medium">
           {running && (

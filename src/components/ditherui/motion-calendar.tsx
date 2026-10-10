@@ -19,12 +19,14 @@ const GridDays = 42
 const Direction = { Prev: -1, Next: 1 } as const
 type Direction = (typeof Direction)[keyof typeof Direction]
 
-type MotionCalendarProps = {
+type MotionCalendarOwnProps = {
   today: Date
   value?: Date
   onValueChange?: (date: Date) => void
   className?: string
 }
+
+export type MotionCalendarProps = MotionCalendarOwnProps & Omit<React.ComponentProps<"div">, keyof MotionCalendarOwnProps>
 
 function buildMonthGrid(month: Date) {
   const start = startOfWeek(startOfMonth(month))
@@ -36,6 +38,7 @@ export function MotionCalendar({
   value,
   onValueChange,
   className,
+  ...props
 }: MotionCalendarProps) {
   const [month, setMonth] = useState(startOfMonth(value ?? today))
   const [direction, setDirection] = useState<Direction>(Direction.Next)
@@ -52,7 +55,7 @@ export function MotionCalendar({
   }
 
   return (
-    <div className={cn("w-[min(100%,22rem)] rounded-3xl border bg-card p-5", className)}>
+    <div {...props} className={cn("w-[min(100%,22rem)] rounded-3xl border bg-card p-5", className)}>
       <div className="mb-4 flex items-center justify-between">
         <div className="relative h-7 overflow-hidden">
           <AnimatePresence mode="popLayout" initial={false} custom={direction}>

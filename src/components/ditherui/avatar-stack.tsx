@@ -28,19 +28,21 @@ function getInitials(name: string) {
     .join("")
 }
 
-export type AvatarStackProps = {
+type AvatarStackOwnProps = {
   items: AvatarStackItem[]
   max?: number
   className?: string
 }
 
-function AvatarStack({ items, max = 3, className }: AvatarStackProps) {
+export type AvatarStackProps = AvatarStackOwnProps & Omit<React.ComponentProps<"div">, keyof AvatarStackOwnProps>
+
+function AvatarStack({ items, max = 3, className, ...props }: AvatarStackProps) {
   const [hovered, setHovered] = React.useState<number | null>(null)
   const visible = items.slice(0, max)
   const overflow = items.length - visible.length
 
   return (
-    <div
+    <div {...props}
       data-slot="avatar-stack"
       className={cn("flex items-center", className)}
       onMouseLeave={() => setHovered(null)}

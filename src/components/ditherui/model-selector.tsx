@@ -42,15 +42,17 @@ export function LevelGauge({ level }: { level: ModelLevel }) {
   )
 }
 
-export type ModelSelectorProps = {
+type ModelSelectorOwnProps = {
   models?: ModelOption[]
   defaultModelId?: string
   className?: string
   onChange?: (model: ModelOption, level: ModelLevel | null) => void
 }
 
+export type ModelSelectorProps = ModelSelectorOwnProps & Omit<React.ComponentProps<"div">, keyof ModelSelectorOwnProps>
+
 /** The trigger is the picker: a surface grows from the pill's own size into the full panel, in width and height, with the pill's row staying put on top and the search, models and effort controls fading in beneath. */
-function ModelSelector({ models = DEFAULT_MODELS, defaultModelId, className, onChange }: ModelSelectorProps) {
+function ModelSelector({ models = DEFAULT_MODELS, defaultModelId, className, onChange, ...props }: ModelSelectorProps) {
   const [open, setOpen] = React.useState(false)
   const [slot, setSlot] = React.useState({ width: 0, height: 0 })
   const [panelHeight, setPanelHeight] = React.useState(0)
@@ -119,7 +121,7 @@ function ModelSelector({ models = DEFAULT_MODELS, defaultModelId, className, onC
 
   return (
     // The slot keeps the pill's size in the page flow; the surface behind it is what grows.
-    <div ref={slotRef} className={cn("relative inline-block h-fit self-start", open && "z-50", className)}>
+    <div {...props} ref={slotRef} className={cn("relative inline-block h-fit self-start", open && "z-50", className)}>
       <motion.div
         initial={false}
         animate={{

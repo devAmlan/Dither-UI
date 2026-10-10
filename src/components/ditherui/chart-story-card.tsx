@@ -19,7 +19,7 @@ function ChangeBadge({ change }: { change: number }) {
   )
 }
 
-export type ChartStoryCardProps = {
+type ChartStoryCardOwnProps = {
   title: string
   description: string
   /** Percent change shown in the badge; negative reads as bad, positive as good. */
@@ -28,10 +28,12 @@ export type ChartStoryCardProps = {
   className?: string
 }
 
+export type ChartStoryCardProps = ChartStoryCardOwnProps & Omit<React.ComponentProps<"div">, keyof ChartStoryCardOwnProps>
+
 /** Gives a chart a use case: a titled card with a trend badge and a one-line description above it. */
-export function ChartStoryCard({ title, description, change, children, className }: ChartStoryCardProps) {
+export function ChartStoryCard({ title, description, change, children, className, ...props }: ChartStoryCardProps) {
   return (
-    <div className={cn("w-full space-y-6 rounded-2xl border bg-card p-5 shadow-sm text-card-foreground", className)}>
+    <div {...props} className={cn("w-full space-y-6 rounded-2xl border bg-card p-5 shadow-sm text-card-foreground", className)}>
       <div>
         <div className="flex items-center gap-2">
           <h3 className="text-lg font-medium">{title}</h3>

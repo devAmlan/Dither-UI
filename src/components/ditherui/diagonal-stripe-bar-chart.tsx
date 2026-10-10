@@ -12,7 +12,7 @@ import {
 
 export type DiagonalStripeBarDatum = { label: string; value: number }
 
-export type DiagonalStripeBarChartProps = {
+type DiagonalStripeBarChartOwnProps = {
   data: DiagonalStripeBarDatum[]
   /** Series name shown in the tooltip. */
   seriesLabel?: string
@@ -20,6 +20,8 @@ export type DiagonalStripeBarChartProps = {
   color?: string
   className?: string
 }
+
+export type DiagonalStripeBarChartProps = DiagonalStripeBarChartOwnProps & Omit<Omit<React.ComponentProps<typeof ChartContainer>, "config" | "children">, keyof DiagonalStripeBarChartOwnProps>
 
 const STRIPE_TILE = 8
 const STRIPE_WIDTH = 4
@@ -49,6 +51,7 @@ export function DiagonalStripeBarChart({
   seriesLabel = "Value",
   color = "var(--chart-1)",
   className,
+  ...props
 }: DiagonalStripeBarChartProps) {
   const reduceMotion = useReducedMotion()
   const uid = React.useId().replace(/:/g, "")
@@ -56,7 +59,7 @@ export function DiagonalStripeBarChart({
   const config = { value: { label: seriesLabel, color } } satisfies ChartConfig
 
   return (
-    <ChartContainer config={config} className={cn("h-64 w-full", className)}>
+    <ChartContainer {...props} config={config} className={cn("h-64 w-full", className)}>
       <BarChart data={data} margin={{ top: 8, left: 4, right: 4 }} onMouseLeave={() => setActive(null)}>
         <defs>
           <StripePattern id={`${uid}-still`} color="var(--color-value)" drift={false} />

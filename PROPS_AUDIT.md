@@ -1,0 +1,129 @@
+# Dither UI — Props Audit
+
+_Last updated: 2026-10-10 · Files audited: 87 in `src/components/ditherui` · Open: P0 0 / P1 4 groups / P2 2 groups_
+
+Scope: `src/components/ditherui` only. Method: `scripts/inventory.mjs` heuristics, then reading source. **Verified** = read in source. **Scanner-confirmed** = the scanner condition is exact (e.g. no `...props` and no native props type) but I did not open every file.
+
+## Conventions (from Phase 0)
+- React version / ref style: React 19.2 — `ref` is a normal prop (flows through `React.ComponentProps<"x">`); no `forwardRef` needed.
+- Class merge helper: `cn()` from `@/lib/utils`.
+- Variant system: `class-variance-authority` is installed; ditherui components mostly use hand-rolled unions/maps, not cva.
+- Canonical size scale: **no clear one.** String sizes use `"default" | "sm" | "lg"` (shadcn style, majority) but several components take a **number in px** (`Loader`, `DitherAvatar`, `DitherOrb`); the standard suggests `xs..xl`.
+- Canonical variant names: not consistent across components.
+- Polymorphism (`asChild` vs `as`): `asChild` appears in 3 files (pickers, multi-select); no library-wide choice.
+- Icon prop pair: none standardized.
+- State hook: none — no shared `useControllableState`.
+- Docs / demo / registry: `src/pages/components/ditherui/<name>.tsx`, `src/routes/docs.components.<name>.tsx`, `src/lib/docs-nav.ts`, `src/components/section-previews.tsx`.
+- Open decisions for the user:
+  1. Size scale: keep `default|sm|lg` (matches the shadcn wrappers) or move to `sm|md|lg`? Do number sizes (`size={24}`) stay as a separate "pixel" convention for canvas/loader components?
+  2. Add a shared `useControllableState` hook (`src/lib/use-controllable-state.ts`) for batch 3?
+  3. `asChild` or `as` for polymorphism?
+
+## Summary
+
+| Finding | Rule | Sev | Count | Basis |
+|---|---|---|---|---|
+| Closed props type: no `...props` spread and no native props type | U2 (also blocks U3 ref) | P0 | 39 | Scanner-confirmed; 11 read |
+| No `className` merge | U1 | P0 | 3 | Scanner-confirmed |
+| Stateful, no `default*` / controlled API | §3 | P1 | 37 | Scanner lead; verify per component |
+| Action components missing `disabled`/`variant`/`size`/`loading` | Action | P1 | 11 | See Action section |
+| Hardcoded colors | U4 | P1 | 14 | Scanner lead; some intentional |
+| Animated, no prop to turn motion off | U10 | P2 | 49 | Reduced-motion itself is already global via `MotionConfig reducedMotion="user"`; only the prop is missing |
+| No exported `XProps` type | U5 | P2 | 21 | Scanner-confirmed |
+| No `data-slot` | U7 | P2 | 40 | Scanner-confirmed |
+
+False positives dropped: `visible` / `kind` flagged as non-canonical names (framer variant keys and a data field, not props); "no ref" on files whose props type already extends `ComponentProps` (ref flows in React 19).
+
+## Fix batches
+1. Batch 1 — U1/U2 on every component (add `React.ComponentProps<"root">`, `...props`, `className` last)
+2. Batch 2 — Action P1s (`disabled`, `loading`, `variant`/`size`; defaults preserve today's look)
+3. Batch 3 — controlled + uncontrolled for Form/Choice/Overlay/Disclosure (needs the hook decision)
+4. Batch 4 — Effect/Animated tunables and `animated={false}`
+5. Batch 5 — P2: export Props types, `data-slot` / `data-state`
+
+## Findings
+
+### P0 · U2 — closed props types (39) — additive, non-breaking
+Add `& React.ComponentProps<"<root>">`, spread `...props` on the root, `className` last:
+- [x] agent-run-approval.tsx
+- [x] combobox.tsx
+- [x] skeleton-reload-card.tsx
+- [x] agent-run.tsx
+- [x] chart-gallery-card.tsx
+- [x] morph-dropdown-menu.tsx
+- [x] motion-calendar.tsx
+- [x] motion-color-picker.tsx
+- [x] motion-date-picker.tsx
+- [x] motion-time-picker.tsx
+- [x] multi-select-blur.tsx
+- [x] multi-select.tsx
+- [x] room-booking-card.tsx
+- [x] bar-chart-skeleton.tsx
+- [x] model-selector.tsx
+- [x] morph-select.tsx
+- [x] motion-split-button.tsx
+- [x] model-selector-dialog.tsx
+- [x] morph-people-picker.tsx
+- [x] motion-mention-input.tsx
+- [x] motion-pagination.tsx
+- [x] striped-step-area-chart.tsx
+- [x] agent-code-block.tsx
+- [x] agent-inline-diff.tsx
+- [x] avatar-stack.tsx
+- [x] basic-bar-chart.tsx
+- [x] chart-story-card.tsx
+- [x] crosshatch-area-chart.tsx
+- [x] crosshatch-bar-chart.tsx
+- [x] diagonal-stripe-bar-chart.tsx
+- [x] dual-axis-bar-chart.tsx
+- [x] faq-accordion.tsx
+- [x] linear-area-chart.tsx
+- [x] motion-icon-transition.tsx
+- [x] motion-select.tsx
+- [x] step-area-chart.tsx
+- [x] striped-solid-bar-chart.tsx
+- [x] dither-avatar.tsx
+- [x] logo-marquee.tsx
+
+### P0 · U1 — no className (3)
+- [x] skeleton-reload-card.tsx — SkeletonReloadCard
+- [x] chart-gallery-card.tsx — ChartGalleryCard
+- [x] apple-logo-icon.tsx — AppleLogoIcon (false positive: spreads native svg props, which carry `className`)
+
+### P1 — Action components
+- [ ] arrow-fill-button.tsx: no disabled, no variant, no size
+- [ ] bevel-button.tsx: no variant, no size
+- [ ] blur-hover-button.tsx: no disabled, no variant, no size
+- [ ] emboss-button.tsx: no variant, no size
+- [ ] glass-button.tsx: no disabled, no variant
+- [ ] gradient-button.tsx: no disabled, no variant
+- [ ] stitched-button.tsx: no variant, no size
+- [ ] motion-split-button.tsx: no size
+- [ ] action-swap-button.tsx: no disabled, no variant, no size
+- [ ] dither-button.tsx: no variant
+- [ ] motion-button.tsx: no variant
+
+### P1 — Hardcoded colors (U4)
+- [ ] morph-dropdown-menu.tsx (2 literals)
+- [ ] motion-color-picker.tsx (16 literals)
+- [ ] model-selector.tsx (2 literals)
+- [ ] morph-select.tsx (2 literals)
+- [ ] blur-hover-button.tsx (2 literals)
+- [ ] motion-dialog.tsx (3 literals)
+- [ ] arrow-fill-button.tsx (3 literals)
+- [ ] bevel-button.tsx (14 literals)
+- [ ] emboss-button.tsx (24 literals)
+- [ ] stitched-button.tsx (7 literals)
+- [ ] glass-button.tsx (38 literals)
+- [ ] gradient-button.tsx (2 literals)
+- [ ] popover-morph.tsx (1 literals)
+- [ ] prompt-composer.tsx (4 literals)
+The skeuomorphic buttons (bevel, emboss, glass, stitched) may keep theirs deliberately; the rest should move to tokens, per `CLAUDE.md`.
+
+### P2 — No exported Props type (21)
+agent-run-approval.tsx, combobox.tsx, skeleton-reload-card.tsx, agent-run.tsx, chart-gallery-card.tsx, motion-calendar.tsx, motion-date-picker.tsx, motion-time-picker.tsx, room-booking-card.tsx, agent-flow.tsx, motion-dialog.tsx, ticket-flow-builder.tsx, apple-logo-icon.tsx, motion-command.tsx, motion-radio-group.tsx, motion-table.tsx, motion-accordion.tsx, motion-dropdown-menu.tsx, motion-skeleton.tsx, motion-tabs.tsx, motion-tooltip.tsx
+
+## Changelog
+- 2026-10-10 — Phases 0–3 done, no fixes applied yet.
+- 2026-10-10 — **Batch 1 done** (U1/U2, 41 components): each now exports `XProps = XOwnProps & Omit<ComponentProps<root>, keyof XOwnProps>`, spreads `...props` on its root (the trigger for popover-based pickers) and merges `className` last. `tsc -b`, lint and build pass. Skipped: `ModelLogo`/`LevelGauge` (internal helpers), `apple-logo-icon` (already spreads). Added `src/lib/use-controllable-state.ts` for batch 3. Doc pages that embedded a hand-copied source string for an edited component now import the real file with `?raw` (color-picker, split-button, agent-inline-diff, avatar, code-block, mention-input, pagination, accordion[faq], select, icon-transition); `icon-transition`'s embedded copy had already drifted.
+- Decisions recorded: size scale `sm|md|lg` (existing `default` kept as a deprecated alias), `asChild` for polymorphism, shared `useControllableState`.

@@ -23,7 +23,7 @@ function toggleValue(values: string[], value: string) {
   return values.includes(value) ? values.filter((current) => current !== value) : [...values, value]
 }
 
-export type MultiSelectProps = {
+type MultiSelectOwnProps = {
   options: MultiSelectOption[]
   value: string[]
   onValueChange: (value: string[]) => void
@@ -35,6 +35,8 @@ export type MultiSelectProps = {
   className?: string
 }
 
+export type MultiSelectProps = MultiSelectOwnProps & Omit<React.ComponentProps<typeof motion.button>, keyof MultiSelectOwnProps>
+
 function MultiSelect({
   options,
   value,
@@ -44,6 +46,7 @@ function MultiSelect({
   emptyText = "No results found.",
   maxVisible = 2,
   className,
+  ...props
 }: MultiSelectProps) {
   const [open, setOpen] = React.useState(false)
   const selected = value
@@ -56,7 +59,7 @@ function MultiSelect({
   return (
     <MorphPopover open={open} onOpenChange={setOpen}>
       <MorphPopoverTrigger asChild>
-        <motion.button
+        <motion.button {...props}
           type="button"
           role="combobox"
           aria-expanded={open}

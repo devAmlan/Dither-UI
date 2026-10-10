@@ -14,7 +14,7 @@ import {
 
 export type DualAxisBarDatum = { label: string; primary: number; secondary: number }
 
-export type DualAxisBarChartProps = {
+type DualAxisBarChartOwnProps = {
   data: DualAxisBarDatum[]
   /** Series on the left axis. */
   primaryLabel?: string
@@ -27,6 +27,8 @@ export type DualAxisBarChartProps = {
   formatSecondary?: (value: number) => string
   className?: string
 }
+
+export type DualAxisBarChartProps = DualAxisBarChartOwnProps & Omit<Omit<React.ComponentProps<typeof ChartContainer>, "config" | "children">, keyof DualAxisBarChartOwnProps>
 
 const PrimaryAxis = "primary"
 const SecondaryAxis = "secondary"
@@ -43,6 +45,7 @@ export function DualAxisBarChart({
   formatPrimary = (v) => `$${v}k`,
   formatSecondary = (v) => `${v}%`,
   className,
+  ...props
 }: DualAxisBarChartProps) {
   const reduceMotion = useReducedMotion()
   const [active, setActive] = React.useState<number | null>(null)
@@ -53,7 +56,7 @@ export function DualAxisBarChart({
   const opacityOf = (index: number) => (active === null || active === index ? 1 : DIM_OPACITY)
 
   return (
-    <ChartContainer config={config} className={cn("h-64 w-full", className)}>
+    <ChartContainer {...props} config={config} className={cn("h-64 w-full", className)}>
       <BarChart
         data={data}
         margin={{ top: 4, left: 0, right: 0 }}

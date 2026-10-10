@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 export type IconTransitionVariant = "direct" | "blur" | "blur-scale"
 
-export type IconTransitionProps = {
+type IconTransitionOwnProps = {
   icon: React.ReactNode
   transitionKey: React.Key
   variant?: IconTransitionVariant
@@ -17,6 +17,8 @@ export type IconTransitionProps = {
   className?: string
 }
 
+export type IconTransitionProps = IconTransitionOwnProps & Omit<React.ComponentProps<typeof motion.span>, keyof IconTransitionOwnProps>
+
 function IconTransition({
   icon,
   transitionKey,
@@ -26,6 +28,7 @@ function IconTransition({
   delay = 0,
   animateOnMount = false,
   className,
+  ...props
 }: IconTransitionProps) {
   const faded: TargetAndTransition = { opacity: 0, filter: `blur(${blur}px)` }
   const settled: TargetAndTransition = { opacity: 1, filter: "blur(0px)" }
@@ -42,7 +45,7 @@ function IconTransition({
 
   return (
     <AnimatePresence mode="popLayout" initial={animateOnMount}>
-      <motion.span
+      <motion.span {...props}
         key={transitionKey}
         initial={initial}
         animate={animate}

@@ -15,7 +15,7 @@ export type SelectOption = {
   value: string
 }
 
-export type SelectProps = {
+type SelectOwnProps = {
   options: SelectOption[]
   value?: string
   defaultValue?: string
@@ -24,6 +24,8 @@ export type SelectProps = {
   className?: string
 }
 
+export type SelectProps = SelectOwnProps & Omit<React.ComponentProps<typeof Button>, keyof SelectOwnProps>
+
 function Select({
   options,
   value,
@@ -31,6 +33,7 @@ function Select({
   onValueChange,
   placeholder = "Select...",
   className,
+  ...props
 }: SelectProps) {
   const [internalValue, setInternalValue] = React.useState(defaultValue)
   const resolvedValue = value ?? internalValue
@@ -44,7 +47,7 @@ function Select({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
+        <Button {...props}
           type="button"
           variant="outline"
           size="sm"
