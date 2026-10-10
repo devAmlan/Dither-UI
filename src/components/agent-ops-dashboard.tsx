@@ -122,7 +122,7 @@ function Legend({ visible, onToggle }: { visible: Record<SeriesKey, boolean>; on
           aria-pressed={visible[series.key]}
           onClick={() => onToggle(series.key)}
           className={cn(
-            "flex items-center gap-1.5 rounded-full px-2 py-1 text-xs transition-colors active:scale-95",
+            "flex items-center gap-1.5 rounded-full px-2 py-1 text-xs transition-colors active:scale-[0.96]",
             visible[series.key] ? "text-foreground hover:bg-muted" : "text-muted-foreground line-through hover:bg-muted",
           )}
         >

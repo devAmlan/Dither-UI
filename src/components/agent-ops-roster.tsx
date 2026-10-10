@@ -120,7 +120,7 @@ export function AgentRoster() {
                 variant="outline"
                 size="sm"
                 onClick={() => handleAction(agent.id, action.next)}
-                className="w-24 shrink-0 justify-center overflow-hidden active:scale-95"
+                className="w-24 shrink-0 justify-center overflow-hidden active:scale-[0.96]"
               >
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span

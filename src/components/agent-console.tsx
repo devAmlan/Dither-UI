@@ -355,7 +355,7 @@ function AgentConsole({ className, ...props }: AgentConsoleProps) {
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => setPaused((p) => !p)}
-            className="flex items-center gap-1 rounded-full border px-2.5 py-1 font-medium text-foreground transition-colors hover:bg-muted active:scale-95"
+            className="flex items-center gap-1 rounded-full border px-2.5 py-1 font-medium text-foreground transition-colors hover:bg-muted active:scale-[0.96]"
           >
             {paused ? <PlayIcon className="size-3" /> : <PauseIcon className="size-3" />}
             {paused ? "Resume" : "Pause"}
@@ -363,7 +363,7 @@ function AgentConsole({ className, ...props }: AgentConsoleProps) {
           <button
             onClick={handleStop}
             aria-label="Stop"
-            className="flex size-6 items-center justify-center rounded-full border text-foreground transition-colors hover:bg-muted active:scale-95"
+            className="flex size-6 items-center justify-center rounded-full border text-foreground transition-colors hover:bg-muted active:scale-[0.96]"
           >
             <XIcon className="size-3" />
           </button>

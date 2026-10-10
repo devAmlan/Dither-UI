@@ -95,7 +95,7 @@ function AgentScoreCard({ className, ...props }: AgentScoreCardProps) {
     <div
       data-slot="agent-score-card"
       className={cn(
-        "group relative w-full max-w-md rounded-[28px] border border-border/60 p-1.5 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/40",
+        "group relative w-full max-w-md rounded-[28px] border border-border/60 p-1.5 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-violet-400/40",
         className
       )}
       {...props}
