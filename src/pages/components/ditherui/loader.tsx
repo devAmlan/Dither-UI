@@ -20,6 +20,8 @@ export function Example() {
 const loaderProps = [
   { name: "variant", type: '"dither"', default: '"dither"' },
   { name: "size", type: "number", default: "24" },
+  { name: "duration", type: "number", default: "1.6" },
+  { name: "paused", type: "boolean", default: "false" },
   { name: "className", type: "string", default: "—" },
 ]
 

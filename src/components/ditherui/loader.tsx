@@ -18,10 +18,14 @@ export type LoaderProps = React.ComponentProps<"div"> & {
   variant?: LoaderVariant
   /** Rendered size in px of the whole cube. */
   size?: number
+  /** Seconds for one full sweep; larger is slower. */
+  duration?: number
+  /** Freeze the animation. */
+  paused?: boolean
 }
 
 /** 3x3 blocks; a wave sweeps from the top-left block to the bottom-right, each block swelling from a dot to full size and dimming back. */
-function DitherCube({ size = 24, className, style, ...props }: Omit<LoaderProps, "variant">) {
+function DitherCube({ size = 24, duration = CYCLE_S, paused = false, className, style, ...props }: Omit<LoaderProps, "variant">) {
   return (
     <div
       data-slot="loader"
@@ -34,7 +38,10 @@ function DitherCube({ size = 24, className, style, ...props }: Omit<LoaderProps,
       {BLOCKS.map(({ key, diagonal }) => (
         <span
           key={key}
-          style={{ animation: `loader-wave ${CYCLE_S}s ease-in-out ${diagonal * DIAGONAL_STEP_S}s infinite` }}
+          style={{
+            animation: `loader-wave ${duration}s ease-in-out ${(diagonal * DIAGONAL_STEP_S * duration) / CYCLE_S}s infinite`,
+            animationPlayState: paused ? "paused" : "running",
+          }}
           className="rounded-[22%] bg-current motion-reduce:!animate-none"
         />
       ))}

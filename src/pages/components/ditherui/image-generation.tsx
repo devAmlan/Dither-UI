@@ -20,6 +20,7 @@ export function Example() {
 const imageGenerationProps = [
   { name: "prompt", type: "string", default: '"a misty mountain range under a full moon"' },
   { name: "size", type: "string", default: '"1024 × 1024"' },
+  { name: "duration", type: "number", default: "6000" },
   { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
 ]
 

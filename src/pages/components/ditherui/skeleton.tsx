@@ -12,22 +12,7 @@ import { Skeleton } from "@/components/ditherui/motion-skeleton"
 import { SkeletonReloadCard } from "@/components/ditherui/skeleton-reload-card"
 import skeletonReloadCardCode from "@/components/ditherui/skeleton-reload-card.tsx?raw"
 import { Separator } from "@/components/ui/separator"
-
-const skeletonCode = `import { cn } from "@/lib/utils"
-
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="skeleton"
-      className={cn("relative overflow-hidden rounded-md bg-muted", className)}
-      {...props}
-    >
-      <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
-    </div>
-  )
-}
-
-export { Skeleton }`
+import skeletonCode from "@/components/ditherui/motion-skeleton.tsx?raw"
 
 const skeletonUsageCode = `import { Skeleton } from "@/components/ditherui/motion-skeleton"
 
@@ -43,7 +28,10 @@ export function Example() {
   )
 }`
 
-const skeletonProps = [{ name: "className", type: "string", default: "—" }]
+const skeletonProps = [
+  { name: "animated", type: "boolean", default: "true" },
+  { name: "className", type: "string", default: "—" },
+]
 
 export function SkeletonPage() {
   return (

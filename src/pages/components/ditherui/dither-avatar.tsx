@@ -22,6 +22,7 @@ export function Example() {
 const ditherAvatarProps = [
   { name: "name", type: "string", default: "—" },
   { name: "size", type: "number", default: "48" },
+  { name: "animated", type: "boolean", default: "true" },
   { name: "className", type: "string", default: "—" },
 ]
 

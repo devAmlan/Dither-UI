@@ -35,11 +35,15 @@ export type DitherOrbProps = {
   color?: DitherColor
   /** Rendered size in px; a multiple of 14 keeps the dither pixels crisp. */
   size?: number
+  /** Animation speed multiplier; 2 is twice as fast. */
+  speed?: number
+  /** Freeze on a still frame. */
+  paused?: boolean
   className?: string
 }
 
 /** A dithered orb on its own, 28px by default: a breathing orb, a turning swirl, or travelling ripples. */
-export function DitherOrb({ pattern = DitherPattern.Orb, color = DitherColor.Violet, size = ORB_CELLS * CELL_PX, className }: DitherOrbProps) {
+export function DitherOrb({ pattern = DitherPattern.Orb, color = DitherColor.Violet, size = ORB_CELLS * CELL_PX, speed = 1, paused = false, className }: DitherOrbProps) {
   const reduceMotion = useReducedMotion()
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
 
@@ -47,19 +51,19 @@ export function DitherOrb({ pattern = DitherPattern.Orb, color = DitherColor.Vio
     const ctx = canvasRef.current?.getContext("2d")
     if (!ctx) return
     const draw = DRAWERS[pattern]
-    if (reduceMotion) {
+    if (reduceMotion || paused) {
       draw(ctx, ORB_CELLS, 0)
       return
     }
     const start = performance.now()
     let frame = 0
     const tick = (now: number) => {
-      draw(ctx, ORB_CELLS, (now - start) / 1000)
+      draw(ctx, ORB_CELLS, ((now - start) / 1000) * speed)
       frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [reduceMotion, pattern])
+  }, [reduceMotion, paused, pattern, speed])
 
   return (
     <canvas
@@ -78,20 +82,26 @@ export type DitherLoaderProps = React.ComponentProps<"div"> & {
   phrases?: string[]
   pattern?: DitherPattern
   color?: DitherColor
+  /** Milliseconds each phrase stays before the next. */
+  interval?: number
+  /** Orb animation speed multiplier. */
+  speed?: number
+  /** Freeze the orb and the phrase rotation. */
+  paused?: boolean
 }
 
-function DitherLoader({ className, phrases = DEFAULT_PHRASES, pattern, color, ...props }: DitherLoaderProps) {
+function DitherLoader({ className, phrases = DEFAULT_PHRASES, pattern, color, interval = PHRASE_MS, speed, paused, ...props }: DitherLoaderProps) {
   const [index, setIndex] = React.useState(0)
 
   React.useEffect(() => {
-    if (phrases.length < 2) return
-    const id = setInterval(() => setIndex((i) => (i + 1) % phrases.length), PHRASE_MS)
+    if (phrases.length < 2 || paused) return
+    const id = setInterval(() => setIndex((i) => (i + 1) % phrases.length), interval)
     return () => clearInterval(id)
-  }, [phrases.length])
+  }, [phrases.length, interval, paused])
 
   return (
     <div data-slot="dither-loader" role="status" className={cn("flex items-center gap-2", className)} {...props}>
-      <DitherOrb pattern={pattern} color={color} />
+      <DitherOrb pattern={pattern} color={color} speed={speed} paused={paused} />
       <div className="relative h-5 min-w-44 overflow-hidden text-sm text-muted-foreground">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span

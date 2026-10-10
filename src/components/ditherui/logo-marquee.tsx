@@ -15,6 +15,8 @@ type LogoMarqueeOwnProps = {
   /** Scroll left to right instead of right to left. */
   reverse?: boolean
   pauseOnHover?: boolean
+  /** Freeze the scroll. */
+  paused?: boolean
   className?: string
 }
 
@@ -23,7 +25,7 @@ export type LogoMarqueeProps = LogoMarqueeOwnProps & Omit<React.ComponentProps<"
 const GROUPS = [0, 1] as const
 
 /** A row of logos that scrolls forever: after the last logo the first follows with no gap, the edges fade out, hovering pauses it, and each logo lights up under the pointer. Respects reduced motion by standing still. */
-function LogoMarquee({ items, duration = 30, reverse = false, pauseOnHover = true, className, ...props }: LogoMarqueeProps) {
+function LogoMarquee({ items, duration = 30, reverse = false, pauseOnHover = true, paused = false, className, ...props }: LogoMarqueeProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const groupRef = React.useRef<HTMLUListElement>(null)
   // How many times `items` repeats inside one group; grown until a group is at least as wide as the container, which is what makes the loop gapless.
@@ -54,6 +56,7 @@ function LogoMarquee({ items, duration = 30, reverse = false, pauseOnHover = tru
         className={cn(
           "flex w-max animate-marquee motion-reduce:animate-none",
           reverse && "[animation-direction:reverse]",
+          paused && "[animation-play-state:paused]",
           pauseOnHover && "group-hover:[animation-play-state:paused]"
         )}
       >

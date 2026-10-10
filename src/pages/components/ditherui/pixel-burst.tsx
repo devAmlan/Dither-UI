@@ -23,6 +23,10 @@ export function Example() {
 
 const pixelBurstProps = [
   { name: "children", type: "React.ReactNode", default: "—" },
+  { name: "count", type: "number", default: "10" },
+  { name: "distance", type: "number", default: "44" },
+  { name: "duration", type: "number", default: "650" },
+  { name: "animated", type: "boolean", default: "true" },
   { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
 ]
 

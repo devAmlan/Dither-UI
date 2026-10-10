@@ -41,6 +41,7 @@ const logoMarqueeProps = [
   { name: "duration", type: "number", default: "30" },
   { name: "reverse", type: "boolean", default: "false" },
   { name: "pauseOnHover", type: "boolean", default: "true" },
+  { name: "paused", type: "boolean", default: "false" },
   { name: "className", type: "string", default: "—" },
 ]
 

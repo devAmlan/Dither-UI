@@ -21,6 +21,9 @@ const ditherLoaderProps = [
   { name: "phrases", type: "string[]", default: '["Reading your question", "Weighing the options", "Drafting an answer"]' },
   { name: "pattern", type: '"orb" | "swirl" | "ripple"', default: '"orb"' },
   { name: "color", type: '"violet" | "emerald" | "sky" | "amber" | "rose"', default: '"violet"' },
+  { name: "interval", type: "number", default: "2200" },
+  { name: "speed", type: "number", default: "1" },
+  { name: "paused", type: "boolean", default: "false" },
   { name: "className", type: "string", default: "—" },
 ]
 

@@ -12,25 +12,29 @@ export type ThinkingTextProps = React.ComponentProps<"div"> & {
   phrases?: string[]
   /** Show a live "4s" counter after the phrase. */
   showElapsed?: boolean
+  /** Milliseconds each phrase stays before the next. */
+  interval?: number
+  /** Freeze the shimmer, the phrase rotation and the timer. */
+  paused?: boolean
 }
 
 /** Shimmering "the agent is thinking" label: phrases crossfade into one another, a dot trail pulses, and an optional timer counts up. */
-function ThinkingText({ phrases = DEFAULT_PHRASES, showElapsed = true, className, ...props }: ThinkingTextProps) {
+function ThinkingText({ phrases = DEFAULT_PHRASES, showElapsed = true, interval = PHRASE_MS, paused = false, className, ...props }: ThinkingTextProps) {
   const [index, setIndex] = React.useState(0)
   const [elapsed, setElapsed] = React.useState(0)
   const reduceMotion = useReducedMotion()
 
   React.useEffect(() => {
-    if (phrases.length < 2) return
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % phrases.length), PHRASE_MS)
+    if (phrases.length < 2 || paused) return
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % phrases.length), interval)
     return () => window.clearInterval(id)
-  }, [phrases.length])
+  }, [phrases.length, interval, paused])
 
   React.useEffect(() => {
-    if (!showElapsed) return
+    if (!showElapsed || paused) return
     const id = window.setInterval(() => setElapsed((s) => s + 1), 1000)
     return () => window.clearInterval(id)
-  }, [showElapsed])
+  }, [showElapsed, paused])
 
   return (
     <div
@@ -50,11 +54,11 @@ function ThinkingText({ phrases = DEFAULT_PHRASES, showElapsed = true, className
             transition={{ duration: 0.6, ease: "easeInOut" }}
             className="col-start-1 row-start-1 inline-flex items-baseline"
           >
-            <TextShimmer>{phrase}</TextShimmer>
+            <TextShimmer paused={paused}>{phrase}</TextShimmer>
             {[0, 1, 2].map((dot) => (
               <motion.span
                 key={dot}
-                animate={reduceMotion ? undefined : { opacity: [0.2, 1, 0.2] }}
+                animate={reduceMotion || paused ? undefined : { opacity: [0.2, 1, 0.2] }}
                 transition={{ duration: 1.2, repeat: Infinity, delay: dot * 0.2 }}
                 className="text-muted-foreground"
               >

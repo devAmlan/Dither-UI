@@ -81,11 +81,14 @@ export type ImageGenerationProps = React.ComponentProps<"div"> & {
   prompt?: string
   /** Shown in the footer badge, e.g. "1024 × 1024" */
   size?: string
+  /** Milliseconds the generation takes. */
+  duration?: number
 }
 
 function ImageGeneration({
   prompt = "a misty mountain range under a full moon",
   size = "1024 × 1024",
+  duration = GENERATE_MS,
   className,
   ...props
 }: ImageGenerationProps) {
@@ -97,7 +100,7 @@ function ImageGeneration({
   React.useEffect(() => {
     const id = window.setInterval(() => {
       setProgress((prev) => {
-        const next = Math.min(100, prev + (TICK_MS / GENERATE_MS) * 100)
+        const next = Math.min(100, prev + (TICK_MS / duration) * 100)
         if (next >= 100) {
           window.clearInterval(id)
           setPhase(Phase.Done)
@@ -106,7 +109,7 @@ function ImageGeneration({
       })
     }, TICK_MS)
     return () => window.clearInterval(id)
-  }, [runId])
+  }, [runId, duration])
 
   React.useEffect(() => {
     const canvas = coverRef.current

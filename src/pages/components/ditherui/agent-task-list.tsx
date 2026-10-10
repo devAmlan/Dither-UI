@@ -11,6 +11,7 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { AgentTaskList, type AgentTask } from "@/components/ditherui/agent-task-list"
 import { TextShimmer } from "@/components/ditherui/text-shimmer"
+import textShimmerCode from "@/components/ditherui/text-shimmer.tsx?raw"
 
 const agentTaskListCode = `import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
@@ -206,28 +207,6 @@ const tasks: AgentTask[] = [
   { id: "4", title: "Run tests" },
 ]
 
-const textShimmerCode = `import * as React from "react"
-
-import { cn } from "@/lib/utils"
-
-export type TextShimmerProps = React.ComponentProps<"span"> & {
-  /** ms for one sweep of the shimmer */
-  duration?: number
-}
-
-function TextShimmer({ duration = 2000, className, style, ...props }: TextShimmerProps) {
-  return (
-    <span
-      data-slot="text-shimmer"
-      style={{ "--shimmer-duration": \`\${duration}ms\`, ...style } as React.CSSProperties}
-      className={cn("shimmer inline-block text-foreground", className)}
-      {...props}
-    />
-  )
-}
-
-export { TextShimmer }`
-
 const textShimmerUsageCode = `import { TextShimmer } from "@/components/ditherui/text-shimmer"
 
 export function Example() {
@@ -236,6 +215,8 @@ export function Example() {
 
 const textShimmerProps = [
   { name: "duration", type: "number (ms)", default: "2000" },
+  { name: "paused", type: "boolean", default: "false" },
+  { name: "asChild", type: "boolean", default: "false" },
   { name: "className / style / ...span props", type: "React.ComponentProps<\"span\">", default: "—" },
 ]
 

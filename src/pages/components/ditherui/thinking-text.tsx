@@ -20,6 +20,8 @@ export function Example() {
 const thinkingTextProps = [
   { name: "phrases", type: "string[]", default: '["Thinking", "Reading the context", …]' },
   { name: "showElapsed", type: "boolean", default: "true" },
+  { name: "interval", type: "number", default: "2400" },
+  { name: "paused", type: "boolean", default: "false" },
   { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
 ]
 
