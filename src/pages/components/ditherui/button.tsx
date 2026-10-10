@@ -279,6 +279,9 @@ const actionSwapProps = [
   { name: "activeIcon", type: "React.ReactNode", default: "<CheckIcon />" },
   { name: "resetAfter", type: "number", default: "1600" },
   { name: "activeClassName", type: "string", default: "—" },
+  { name: "active", type: "boolean", default: "—" },
+  { name: "defaultActive", type: "boolean", default: "false" },
+  { name: "onActiveChange", type: "(active: boolean) => void", default: "—" },
 ]
 
 /* Glassmorphism Button — WIP, revisit later

@@ -3,6 +3,7 @@ import { Command as CommandPrimitive } from "cmdk"
 import { SearchIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import {
   Dialog,
   DialogContent,
@@ -97,16 +98,26 @@ export type CommandMenuGroup = {
  * Cmd/Ctrl+K globally, and renders a search trigger. Pass `groups` for the
  * actual command list.
  */
+export type CommandMenuProps = {
+  groups: CommandMenuGroup[]
+  placeholder?: string
+  triggerClassName?: string
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+}
+
 function CommandMenu({
   groups,
   placeholder = "Search...",
   triggerClassName,
-}: {
-  groups: CommandMenuGroup[]
-  placeholder?: string
-  triggerClassName?: string
-}) {
-  const [open, setOpen] = React.useState(false)
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+}: CommandMenuProps) {
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -117,7 +128,7 @@ function CommandMenu({
     }
     document.addEventListener("keydown", onKeyDown)
     return () => document.removeEventListener("keydown", onKeyDown)
-  }, [])
+  }, [setOpen])
 
   return (
     <>

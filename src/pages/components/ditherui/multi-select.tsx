@@ -57,11 +57,15 @@ export function Example() {
 const multiSelectProps = [
   { name: "options", type: "{ value: string; label: string }[]", default: "—" },
   { name: "value", type: "string[]", default: "—" },
+  { name: "defaultValue", type: "string[]", default: "[]" },
   { name: "onValueChange", type: "(value: string[]) => void", default: "—" },
   { name: "placeholder", type: "string", default: '"Select options..."' },
   { name: "searchPlaceholder", type: "string", default: '"Search..."' },
   { name: "emptyText", type: "string", default: '"No results found."' },
   { name: "maxVisible", type: "number", default: "2" },
+  { name: "open", type: "boolean", default: "—" },
+  { name: "defaultOpen", type: "boolean", default: "false" },
+  { name: "onOpenChange", type: "(open: boolean) => void", default: "—" },
   { name: "className", type: "string", default: "—" },
 ]
 

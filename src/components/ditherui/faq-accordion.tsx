@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion"
 import { BarChart3Icon, Code2Icon, GiftIcon, ShieldIcon, SquarePenIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 
 const FAQS = [
   {
@@ -76,10 +77,18 @@ function FaqAccordionContent({ isOpen, children }: { isOpen: boolean; children: 
   )
 }
 
-export type FaqAccordionProps = Omit<React.ComponentProps<"div">, "defaultValue" | "dir">
+type FaqAccordionOwnProps = {
+  /** Controlled id of the open item. An empty string closes every item. */
+  value?: string
+  /** Initial open item id when uncontrolled. Defaults to the last question. */
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+}
 
-function FaqAccordion({ className, ...props }: FaqAccordionProps) {
-  const [value, setValue] = React.useState<string | undefined>(FAQS[FAQS.length - 1].id)
+export type FaqAccordionProps = FaqAccordionOwnProps & Omit<React.ComponentProps<"div">, keyof FaqAccordionOwnProps | "dir">
+
+function FaqAccordion({ className, value: valueProp, defaultValue, onValueChange, ...props }: FaqAccordionProps) {
+  const [value, setValue] = useControllableState<string>({ value: valueProp, defaultValue: defaultValue ?? FAQS[FAQS.length - 1].id, onChange: onValueChange })
   const reduceMotion = useReducedMotion()
 
   return (
@@ -88,7 +97,7 @@ function FaqAccordion({ className, ...props }: FaqAccordionProps) {
       type="single"
       collapsible
       value={value}
-      onValueChange={(v) => setValue(v || undefined)}
+      onValueChange={setValue}
       data-slot="faq-accordion"
       className={cn("w-full divide-y divide-border overflow-hidden rounded-2xl border bg-popover", className)}
     >

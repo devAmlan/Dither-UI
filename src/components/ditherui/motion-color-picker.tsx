@@ -2,6 +2,7 @@ import * as React from "react"
 import { motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { MorphPopover, MorphPopoverContent, MorphPopoverTrigger } from "@/components/ditherui/popover-morph"
 
 export type Hsv = { h: number; s: number; v: number }
@@ -129,9 +130,11 @@ function Thumb({ left, top, color }: { left: string; top: string; color: string 
 }
 
 type ColorPickerOwnProps = {
-  /** Current color as "#rrggbb". */
-  value: string
-  onValueChange: (hex: string) => void
+  /** Controlled color as "#rrggbb". */
+  value?: string
+  /** Initial color when uncontrolled. Defaults to the first swatch. */
+  defaultValue?: string
+  onValueChange?: (hex: string) => void
   /** Shown on the left of the trigger row. */
   label?: string
   swatches?: readonly string[]
@@ -143,7 +146,8 @@ type ColorPickerOwnProps = {
 export type ColorPickerProps = ColorPickerOwnProps & Omit<React.ComponentProps<"button">, keyof ColorPickerOwnProps>
 
 export function ColorPicker({
-  value,
+  value: valueProp,
+  defaultValue,
   onValueChange,
   label,
   swatches = DefaultSwatches,
@@ -152,6 +156,7 @@ export function ColorPicker({
   className,
   ...props
 }: ColorPickerProps) {
+  const [value, setValue] = useControllableState<string>({ value: valueProp, defaultValue: defaultValue ?? swatches[0] ?? "#000000", onChange: onValueChange })
   const ringId = React.useId()
   const [hsv, setHsv] = React.useState(() => hexToHsv(value))
   const [synced, setSynced] = React.useState(value)
@@ -168,7 +173,7 @@ export function ColorPicker({
     const hex = hsvToHex(next)
     setHsv(next)
     setSynced(hex)
-    onValueChange(hex)
+    setValue(hex)
   }
 
   const draftInvalid = draft !== null && normalizeHex(draft) === null

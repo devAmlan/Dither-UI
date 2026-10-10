@@ -239,6 +239,9 @@ const morphDropdownMenuProps = [
   { name: "trigger", type: "ReactNode", default: "—" },
   { name: "header", type: "ReactNode", default: "—" },
   { name: "openWidth", type: "number", default: "264" },
+  { name: "open", type: "boolean", default: "—" },
+  { name: "defaultOpen", type: "boolean", default: "false" },
+  { name: "onOpenChange", type: "(open: boolean) => void", default: "—" },
   { name: "align", type: '"start" | "end"', default: '"start"' },
   { name: "className", type: "string", default: "—" },
 ]

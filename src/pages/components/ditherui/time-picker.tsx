@@ -25,9 +25,13 @@ export function Example() {
 const timePickerProps = [
   { name: "now", type: "Date", default: "—" },
   { name: "value", type: "{ hour: number; minute: number }", default: "undefined" },
+  { name: "defaultValue", type: "{ hour: number; minute: number }", default: "undefined" },
   { name: "onValueChange", type: "(time: TimeValue) => void", default: "—" },
   { name: "placeholder", type: "string", default: '"Pick a time"' },
   { name: "className", type: "string", default: "—" },
+  { name: "open", type: "boolean", default: "—" },
+  { name: "defaultOpen", type: "boolean", default: "false" },
+  { name: "onOpenChange", type: "(open: boolean) => void", default: "—" },
 ]
 
 function TimePickerPreview() {

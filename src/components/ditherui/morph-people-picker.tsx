@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon, UserCheckIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 
 export type PickerPerson = { id: string; name: string; role: string }
 
@@ -18,6 +19,16 @@ type MorphPeoplePickerOwnProps = {
   /** Called with the chosen ids when the confirm button is pressed, just before the panel folds back into the pill. */
   onConfirm?: (ids: string[]) => void
   className?: string
+  /** Controlled chosen person ids. */
+  value?: string[]
+  /** Initial chosen ids when uncontrolled. */
+  defaultValue?: string[]
+  onValueChange?: (ids: string[]) => void
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
 export type MorphPeoplePickerProps = MorphPeoplePickerOwnProps & Omit<React.ComponentProps<"div">, keyof MorphPeoplePickerOwnProps>
@@ -76,10 +87,16 @@ function MorphPeoplePicker({
   doneLabel = "Request sent",
   onConfirm,
   className,
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   ...props
 }: MorphPeoplePickerProps) {
-  const [open, setOpen] = React.useState(false)
-  const [selected, setSelected] = React.useState<string[]>([])
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
+  const [selected, setSelected] = useControllableState<string[]>({ value: valueProp, defaultValue: defaultValue ?? [], onChange: onValueChange })
   const [created, setCreated] = React.useState(false)
   const timer = React.useRef<number | undefined>(undefined)
   const tintOf = (id: string) => AVATAR_TINTS[people.findIndex((p) => p.id === id) % AVATAR_TINTS.length]

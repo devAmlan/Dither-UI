@@ -3,6 +3,7 @@ import { ChevronDownIcon } from "lucide-react"
 import { motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 
 export type MorphMenuItem = {
   value: string
@@ -26,6 +27,11 @@ type MorphDropdownMenuOwnProps = {
   /** Which edge of the trigger the surface stays pinned to while it widens. */
   align?: "start" | "end"
   className?: string
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
 export type MorphDropdownMenuProps = MorphDropdownMenuOwnProps & Omit<React.ComponentProps<"div">, keyof MorphDropdownMenuOwnProps>
@@ -41,9 +47,12 @@ function MorphDropdownMenu({
   openWidth = DefaultOpenWidth,
   align = "start",
   className,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   ...props
 }: MorphDropdownMenuProps) {
-  const [open, setOpen] = React.useState(false)
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
   const [active, setActive] = React.useState<string | null>(null)
   const [slot, setSlot] = React.useState({ width: 0, height: 0 })
   const slotRef = React.useRef<HTMLDivElement>(null)
@@ -67,7 +76,7 @@ function MorphDropdownMenu({
     }
     document.addEventListener("pointerdown", handlePointerDown)
     return () => document.removeEventListener("pointerdown", handlePointerDown)
-  }, [open])
+  }, [open, setOpen])
 
   React.useEffect(() => {
     if (open && active) document.getElementById(optionId(active))?.scrollIntoView({ block: "nearest" })

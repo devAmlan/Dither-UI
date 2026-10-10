@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ArrowRightIcon, CheckIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { DEFAULT_MODELS, type ModelLevel, type ModelOption } from "@/lib/models"
 import { LevelGauge, ModelLogo } from "@/components/ditherui/model-selector"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ditherui/motion-command"
@@ -33,17 +34,25 @@ function Rating({ value }: { value: number }) {
 
 type ModelSelectorDialogOwnProps = {
   models?: ModelOption[]
+  /** Controlled model id. */
+  modelId?: string
+  /** Initial model id when uncontrolled. Defaults to the first model. */
   defaultModelId?: string
   className?: string
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
   onChange?: (model: ModelOption, level: ModelLevel | null) => void
 }
 
 export type ModelSelectorDialogProps = ModelSelectorDialogOwnProps & Omit<React.ComponentProps<typeof motion.button>, keyof ModelSelectorDialogOwnProps>
 
 /** Command-menu style model picker: a ⌘J modal with search on the left and a live detail pane on the right. */
-function ModelSelectorDialog({ models = DEFAULT_MODELS, defaultModelId, className, onChange, ...props }: ModelSelectorDialogProps) {
-  const [open, setOpen] = React.useState(false)
-  const [modelId, setModelId] = React.useState(defaultModelId ?? models[0].id)
+function ModelSelectorDialog({ models = DEFAULT_MODELS, modelId: modelIdProp, defaultModelId, className, onChange, open: openProp, defaultOpen = false, onOpenChange, ...props }: ModelSelectorDialogProps) {
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
+  const [modelId, setModelId] = useControllableState({ value: modelIdProp, defaultValue: defaultModelId ?? models[0].id })
   const model = models.find((m) => m.id === modelId) ?? models[0]
   const [level, setLevel] = React.useState<ModelLevel | null>(getDefaultLevel(model))
   const [highlight, setHighlight] = React.useState(getValue(model))
@@ -54,7 +63,7 @@ function ModelSelectorDialog({ models = DEFAULT_MODELS, defaultModelId, classNam
   const show = React.useCallback(() => {
     setHighlight(getValue(model))
     setOpen(true)
-  }, [model])
+  }, [model, setOpen])
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -66,7 +75,7 @@ function ModelSelectorDialog({ models = DEFAULT_MODELS, defaultModelId, classNam
     }
     document.addEventListener("keydown", onKeyDown)
     return () => document.removeEventListener("keydown", onKeyDown)
-  }, [open, show])
+  }, [open, show, setOpen])
 
   function choose(next: ModelOption, nextLevel: ModelLevel | null, close: boolean) {
     setModelId(next.id)

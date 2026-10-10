@@ -25,6 +25,7 @@ export function Example() {
 const calendarProps = [
   { name: "today", type: "Date", default: "—" },
   { name: "value", type: "Date", default: "undefined" },
+  { name: "defaultValue", type: "Date", default: "undefined" },
   { name: "onValueChange", type: "(date: Date) => void", default: "—" },
   { name: "className", type: "string", default: "—" },
 ]

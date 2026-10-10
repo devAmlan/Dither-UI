@@ -34,6 +34,10 @@ export function Example() {
 const modelSelectorProps = [
   { name: "models", type: "ModelOption[]", default: "sample models" },
   { name: "defaultModelId", type: "string", default: "first model" },
+  { name: "modelId", type: "string", default: "—" },
+  { name: "open", type: "boolean", default: "—" },
+  { name: "defaultOpen", type: "boolean", default: "false" },
+  { name: "onOpenChange", type: "(open: boolean) => void", default: "—" },
   { name: "onChange", type: "(model: ModelOption, level: ModelLevel | null) => void", default: "—" },
   { name: "className", type: "string", default: "—" },
 ]

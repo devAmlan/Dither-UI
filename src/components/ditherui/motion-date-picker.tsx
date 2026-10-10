@@ -1,9 +1,9 @@
-import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { format } from "date-fns"
 import { CalendarIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { MotionCalendar } from "@/components/ditherui/motion-calendar"
@@ -44,23 +44,40 @@ function RollingDate({ date }: { date: Date }) {
 
 type DatePickerOwnProps = {
   today: Date
+  /** Controlled selected date. */
   value?: Date
+  /** Initial selected date when uncontrolled. */
+  defaultValue?: Date
   onValueChange?: (date: Date) => void
   placeholder?: string
   className?: string
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
 export type DatePickerProps = DatePickerOwnProps & Omit<React.ComponentProps<typeof Button>, keyof DatePickerOwnProps>
 
 export function DatePicker({
   today,
-  value,
+  value: valueProp,
+  defaultValue,
   onValueChange,
   placeholder = "Pick a date",
   className,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   ...props
 }: DatePickerProps) {
-  const [open, setOpen] = useState(false)
+  const [value, setValue] = useControllableState<Date | undefined>({
+    value: valueProp,
+    defaultValue,
+    onChange: (date) => date && onValueChange?.(date),
+  })
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -82,7 +99,7 @@ export function DatePicker({
           today={today}
           value={value}
           onValueChange={(date) => {
-            onValueChange?.(date)
+            setValue(date)
             setTimeout(() => setOpen(false), CloseDelayMs)
           }}
         />

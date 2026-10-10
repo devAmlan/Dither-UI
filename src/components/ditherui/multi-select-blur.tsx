@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ChevronDownIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ditherui/motion-command"
 
 export type MultiSelectBlurOption = { value: string; label: string }
@@ -84,8 +85,16 @@ function CheckBox({ checked }: { checked: boolean }) {
 
 type MultiSelectBlurOwnProps = {
   options: MultiSelectBlurOption[]
-  value: string[]
-  onValueChange: (value: string[]) => void
+  /** Controlled selected values. */
+  value?: string[]
+  /** Initial selected values when uncontrolled. */
+  defaultValue?: string[]
+  onValueChange?: (value: string[]) => void
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
   placeholder?: string
   searchPlaceholder?: string
   emptyText?: string
@@ -99,8 +108,12 @@ export type MultiSelectBlurProps = MultiSelectBlurOwnProps & Omit<React.Componen
 /** Multi Select, second variety: the list blurs into focus on open, options melt in one by one, checkboxes draw their tick, and the footer keeps a rolling count with Clear and Done. */
 function MultiSelectBlur({
   options,
-  value,
+  value: valueProp,
+  defaultValue,
   onValueChange,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   placeholder = "Select options...",
   searchPlaceholder = "Search...",
   emptyText = "No results found.",
@@ -108,7 +121,8 @@ function MultiSelectBlur({
   className,
   ...props
 }: MultiSelectBlurProps) {
-  const [open, setOpen] = React.useState(false)
+  const [value, setValue] = useControllableState<string[]>({ value: valueProp, defaultValue: defaultValue ?? [], onChange: onValueChange })
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
   const selected = value
     .map((v) => options.find((o) => o.value === v))
     .filter((o): o is MultiSelectBlurOption => o !== undefined)
@@ -124,7 +138,7 @@ function MultiSelectBlur({
           aria-expanded={open}
           whileTap={{ scale: 0.99 }}
           onKeyDown={(e) => {
-            if (e.key === "Backspace" && !open && value.length > 0) onValueChange(value.slice(0, -1))
+            if (e.key === "Backspace" && !open && value.length > 0) setValue(value.slice(0, -1))
           }}
           className={cn(
             "flex min-h-10 w-full max-w-sm items-center justify-between gap-2 rounded-xl border bg-background px-2.5 py-1.5 text-left text-sm outline-none transition-[border-color,box-shadow] hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50",
@@ -161,7 +175,7 @@ function MultiSelectBlur({
                       onPointerDown={(e) => e.stopPropagation()}
                       onClick={(e) => {
                         e.stopPropagation()
-                        onValueChange(value.filter((v) => v !== o.value))
+                        setValue(value.filter((v) => v !== o.value))
                       }}
                       className="flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
                     >
@@ -211,7 +225,7 @@ function MultiSelectBlur({
                         const checked = value.includes(o.value)
                         return (
                           <motion.div key={o.value} variants={rowVariants}>
-                            <CommandItem value={o.label} onSelect={() => onValueChange(toggleValue(value, o.value))}>
+                            <CommandItem value={o.label} onSelect={() => setValue(toggleValue(value, o.value))}>
                               <motion.span
                                 whileTap={{ scale: 0.97 }}
                                 transition={Spring}
@@ -236,7 +250,7 @@ function MultiSelectBlur({
                       <button
                         type="button"
                         disabled={selected.length === 0}
-                        onClick={() => onValueChange([])}
+                        onClick={() => setValue([])}
                         className="cursor-pointer rounded-md px-2 py-1 font-medium outline-none transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
                       >
                         Clear

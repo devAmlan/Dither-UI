@@ -29,6 +29,12 @@ const morphPeoplePickerProps = [
   { name: "confirmLabel", type: "string", default: '"Send request"' },
   { name: "doneLabel", type: "string", default: '"Request sent"' },
   { name: "onConfirm", type: "(ids: string[]) => void", default: "—" },
+  { name: "value", type: "string[]", default: "—" },
+  { name: "defaultValue", type: "string[]", default: "[]" },
+  { name: "onValueChange", type: "(ids: string[]) => void", default: "—" },
+  { name: "open", type: "boolean", default: "—" },
+  { name: "defaultOpen", type: "boolean", default: "false" },
+  { name: "onOpenChange", type: "(open: boolean) => void", default: "—" },
   { name: "className", type: "string", default: "—" },
 ]
 

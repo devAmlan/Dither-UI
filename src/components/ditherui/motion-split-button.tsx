@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon, ChevronDownIcon, LoaderCircleIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { Button } from "@/components/ui/button"
 import { MorphPopover, MorphPopoverContent, MorphPopoverTrigger } from "@/components/ditherui/popover-morph"
 
@@ -24,9 +25,16 @@ export type SplitButtonOption = {
 
 type SplitButtonOwnProps = {
   options: readonly SplitButtonOption[]
-  /** Selected option value. The main button shows its label. */
-  value: string
-  onValueChange: (value: string) => void
+  /** Controlled selected option value. The main button shows its label. */
+  value?: string
+  /** Initial selected value when uncontrolled. Defaults to the first option. */
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
   /** Runs when the main button is pressed, with the selected value. */
   onAction: (value: string) => void
   variant?: "default" | "outline" | "secondary"
@@ -43,8 +51,12 @@ export type SplitButtonProps = SplitButtonOwnProps & Omit<React.ComponentProps<"
 
 export function SplitButton({
   options,
-  value,
+  value: valueProp,
+  defaultValue,
   onValueChange,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   onAction,
   variant = "default",
   disabled = false,
@@ -54,7 +66,8 @@ export function SplitButton({
   className,
   ...props
 }: SplitButtonProps) {
-  const [open, setOpen] = React.useState(false)
+  const [value, setValue] = useControllableState<string>({ value: valueProp, defaultValue: defaultValue ?? options[0]?.value ?? "", onChange: onValueChange })
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
   const isDisabled = disabled || loading
   const buttonSize = ButtonSizes[size]
   const highlightId = React.useId()
@@ -114,7 +127,7 @@ export function SplitButton({
                   role="option"
                   aria-selected={active}
                   onClick={() => {
-                    onValueChange(option.value)
+                    setValue(option.value)
                     setOpen(false)
                   }}
                   initial={false}

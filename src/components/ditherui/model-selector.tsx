@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon, ChevronsUpDownIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ditherui/motion-command"
 import { DEFAULT_MODELS, LEVEL_ORDER, type ModelLevel, type ModelOption } from "@/lib/models"
 
@@ -44,22 +45,30 @@ export function LevelGauge({ level }: { level: ModelLevel }) {
 
 type ModelSelectorOwnProps = {
   models?: ModelOption[]
+  /** Controlled model id. */
+  modelId?: string
+  /** Initial model id when uncontrolled. Defaults to the first model. */
   defaultModelId?: string
   className?: string
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
   onChange?: (model: ModelOption, level: ModelLevel | null) => void
 }
 
 export type ModelSelectorProps = ModelSelectorOwnProps & Omit<React.ComponentProps<"div">, keyof ModelSelectorOwnProps>
 
 /** The trigger is the picker: a surface grows from the pill's own size into the full panel, in width and height, with the pill's row staying put on top and the search, models and effort controls fading in beneath. */
-function ModelSelector({ models = DEFAULT_MODELS, defaultModelId, className, onChange, ...props }: ModelSelectorProps) {
-  const [open, setOpen] = React.useState(false)
+function ModelSelector({ models = DEFAULT_MODELS, modelId: modelIdProp, defaultModelId, className, onChange, open: openProp, defaultOpen = false, onOpenChange, ...props }: ModelSelectorProps) {
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
   const [slot, setSlot] = React.useState({ width: 0, height: 0 })
   const [panelHeight, setPanelHeight] = React.useState(0)
   const slotRef = React.useRef<HTMLDivElement>(null)
   const panelRef = React.useRef<HTMLDivElement>(null)
   const triggerRef = React.useRef<HTMLButtonElement>(null)
-  const [modelId, setModelId] = React.useState(defaultModelId ?? models[0].id)
+  const [modelId, setModelId] = useControllableState({ value: modelIdProp, defaultValue: defaultModelId ?? models[0].id })
   const model = models.find((m) => m.id === modelId) ?? models[0]
   const [level, setLevel] = React.useState<ModelLevel | null>(model.defaultLevel ?? model.levels[0] ?? null)
   const providers = [...new Set(models.map((m) => m.provider))]
@@ -102,7 +111,7 @@ function ModelSelector({ models = DEFAULT_MODELS, defaultModelId, className, onC
       document.removeEventListener("pointerdown", handlePointerDown)
       document.removeEventListener("keydown", handleKeyDown)
     }
-  }, [open])
+  }, [open, setOpen])
 
   const surfaceWidth = open ? Math.max(OPEN_WIDTH, slot.width) : slot.width
 

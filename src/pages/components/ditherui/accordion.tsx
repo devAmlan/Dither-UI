@@ -192,6 +192,9 @@ export function Example() {
 
 const faqAccordionProps = [
   { name: "Leading icon", type: "each question ships its own icon; it pops up, tilts, and shifts to full foreground color when its row opens, and nudges on hover", default: "—" },
+  { name: "value", type: "string", default: "—" },
+  { name: "defaultValue", type: "string", default: "last question" },
+  { name: "onValueChange", type: "(value: string) => void", default: "—" },
   { name: "Indicator", type: "a plus that morphs into a minus (two bars, the vertical one scales away) instead of a rotating chevron", default: "—" },
   { name: "Active question", type: "bolds to full foreground color while its answer is open", default: "—" },
   { name: "Answer reveal", type: "content blurs in from 6px alongside the height/opacity spring, instead of just fading", default: "—" },

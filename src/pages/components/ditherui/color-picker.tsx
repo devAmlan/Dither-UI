@@ -22,8 +22,9 @@ export function Example() {
 }`
 
 const colorPickerProps = [
-  { name: "value", type: "string", default: "required" },
-  { name: "onValueChange", type: "(hex: string) => void", default: "required" },
+  { name: "value", type: "string", default: "—" },
+  { name: "defaultValue", type: "string", default: "first swatch" },
+  { name: "onValueChange", type: "(hex: string) => void", default: "—" },
   { name: "label", type: "string", default: "—" },
   { name: "swatches", type: "readonly string[]", default: "DefaultSwatches" },
   { name: "align", type: '"start" | "center" | "end"', default: '"end"' },

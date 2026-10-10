@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { MotionButton, type MotionButtonProps } from "@/components/ditherui/motion-button"
 
 export type ActionSwapButtonProps = Omit<MotionButtonProps, "onClick"> & {
@@ -20,6 +21,11 @@ export type ActionSwapButtonProps = Omit<MotionButtonProps, "onClick"> & {
   resetAfter?: number
   /** Extra classes applied only in the active state — e.g. a colored bg/border/text for a liked/saved look. */
   activeClassName?: string
+  /** Controlled active state. */
+  active?: boolean
+  /** Initial active state when uncontrolled. */
+  defaultActive?: boolean
+  onActiveChange?: (active: boolean) => void
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
 }
 
@@ -31,17 +37,20 @@ function ActionSwapButton({
   activeIcon = <CheckIcon className="size-4" />,
   resetAfter = 1600,
   activeClassName,
+  active: activeProp,
+  defaultActive = false,
+  onActiveChange,
   onClick,
   className,
   ...props
 }: ActionSwapButtonProps) {
-  const [active, setActive] = React.useState(false)
+  const [active, setActive] = useControllableState({ value: activeProp, defaultValue: defaultActive, onChange: onActiveChange })
 
   React.useEffect(() => {
     if (mode !== "pulse" || !active) return
     const timer = setTimeout(() => setActive(false), resetAfter)
     return () => clearTimeout(timer)
-  }, [mode, active, resetAfter])
+  }, [mode, active, resetAfter, setActive])
 
   function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
     setActive((prev) => (mode === "toggle" ? !prev : true))

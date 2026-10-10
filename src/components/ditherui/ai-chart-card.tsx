@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { RotateCcwIcon, SparklesIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { DitherBarChart, type DitherBarDatum } from "@/components/ditherui/dither-bar-chart"
 import { DitherLoader } from "@/components/ditherui/dither-loader"
 import { MotionButton } from "@/components/ditherui/motion-button"
@@ -62,15 +63,29 @@ const DEFAULT_RANGES: AiChartRange[] = [
 export type AiChartCardProps = React.ComponentProps<"div"> & {
   prompt?: string
   ranges?: AiChartRange[]
+  /** Controlled range key. */
+  range?: string
+  /** Initial range key when uncontrolled. Defaults to the first range. */
+  defaultRange?: string
+  onRangeChange?: (key: string) => void
 }
 
 function AiChartCard({
   prompt = "Show me signups over time",
   ranges = DEFAULT_RANGES,
+  range: rangeProp,
+  defaultRange,
+  onRangeChange,
   className,
   ...props
 }: AiChartCardProps) {
-  const [rangeKey, setRangeKey] = React.useState(ranges[0]?.key)
+  const [rangeKey, setRangeKey] = useControllableState<string | undefined>({
+    value: rangeProp,
+    defaultValue: defaultRange ?? ranges[0]?.key,
+    onChange: (key) => {
+      if (key !== undefined) onRangeChange?.(key)
+    },
+  })
   const [runId, setRunId] = React.useState(0)
   const [phase, setPhase] = React.useState<Phase>(Phase.Generating)
   const range = ranges.find((r) => r.key === rangeKey) ?? ranges[0]

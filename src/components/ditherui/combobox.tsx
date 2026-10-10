@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ChevronsUpDownIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { MorphPopover, MorphPopoverTrigger, MorphPopoverContent } from "@/components/ditherui/popover-morph"
 import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ditherui/motion-command"
 
@@ -10,26 +11,39 @@ export type ComboboxOption = { value: string; label: string }
 
 type ComboboxOwnProps = {
   options: ComboboxOption[]
+  /** Controlled selected value. */
   value?: string
-  onValueChange: (value: string) => void
+  /** Initial selected value when uncontrolled. */
+  defaultValue?: string
+  onValueChange?: (value: string) => void
   placeholder?: string
   searchPlaceholder?: string
   emptyText?: string
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
 export type ComboboxProps = ComboboxOwnProps & Omit<React.ComponentProps<typeof motion.button>, keyof ComboboxOwnProps>
 
 function Combobox({
   options,
-  value,
+  value: valueProp,
+  defaultValue,
   onValueChange,
   placeholder = "Select...",
   searchPlaceholder = "Search...",
   emptyText = "No results found.",
   className,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   ...props
 }: ComboboxProps) {
-  const [open, setOpen] = React.useState(false)
+  const [value, setValue] = useControllableState<string | undefined>({ value: valueProp, defaultValue, onChange: (next) => { if (next !== undefined) onValueChange?.(next) } })
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
   const selected = options.find((option) => option.value === value)
 
   return (
@@ -82,7 +96,7 @@ function Combobox({
                     value={option.label}
                     data-checked={option.value === value}
                     onSelect={() => {
-                      onValueChange(option.value)
+                      setValue(option.value)
                       setOpen(false)
                     }}
                   >

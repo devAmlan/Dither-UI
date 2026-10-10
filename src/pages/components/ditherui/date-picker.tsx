@@ -25,9 +25,13 @@ export function Example() {
 const datePickerProps = [
   { name: "today", type: "Date", default: "—" },
   { name: "value", type: "Date", default: "undefined" },
+  { name: "defaultValue", type: "Date", default: "undefined" },
   { name: "onValueChange", type: "(date: Date) => void", default: "—" },
   { name: "placeholder", type: "string", default: "Pick a date" },
   { name: "className", type: "string", default: "—" },
+  { name: "open", type: "boolean", default: "—" },
+  { name: "defaultOpen", type: "boolean", default: "false" },
+  { name: "onOpenChange", type: "(open: boolean) => void", default: "—" },
 ]
 
 function DatePickerPreview() {

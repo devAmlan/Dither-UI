@@ -20,6 +20,9 @@ export function Example() {
 const aiChartCardProps = [
   { name: "prompt", type: "string", default: '"Show me signups over time"' },
   { name: "ranges", type: "{ key: string; label: string; data: { label: string; value: number }[]; insight: string }[]", default: "Week / Month / Quarter sample data" },
+  { name: "range", type: "string", default: "—" },
+  { name: "defaultRange", type: "string", default: "first range key" },
+  { name: "onRangeChange", type: "(key: string) => void", default: "—" },
   { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
 ]
 

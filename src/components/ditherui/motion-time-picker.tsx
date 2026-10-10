@@ -1,8 +1,8 @@
-import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { ClockIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
@@ -106,7 +106,10 @@ function Cell({ label, selected, onSelect, className }: CellProps) {
 
 type MotionTimePanelOwnProps = {
   now: Date
+  /** Controlled time. */
   value?: TimeValue
+  /** Initial time when uncontrolled. */
+  defaultValue?: TimeValue
   onValueChange?: (time: TimeValue) => void
   /** Fires when the minute is picked, i.e. the time is complete. */
   onComplete?: () => void
@@ -115,7 +118,12 @@ type MotionTimePanelOwnProps = {
 
 export type MotionTimePanelProps = MotionTimePanelOwnProps & Omit<React.ComponentProps<"div">, keyof MotionTimePanelOwnProps>
 
-export function MotionTimePanel({ now, value, onValueChange, onComplete, className, ...props }: MotionTimePanelProps) {
+export function MotionTimePanel({ now, value: valueProp, defaultValue, onValueChange, onComplete, className, ...props }: MotionTimePanelProps) {
+  const [value, setValue] = useControllableState<TimeValue | undefined>({
+    value: valueProp,
+    defaultValue,
+    onChange: (time) => time && onValueChange?.(time),
+  })
   const base: TimeValue = value ?? { hour: 9, minute: 0 }
   const meridiem = getMeridiem(base.hour)
 
@@ -127,7 +135,7 @@ export function MotionTimePanel({ now, value, onValueChange, onComplete, classNa
         </div>
         <button
           type="button"
-          onClick={() => onValueChange?.({ hour: now.getHours(), minute: Math.floor(now.getMinutes() / MinuteStep) * MinuteStep })}
+          onClick={() => setValue({ hour: now.getHours(), minute: Math.floor(now.getMinutes() / MinuteStep) * MinuteStep })}
           className="rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           Now
@@ -141,7 +149,7 @@ export function MotionTimePanel({ now, value, onValueChange, onComplete, classNa
             key={h}
             label={h.toString()}
             selected={value ? getHour12(value.hour) === h : false}
-            onSelect={() => onValueChange?.({ hour: buildHour24(h, meridiem), minute: base.minute })}
+            onSelect={() => setValue({ hour: buildHour24(h, meridiem), minute: base.minute })}
           />
         ))}
       </div>
@@ -154,7 +162,7 @@ export function MotionTimePanel({ now, value, onValueChange, onComplete, classNa
             label={pad(m)}
             selected={value ? value.minute === m : false}
             onSelect={() => {
-              onValueChange?.({ hour: base.hour, minute: m })
+              setValue({ hour: base.hour, minute: m })
               onComplete?.()
             }}
           />
@@ -167,7 +175,7 @@ export function MotionTimePanel({ now, value, onValueChange, onComplete, classNa
             key={p}
             label={p}
             selected={value ? meridiem === p : false}
-            onSelect={() => onValueChange?.({ hour: buildHour24(getHour12(base.hour), p), minute: base.minute })}
+            onSelect={() => setValue({ hour: buildHour24(getHour12(base.hour), p), minute: base.minute })}
             className="w-full"
           />
         ))}
@@ -178,16 +186,29 @@ export function MotionTimePanel({ now, value, onValueChange, onComplete, classNa
 
 type TimePickerOwnProps = {
   now: Date
+  /** Controlled time. */
   value?: TimeValue
+  /** Initial time when uncontrolled. */
+  defaultValue?: TimeValue
   onValueChange?: (time: TimeValue) => void
   placeholder?: string
   className?: string
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
 export type TimePickerProps = TimePickerOwnProps & Omit<React.ComponentProps<typeof Button>, keyof TimePickerOwnProps>
 
-export function TimePicker({ now, value, onValueChange, placeholder = "Pick a time", className, ...props }: TimePickerProps) {
-  const [open, setOpen] = useState(false)
+export function TimePicker({ now, value: valueProp, defaultValue, onValueChange, placeholder = "Pick a time", className, open: openProp, defaultOpen = false, onOpenChange, ...props }: TimePickerProps) {
+  const [value, setValue] = useControllableState<TimeValue | undefined>({
+    value: valueProp,
+    defaultValue,
+    onChange: (time) => time && onValueChange?.(time),
+  })
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -204,7 +225,7 @@ export function TimePicker({ now, value, onValueChange, placeholder = "Pick a ti
         <MotionTimePanel
           now={now}
           value={value}
-          onValueChange={onValueChange}
+          onValueChange={setValue}
           onComplete={() => setTimeout(() => setOpen(false), CloseDelayMs)}
         />
       </PopoverContent>

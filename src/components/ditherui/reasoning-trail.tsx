@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CheckIcon, ChevronDownIcon, RotateCcwIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { DitherOrb } from "@/components/ditherui/dither-loader"
 import { TextShimmer } from "@/components/ditherui/text-shimmer"
 
@@ -195,10 +196,15 @@ export type ReasoningTrailProps = React.ComponentProps<"div"> & {
   steps?: TrailStep[]
   /** Milliseconds each step stays active before the next begins. */
   stepMs?: number
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
-function ReasoningTrail({ className, steps = DEFAULT_STEPS, stepMs = STEP_MS, ...props }: ReasoningTrailProps) {
-  const [open, setOpen] = React.useState(true)
+function ReasoningTrail({ className, steps = DEFAULT_STEPS, stepMs = STEP_MS, open: openProp, defaultOpen = true, onOpenChange, ...props }: ReasoningTrailProps) {
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
   const [active, setActive] = React.useState(0)
   const [runId, setRunId] = React.useState(0)
   const isDone = active >= steps.length
@@ -214,7 +220,7 @@ function ReasoningTrail({ className, steps = DEFAULT_STEPS, stepMs = STEP_MS, ..
     if (!isDone) return
     const id = window.setTimeout(() => setOpen(false), COLLAPSE_DELAY_MS)
     return () => window.clearTimeout(id)
-  }, [isDone, runId])
+  }, [isDone, runId, setOpen])
 
   function replay() {
     setActive(0)

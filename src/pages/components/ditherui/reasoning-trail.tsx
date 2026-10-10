@@ -29,6 +29,9 @@ export function Example() {
 const reasoningTrailProps = [
   { name: "steps", type: "{ id: string; label: string; detail?: string; results?: { domain: string; title: string }[]; images?: string[] }[]", default: "sample steps" },
   { name: "stepMs", type: "number", default: "1800" },
+  { name: "open", type: "boolean", default: "—" },
+  { name: "defaultOpen", type: "boolean", default: "true" },
+  { name: "onOpenChange", type: "(open: boolean) => void", default: "—" },
   { name: "className", type: "string", default: "—" },
 ]
 

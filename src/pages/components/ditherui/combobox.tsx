@@ -29,10 +29,14 @@ export function Example() {
 const comboboxProps = [
   { name: "options", type: "{ value: string; label: string }[]", default: "—" },
   { name: "value", type: "string", default: "—" },
+  { name: "defaultValue", type: "string", default: "—" },
   { name: "onValueChange", type: "(value: string) => void", default: "—" },
   { name: "placeholder", type: "string", default: '"Select..."' },
   { name: "searchPlaceholder", type: "string", default: '"Search..."' },
   { name: "emptyText", type: "string", default: '"No results found."' },
+  { name: "open", type: "boolean", default: "—" },
+  { name: "defaultOpen", type: "boolean", default: "false" },
+  { name: "onOpenChange", type: "(open: boolean) => void", default: "—" },
 ]
 
 const timezones = [

@@ -29,14 +29,18 @@ export function Example() {
 
 const splitButtonProps = [
   { name: "options", type: "readonly SplitButtonOption[]", default: "required" },
-  { name: "value", type: "string", default: "required" },
-  { name: "onValueChange", type: "(value: string) => void", default: "required" },
+  { name: "value", type: "string", default: "—" },
+  { name: "defaultValue", type: "string", default: "first option" },
+  { name: "onValueChange", type: "(value: string) => void", default: "—" },
   { name: "onAction", type: "(value: string) => void", default: "required" },
   { name: "variant", type: '"default" | "outline" | "secondary"', default: '"default"' },
   { name: "align", type: '"start" | "center" | "end"', default: '"end"' },
   { name: "disabled", type: "boolean", default: "false" },
   { name: "size", type: '"sm" | "md" | "lg"', default: '"md"' },
   { name: "loading", type: "boolean", default: "false" },
+  { name: "open", type: "boolean", default: "—" },
+  { name: "defaultOpen", type: "boolean", default: "false" },
+  { name: "onOpenChange", type: "(open: boolean) => void", default: "—" },
   { name: "className", type: "string", default: "—" },
 ]
 

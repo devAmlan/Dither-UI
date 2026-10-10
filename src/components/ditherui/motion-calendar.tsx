@@ -12,6 +12,7 @@ import {
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 
 const WeekdayLabels = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] as const
 const GridDays = 42
@@ -21,7 +22,10 @@ type Direction = (typeof Direction)[keyof typeof Direction]
 
 type MotionCalendarOwnProps = {
   today: Date
+  /** Controlled selected date. */
   value?: Date
+  /** Initial selected date when uncontrolled. */
+  defaultValue?: Date
   onValueChange?: (date: Date) => void
   className?: string
 }
@@ -35,11 +39,17 @@ function buildMonthGrid(month: Date) {
 
 export function MotionCalendar({
   today,
-  value,
+  value: valueProp,
+  defaultValue,
   onValueChange,
   className,
   ...props
 }: MotionCalendarProps) {
+  const [value, setValue] = useControllableState<Date | undefined>({
+    value: valueProp,
+    defaultValue,
+    onChange: (date) => date && onValueChange?.(date),
+  })
   const [month, setMonth] = useState(startOfMonth(value ?? today))
   const [direction, setDirection] = useState<Direction>(Direction.Next)
 
@@ -51,7 +61,7 @@ export function MotionCalendar({
 
   const select = (day: Date) => {
     if (!isSameMonth(day, month)) goTo(day)
-    onValueChange?.(day)
+    setValue(day)
   }
 
   return (

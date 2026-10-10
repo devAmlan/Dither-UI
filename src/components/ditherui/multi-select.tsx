@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ChevronsUpDownIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useControllableState } from "@/lib/use-controllable-state"
 import { MorphPopover, MorphPopoverTrigger, MorphPopoverContent } from "@/components/ditherui/popover-morph"
 import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ditherui/motion-command"
 
@@ -25,8 +26,16 @@ function toggleValue(values: string[], value: string) {
 
 type MultiSelectOwnProps = {
   options: MultiSelectOption[]
-  value: string[]
-  onValueChange: (value: string[]) => void
+  /** Controlled selected values. */
+  value?: string[]
+  /** Initial selected values when uncontrolled. */
+  defaultValue?: string[]
+  onValueChange?: (value: string[]) => void
+  /** Controlled open state. */
+  open?: boolean
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
   placeholder?: string
   searchPlaceholder?: string
   emptyText?: string
@@ -39,8 +48,12 @@ export type MultiSelectProps = MultiSelectOwnProps & Omit<React.ComponentProps<t
 
 function MultiSelect({
   options,
-  value,
+  value: valueProp,
+  defaultValue,
   onValueChange,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   placeholder = "Select options...",
   searchPlaceholder = "Search...",
   emptyText = "No results found.",
@@ -48,7 +61,8 @@ function MultiSelect({
   className,
   ...props
 }: MultiSelectProps) {
-  const [open, setOpen] = React.useState(false)
+  const [value, setValue] = useControllableState<string[]>({ value: valueProp, defaultValue: defaultValue ?? [], onChange: onValueChange })
+  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange })
   const selected = value
     .map((current) => options.find((option) => option.value === current))
     .filter((option): option is MultiSelectOption => option !== undefined)
@@ -65,7 +79,7 @@ function MultiSelect({
           aria-expanded={open}
           whileTap={{ scale: 0.99 }}
           onKeyDown={(event) => {
-            if (event.key === "Backspace" && !open && value.length > 0) onValueChange(value.slice(0, -1))
+            if (event.key === "Backspace" && !open && value.length > 0) setValue(value.slice(0, -1))
           }}
           className={cn(
             "flex h-9 w-full max-w-sm items-center justify-between gap-2 rounded-lg border border-input bg-background px-2 py-1 text-left text-sm shadow-xs outline-none transition-colors hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50",
@@ -100,7 +114,7 @@ function MultiSelect({
                       onPointerDown={(event) => event.stopPropagation()}
                       onClick={(event) => {
                         event.stopPropagation()
-                        onValueChange(value.filter((current) => current !== option.value))
+                        setValue(value.filter((current) => current !== option.value))
                       }}
                       className="flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
                     >
@@ -160,7 +174,7 @@ function MultiSelect({
             </span>
             <button
               type="button"
-              onClick={() => onValueChange(allSelected ? [] : options.map((option) => option.value))}
+              onClick={() => setValue(allSelected ? [] : options.map((option) => option.value))}
               className="cursor-pointer rounded px-1 font-medium text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
             >
               {allSelected ? "Clear all" : "Select all"}
@@ -179,7 +193,7 @@ function MultiSelect({
                   <CommandItem
                     value={option.label}
                     data-checked={value.includes(option.value)}
-                    onSelect={() => onValueChange(toggleValue(value, option.value))}
+                    onSelect={() => setValue(toggleValue(value, option.value))}
                   >
                     {option.label}
                   </CommandItem>
