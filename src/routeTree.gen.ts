@@ -19,6 +19,7 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as IsometricIllustrationsRouteImport } from './routes/isometric-illustrations'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ArchieveIndexRouteImport } from './routes/archieve.index'
 import { Route as ArchieveAgentConsoleRouteImport } from './routes/archieve.agent-console'
@@ -30,6 +31,7 @@ import { Route as ArchievePopoverRouteImport } from './routes/archieve.popover'
 import { Route as ArchieveSheetRouteImport } from './routes/archieve.sheet'
 import { Route as ArchieveSketchPointerRouteImport } from './routes/archieve.sketch-pointer'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as DocsAiAgentsRouteImport } from './routes/docs.ai-agents'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsAsciiHalftoneRouteImport } from './routes/tools.ascii-halftone'
 import { Route as ToolsDitherArtRouteImport } from './routes/tools.dither-art'
@@ -181,6 +183,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -234,6 +241,11 @@ const ArchieveSketchPointerRoute = ArchieveSketchPointerRouteImport.update({
 const DocsIndexRoute = DocsIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsAiAgentsRoute = DocsAiAgentsRouteImport.update({
+  id: '/ai-agents',
+  path: '/ai-agents',
   getParentRoute: () => DocsRoute,
 } as any)
 const ToolsIndexRoute = ToolsIndexRouteImport.update({
@@ -796,6 +808,7 @@ export interface FileRoutesByFullPath {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
@@ -805,6 +818,7 @@ export interface FileRoutesByFullPath {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
@@ -917,6 +931,7 @@ export interface FileRoutesByTo {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
@@ -926,6 +941,7 @@ export interface FileRoutesByTo {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
@@ -1041,6 +1057,7 @@ export interface FileRoutesById {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
@@ -1050,6 +1067,7 @@ export interface FileRoutesById {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
@@ -1166,6 +1184,7 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/profile'
     | '/signup'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
@@ -1175,6 +1194,7 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/docs/ai-agents'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
     | '/tools/dither-avatar'
@@ -1287,6 +1307,7 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/profile'
     | '/signup'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
@@ -1296,6 +1317,7 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/docs/ai-agents'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
     | '/tools/dither-avatar'
@@ -1410,6 +1432,7 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/profile'
     | '/signup'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
@@ -1419,6 +1442,7 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/docs/ai-agents'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
     | '/tools/dither-avatar'
@@ -1534,6 +1558,7 @@ export interface RootRouteChildren {
   IsometricIllustrationsRoute: typeof IsometricIllustrationsRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
+  ProfileRoute: typeof ProfileRoute
   SignupRoute: typeof SignupRoute
   ToolsAsciiHalftoneRoute: typeof ToolsAsciiHalftoneRoute
   ToolsDitherArtRoute: typeof ToolsDitherArtRoute
@@ -1616,6 +1641,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -1691,6 +1723,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/docs/'
       preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/ai-agents': {
+      id: '/docs/ai-agents'
+      path: '/ai-agents'
+      fullPath: '/docs/ai-agents'
+      preLoaderRoute: typeof DocsAiAgentsRouteImport
       parentRoute: typeof DocsRoute
     }
     '/tools/': {
@@ -2425,6 +2464,7 @@ const ArchieveRouteWithChildren = ArchieveRoute._addFileChildren(
 )
 
 interface DocsRouteChildren {
+  DocsAiAgentsRoute: typeof DocsAiAgentsRoute
   DocsIndexRoute: typeof DocsIndexRoute
   DocsBlocksAnalyticsBlocksRoute: typeof DocsBlocksAnalyticsBlocksRoute
   DocsBlocksAuthBlocksRoute: typeof DocsBlocksAuthBlocksRoute
@@ -2522,6 +2562,7 @@ interface DocsRouteChildren {
 }
 
 const DocsRouteChildren: DocsRouteChildren = {
+  DocsAiAgentsRoute: DocsAiAgentsRoute,
   DocsIndexRoute: DocsIndexRoute,
   DocsBlocksAnalyticsBlocksRoute: DocsBlocksAnalyticsBlocksRoute,
   DocsBlocksAuthBlocksRoute: DocsBlocksAuthBlocksRoute,
@@ -2631,6 +2672,7 @@ const rootRouteChildren: RootRouteChildren = {
   IsometricIllustrationsRoute: IsometricIllustrationsRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
+  ProfileRoute: ProfileRoute,
   SignupRoute: SignupRoute,
   ToolsAsciiHalftoneRoute: ToolsAsciiHalftoneRoute,
   ToolsDitherArtRoute: ToolsDitherArtRoute,

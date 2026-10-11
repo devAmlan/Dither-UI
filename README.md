@@ -73,3 +73,20 @@ export default defineConfig([
 ])
 
 ```
+
+## Recording preview videos
+
+`pnpm record <slug> [seconds=8] [index=0]` records a component's live preview as an MP4 for sharing (e.g. on X).
+
+```bash
+pnpm dev                    # terminal 1
+pnpm record calendar 8      # terminal 2 → videos/calendar.mp4
+```
+
+- Opens `/docs/components/<slug>`, records with Playwright, and crops to the preview `Bezel` only (no page chrome, no device switcher).
+- Interactive: a visible cursor glides to controls inside the Bezel (buttons, switches, tabs, checkboxes, radios, options, inputs, links), clicks, pauses, repeats for the whole clip. Click order is a fixed spread over the controls, not a scripted sequence.
+- `index` picks which Bezel on the page when there are several (0 is the first).
+- Dev server on another port: `BASE_URL=http://localhost:5174 pnpm record calendar 8`.
+- Output is H.264 at 30fps in `videos/<slug>.mp4` (git-ignored). Requires `ffmpeg` on your PATH.
+- First time only: `pnpm exec playwright install chromium`.
+- Source: `scripts/record-preview.ts`.

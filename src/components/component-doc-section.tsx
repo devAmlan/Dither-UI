@@ -8,6 +8,8 @@ import { Bezel } from "@/components/bezel"
 import { CodeBlock } from "@/components/code-block"
 import { DevicePreview } from "@/components/device-preview"
 import { InstallSection } from "@/components/install-section"
+import { CopyPageMenu } from "@/components/copy-page-menu"
+import { buildSectionMarkdown } from "@/lib/section-markdown"
 import { cn } from "@/lib/utils"
 import { SUB_PAGE_PARENTS, SubPageGroup, docsNav } from "@/lib/docs-nav"
 import {
@@ -33,6 +35,7 @@ export function ComponentDocSection({
   renderPreview,
   previewClassName,
   fullWidth = false,
+  copyPage = true,
 }: {
   title: string
   description: string
@@ -47,6 +50,8 @@ export function ComponentDocSection({
   previewClassName?: string
   /** Full-bleed blocks (heroes, banners): no padding between the preview box, device frame and content. */
   fullWidth?: boolean
+  /** Show the Copy Page menu (copy as markdown, view it, open it in an assistant) beside the title. On by default; pass `false` to hide it. */
+  copyPage?: boolean
 }) {
   const [tab, setTab] = React.useState<PageToolbarTab>("preview")
   const [device, setDevice] = React.useState<PreviewDevice>("desktop")
@@ -63,6 +68,10 @@ export function ComponentDocSection({
 
   // On /components/<parent>/<slug> only the matching section renders.
   if (hasSubPages && sub && sub !== ownSlug) return null
+
+  const toolbar = (
+    <PageToolbar component={component} tab={tab} onTabChange={setTab} device={device} onDeviceChange={setDevice} />
+  )
 
   return (
     <div className="space-y-6">
@@ -100,15 +109,16 @@ export function ComponentDocSection({
               </Link>
             )}
           </div>
-          <PageToolbar
-            component={component}
-            tab={tab}
-            onTabChange={setTab}
-            device={device}
-            onDeviceChange={setDevice}
-          />
+          {copyPage ? (
+            <CopyPageMenu
+              getMarkdown={(url) => buildSectionMarkdown({ title, description, url, component, filename, code, usageCode, props })}
+            />
+          ) : (
+            toolbar
+          )}
         </div>
         <p className="text-muted-foreground">{description}</p>
+        {copyPage && <div className="pt-3">{toolbar}</div>}
       </div>
 
       <AnimatePresence mode="wait" initial={false}>

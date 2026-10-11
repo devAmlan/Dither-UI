@@ -5,3 +5,7 @@ export const FutureIncluded = "Every future component, block and template is inc
 
 /** shadcn registry namespace; installs read `shadcn add @ditherui/<component>`. */
 export const RegistryNamespace = "@ditherui"
+
+/** Public origin and registry path; the registry serves `<SiteUrl><RegistryPath>/<name>.json`. */
+export const SiteUrl = "https://ditherui.dev"
+export const RegistryPath = "/r"

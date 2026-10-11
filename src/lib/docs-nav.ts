@@ -42,6 +42,11 @@ export const DITHER_STACK_TITLE = "Dither Stack"
 export const docsNav: { navMain: NavGroup[] } = {
   navMain: [
     {
+      title: "Guides",
+      url: "#",
+      items: [{ title: "AI Agents", url: "/docs/ai-agents", description: "Use DitherUI from your coding agent: MCP server, registry and llms.txt." }],
+    },
+    {
       title: "AI Agents",
       url: "#",
       items: [
