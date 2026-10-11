@@ -28,12 +28,24 @@ export type LogoutDialogProps = {
   onSignOut?: () => void
   /** Replaces the default trigger button. */
   trigger?: React.ReactNode
+  /** Controlled open state. When set, no trigger is rendered: open it from elsewhere, e.g. a menu item. */
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
 /** A sign-out confirmation: a warning badge, who is signed in, and a full-bleed footer split by dividers. Sign out spins, flips to a confirmation, then the dialog closes by itself. */
-function LogoutDialog({ email = "maya@acme.com", onSignOut, trigger }: LogoutDialogProps) {
+function LogoutDialog({ email = "maya@acme.com", onSignOut, trigger, open: openProp, onOpenChange }: LogoutDialogProps) {
   const reduceMotion = useReducedMotion()
-  const [open, setOpen] = React.useState(false)
+  const [internalOpen, setInternalOpen] = React.useState(false)
+  const controlled = openProp !== undefined
+  const open = openProp ?? internalOpen
+  const setOpen = React.useCallback(
+    (next: boolean) => {
+      setInternalOpen(next)
+      onOpenChange?.(next)
+    },
+    [onOpenChange]
+  )
   const [phase, setPhase] = React.useState<Phase>(Phase.Idle)
 
   React.useEffect(() => {
@@ -51,13 +63,13 @@ function LogoutDialog({ email = "maya@acme.com", onSignOut, trigger }: LogoutDia
       phase === Phase.SigningOut ? SIGN_OUT_MS : DONE_MS
     )
     return () => window.clearTimeout(timer)
-  }, [phase, onSignOut])
+  }, [phase, onSignOut, setOpen])
 
   const busy = phase !== Phase.Idle
 
   return (
     <Dialog open={open} onOpenChange={(next) => !busy && setOpen(next)}>
-      <DialogTrigger asChild>{trigger ?? <MotionButton variant="outline">Sign out</MotionButton>}</DialogTrigger>
+      {!controlled && <DialogTrigger asChild>{trigger ?? <MotionButton variant="outline">Sign out</MotionButton>}</DialogTrigger>}
       <DialogContent showCloseButton={false} className="gap-0 overflow-hidden p-0 sm:max-w-sm">
         <DialogHeader className="items-center gap-0 px-6 pt-8 pb-7 text-center">
           <motion.span
