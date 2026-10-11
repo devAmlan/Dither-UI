@@ -86,6 +86,7 @@ function RoomBookingCard({ className, ...props }: RoomBookingCardProps) {
               options={f.options}
               value={f.value}
               onValueChange={f.onChange}
+              className="w-full"
               align={f.label === "Repeat" ? "end" : "start"}
             />
           </div>

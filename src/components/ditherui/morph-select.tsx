@@ -35,8 +35,8 @@ type MorphSelectOwnProps = {
 export type MorphSelectProps = MorphSelectOwnProps & Omit<React.ComponentProps<"div">, keyof MorphSelectOwnProps>
 
 const Spring = { type: "spring", stiffness: 240, damping: 30, mass: 0.9 } as const
-const ClosedHeight = 48
-const DefaultOpenWidth = 300
+const ClosedHeight = 28 // matches Select (Button size sm, h-7)
+const DefaultOpenWidth = 240
 const TypeAheadResetMs = 600
 
 /** The trigger itself is the list: one surface grows from button to menu. Arrow keys, Enter, Escape and type-ahead work from the trigger. */
@@ -126,18 +126,18 @@ function MorphSelect({
 
   return (
     // Fixed-height slot keeps page layout still while the surface overlays what's below.
-    <div data-slot="morph-select" {...props} ref={rootRef} className={cn("relative w-full", open && "z-50", className)} style={{ height: ClosedHeight }}>
+    <div data-slot="morph-select" {...props} ref={rootRef} className={cn("relative w-48", open && "z-50", className)} style={{ height: ClosedHeight }}>
       <motion.div
         initial={false}
         animate={{
           width: slotWidth ? (open ? Math.max(openWidth, slotWidth) : slotWidth) : "100%",
           height: open ? "auto" : ClosedHeight,
-          borderRadius: open ? 16 : 12,
+          borderRadius: open ? 14 : 12,
           boxShadow: open ? "0 18px 36px -10px rgba(0,0,0,0.35)" : "0 0 0 0 rgba(0,0,0,0)",
         }}
         transition={Spring}
         className={cn(
-          "absolute top-0 overflow-hidden border bg-popover text-popover-foreground",
+          "absolute top-0 overflow-hidden border border-border bg-popover text-popover-foreground",
           align === "end" ? "right-0" : "left-0"
         )}
       >
@@ -150,30 +150,30 @@ function MorphSelect({
           onClick={() => (open ? setOpen(false) : openList())}
           onKeyDown={handleKeyDown}
           className={cn(
-            "flex w-full items-center justify-between gap-3 px-4 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:bg-muted/60",
+            "flex w-full items-center justify-between gap-1 px-2.5 text-left text-[0.8rem] outline-none transition-colors hover:bg-muted/60 focus-visible:bg-muted/60",
             !selected && "text-muted-foreground"
           )}
           style={{ height: ClosedHeight }}
         >
-          <span className="flex min-w-0 items-center gap-3">
+          <span className="flex min-w-0 items-center gap-2">
             {selected?.icon}
             <span className="truncate">{selected?.label ?? placeholder}</span>
           </span>
           <motion.span animate={{ rotate: open ? 180 : 0 }} transition={Spring}>
-            <ChevronDownIcon className="size-4 text-muted-foreground" />
+            <ChevronDownIcon className="size-3.5 text-muted-foreground" />
           </motion.span>
         </button>
 
         <div
           id={`${id}-list`}
           role="listbox"
-          className="max-h-64 overflow-y-auto overscroll-contain border-t p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="max-h-64 overflow-y-auto overscroll-contain border-t p-1 text-[0.8rem] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           onMouseLeave={() => setActive(resolvedValue ?? null)}
         >
           {options.map((o, i) => (
             <React.Fragment key={o.value}>
               {o.group && o.group !== options[i - 1]?.group && (
-                <p className="px-2.5 pt-2 pb-1 text-xs text-muted-foreground">{o.group}</p>
+                <p className="px-2 pt-1.5 pb-1 text-xs text-muted-foreground">{o.group}</p>
               )}
               <motion.div
                 id={optionId(o.value)}
@@ -184,13 +184,13 @@ function MorphSelect({
                 transition={{ delay: open ? 0.12 + 0.03 * i : 0, duration: 0.25, ease: "easeOut" }}
                 onMouseEnter={() => setActive(o.value)}
                 onClick={() => handleSelect(o.value)}
-                className="relative flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2.5"
+                className="relative flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5"
               >
                 {active === o.value && (
                   <motion.span
                     layoutId={`${id}-highlight`}
                     transition={Spring}
-                    className="absolute inset-0 rounded-xl bg-muted"
+                    className="absolute inset-0 rounded-lg bg-muted"
                   />
                 )}
                 {o.icon && <span className="relative">{o.icon}</span>}
@@ -209,7 +209,7 @@ function MorphSelect({
                   }}
                   transition={Spring}
                 >
-                  <CheckIcon className="size-4" />
+                  <CheckIcon className="size-3.5" />
                 </motion.span>
               </motion.div>
             </React.Fragment>
