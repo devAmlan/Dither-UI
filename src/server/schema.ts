@@ -72,3 +72,11 @@ export const purchase = sqliteTable(
   },
   (table) => [index('purchase_user_id_idx').on(table.userId)],
 )
+
+/** One API key per user, for the MCP server and premium registry installs. Only the SHA-256 hash is stored. */
+export const apiKey = sqliteTable('api_key', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().unique().references(() => user.id, { onDelete: 'cascade' }),
+  keyHash: text('key_hash').notNull().unique(),
+  createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+})

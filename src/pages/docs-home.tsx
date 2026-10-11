@@ -31,7 +31,7 @@ const item = {
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 280, damping: 26 } },
 } as const
 
-/** The docs landing page: what DitherUI is, what is inside, how to use it, and the daily-drop promise. */
+/** The docs landing page: what DitherUI is, what is inside, how to use it, and the weekly-drop promise. */
 export function DocsHome() {
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="space-y-10">
@@ -60,7 +60,7 @@ export function DocsHome() {
             <InfinityIcon className="size-4" />
           </span>
           <div>
-            <p className="font-medium">One component and one block, every day, in public</p>
+            <p className="font-medium">One component and one block, every week, in public</p>
             <p className="mt-1 text-sm text-muted-foreground">{FutureIncluded}</p>
           </div>
         </div>

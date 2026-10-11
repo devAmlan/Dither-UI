@@ -3,6 +3,7 @@ import { Link, useRouter } from "@tanstack/react-router"
 import { LogOutIcon, UserIcon } from "lucide-react"
 
 import { useSignOut } from "@/lib/use-sign-out"
+import { PlanId } from "@/lib/plan-id"
 import { useCurrentUser } from "@/lib/use-current-user"
 import { Button } from "@/components/ui/button"
 import { SignOutDialog } from "@/components/sign-out-dialog"
@@ -40,7 +41,8 @@ export function AuthButton() {
         </DropdownMenuTrigger>
         {/* The base content is as wide as its trigger, which is a 28px avatar here. */}
         <DropdownMenuContent align="end" style={{ width: "max-content", minWidth: "12rem" }}>
-          <div className="max-w-64 truncate px-1.5 py-1 text-xs text-muted-foreground">{user.email}</div>
+          <div className="max-w-64 truncate px-1.5 pt-1 text-xs text-muted-foreground">{user.email}</div>
+          <div className="px-1.5 pb-1 text-xs font-medium">{user.plan === PlanId.AllAccess ? "All-Access" : "Free plan"}</div>
           <DropdownMenuItem onSelect={() => void router.navigate({ to: "/profile" })}>
             <UserIcon />
             Profile

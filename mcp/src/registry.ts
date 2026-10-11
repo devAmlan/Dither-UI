@@ -35,10 +35,15 @@ export async function fetchIndex(registryUrl: string): Promise<IndexEntry[]> {
   return body.items as IndexEntry[]
 }
 
-/** Returns null when the registry has no item with this name. */
-export async function fetchItem(registryUrl: string, name: string): Promise<RegistryItem | null> {
+/** True when the registry accepts this Bearer key as an All-Access user's. */
+export async function hasAccess(registryUrl: string, token: string) {
+  return (await fetch(`${registryUrl}/api/access`, { headers: { Authorization: `Bearer ${token}` } })).ok
+}
+
+/** Returns null when the registry has no item with this name. Sends the caller's key and skips the edge cache, since premium items must never be served to another caller. */
+export async function fetchItem(registryUrl: string, name: string, token: string): Promise<RegistryItem | null> {
   if (!isValidName(name)) return null
-  const response = await fetch(`${registryUrl}/r/${name}.json`, { cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true } })
+  const response = await fetch(`${registryUrl}/r/${name}.json`, { headers: { Authorization: `Bearer ${token}` } })
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`Registry request failed: ${response.status}`)
   return (await response.json()) as RegistryItem

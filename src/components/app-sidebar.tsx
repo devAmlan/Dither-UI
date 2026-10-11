@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/sidebar"
 import { SidebarPromo } from "@/components/sidebar-promo"
 import { GalleryVerticalEndIcon } from "lucide-react"
-import { docsNav as data } from "@/lib/docs-nav"
+import { GUIDES_TITLE, docsNav as data } from "@/lib/docs-nav"
 
 // The pill slides straight to the new item on a critically damped spring: no stretch, no overshoot, same height as the item.
 // Each active item mounts its own branch, so it always grows fresh from the main line.
@@ -178,9 +178,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   className="flex items-center justify-between px-2 py-1.5 text-xs font-medium tracking-wider text-muted-foreground uppercase"
                 >
                   {item.title}
-                  <span className="bezel-chip rounded-full! px-1.5 py-0.5 text-[10px] tracking-normal tabular-nums">
-                    {item.items.length}
-                  </span>
+                  {item.title !== GUIDES_TITLE && (
+                    <span className="bezel-chip rounded-full! px-1.5 py-0.5 text-[10px] tracking-normal tabular-nums">
+                      {item.items.length}
+                    </span>
+                  )}
                 </motion.div>
                 {item.items?.length ? (
                   <NavGroupIndicator items={item.items} pathname={pathname} />

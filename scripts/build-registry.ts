@@ -15,6 +15,10 @@ const SiteUrl = process.env.SITE_URL ?? DefaultSiteUrl
 const ROOT = path.resolve(import.meta.dirname, "..")
 const SRC = path.join(ROOT, "src")
 const OUT = path.join(ROOT, "public", "r")
+// Premium items must not be static files (those are public); the Worker serves them from here to All-Access keys only.
+const PRIVATE_OUT = path.join(ROOT, "registry-private")
+// Source files the Vite client build blanks out of `?raw` imports, so premium source never ships in the docs bundle.
+const PREMIUM_RAW_FILE = path.join(ROOT, ".generated", "premium-raw.json")
 
 const Kind = { Component: "component", Agent: "agent", Block: "block" } as const
 type Kind = (typeof Kind)[keyof typeof Kind]
@@ -253,14 +257,28 @@ function buildItem(section: Section) {
 
 fs.rmSync(OUT, { recursive: true, force: true })
 fs.mkdirSync(OUT, { recursive: true })
+fs.rmSync(PRIVATE_OUT, { recursive: true, force: true })
+fs.mkdirSync(PRIVATE_OUT, { recursive: true })
 
 const index = []
 for (const section of byName.values()) {
   const item = buildItem(section)
-  fs.writeFileSync(path.join(OUT, `${item.name}.json`), JSON.stringify(item, null, 2))
+  fs.writeFileSync(path.join(section.tier === Access.Free ? OUT : PRIVATE_OUT, `${item.name}.json`), JSON.stringify(item, null, 2))
   index.push({ name: item.name, title: item.title, description: item.description, kind: section.kind, tier: section.tier, docs: item.meta.docs })
 }
 fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "ditherui", homepage: SiteUrl, items: index }, null, 2))
+
+// A file is blanked only when every section that shows it as its main source is premium.
+const rawByFile = new Map<string, boolean>()
+for (const section of sections) {
+  if (section.inlineCode) continue
+  const r = rel(section.mainFile)
+  rawByFile.set(r, (rawByFile.get(r) ?? true) && section.tier !== Access.Free)
+}
+fs.mkdirSync(path.dirname(PREMIUM_RAW_FILE), { recursive: true })
+fs.writeFileSync(PREMIUM_RAW_FILE, JSON.stringify([...rawByFile].filter(([, premium]) => premium).map(([file]) => file).sort(), null, 2))
+const inlinePremium = sections.filter((s) => s.inlineCode && s.tier !== Access.Free)
+if (inlinePremium.length > 0) console.warn(`registry: ${inlinePremium.length} premium sections keep their source inline in the page, so it still ships in the docs bundle: ${inlinePremium.map((s) => `${s.name} (${s.pageUrl})`).join(", ")}`)
 
 const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0]
 const llms = [
@@ -280,4 +298,4 @@ const llms = [
 ].join("\n")
 fs.writeFileSync(path.join(ROOT, "public", "llms.txt"), llms)
 
-console.log(`registry: ${index.length} items -> public/r (free ${index.filter((i) => i.tier === Access.Free).length}, premium ${index.filter((i) => i.tier !== Access.Free).length})`)
+console.log(`registry: ${index.length} items -> public/r (premium go to registry-private; free ${index.filter((i) => i.tier === Access.Free).length}, premium ${index.filter((i) => i.tier !== Access.Free).length})`)

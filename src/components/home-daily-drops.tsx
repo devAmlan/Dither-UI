@@ -11,7 +11,7 @@ import { MotionButton } from "@/components/ditherui/motion-button"
 
 const COUNT_UP_S = 1.4
 
-const DAILY_CHIP = "+1 every day"
+const DAILY_CHIP = "+1 every week"
 
 const SHIPPED_SECTIONS = [
   { section: Section.Components, noun: "components", chip: DAILY_CHIP },
@@ -40,7 +40,7 @@ function CountUp({ value }: { value: number }) {
   return <span ref={ref} className="tabular-nums">{shown}</span>
 }
 
-/** The highlighted "we ship daily, in public" section: the reason to buy now, and to keep the one-time payment in mind. */
+/** The highlighted "we ship weekly, in public" section: the reason to buy now, and to keep the one-time payment in mind. */
 export function HomeDailyDrops() {
   const itemsOf = (section: Section) => docsNav.navMain.find((group) => group.title === section)?.items ?? []
   const stats = SHIPPED_SECTIONS.map(({ section, noun, chip }) => {
@@ -80,11 +80,11 @@ export function HomeDailyDrops() {
           <motion.h2 variants={item} className="mx-auto mt-5 max-w-3xl text-4xl font-semibold sm:text-6xl">
             One component. One block.
             <br />
-            <span className="text-chart-1">Every single day.</span>
+            <span className="text-chart-1">Every single week.</span>
           </motion.h2>
 
           <motion.p variants={item} className="mx-auto mt-5 max-w-2xl text-lg text-foreground/75 sm:text-xl">
-            DitherUI is not a snapshot. We ship a fresh component and a fresh block daily, openly, and you can watch every one land on X.
+            DitherUI is not a snapshot. We ship a fresh component and a fresh block every week, openly, and you can watch every one land on X.
           </motion.p>
 
           <motion.div variants={item} className="bezel-frame mx-auto mt-10 max-w-3xl">

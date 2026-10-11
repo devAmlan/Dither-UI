@@ -2,10 +2,13 @@ import { motion } from "framer-motion"
 
 import { DitherWaves } from "@/components/dither-waves"
 import { MotionButton } from "@/components/ditherui/motion-button"
+import { useCurrentUser } from "@/lib/use-current-user"
+import { PlanId } from "@/lib/plan-id"
 import { isCheckoutConfigured, openCheckout } from "@/lib/dodo-checkout"
 
-/** A purchase card for the bottom of the sidebar: a dithered header, a one-line pitch and a full-width button that opens the hosted Dodo Payments checkout (disabled until VITE_DODO_PRODUCT_ID is set). Hidden when the sidebar collapses to icons. */
+/** A purchase card for the bottom of the sidebar: a dithered header, a one-line pitch and a full-width button that opens the hosted Dodo Payments checkout (disabled until VITE_DODO_PRODUCT_ID is set). Hidden when the sidebar collapses to icons, and for users who already own All-Access. */
 export function SidebarPromo() {
+  if (useCurrentUser()?.plan === PlanId.AllAccess) return null
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}

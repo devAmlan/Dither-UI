@@ -38,11 +38,12 @@ export type SubPageGroup = (typeof SubPageGroup)[keyof typeof SubPageGroup]
 
 // A curated cross-section: these pages also live in their own groups, so search skips this one.
 export const DITHER_STACK_TITLE = "Dither Stack"
+export const GUIDES_TITLE = "Guides"
 
 export const docsNav: { navMain: NavGroup[] } = {
   navMain: [
     {
-      title: "Guides",
+      title: GUIDES_TITLE,
       url: "#",
       items: [{ title: "AI Agents", url: "/docs/ai-agents", description: "Use DitherUI from your coding agent: MCP server, registry and llms.txt." }],
     },
@@ -145,11 +146,6 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Hero Dither", url: "/docs/blocks/hero-blocks/hero-dither", description: "A centered hero whose backdrop dithers in under the pointer." },
         { title: "Feature Dither", url: "/docs/blocks/feature-blocks/feature-dither", description: "Square feature cards with an accent-colored dither spotlight on hover." },
       ],
-    },
-    {
-      title: "Animations",
-      url: "#",
-      items: [],
     },
   ],
 }

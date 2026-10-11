@@ -7,6 +7,8 @@ type AppEnv = {
   GITHUB_CLIENT_SECRET?: string
   GOOGLE_CLIENT_ID?: string
   GOOGLE_CLIENT_SECRET?: string
+  /** Signing secret of the Dodo webhook endpoint ("whsec_..."). */
+  DODO_WEBHOOK_SECRET: string
   RESEND_API_KEY?: string
   /** Verified sender for magic-link mail, e.g. "DitherUI <login@yourdomain.com>". */
   EMAIL_FROM?: string

@@ -13,13 +13,14 @@ const Endpoint = {
   Llms: "/llms.txt",
 } as const
 
-const claudeCodeCommand = `claude mcp add --transport http ditherui ${McpUrl}`
+const claudeCodeCommand = `claude mcp add --transport http ditherui ${McpUrl} --header "Authorization: Bearer <your-api-key>"`
 
 const mcpConfig = `{
   "mcpServers": {
     "ditherui": {
       "type": "http",
-      "url": "${McpUrl}"
+      "url": "${McpUrl}",
+      "headers": { "Authorization": "Bearer <your-api-key>" }
     }
   }
 }`
@@ -99,7 +100,7 @@ export function AiAgentsPage() {
       <motion.section variants={item} className="space-y-4">
         <Heading note="Coming soon">MCP server</Heading>
         <p className="text-sm text-muted-foreground">
-          A remote MCP server, no API key needed. Add it to Claude Code with one command, or to any client that supports HTTP MCP servers.
+          A remote MCP server for All-Access members. Create an API key on your profile page, then add the server to Claude Code with one command, or to any client that supports HTTP MCP servers.
         </p>
         <BezelCode code={claudeCodeCommand} lang="bash" />
         <BezelCode code={mcpConfig} lang="json" filename="mcp.json" />

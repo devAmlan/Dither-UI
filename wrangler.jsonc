@@ -1,17 +1,33 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ditherui",
-  "compatibility_date": "2026-10-01",
-  "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry",
-  "observability": { "enabled": true },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "ditherui",
-      // Local dev ignores this id. Replace it with the id printed by `wrangler d1 create ditherui` before deploying.
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "migrations"
-    }
-  ]
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ditherui",
+	"compatibility_date": "2026-10-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"main": "@tanstack/react-start/server-entry",
+	"observability": {
+		"enabled": true
+	},
+	"routes": [
+		{
+			"pattern": "ditherui.dev",
+			"custom_domain": true
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "ditherui",
+			// Local dev ignores this id. Replace it with the id printed by `wrangler d1 create ditherui` before deploying.
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		},
+		{
+			"binding": "ditherui",
+			"database_name": "ditherui",
+			"database_id": "6db4d4b2-d49a-4291-8707-f5eb8b5c6073",
+			"remote": true
+		}
+	]
 }

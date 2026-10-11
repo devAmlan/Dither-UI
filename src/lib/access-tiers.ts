@@ -83,7 +83,7 @@ export const pageAccess: Record<string, Access> = {
   "form-blocks": Access.Premium,
   "blog-blocks": Access.Mixed,
   "analytics-blocks": Access.Mixed,
-  "dashboard-blocks": Access.Mixed,
+  "dashboard-blocks": Access.Premium,
   "feedback-blocks": Access.Mixed,
   // Dither Stack extras (the rest are listed above)
   "hero-dither": Access.Premium,
@@ -115,8 +115,7 @@ export const freeSections: Record<string, readonly string[]> = {
   "search-blocks": ["expanding-search"],
   "feature-blocks": ["feature-cards"],
   "blog-blocks": ["blog-section"],
-  "analytics-blocks": ["analytics-tracker"],
-  "dashboard-blocks": ["agent-ops-dashboard"],
+  "analytics-blocks": ["analytics-tracker", "stat-number-cards"],
 }
 
 const lastSegment = (url: string) => url.split("/").pop() ?? ""

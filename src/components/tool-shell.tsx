@@ -135,7 +135,7 @@ function countDocPages(prefix: string) {
 const LibraryStats = [
   { value: String(countDocPages(DocsPrefix.Components)), label: "Components" },
   { value: String(countDocPages(DocsPrefix.Blocks)), label: "Blocks" },
-  { value: "1 / day", label: "New drops" },
+  { value: "1 / week", label: "New drops" },
 ] as const
 
 const ExploreLinkSizes = {

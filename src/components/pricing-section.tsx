@@ -3,6 +3,8 @@ import { Link } from "@tanstack/react-router"
 import { CheckIcon, InfinityIcon } from "lucide-react"
 
 import { isCheckoutConfigured, openCheckout } from "@/lib/dodo-checkout"
+import { useCurrentUser } from "@/lib/use-current-user"
+import { PlanId } from "@/lib/plan-id"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
 import { DitherWaves } from "@/components/dither-waves"
 import { Button } from "@/components/ui/button"
@@ -22,7 +24,7 @@ const Plan = {
     price: "$49",
     note: "one-time payment",
     blurb: "Everything, yours to own.",
-    perks: ["All components, blocks and templates", "Dither Stack and AI agent pieces", "Every future component, block and template", "1 new component and 1 new block, every day", "Use it in unlimited projects"],
+    perks: ["All components, blocks and templates", "Dither Stack and AI agent pieces", "Every future component, block and template", "1 new component and 1 new block, every week", "Use it in unlimited projects"],
   },
   Hire: {
     name: "Hire me",
@@ -54,7 +56,7 @@ function PerkList({ perks }: { perks: readonly string[] }) {
   )
 }
 
-function PlanCard({ plan, featured, children }: { plan: (typeof Plan)[keyof typeof Plan]; featured?: boolean; children: React.ReactNode }) {
+function PlanCard({ plan, featured, current, children }: { plan: (typeof Plan)[keyof typeof Plan]; featured?: boolean; current?: boolean; children: React.ReactNode }) {
   return (
     <motion.div
       variants={item}
@@ -67,12 +69,15 @@ function PlanCard({ plan, featured, children }: { plan: (typeof Plan)[keyof type
       {featured && (
         <div className="relative h-14 border-b bg-muted/30">
           <DitherWaves className="text-chart-1 opacity-50" />
-          <span className="absolute top-3 right-3 rounded-full bg-chart-1 px-2.5 py-0.5 text-xs font-medium text-black">Most popular</span>
+          <span className="absolute top-3 right-3 rounded-full bg-chart-1 px-2.5 py-0.5 text-xs font-medium text-black">{current ? "Your plan" : "Most popular"}</span>
         </div>
       )}
       <div className="flex flex-1 flex-col gap-6 p-6">
         <div>
-          <h3 className="font-heading text-xl font-semibold">{plan.name}</h3>
+          <h3 className="flex items-center gap-2 font-heading text-xl font-semibold">
+            {plan.name}
+            {current && !featured && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">Your plan</span>}
+          </h3>
           <p className="mt-1 text-sm text-muted-foreground">{plan.blurb}</p>
         </div>
         <p className="flex items-end gap-2">
@@ -87,7 +92,7 @@ function PlanCard({ plan, featured, children }: { plan: (typeof Plan)[keyof type
   )
 }
 
-const DROP_POINTS = ["+1 new component, every day", "+1 new block, every day", "New templates as they ship", "No renewals, no upgrade fees"] as const
+const DROP_POINTS = ["+1 new component, every week", "+1 new block, every week", "New templates as they ship", "No renewals, no upgrade fees"] as const
 
 /** The left panel: why the one payment is worth more tomorrow than today. Spans both rows of plan cards. */
 function DropsPanel() {
@@ -152,6 +157,8 @@ function HireCard() {
 
 /** Free vs All-Access pricing. The All-Access button opens the hosted Dodo Payments checkout. */
 export function PricingSection() {
+  const plan = useCurrentUser()?.plan
+  const owned = plan === PlanId.AllAccess
   return (
     <section id="pricing" className="mx-auto max-w-screen-2xl px-4 py-20">
       <motion.div
@@ -174,14 +181,14 @@ export function PricingSection() {
         className="mt-12 grid gap-6 lg:grid-cols-2"
       >
         <DropsPanel />
-        <PlanCard plan={Plan.Free}>
+        <PlanCard plan={Plan.Free} current={plan === PlanId.Free}>
           <Button asChild variant="outline" className="h-10 w-full">
             <Link to="/components">Browse components</Link>
           </Button>
         </PlanCard>
-        <PlanCard plan={Plan.AllAccess} featured>
-          <MotionButton ripple className="h-10 w-full bg-chart-1 text-black hover:bg-chart-1/85" disabled={!isCheckoutConfigured} onClick={openCheckout}>
-            Get All-Access
+        <PlanCard plan={Plan.AllAccess} featured current={owned}>
+          <MotionButton ripple className="h-10 w-full bg-chart-1 text-black hover:bg-chart-1/85" disabled={owned || !isCheckoutConfigured} onClick={openCheckout}>
+            {owned ? "You own All-Access" : "Get All-Access"}
           </MotionButton>
         </PlanCard>
         <HireCard />
