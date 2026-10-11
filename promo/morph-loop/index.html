@@ -1,0 +1,378 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Morph loop</title>
+<style>
+@font-face{font-family:Geist;src:url(../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+html,body{margin:0;width:1440px;height:1440px;overflow:hidden;background:#e8e5e0}
+body{font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#stage div{position:absolute}
+</style>
+<div id="stage"></div>
+<script>
+// Every style below is a pure function of t (seconds) inside seek(t). No transitions, timers or carried state.
+const BEAT = 0.5, PERIOD = 28 // beats; 120 BPM, 7 bars
+const b = (x) => x * BEAT
+const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x))
+const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x) }
+
+// Closed-form unit step response of a damped spring started at tau = 0.
+function spring(tau, w, z) {
+  if (tau <= 0) return 0
+  if (z < 1) {
+    const wd = w * Math.sqrt(1 - z * z), e = Math.exp(-z * w * tau)
+    return 1 - e * (Math.cos(wd * tau) + (z * w / wd) * Math.sin(wd * tau))
+  }
+  const e = Math.exp(-w * tau)
+  return 1 - e * (1 + w * tau)
+}
+// A value that retargets many times = initial + one spring per change. kfs: [[t, v, w?, z?], ...], first t = -Infinity.
+function track(kfs, t, w = 22, z = 0.82) {
+  let v = kfs[0][1]
+  for (let i = 1; i < kfs.length; i++) {
+    const [k, val, kw, kz] = kfs[i]
+    v += (val - kfs[i - 1][1]) * spring(t - k, kw ?? w, kz ?? z)
+  }
+  return v
+}
+const NEG = -Infinity
+const lerp = (a, c, u) => a + (c - a) * u
+
+// ---------- palette (oklab so interpolation stays clean) ----------
+const INK = '#0c0c0c', GRAY = 'rgba(12,12,12,.45)', WHITE = '#fff'
+const C = {
+  black: [0.17, 0, 0],
+  white: [0.995, 0, 0],
+  acc: [0.78, 0.17 * Math.cos((160 * Math.PI) / 180), 0.17 * Math.sin((160 * Math.PI) / 180)],
+}
+const ACC = `oklab(${C.acc.join(' ')})`
+const accA = (a) => `oklab(${C.acc.join(' ')} / ${a})`
+
+// ---------- shape states (beat = when the morph starts) ----------
+const BTN = { w: 240, h: 76, r: 24, c: C.black, k: 3.4 }
+const ST = [
+  { at: 0, ...BTN },
+  { at: 1, w: 76, h: 76, r: 38, c: C.black, k: 4.2 },
+  { at: 3, w: 76, h: 76, r: 38, c: C.acc, k: 4.2 },
+  { at: 4, w: 128, h: 40, r: 20, c: C.black, k: 4.0 },
+  { at: 5, w: 360, h: 76, r: 38, c: C.black, k: 2.6 },
+  { at: 5.5, w: 560, h: 236, r: 44, c: C.white, k: 1.6 },
+  { at: 10, w: 520, h: 84, r: 42, c: C.black, k: 1.75 },
+  { at: 13, w: 168, h: 92, r: 46, c: C.black, k: 3.8 },
+  { at: 14, c: C.acc },
+  { at: 15, w: 516, h: 92, r: 46, c: C.black, k: 1.75 },
+  { at: 17, w: 720, h: 468, r: 48, c: C.white, k: 1.25 },
+  { at: 21, w: 680, h: 90, r: 36, c: C.white, k: 1.3 },
+  { at: 24.6, w: 360, h: 72, r: 36, c: C.black, k: 2.4 },
+  { at: 27, ...BTN },
+]
+function prop(name, pick = (v) => v) {
+  const out = [[NEG, pick(ST[0][name])]]
+  for (let i = 1; i < ST.length; i++) if (ST[i][name] !== undefined) out.push([b(ST[i].at), pick(ST[i][name])])
+  // periodic: replay last cycle's changes before t=0 so springs still settling at the wrap carry into frame 0
+  return [out[0], ...out.slice(1).map(([t, v]) => [t - PERIOD * BEAT, v]), ...out.slice(1)]
+}
+const KW = prop('w'), KH = prop('h'), KR = prop('r'), KK = prop('k')
+const KC = [0, 1, 2].map((i) => prop('c', (c) => c[i]))
+
+// ---------- cursor path: periodic cubic Hermite, rest points ease to zero speed ----------
+// [beat, x, y, rest]. Tangents of non-rest points come from their neighbours (wrapping), so t=0 and t=14 match in position and speed.
+const baseP = (t) => { const tau = Math.max(0, t - b(7)); return 0.18 + 0.045 * (tau - (1 - Math.exp(-6 * tau)) / 6) }
+const SCRUB_X0 = -252 + 504 * baseP(b(8))
+const WP = [
+  [0, 185, 120, 0], [1, 14, 6, 1], [2.5, 125, 75, 0], [4.5, 150, 40, 0], [6.2, 200, -20, 0], [7, 220, -42, 1],
+  [8, SCRUB_X0, 58, 1], [9, -10, 58, 0], [10, 172, 58, 1],
+  [11, -52, 0, 1], [11.5, 255, 0, 0], [12, 390, 6, 0], [12.5, 394, 4, 1],
+  [13.25, 150, 40, 0], [14, -20, 4, 1], [14.5, -130, 30, 0], [16, 0, 6, 1], [16.5, 164, 6, 1],
+  [17.6, 60, 60, 0], [18.6, -120, 110, 0], [19.4, 80, 30, 0], [20, 213, -8, 0], [20.5, 255, -24, 0], [21, 330, 110, 0],
+  [21.4, 360, 150, 1], [25, 120, 70, 0], [26, 190, 105, 0], [27, 360, 230, 0],
+]
+function wpAt(i) {
+  const n = WP.length, k = Math.floor(i / n), w = WP[((i % n) + n) % n]
+  return { b: w[0] + k * PERIOD, x: w[1], y: w[2], rest: w[3] }
+}
+function tangent(i) {
+  const p = wpAt(i)
+  if (p.rest) return [0, 0]
+  const a = wpAt(i - 1), c = wpAt(i + 1), dt = (c.b - a.b) * BEAT
+  return [(c.x - a.x) / dt, (c.y - a.y) / dt]
+}
+function cursorAt(t) {
+  const bt = t / BEAT
+  let i = 0
+  while (wpAt(i + 1).b <= bt) i++
+  const p0 = wpAt(i), p1 = wpAt(i + 1), dt = (p1.b - p0.b) * BEAT, u = (bt - p0.b) / (p1.b - p0.b)
+  const m0 = tangent(i), m1 = tangent(i + 1)
+  const h00 = 2 * u ** 3 - 3 * u ** 2 + 1, h10 = u ** 3 - 2 * u ** 2 + u, h01 = -2 * u ** 3 + 3 * u ** 2, h11 = u ** 3 - u ** 2
+  return {
+    x: h00 * p0.x + h10 * dt * m0[0] + h01 * p1.x + h11 * dt * m1[0],
+    y: h00 * p0.y + h10 * dt * m0[1] + h01 * p1.y + h11 * dt * m1[1],
+  }
+}
+// press pulse: down just before s, up just after e
+const press = (t, s, e = s) => smooth((t - (s - 0.07)) / 0.07) * (1 - smooth((t - (e + 0.05)) / 0.12))
+const CLICKS = [[1], [7], [14], [16], [16.5], [8, 10], [11, 12.5]]
+const cursorPress = (t) => Math.max(...CLICKS.map(([s, e]) => press(t, b(s), b(e ?? s))))
+
+// ---------- DOM builders ----------
+const $ = (p, css, tag = 'div') => { const e = document.createElement(tag); e.style.cssText = css; p.appendChild(e); return e }
+const at = (p, cx, cy, w, h, css = '') => $(p, `left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px;${css}`)
+const tx = (p, s, x, y, size, wt, col, al = 'l', css = '') => {
+  const e = $(p, `left:${x}px;top:${y}px;font-size:${size}px;font-weight:${wt};color:${col};line-height:1;white-space:nowrap;transform:translate(${al === 'c' ? '-50%' : al === 'r' ? '-100%' : '0'},-50%);${css}`)
+  e.textContent = s
+  return e
+}
+const ico = (p, cx, cy, size, inner, stroke, sw = 1.8, css = '') => {
+  const e = at(p, cx, cy, size, size, css)
+  e.innerHTML = `<svg width="${size}" height="${size}" viewBox="-12 -12 24 24" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:0;top:0;overflow:visible">${inner}</svg>`
+  return e
+}
+const stage = document.getElementById('stage')
+const shape = $(stage, 'overflow:hidden;isolation:isolate;box-shadow:0 26px 60px -18px rgba(30,20,10,.38),0 2px 6px rgba(30,20,10,.1)')
+const layer = () => $(shape, 'left:50%;top:50%;width:0;height:0')
+
+// 1 button
+const Lbtn = layer(); tx(Lbtn, 'Save', 0, 0, 26, 600, WHITE, 'c')
+// 2 loader
+const Lload = layer(); const ringBox = at(Lload, 0, 0, 76, 76)
+ringBox.innerHTML = '<svg width="76" height="76" viewBox="-38 -38 76 76"><circle id="ring" r="20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'
+const ring = ringBox.querySelector('#ring'), RING_C = 2 * Math.PI * 20
+// 3 check
+const Lchk = layer(); const chkBox = at(Lchk, 0, 0, 76, 76)
+chkBox.innerHTML = `<svg width="76" height="76" viewBox="-38 -38 76 76"><path id="chk" d="M-13 1 L-4 10 L14 -10" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40"/></svg>`
+const chk = chkBox.querySelector('#chk')
+// 4 island (small)
+const Li1 = layer(); at(Li1, -34, 0, 10, 10, `border-radius:50%;background:${ACC}`)
+const bars1 = [0, 1, 2].map((i) => at(Li1, 20 + i * 10, 0, 5, 8, `border-radius:3px;background:#fff`))
+// 5 island (full)
+const Li2 = layer(); at(Li2, -146, 0, 44, 44, `border-radius:50%;background:${ACC}`)
+ico(Li2, -146, 0, 26, '<path d="M-3 9V-6l10-2v14M-3 9a3 3 0 1 1-6 0a3 3 0 0 1 6 0M7 6a3 3 0 1 1-6 0a3 3 0 0 1 6 0"/>', INK, 2)
+tx(Li2, 'Midnight Drive', -108, -10, 21, 600, WHITE); tx(Li2, 'Now playing', -108, 14, 15, 500, 'rgba(255,255,255,.5)')
+const bars2 = [0, 1, 2, 3].map((i) => at(Li2, 118 + i * 11, 0, 6, 10, `border-radius:3px;background:${ACC}`))
+// 6 player
+const Lplay = layer()
+const art = at(Lplay, -204, -42, 96, 96, `border-radius:26px;background:${ACC}`)
+at(Lplay, -204, -42, 46, 46, `border-radius:50%;background:${INK}`); at(Lplay, -204, -42, 12, 12, `border-radius:50%;background:${ACC}`)
+tx(Lplay, 'Midnight Drive', -136, -68, 26, 600, INK); tx(Lplay, 'Lumen · Single', -136, -36, 18, 500, GRAY)
+const playBtn = at(Lplay, 220, -42, 64, 64, `border-radius:50%;background:${INK}`)
+const playIco = at(Lplay, 220, -42, 28, 28)
+playIco.innerHTML = `<svg width="28" height="28" viewBox="-12 -12 24 24" style="position:absolute;left:0;top:0;overflow:visible"><polygon id="pa" fill="#fff" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/><polygon id="pb" fill="#fff" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/></svg>`
+const pa = playIco.querySelector('#pa'), pb = playIco.querySelector('#pb')
+const PLAY_A = [[-5, -8], [1, -4.5], [1, 4.5], [-5, 8]], PAUSE_A = [[-6, -8], [-2, -8], [-2, 8], [-6, 8]]
+const PLAY_B = [[1, -4.5], [8, 0], [8, 0], [1, 4.5]], PAUSE_B = [[2, -8], [6, -8], [6, 8], [2, 8]]
+const pts = (from, to, u) => from.map((p, i) => `${lerp(p[0], to[i][0], u)},${lerp(p[1], to[i][1], u)}`).join(' ')
+at(Lplay, 0, 58, 504, 8, 'border-radius:4px;background:rgba(12,12,12,.1)')
+const pFill = $(Lplay, `left:-252px;top:54px;height:8px;border-radius:4px;background:${INK}`)
+const pKnob = at(Lplay, 0, 58, 22, 22, `border-radius:50%;background:${INK};box-shadow:0 0 0 4px #fff`)
+const tElapsed = tx(Lplay, '0:00', -252, 88, 15, 500, GRAY); tx(Lplay, '3:08', 252, 88, 15, 500, GRAY, 'r')
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+// 7 volume slider
+const Lvol = layer()
+const vFill = $(Lvol, 'left:-260px;top:-42px;height:84px;background:#fff')
+const vIco = ico(Lvol, -208, 0, 34, '<path d="M-9 -3h4l6-5v16l-6-5h-4z"/><path id="w1" d="M5 -4a5 5 0 0 1 0 8"/><path id="w2" d="M8 -8a10 10 0 0 1 0 16"/>', INK, 1.8)
+const w1 = vIco.querySelector('#w1'), w2 = vIco.querySelector('#w2')
+const vPct = tx(Lvol, '40', 210, 0, 24, 600, '#fff', 'r', 'mix-blend-mode:difference')
+// 8/9 liquid blob + tabs
+const Lblob = layer(); const blob = $(Lblob, 'background:#fff')
+const Ltabs = layer()
+const TAB_X = [-164, 0, 164], TABS = ['Day', 'Week', 'Month']
+const tabsTop = at(Ltabs, 0, 0, 516, 92)
+TABS.forEach((s, i) => tx(Ltabs, s, TAB_X[i], 0, 24, 600, WHITE, 'c'))
+const tabsDark = at(Ltabs, 0, 0, 516, 92)
+TABS.forEach((s, i) => tx(tabsDark, s, 258 + TAB_X[i], 46, 24, 600, INK, 'c'))
+// 10 chart
+const Lchart = layer()
+tx(Lchart, 'Revenue', -320, -198, 20, 500, GRAY); tx(Lchart, 'This month', 320, -198, 18, 500, GRAY, 'r')
+tx(Lchart, '$48.2k', -320, -148, 62, 650, INK, 'l', 'letter-spacing:-0.03em')
+at(Lchart, -28, -144, 96, 36, `border-radius:18px;background:${ACC}`); tx(Lchart, '+12.4%', -28, -144, 17, 650, INK, 'c')
+const DATA = [0.3, 0.52, 0.4, 0.68, 0.55, 0.86, 0.72], DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const X0 = -320, DX = 640 / 6, YB = 150, YH = 190, SEG = 40
+const P = DATA.map((v, i) => [X0 + i * DX, YB - v * YH])
+const S = [] // dense curve samples; x is linear in index
+for (let i = 0; i < 6; i++) {
+  const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(6, i + 2)]
+  for (let j = 0; j < SEG; j++) {
+    const s = j / SEG, f = (a, c, d, e) => 0.5 * (2 * c + (-a + d) * s + (2 * a - 5 * c + 4 * d - e) * s * s + (-a + 3 * c - 3 * d + e) * s ** 3)
+    S.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])])
+  }
+}
+S.push(P[6])
+const CUM = [0]; for (let i = 1; i < S.length; i++) CUM.push(CUM[i - 1] + Math.hypot(S[i][0] - S[i - 1][0], S[i][1] - S[i - 1][1]))
+const penIdx = (p) => { const target = p * CUM[CUM.length - 1]; let lo = 0, hi = CUM.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (CUM[m] < target) lo = m + 1; else hi = m } return lo }
+const PEN0 = b(17) + 0.4, penP = (t) => spring(t - PEN0, 3.4, 1)
+const dotT = P.map(([x]) => { let lo = PEN0, hi = PEN0 + 6; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (S[penIdx(penP(m))][0] < x) lo = m; else hi = m } return hi })
+const chartSvgBox = at(Lchart, 0, 0, 720, 468)
+chartSvgBox.innerHTML = `<svg width="720" height="468" viewBox="-360 -234 720 468" style="position:absolute;left:0;top:0;overflow:visible">
+  ${[0, 1, 2, 3].map((j) => `<line x1="-320" x2="320" y1="${YB - (j * YH) / 3}" y2="${YB - (j * YH) / 3}" stroke="rgba(12,12,12,.07)" stroke-width="1.5"/>`).join('')}
+  ${DAYS.map((d, i) => `<text x="${P[i][0]}" y="${YB + 38}" text-anchor="middle" font-size="15" font-weight="500" fill="${GRAY}" font-family="Geist">${d}</text>`).join('')}
+  <path id="area" fill="${accA(0.16)}"/><path id="line" fill="none" stroke="${ACC}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  ${P.map((p, i) => `<circle id="d${i}" cx="${p[0]}" cy="${p[1]}" r="0" fill="#fff" stroke="${ACC}" stroke-width="4"/>`).join('')}
+  <line id="guide" stroke="rgba(12,12,12,.18)" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <circle id="hdot" r="0" fill="#fff" stroke="${INK}" stroke-width="3.5"/></svg>`
+const area = chartSvgBox.querySelector('#area'), line = chartSvgBox.querySelector('#line'), guide = chartSvgBox.querySelector('#guide'), hdot = chartSvgBox.querySelector('#hdot')
+const dots = P.map((_, i) => chartSvgBox.querySelector('#d' + i))
+const tip = at(Lchart, 0, 0, 128, 62, `border-radius:18px;background:${INK}`)
+const tipDay = tx(tip, '', 64, 20, 14, 500, 'rgba(255,255,255,.55)', 'c'), tipVal = tx(tip, '', 64, 42, 22, 650, WHITE, 'c')
+// 11 command palette
+const Lcmd = layer()
+const TOP = -201, ROW = 52, ROW0 = TOP + 82
+const CMDS = [['Save changes', '⌘S'], ['Sales report', '⌘R'], ['Share link', '⌘L'], ['Switch theme', '⌘T'], ['Open settings', '⌘,'], ['Invite team', '⌘I']]
+const CMD_ICONS = [
+  '<path d="M-7 -7h11l3 3v11h-14zM-3 -7v5h6v-5M-4 8v-5h8v5"/>', '<path d="M-7 8v-6M0 8v-14M7 8v-9"/>',
+  '<path d="M-2 2l4-4M-4 -1l-2 2a3 3 0 0 0 4 4l2-2M4 1l2-2a3 3 0 0 0-4-4l-2 2"/>', '<circle r="4"/><path d="M0 -9v2M0 7v2M-9 0h2M7 0h2"/>',
+  '<circle r="3"/><path d="M0 -9v3M0 6v3M-9 0h3M6 0h3M-6.4 -6.4l2 2M4.4 4.4l2 2M6.4 -6.4l-2 2M-4.4 4.4l-2 2"/>', '<circle cx="-2" cy="-3" r="4"/><path d="M-9 9a7 7 0 0 1 14 0M7 -3v6M4 0h6"/>',
+]
+const cmdHi = at(Lcmd, 0, ROW0 + ROW / 2, 648, 48, 'border-radius:14px')
+ico(Lcmd, -300, TOP + 38, 26, '<circle cx="-2" cy="-2" r="7"/><path d="M3 3l6 6"/>', GRAY, 1.8)
+const qBox = $(Lcmd, `left:-262px;top:${TOP + 38}px;font-size:26px;font-weight:500;color:${INK};line-height:1;transform:translateY(-50%);white-space:nowrap`)
+const placeholder = tx(Lcmd, 'Search commands', -262, TOP + 38, 26, 500, 'rgba(12,12,12,.3)')
+const caret = document.createElement('span'); caret.style.cssText = `display:inline-block;width:2.5px;height:28px;background:${INK};vertical-align:-5px;margin-left:2px;border-radius:2px`
+const QCHARS = [['s', 22], ['a', 23], ['v', 23.5]].map(([ch, bt]) => { const s = document.createElement('span'); s.textContent = ch; qBox.appendChild(s); return { s, t: b(bt), ch } })
+qBox.appendChild(caret)
+at(Lcmd, 290, TOP + 38, 58, 30, 'border-radius:9px;border:1.5px solid rgba(12,12,12,.14)'); tx(Lcmd, '⌘K', 290, TOP + 38, 15, 600, GRAY, 'c')
+$(Lcmd, `left:-340px;top:${TOP + 76}px;width:680px;height:1.5px;background:rgba(12,12,12,.08)`)
+const rows = CMDS.map(([label, sc], i) => {
+  const r = $(Lcmd, `left:0;top:0;width:0;height:0`)
+  ico(r, -292, 0, 26, CMD_ICONS[i], INK, 1.8); tx(r, label, -262, 0, 20, 500, INK); const s = tx(r, sc, 292, 0, 16, 500, GRAY, 'r')
+  return { r, label: label.toLowerCase(), s }
+})
+const enterKey = at(rows[0].r, 284, 0, 46, 28, `border-radius:9px;background:${INK}`); tx(enterKey, '↵', 23, 14, 16, 600, WHITE, 'c')
+// 12 toast
+const Ltoast = layer(); at(Ltoast, -146, 0, 40, 40, `border-radius:50%;background:${ACC}`)
+const toastChk = at(Ltoast, -146, 0, 40, 40)
+toastChk.innerHTML = `<svg width="40" height="40" viewBox="-20 -20 40 40"><path id="tchk" d="M-7 0.5 L-2 6 L8 -5.5" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22"/></svg>`
+const tchk = toastChk.querySelector('#tchk')
+tx(Ltoast, 'Changes saved', -112, 0, 21, 600, WHITE); tx(Ltoast, 'Undo', 156, 0, 17, 600, 'rgba(255,255,255,.5)', 'r')
+// cursor
+const cur = $(stage, 'left:0;top:0;width:0;height:0;transform-origin:0 0')
+cur.innerHTML = `<svg width="30" height="38" viewBox="0 0 30 38" style="position:absolute;left:0;top:0;overflow:visible"><path d="M2.5 2.5V27l6.8-6.4 4.6 10.7 4.4-1.9-4.6-10.4 9.3-.5z" fill="${INK}" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>`
+
+// ---------- seek ----------
+const ease = smooth
+const css = (el, o) => Object.assign(el.style, o)
+const win = (t, s, e) => ease((t - (b(s) + 0.12)) / 0.18) * (1 - ease((t - b(e)) / 0.1))
+function show(el, o, cx, cy, k) {
+  if (o < 0.004) { el.style.display = 'none'; return false }
+  el.style.display = 'block'
+  el.style.opacity = o
+  el.style.filter = o < 0.999 ? `blur(${((1 - o) * 10) / k}px)` : 'none'
+  el.style.transform = `translate(${-cx}px,${-cy}px) scale(${0.97 + 0.03 * o})`
+  return true
+}
+const bars = (els, t, base, amp) => els.forEach((e, i) => {
+  const hgt = base + amp * (0.5 + 0.5 * Math.sin((2 * Math.PI * t) / (BEAT * [1, 1.5, 2, 1.25][i]) + i * 1.7))
+  e.style.height = hgt + 'px'; e.style.top = -hgt / 2 + 'px'
+})
+
+function seek(t) {
+  const k = track(KK, t, 11, 1)
+  stage.style.transform = `translate(720px,720px) scale(${k})`
+
+  // volume stretch (rubber band while dragged past max, spring back on release)
+  const stretchOf = (x) => 56 * (1 - Math.exp(-Math.max(0, x - 260) / 90))
+  const tRel = b(12.5)
+  const stretch = t < b(10) || t > b(13.5) ? 0 : t < tRel ? stretchOf(cursorAt(t).x) : stretchOf(cursorAt(tRel).x) * (1 - spring(t - tRel, 26, 0.6))
+  // palette list height + top anchor
+  const open = track([[NEG, 0], [b(21), 1], [b(24.6), 0]], t, 22, 0.9)
+  const visK = CMDS.map((_, i) => {
+    const q = ['', 's', 'sa', 'sav'], times = [b(22), b(23), b(23.5)]
+    return [[NEG, 1], ...q.slice(1).map((qq, j) => [times[j], CMDS[i][0].toLowerCase().includes(qq) ? 1 : 0])]
+  })
+  const vis = visK.map((kf) => clamp(track(kf, t, 22, 0.9), 0, 1))
+  const listH = open * vis.reduce((a, v) => a + v * ROW, 0)
+  const anch = track([[NEG, 0], [b(21), 1], [b(24.6), 0]], t, 20, 1)
+
+  const w = track(KW, t, 20, 0.8) + stretch, h = track(KH, t, 20, 0.8) + listH, r = track(KR, t, 20, 0.8)
+  const cx = stretch / 2, cy = anch * (TOP + h / 2)
+  const [cl, ca, cb] = KC.map((kf) => track(kf, t, 16, 1))
+  const hov = track([[NEG, 0], [b(0.6), 1], [b(1), 0]], t, 24, 1)
+  const sc = 1 + 0.03 * hov - 0.05 * press(t, b(1)) - 0.04 * press(t, b(14))
+  css(shape, { left: cx - w / 2 + 'px', top: cy - h / 2 + 'px', width: w + 'px', height: h + 'px', borderRadius: r + 'px', background: `oklab(${cl} ${ca} ${cb})`, transform: `scale(${sc})` })
+
+  // 1 button
+  const oBtn = t < b(5) ? 1 - ease((t - b(1)) / 0.1) : ease((t - (b(27) + 0.12)) / 0.18)
+  show(Lbtn, oBtn, cx, cy, k)
+  // 2 loader
+  if (show(Lload, win(t, 1, 3), cx, cy, k)) {
+    const tau = Math.max(0, t - b(1)), deg = 576 * (tau - (1 - Math.exp(-3 * tau)) / 3)
+    const f = track([[NEG, 0.26], [b(4.6), 1]], t, 14, 1)
+    ring.setAttribute('stroke-dasharray', `${f * RING_C} ${RING_C}`)
+    ringBox.style.transform = `rotate(${deg}deg)`
+  }
+  // 3 check
+  if (show(Lchk, win(t, 3, 4), cx, cy, k)) chk.setAttribute('stroke-dashoffset', 40 * (1 - clamp(track([[NEG, 0], [b(3) + 0.15, 1]], t, 18, 1), 0, 1)))
+  // 4 / 5 island
+  if (show(Li1, win(t, 4, 5), cx, cy, k)) bars(bars1, t, 5, 14)
+  if (show(Li2, win(t, 5, 5.5), cx, cy, k)) bars(bars2, t, 6, 22)
+  // 6 player + scrub
+  if (show(Lplay, win(t, 5.5, 10), cx, cy, k)) {
+    const tr = b(10)
+    const pv = t < b(8) ? baseP(t) : t <= tr ? clamp((cursorAt(t).x + 252) / 504) : clamp((cursorAt(tr).x + 252) / 504) + 0.045 * (t - tr)
+    const pp = track([[NEG, 0], [b(7), 1]], t, 24, 0.8), drag = track([[NEG, 0], [b(8), 1], [b(10), 0]], t, 30, 0.7)
+    pa.setAttribute('points', pts(PLAY_A, PAUSE_A, pp)); pb.setAttribute('points', pts(PLAY_B, PAUSE_B, pp))
+    playBtn.style.transform = playIco.style.transform = `scale(${1 - 0.12 * press(t, b(7))})`
+    pFill.style.width = pv * 504 + 'px'
+    pKnob.style.left = -252 + pv * 504 - 11 + 'px'; pKnob.style.transform = `scale(${1 + 0.5 * drag})`
+    tElapsed.textContent = fmt(pv * 188)
+  }
+  // 7 volume
+  if (show(Lvol, win(t, 10, 13), cx, cy, k)) {
+    const v = t < b(11) ? 0.4 : t <= tRel ? clamp((cursorAt(t).x + 260) / 520) : clamp((cursorAt(tRel).x + 260) / 520)
+    vFill.style.width = v * 520 + (v >= 1 ? stretch : 0) + 'px'
+    vPct.textContent = Math.round(v * 100)
+    w1.style.opacity = clamp((v - 0.15) * 8); w2.style.opacity = clamp((v - 0.55) * 8)
+  }
+  // 8/9 blob (toggle knob -> liquid tab indicator): the two edges ride different springs
+  if (show(Lblob, win(t, 13, 17), cx, cy, k)) {
+    const FAST = [38, 0.75], SLOW = [17, 0.95]
+    const edge = (vals, lead) => track([[NEG, vals[0]], ...vals.slice(1).map((v, i) => [b([14, 15, 16, 16.5][i]), v, ...lead[i]])], t, 22, 0.8)
+    const L = edge([-76, 0, -242, -78, 86], [SLOW, FAST, SLOW, SLOW])
+    const R = edge([0, 76, -86, 78, 242], [FAST, SLOW, FAST, FAST])
+    const bh = track([[NEG, 76], [b(15), 68]], t, 20, 0.85)
+    css(blob, { left: L + 'px', top: -bh / 2 + 'px', width: R - L + 'px', height: bh + 'px', borderRadius: bh / 2 + 'px' })
+    tabsDark.style.clipPath = `inset(${46 - bh / 2}px ${258 - R}px ${46 - bh / 2}px ${258 + L}px round ${bh / 2}px)`
+  }
+  show(Ltabs, win(t, 15, 17), cx, cy, k)
+  // 10 chart
+  if (show(Lchart, win(t, 17, 21), cx, cy, k)) {
+    const p = penP(t), idx = penIdx(clamp(p)), seg = S.slice(0, idx + 1)
+    const d = seg.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('')
+    line.setAttribute('d', d)
+    area.setAttribute('d', idx > 1 ? `${d}L${seg[idx][0].toFixed(1)} ${YB}L${X0} ${YB}Z` : '')
+    dots.forEach((c, i) => c.setAttribute('r', 8 * clamp(spring(t - dotT[i], 30, 0.75), 0, 1.3)))
+    const tv = track([[NEG, 0], [b(20), 1], [b(21), 0]], t, 26, 0.8), cxs = cursorAt(t).x
+    const hx = clamp(cxs, X0, 320), si = Math.round(((hx - X0) / 640) * (S.length - 1)), hy = S[si][1]
+    hdot.setAttribute('r', 8 * clamp(tv, 0, 1.2)); hdot.setAttribute('cx', hx); hdot.setAttribute('cy', hy)
+    guide.setAttribute('x1', hx); guide.setAttribute('x2', hx); guide.setAttribute('y1', hy + 12); guide.setAttribute('y2', YB); guide.style.opacity = clamp(tv)
+    const tipX = clamp(hx, -250, 250)
+    css(tip, { left: tipX - 64 + 'px', top: hy - 100 + 'px', opacity: clamp(tv), transform: `scale(${0.82 + 0.18 * clamp(tv, 0, 1.1)}) translateY(${(1 - clamp(tv)) * 10}px)` })
+    tipDay.textContent = DAYS[Math.round((hx - X0) / DX)]; tipVal.textContent = `$${(2 + 6 * ((YB - hy) / YH)).toFixed(1)}k`
+  }
+  // 11 palette
+  if (show(Lcmd, win(t, 21, 24.6), cx, cy, k)) {
+    let y = ROW0
+    rows.forEach((row, i) => {
+      const v = vis[i]
+      css(row.r, { transform: `translateY(${y + ROW / 2}px)`, opacity: v, filter: v < 0.999 ? `blur(${(1 - v) * 6}px)` : 'none' })
+      y += v * ROW
+    })
+    const seen = (s) => clamp((t - s) / 0.07)
+    QCHARS.forEach((c) => { c.s.style.opacity = seen(c.t); c.s.style.display = t < c.t ? 'none' : 'inline' })
+    placeholder.style.opacity = 1 - seen(b(22))
+    caret.style.opacity = (t * 2) % 1 < 0.62 ? 1 : 0.15
+    const hit = track([[NEG, 0], [b(24), 1]], t, 22, 1), ent = track([[NEG, 0], [b(24) - 0.05, 1]], t, 30, 0.7)
+    cmdHi.style.background = `oklab(${lerp(0.935, C.acc[0], hit)} ${lerp(0, C.acc[1], hit)} ${lerp(0, C.acc[2], hit)})`
+    cmdHi.style.transform = `scale(${1 - 0.03 * press(t, b(24))})`
+    rows[0].s.style.opacity = 1 - clamp(ent); enterKey.style.transform = `scale(${clamp(ent, 0, 1.1)})`; enterKey.style.opacity = clamp(ent)
+  }
+  // 12 toast
+  if (show(Ltoast, win(t, 24.76, 27), cx, cy, k)) tchk.setAttribute('stroke-dashoffset', 22 * (1 - clamp(track([[NEG, 0], [b(25) + 0.1, 1]], t, 16, 1), 0, 1)))
+
+  // cursor (constant on-screen size)
+  const c = cursorAt(t), vis2 = clamp(track([[NEG, 1], [b(21.2), 0], [b(25), 1]], t, 26, 1))
+  cur.style.opacity = vis2; cur.style.display = vis2 < 0.01 ? 'none' : 'block'
+  cur.style.transform = `translate(${c.x}px,${c.y}px) scale(${((1 - 0.18 * cursorPress(t)) * 0.9) / k * 1.0})`
+}
+window.seek = seek
+document.fonts.load('600 20px Geist').then(() => seek(0))
+</script>
