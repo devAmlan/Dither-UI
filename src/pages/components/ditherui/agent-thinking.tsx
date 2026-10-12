@@ -64,7 +64,7 @@ export function AgentThinkingPage() {
         usageCode={agentThinkingUsageCode}
         props={agentThinkingProps}
         renderPreview={() => (
-          <div className="w-full max-w-md">
+          <div className="h-96 w-full max-w-md">
             <AgentThinking sources={demoSources} steps={demoSteps} />
           </div>
         )}
