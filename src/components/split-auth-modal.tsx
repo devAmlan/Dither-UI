@@ -1,16 +1,18 @@
 import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { SiGithub, SiGoogle, SiLinear, SiNotion, SiStripe, SiVercel } from "@icons-pack/react-simple-icons"
-import { ArrowLeftIcon, CheckIcon, ImageIcon, MailIcon } from "lucide-react"
+import { ArrowLeftIcon, CheckIcon, ImageIcon, MailIcon, XIcon } from "lucide-react"
 
 import {
   CenterMorphDialogContent,
   Dialog,
+  DialogClose,
   DialogDescription,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ditherui/motion-dialog"
 import { MotionButton } from "@/components/ditherui/motion-button"
+import { Bezel } from "@/components/bezel"
 import { Input } from "@/components/ui/input"
 
 const AuthMode = { SignUp: "signup", LogIn: "login" } as const
@@ -114,12 +116,12 @@ const INTEGRATIONS = [
   { name: "Stripe", logo: <SiStripe /> },
 ] as const
 
-// Switching between sign-up and log-in slides the whole panel sideways: forward (to sign-up) moves left, back moves right.
-const SLIDE = { duration: 0.4, ease: [0.4, 0, 0.2, 1] } as const
+// Switching between sign-up and log-in always brings the new panel in from the left while the old one leaves to the right.
+const SLIDE = { duration: 1.2, ease: [0.65, 0, 0.35, 1] } as const
 const slideVariants = {
-  enter: (direction: number) => ({ x: `${direction * 100}%` }),
+  enter: { x: "-100%" },
   center: { x: 0 },
-  exit: (direction: number) => ({ x: `${direction * -100}%` }),
+  exit: { x: "100%" },
 }
 
 const itemVariants = {
@@ -185,8 +187,8 @@ function SplitAuthContent({
   const [error, setError] = React.useState<string | null>(null)
   const closeTimer = React.useRef<number | undefined>(undefined)
   const valid = EMAIL_RE.test(email) && (passwordless || password.length >= copy.minPassword)
-  const titleClass = "text-3xl leading-tight font-semibold tracking-tight sm:text-5xl"
-  const descriptionClass = "text-base sm:text-lg"
+  const titleClass = "text-2xl leading-tight font-semibold tracking-tight sm:text-3xl"
+  const descriptionClass = "text-sm sm:text-base"
 
   React.useEffect(() => () => window.clearTimeout(closeTimer.current), [])
 
@@ -227,7 +229,7 @@ function SplitAuthContent({
           <DialogDescription className={descriptionClass}>{copy.description}</DialogDescription>
         </motion.div>
 
-        <motion.div variants={itemVariants}>
+        <motion.div variants={itemVariants} className="mt-auto">
           {/* The social buttons collapse to nothing, so the email field below slides up into their place. */}
           <AnimatePresence initial={false}>
             {step === Step.Choose && hasSocial && (
@@ -241,13 +243,13 @@ function SplitAuthContent({
               >
                 <div className="space-y-2.5 pb-2.5">
                   {showGoogle && (
-                    <MotionButton ripple className="h-11 w-full gap-2.5 text-sm" onClick={onGoogle}>
+                    <MotionButton ripple className="cursor-pointer disabled:cursor-not-allowed h-11 w-full gap-2.5 text-sm" onClick={onGoogle}>
                       <SiGoogle className="size-4" />
                       Continue with Google
                     </MotionButton>
                   )}
                   {onGithub && (
-                    <MotionButton variant="outline" ripple className="h-11 w-full gap-2.5 text-sm" onClick={onGithub}>
+                    <MotionButton variant="outline" ripple className="cursor-pointer disabled:cursor-not-allowed h-11 w-full gap-2.5 text-sm" onClick={onGithub}>
                       <SiGithub className="size-4" />
                       Continue with GitHub
                     </MotionButton>
@@ -260,7 +262,7 @@ function SplitAuthContent({
           <AnimatePresence mode="popLayout" initial={false}>
             {step === Step.Choose && showEmail && (
               <motion.div key="choose" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
-                <MotionButton variant="outline" className="h-11 w-full gap-2 text-sm" onClick={() => setStep(Step.Email)}>
+                <MotionButton variant="outline" className="cursor-pointer disabled:cursor-not-allowed h-11 w-full gap-2 text-sm" onClick={() => setStep(Step.Email)}>
                   <MailIcon className="size-4" />
                   {passwordless ? "Continue with email link" : "Continue with email"}
                 </MotionButton>
@@ -301,7 +303,7 @@ function SplitAuthContent({
                         <button
                           type="button"
                           onClick={onForgotPassword}
-                          className="mt-2 ml-auto block text-xs text-muted-foreground outline-none transition-colors hover:text-foreground"
+                          className="mt-2 ml-auto block cursor-pointer text-xs text-muted-foreground outline-none transition-colors hover:text-foreground"
                         >
                           Forgot password?
                         </button>
@@ -311,7 +313,7 @@ function SplitAuthContent({
                 )}
                 <Reveal delay={passwordless ? 0.12 : 0.2}>
                   <div className="pt-2.5">
-                    <MotionButton type="submit" ripple disabled={!valid || sending} className="h-11 w-full text-sm">
+                    <MotionButton type="submit" ripple disabled={!valid || sending} className="cursor-pointer disabled:cursor-not-allowed h-11 w-full text-sm">
                       {sending ? "Sending..." : copy.submit}
                     </MotionButton>
                     {error && (
@@ -330,7 +332,7 @@ function SplitAuthContent({
                         setPassword("")
                         setError(null)
                       }}
-                      className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground outline-none transition-colors hover:text-foreground"
+                      className="mt-3 flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground outline-none transition-colors hover:text-foreground"
                     >
                       <ArrowLeftIcon className="size-3.5" />
                       Use another method
@@ -354,7 +356,7 @@ function SplitAuthContent({
           </AnimatePresence>
         </motion.div>
 
-        <motion.div variants={itemVariants} className="mt-auto grid gap-2.5 pt-2">
+        <motion.div variants={itemVariants} className="grid gap-2.5">
           {footer ?? (
             <>
               <p className="text-xs text-muted-foreground">Works with the tools you already use</p>
@@ -370,7 +372,7 @@ function SplitAuthContent({
           {onSwitch && (
             <p className="pt-2 text-sm text-muted-foreground">
               {copy.switchPrompt}{" "}
-              <button type="button" onClick={onSwitch} className="font-medium text-foreground underline-offset-4 outline-none hover:underline">
+              <button type="button" onClick={onSwitch} className="cursor-pointer font-medium text-foreground underline-offset-4 outline-none hover:underline">
                 {copy.switchAction}
               </button>
             </p>
@@ -395,7 +397,6 @@ function SplitAuthModal({ open, onOpenChange, ...props }: SplitAuthModalProps) {
   const controlled = open !== undefined
   const isOpen = open ?? internalOpen
   const copy = { ...COPY[props.mode], ...props.copy }
-  const direction = props.mode === AuthMode.SignUp ? 1 : -1
   // Remember whether the mode ever changed, so the first open plays the full entrance and later slides don't.
   const [shownMode, setShownMode] = React.useState(props.mode)
   const [switched, setSwitched] = React.useState(false)
@@ -416,23 +417,29 @@ function SplitAuthModal({ open, onOpenChange, ...props }: SplitAuthModalProps) {
           <MotionButton variant="outline">{copy.trigger}</MotionButton>
         </DialogTrigger>
       )}
-      <CenterMorphDialogContent className="gap-0 p-0 sm:max-w-5xl">
-        <div className="grid overflow-hidden">
-          <AnimatePresence initial={false} custom={direction}>
-            <motion.div
-              key={props.mode}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={SLIDE}
-              className="col-start-1 row-start-1"
-            >
-              <SplitAuthContent {...props} skipEntrance={switched} onSent={() => handleOpenChange(false)} />
-            </motion.div>
-          </AnimatePresence>
-        </div>
+      <CenterMorphDialogContent className="gap-0 rounded-2xl border-0 bg-transparent p-0 shadow-none sm:max-w-5xl" showCloseButton={false}>
+        <Bezel>
+          <div className="bezel-surface grid overflow-hidden">
+            {/* Inside the surface, over the image's corner, with its own backing so it reads on any picture. */}
+            <DialogClose className="cursor-pointer absolute top-6 right-6 z-10 flex size-8 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-sm outline-none transition-[background-color,transform] hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95">
+              <XIcon className="size-4" />
+              <span className="sr-only">Close</span>
+            </DialogClose>
+            <AnimatePresence initial={false}>
+              <motion.div
+                key={props.mode}
+                  variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={SLIDE}
+                className="col-start-1 row-start-1"
+              >
+                <SplitAuthContent {...props} skipEntrance={switched} onSent={() => handleOpenChange(false)} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </Bezel>
       </CenterMorphDialogContent>
     </Dialog>
   )
