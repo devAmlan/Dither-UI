@@ -13,6 +13,7 @@ export const archiveItems: ArchiveItem[] = [
   { slug: "sketch-pointer", title: "Sketch Pointer", kind: ArchiveKind.Component, description: "A hand-drawn pointer that follows the cursor." },
   { slug: "hero-section", title: "Hero Section", kind: ArchiveKind.Block, description: "A split landing hero with a smart-alarm card and floating stat chips." },
   { slug: "feature-tabs", title: "Feature Tabs", kind: ArchiveKind.Block, description: "A vertical feature list beside one large live preview that advances on its own." },
+  { slug: "list-blocks", title: "List Blocks", kind: ArchiveKind.Block, description: "Lists with animated entrances and quick actions." },
   { slug: "hearth-dashboard", title: "Hearth Life OS Dashboard", kind: ArchiveKind.Block, description: "A minimal Life OS dashboard for goals and daily planning." },
 ]
 

@@ -200,7 +200,7 @@ export function ListBlocksPage() {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link to="/docs">Blocks</Link>
+              <Link to="/archieve">Archive</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />

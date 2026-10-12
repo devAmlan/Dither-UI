@@ -124,7 +124,6 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Schedule Blocks", url: "/docs/blocks/schedule-blocks" },
         { title: "Auth Blocks", url: "/docs/blocks/auth-blocks" },
         { title: "Card Blocks", url: "/docs/blocks/card-blocks" },
-        { title: "List Blocks", url: "/docs/blocks/list-blocks" },
         { title: "Calendar Blocks", url: "/docs/blocks/calendar-blocks" },
         { title: "Empty State Blocks", url: "/docs/blocks/empty-state-blocks" },
         { title: "Hero Blocks", url: "/docs/blocks/hero-blocks" },

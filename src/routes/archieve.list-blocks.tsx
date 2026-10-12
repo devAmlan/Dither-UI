@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ListBlocksPage } from '@/pages/blocks/list-blocks'
+import { ListBlocksPage } from '@/pages/archieve/list-blocks'
 
-export const Route = createFileRoute('/docs/blocks/list-blocks')({ component: ListBlocksPage })
+export const Route = createFileRoute('/archieve/list-blocks')({ component: ListBlocksPage })

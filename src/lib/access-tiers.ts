@@ -74,7 +74,6 @@ export const pageAccess: Record<string, Access> = {
   "schedule-blocks": Access.Mixed,
   "auth-blocks": Access.Mixed,
   "card-blocks": Access.Mixed,
-  "list-blocks": Access.Free,
   "calendar-blocks": Access.Mixed,
   "empty-state-blocks": Access.Free,
   "hero-blocks": Access.Mixed,

@@ -33,6 +33,7 @@ import { Route as ArchieveBreadcrumbRouteImport } from './routes/archieve.breadc
 import { Route as ArchieveFeatureTabsRouteImport } from './routes/archieve.feature-tabs'
 import { Route as ArchieveHearthDashboardRouteImport } from './routes/archieve.hearth-dashboard'
 import { Route as ArchieveHeroSectionRouteImport } from './routes/archieve.hero-section'
+import { Route as ArchieveListBlocksRouteImport } from './routes/archieve.list-blocks'
 import { Route as ArchievePopoverRouteImport } from './routes/archieve.popover'
 import { Route as ArchieveSheetRouteImport } from './routes/archieve.sheet'
 import { Route as ArchieveSketchPointerRouteImport } from './routes/archieve.sketch-pointer'
@@ -64,7 +65,6 @@ import { Route as DocsBlocksFeatureBlocksRouteImport } from './routes/docs.block
 import { Route as DocsBlocksFeedbackBlocksRouteImport } from './routes/docs.blocks.feedback-blocks'
 import { Route as DocsBlocksFormBlocksRouteImport } from './routes/docs.blocks.form-blocks'
 import { Route as DocsBlocksHeroBlocksRouteImport } from './routes/docs.blocks.hero-blocks'
-import { Route as DocsBlocksListBlocksRouteImport } from './routes/docs.blocks.list-blocks'
 import { Route as DocsBlocksScheduleBlocksRouteImport } from './routes/docs.blocks.schedule-blocks'
 import { Route as DocsBlocksSearchBlocksRouteImport } from './routes/docs.blocks.search-blocks'
 import { Route as DocsComponentsIndexRouteImport } from './routes/docs.components.index'
@@ -267,6 +267,11 @@ const ArchieveHeroSectionRoute = ArchieveHeroSectionRouteImport.update({
   path: '/hero-section',
   getParentRoute: () => ArchieveRoute,
 } as any)
+const ArchieveListBlocksRoute = ArchieveListBlocksRouteImport.update({
+  id: '/list-blocks',
+  path: '/list-blocks',
+  getParentRoute: () => ArchieveRoute,
+} as any)
 const ArchievePopoverRoute = ArchievePopoverRouteImport.update({
   id: '/popover',
   path: '/popover',
@@ -425,11 +430,6 @@ const DocsBlocksFormBlocksRoute = DocsBlocksFormBlocksRouteImport.update({
 const DocsBlocksHeroBlocksRoute = DocsBlocksHeroBlocksRouteImport.update({
   id: '/blocks/hero-blocks',
   path: '/blocks/hero-blocks',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsBlocksListBlocksRoute = DocsBlocksListBlocksRouteImport.update({
-  id: '/blocks/list-blocks',
-  path: '/blocks/list-blocks',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsBlocksScheduleBlocksRoute =
@@ -906,6 +906,7 @@ export interface FileRoutesByFullPath {
   '/archieve/feature-tabs': typeof ArchieveFeatureTabsRoute
   '/archieve/hearth-dashboard': typeof ArchieveHearthDashboardRoute
   '/archieve/hero-section': typeof ArchieveHeroSectionRoute
+  '/archieve/list-blocks': typeof ArchieveListBlocksRoute
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
@@ -937,7 +938,6 @@ export interface FileRoutesByFullPath {
   '/docs/blocks/feedback-blocks': typeof DocsBlocksFeedbackBlocksRoute
   '/docs/blocks/form-blocks': typeof DocsBlocksFormBlocksRoute
   '/docs/blocks/hero-blocks': typeof DocsBlocksHeroBlocksRoute
-  '/docs/blocks/list-blocks': typeof DocsBlocksListBlocksRoute
   '/docs/blocks/schedule-blocks': typeof DocsBlocksScheduleBlocksRoute
   '/docs/blocks/search-blocks': typeof DocsBlocksSearchBlocksRoute
   '/docs/components/accordion': typeof DocsComponentsAccordionRoute
@@ -1043,6 +1043,7 @@ export interface FileRoutesByTo {
   '/archieve/feature-tabs': typeof ArchieveFeatureTabsRoute
   '/archieve/hearth-dashboard': typeof ArchieveHearthDashboardRoute
   '/archieve/hero-section': typeof ArchieveHeroSectionRoute
+  '/archieve/list-blocks': typeof ArchieveListBlocksRoute
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
@@ -1074,7 +1075,6 @@ export interface FileRoutesByTo {
   '/docs/blocks/feedback-blocks': typeof DocsBlocksFeedbackBlocksRoute
   '/docs/blocks/form-blocks': typeof DocsBlocksFormBlocksRoute
   '/docs/blocks/hero-blocks': typeof DocsBlocksHeroBlocksRoute
-  '/docs/blocks/list-blocks': typeof DocsBlocksListBlocksRoute
   '/docs/blocks/schedule-blocks': typeof DocsBlocksScheduleBlocksRoute
   '/docs/blocks/search-blocks': typeof DocsBlocksSearchBlocksRoute
   '/docs/components/accordion': typeof DocsComponentsAccordionRoute
@@ -1183,6 +1183,7 @@ export interface FileRoutesById {
   '/archieve/feature-tabs': typeof ArchieveFeatureTabsRoute
   '/archieve/hearth-dashboard': typeof ArchieveHearthDashboardRoute
   '/archieve/hero-section': typeof ArchieveHeroSectionRoute
+  '/archieve/list-blocks': typeof ArchieveListBlocksRoute
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
@@ -1214,7 +1215,6 @@ export interface FileRoutesById {
   '/docs/blocks/feedback-blocks': typeof DocsBlocksFeedbackBlocksRoute
   '/docs/blocks/form-blocks': typeof DocsBlocksFormBlocksRoute
   '/docs/blocks/hero-blocks': typeof DocsBlocksHeroBlocksRoute
-  '/docs/blocks/list-blocks': typeof DocsBlocksListBlocksRoute
   '/docs/blocks/schedule-blocks': typeof DocsBlocksScheduleBlocksRoute
   '/docs/blocks/search-blocks': typeof DocsBlocksSearchBlocksRoute
   '/docs/components/accordion': typeof DocsComponentsAccordionRoute
@@ -1324,6 +1324,7 @@ export interface FileRouteTypes {
     | '/archieve/feature-tabs'
     | '/archieve/hearth-dashboard'
     | '/archieve/hero-section'
+    | '/archieve/list-blocks'
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
@@ -1355,7 +1356,6 @@ export interface FileRouteTypes {
     | '/docs/blocks/feedback-blocks'
     | '/docs/blocks/form-blocks'
     | '/docs/blocks/hero-blocks'
-    | '/docs/blocks/list-blocks'
     | '/docs/blocks/schedule-blocks'
     | '/docs/blocks/search-blocks'
     | '/docs/components/accordion'
@@ -1461,6 +1461,7 @@ export interface FileRouteTypes {
     | '/archieve/feature-tabs'
     | '/archieve/hearth-dashboard'
     | '/archieve/hero-section'
+    | '/archieve/list-blocks'
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
@@ -1492,7 +1493,6 @@ export interface FileRouteTypes {
     | '/docs/blocks/feedback-blocks'
     | '/docs/blocks/form-blocks'
     | '/docs/blocks/hero-blocks'
-    | '/docs/blocks/list-blocks'
     | '/docs/blocks/schedule-blocks'
     | '/docs/blocks/search-blocks'
     | '/docs/components/accordion'
@@ -1600,6 +1600,7 @@ export interface FileRouteTypes {
     | '/archieve/feature-tabs'
     | '/archieve/hearth-dashboard'
     | '/archieve/hero-section'
+    | '/archieve/list-blocks'
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
@@ -1631,7 +1632,6 @@ export interface FileRouteTypes {
     | '/docs/blocks/feedback-blocks'
     | '/docs/blocks/form-blocks'
     | '/docs/blocks/hero-blocks'
-    | '/docs/blocks/list-blocks'
     | '/docs/blocks/schedule-blocks'
     | '/docs/blocks/search-blocks'
     | '/docs/components/accordion'
@@ -1915,6 +1915,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArchieveHeroSectionRouteImport
       parentRoute: typeof ArchieveRoute
     }
+    '/archieve/list-blocks': {
+      id: '/archieve/list-blocks'
+      path: '/list-blocks'
+      fullPath: '/archieve/list-blocks'
+      preLoaderRoute: typeof ArchieveListBlocksRouteImport
+      parentRoute: typeof ArchieveRoute
+    }
     '/archieve/popover': {
       id: '/archieve/popover'
       path: '/popover'
@@ -2130,13 +2137,6 @@ declare module '@tanstack/react-router' {
       path: '/blocks/hero-blocks'
       fullPath: '/docs/blocks/hero-blocks'
       preLoaderRoute: typeof DocsBlocksHeroBlocksRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/blocks/list-blocks': {
-      id: '/docs/blocks/list-blocks'
-      path: '/blocks/list-blocks'
-      fullPath: '/docs/blocks/list-blocks'
-      preLoaderRoute: typeof DocsBlocksListBlocksRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/blocks/schedule-blocks': {
@@ -2716,6 +2716,7 @@ interface ArchieveRouteChildren {
   ArchieveFeatureTabsRoute: typeof ArchieveFeatureTabsRoute
   ArchieveHearthDashboardRoute: typeof ArchieveHearthDashboardRoute
   ArchieveHeroSectionRoute: typeof ArchieveHeroSectionRoute
+  ArchieveListBlocksRoute: typeof ArchieveListBlocksRoute
   ArchievePopoverRoute: typeof ArchievePopoverRoute
   ArchieveSheetRoute: typeof ArchieveSheetRoute
   ArchieveSketchPointerRoute: typeof ArchieveSketchPointerRoute
@@ -2729,6 +2730,7 @@ const ArchieveRouteChildren: ArchieveRouteChildren = {
   ArchieveFeatureTabsRoute: ArchieveFeatureTabsRoute,
   ArchieveHearthDashboardRoute: ArchieveHearthDashboardRoute,
   ArchieveHeroSectionRoute: ArchieveHeroSectionRoute,
+  ArchieveListBlocksRoute: ArchieveListBlocksRoute,
   ArchievePopoverRoute: ArchievePopoverRoute,
   ArchieveSheetRoute: ArchieveSheetRoute,
   ArchieveSketchPointerRoute: ArchieveSketchPointerRoute,
@@ -2758,7 +2760,6 @@ interface DocsRouteChildren {
   DocsBlocksFeedbackBlocksRoute: typeof DocsBlocksFeedbackBlocksRoute
   DocsBlocksFormBlocksRoute: typeof DocsBlocksFormBlocksRoute
   DocsBlocksHeroBlocksRoute: typeof DocsBlocksHeroBlocksRoute
-  DocsBlocksListBlocksRoute: typeof DocsBlocksListBlocksRoute
   DocsBlocksScheduleBlocksRoute: typeof DocsBlocksScheduleBlocksRoute
   DocsBlocksSearchBlocksRoute: typeof DocsBlocksSearchBlocksRoute
   DocsComponentsAccordionRoute: typeof DocsComponentsAccordionRoute
@@ -2862,7 +2863,6 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsBlocksFeedbackBlocksRoute: DocsBlocksFeedbackBlocksRoute,
   DocsBlocksFormBlocksRoute: DocsBlocksFormBlocksRoute,
   DocsBlocksHeroBlocksRoute: DocsBlocksHeroBlocksRoute,
-  DocsBlocksListBlocksRoute: DocsBlocksListBlocksRoute,
   DocsBlocksScheduleBlocksRoute: DocsBlocksScheduleBlocksRoute,
   DocsBlocksSearchBlocksRoute: DocsBlocksSearchBlocksRoute,
   DocsComponentsAccordionRoute: DocsComponentsAccordionRoute,
