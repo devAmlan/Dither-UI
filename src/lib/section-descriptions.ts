@@ -120,7 +120,7 @@ const variantCounts: Record<string, number> = {
   "blog-blocks": 3,
   "card-blocks": 5,
   "dialog-blocks": 5,
-  "schedule-blocks": 3,
+  "schedule-blocks": 4,
   "prompt-input": 3,
   "agent-flow": 2,
   "agent-run": 2,

@@ -8,11 +8,8 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { Separator } from "@/components/ui/separator"
 import { MorphSelect } from "@/components/ditherui/morph-select"
 import morphSelectCode from "@/components/ditherui/morph-select.tsx?raw"
-import { RoomBookingCard } from "@/components/ditherui/room-booking-card"
-import roomBookingCardCode from "@/components/ditherui/room-booking-card.tsx?raw"
 
 const morphSelectUsageCode = `import { MorphSelect } from "@/components/ditherui/morph-select"
 
@@ -24,12 +21,6 @@ const regions = [
 
 export function Example() {
   return <MorphSelect options={regions} placeholder="Pick a region" />
-}`
-
-const roomBookingUsageCode = `import { RoomBookingCard } from "@/components/ditherui/room-booking-card"
-
-export function Example() {
-  return <RoomBookingCard />
 }`
 
 const morphSelectProps = [
@@ -65,21 +56,6 @@ export function MorphSelectSections() {
           <div className="flex w-full max-w-xl items-start gap-4">
             <MorphSelect options={regions} placeholder="Pick a region" />
             <MorphSelect options={regions} defaultValue="iad" />
-          </div>
-        )}
-      />
-      <Separator />
-      <ComponentDocSection
-        title="Room Booking"
-        description="A meeting-room booking card. Room, duration and repeat are each a Morph Select — the trigger grows into a grouped, scrollable list with keyboard and type-ahead — and the choices roll up into a live summary line."
-        component="room-booking-card"
-        code={roomBookingCardCode}
-        filename="components/ditherui/room-booking-card.tsx"
-        usageCode={roomBookingUsageCode}
-        props={[]}
-        renderPreview={() => (
-          <div className="flex w-full justify-center">
-            <RoomBookingCard />
           </div>
         )}
       />

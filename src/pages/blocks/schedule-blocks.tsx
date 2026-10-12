@@ -13,6 +13,8 @@ import { BookingScheduler } from "@/components/booking-scheduler"
 import { EventCalendar } from "@/components/event-calendar"
 import { SchedulePlanner } from "@/components/schedule-planner"
 import schedulePlannerCode from "@/components/schedule-planner.tsx?raw"
+import { RoomBookingCard } from "@/components/ditherui/room-booking-card"
+import roomBookingCardCode from "@/components/ditherui/room-booking-card.tsx?raw"
 
 const bookingSchedulerCode = `import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
@@ -525,6 +527,12 @@ export function Example() {
   return <SchedulePlanner />
 }`
 
+const roomBookingUsageCode = `import { RoomBookingCard } from "@/components/ditherui/room-booking-card"
+
+export function Example() {
+  return <RoomBookingCard />
+}`
+
 export function ScheduleBlocksPage() {
   return (
     <div className="space-y-10">
@@ -593,6 +601,23 @@ export function ScheduleBlocksPage() {
         usageCode={schedulePlannerUsageCode}
         props={[]}
         renderPreview={() => <SchedulePlanner />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Room Booking"
+        description="A meeting-room booking card. Room, duration and repeat are each a Morph Select — the trigger grows into a grouped, scrollable list with keyboard and type-ahead — and the choices roll up into a live summary line."
+        component="room-booking-card"
+        code={roomBookingCardCode}
+        filename="components/ditherui/room-booking-card.tsx"
+        usageCode={roomBookingUsageCode}
+        props={[]}
+        renderPreview={() => (
+          <div className="flex w-full justify-center">
+            <RoomBookingCard />
+          </div>
+        )}
       />
     </div>
   )
