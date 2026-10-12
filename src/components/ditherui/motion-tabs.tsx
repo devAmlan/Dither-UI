@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Tabs as TabsPrimitive } from "radix-ui"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 

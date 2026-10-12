@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 import { makeIso, type Iso } from "@/lib/iso"
 import { Box } from "@/components/iso-parts"

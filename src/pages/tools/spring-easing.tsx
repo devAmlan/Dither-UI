@@ -1,6 +1,6 @@
 import * as React from "react"
 import { CheckIcon, CopyIcon, PlayIcon } from "lucide-react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -97,7 +97,7 @@ export function SpringEasingPage() {
       ? `transition={{ type: "spring", stiffness: ${spring.stiffness}, damping: ${spring.damping}, mass: ${spring.mass} }}`
       : `transition={{ duration: ${duration}, ease: [${bezier.join(", ")}] }}`
 
-  const snippet = `import { motion } from "framer-motion"
+  const snippet = `import { motion } from "motion/react"
 
 <motion.div
   initial={{ x: 0 }}

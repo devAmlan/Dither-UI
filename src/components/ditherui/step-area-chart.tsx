@@ -1,4 +1,4 @@
-import { useReducedMotion } from "framer-motion"
+import { useReducedMotion } from "motion/react"
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
 
 import { cn } from "@/lib/utils"

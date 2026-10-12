@@ -17,7 +17,7 @@ import { RoomBookingCard } from "@/components/ditherui/room-booking-card"
 import roomBookingCardCode from "@/components/ditherui/room-booking-card.tsx?raw"
 
 const bookingSchedulerCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { format, startOfToday } from "date-fns"
 import { ClockIcon, CheckIcon } from "lucide-react"
 
@@ -225,7 +225,7 @@ const bookingSchedulerProps = [
 ]
 
 const eventCalendarCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { addDays, format, startOfToday } from "date-fns"
 import { CalendarXIcon, ChevronDownIcon, MapPinIcon } from "lucide-react"
 

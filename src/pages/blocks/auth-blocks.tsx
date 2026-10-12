@@ -63,7 +63,7 @@ const splitSignupModalProps = [
 ]
 
 const signupCardCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { CheckIcon, EyeIcon, EyeOffIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -334,7 +334,7 @@ const signupCardProps = [
 ]
 
 const joinCardCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { ArrowLeftIcon, CheckIcon, MailIcon, SparklesIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

@@ -9,7 +9,7 @@ DitherUI's premise is "Animated React sections" — every new component or block
 
 Work through this checklist for every new component/block:
 
-- **State transitions** (selection, open/close, tab switch, hover, disabled): never instantly swap classes/text. Use `type: "spring"` (framer-motion) for anything that moves/scales; a quick tween for opacity-only fades.
+- **State transitions** (selection, open/close, tab switch, hover, disabled): never instantly swap classes/text. Use `type: "spring"` (motion) for anything that moves/scales; a quick tween for opacity-only fades.
 - **Shared sliding highlights**: reuse the `layoutId` technique for "one active thing among several" — see the sidebar active-tab pill in `app-sidebar.tsx`, model-menu selection, theme-card ring, time-slot highlight in `booking-scheduler.tsx`. Don't invent a new highlight style.
 - **Confirm-then-close**: for destructive/save/submit actions inside a `Dialog`, reuse the `ActionSwapButton` pattern (idle label → confirmation label → dialog closes ~900ms after the confirmation is visible, before its `resetAfter`). See `src/pages/blocks/dialog-blocks.tsx` for four examples.
 - **List/grid entrance**: staggered `initial`/`animate` with `staggerChildren` for chips, menu items, time slots, etc. — not everything popping in at once.

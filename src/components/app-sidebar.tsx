@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Link, useLocation } from "@tanstack/react-router"
-import { animate, motion, useMotionValue } from "framer-motion"
+import { animate, motion, useMotionValue } from "motion/react"
 
 import {
   Sidebar,

@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Link } from "@tanstack/react-router"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { cn } from "@/lib/utils"
 import {
   Breadcrumb,
@@ -71,7 +71,7 @@ type GradientPreset = (typeof gradientPresets)[number]
 
 function buildGradientButtonCode(preset: GradientPreset) {
   return `import * as React from "react"
-import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
+import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react"
 import { ArrowRightIcon } from "lucide-react"
 
 import { play } from "cuelume"
@@ -212,7 +212,7 @@ const actionSwapProps = [
 
 /* Glassmorphism Button — WIP, revisit later
 const glassButtonCode = `import * as React from "react"
-import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion"
+import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react"
 
 import { cn } from "@/lib/utils"
 

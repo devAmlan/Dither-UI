@@ -97,7 +97,7 @@ same distribution, because the audience is the same audience:
   from `public/r/` — no backend needed since Vite already serves `public/`
   as-is).
 - Each entry lists its files, its `registryDependencies` (e.g. Prompt Input
-  depends on `button`), and its npm `dependencies` (`framer-motion`,
+  depends on `button`), and its npm `dependencies` (`motion`,
   `date-fns`, etc.) so the CLI installs both in one shot.
 - Once this exists, `pnpm dlx shadcn add https://ditherui.dev/r/prompt-input.json`
   drops working code into *any* Vite or Next.js project — this is also what
@@ -204,14 +204,14 @@ client"` directives anywhere since Vite doesn't need them).
 
 - Audit every `src/components/*.tsx` for Vite-only assumptions (there
   shouldn't be many — components are plain React/Tailwind/Radix/
-  framer-motion already) and confirm each needs only a `"use client"`
+  motion already) and confirm each needs only a `"use client"`
   directive to work in Next.js, nothing deeper.
 - Once §4's registry exists, add one throwaway Next.js App Router project
   under `examples/next-app` whose only job is `pnpm dlx shadcn add
   <every registry entry>` and `next build` — a real regression check, not
   a doc claim.
 - The registry entries add `"use client"` as the first line of any file
-  that needs it (framer-motion, Radix event handlers, hooks) — this is a
+  that needs it (motion, Radix event handlers, hooks) — this is a
   registry-time transform, not a source-file change, so the Vite app
   doesn't carry directives it doesn't need.
 

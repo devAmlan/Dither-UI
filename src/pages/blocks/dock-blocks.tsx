@@ -19,7 +19,7 @@ import {
   useSpring,
   useTransform,
   type MotionValue,
-} from "framer-motion"
+} from "motion/react"
 import {
   CalendarIcon,
   FolderIcon,

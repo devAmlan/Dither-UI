@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion, type TargetAndTransition } from "framer-motion"
+import { AnimatePresence, motion, type TargetAndTransition } from "motion/react"
 
 import { cn } from "@/lib/utils"
 

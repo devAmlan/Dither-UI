@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { Link } from "@tanstack/react-router"
 import { SiFramer, SiReact, SiShadcnui, SiTailwindcss, SiTypescript, SiX } from "@icons-pack/react-simple-icons"
 import { ArrowUpRightIcon, InfinityIcon } from "lucide-react"

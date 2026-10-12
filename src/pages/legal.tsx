@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 import { LegalContact, LegalPath, LegalUpdated, type LegalSection } from "@/lib/legal"
 import { Link } from "@tanstack/react-router"

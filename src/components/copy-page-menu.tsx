@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { CheckIcon, ChevronDownIcon, CopyIcon, FileDownIcon, XIcon } from "lucide-react"
 import { SiClaude, SiV0 } from "@icons-pack/react-simple-icons"
 import { RiOpenaiFill } from "react-icons/ri"

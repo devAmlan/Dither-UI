@@ -5,7 +5,7 @@ import fs from "node:fs"
 import path from "node:path"
 import vm from "node:vm"
 import ts from "typescript"
-import { docsNav } from "../src/lib/docs-nav.ts"
+import { docsNav, SUB_PAGE_PARENTS } from "../src/lib/docs-nav.ts"
 import { Access, isSectionFree } from "../src/lib/access-tiers.ts"
 import { SiteUrl as DefaultSiteUrl, RegistryPath } from "../src/lib/site-links.ts"
 
@@ -301,7 +301,9 @@ fs.writeFileSync(path.join(ROOT, "public", "llms.txt"), llms)
 // Marketing pages, tools and every docs page; sign-in, welcome and API routes stay out.
 const StaticPaths = ["/", "/pricing", "/docs/components", "/docs/blocks", "/docs/agents", "/dither-stack", "/tools", "/tools/ascii-halftone", "/tools/dither-art", "/tools/dither-avatar", "/tools/dither-gradient", "/tools/spring-easing", "/terms", "/privacy", "/refunds"]
 const docPaths = docsNav.navMain.flatMap((group) => group.items.map((entry) => entry.url))
-const sitemapUrls = [...new Set([...StaticPaths, ...docPaths])].map((p) => `  <url><loc>${SiteUrl}${p === "/" ? "" : p}</loc></url>`)
+// Parent pages that hold several items also serve each one at /docs/<group>/<parent>/<slug>.
+const subPaths = sections.filter((s) => (SUB_PAGE_PARENTS[s.pageUrl.split("/")[2] as keyof typeof SUB_PAGE_PARENTS] as readonly string[] | undefined)?.includes(s.pageUrl.split("/")[3] ?? "")).map((s) => `${s.pageUrl}/${s.slug}`)
+const sitemapUrls = [...new Set([...StaticPaths, ...docPaths, ...subPaths])].map((p) => `  <url><loc>${SiteUrl}${p === "/" ? "" : p}</loc></url>`)
 fs.writeFileSync(path.join(ROOT, "public", "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join("\n")}\n</urlset>\n`)
 
 console.log(`registry: ${index.length} items -> public/r (premium go to registry-private; free ${index.filter((i) => i.tier === Access.Free).length}, premium ${index.filter((i) => i.tier !== Access.Free).length})`)

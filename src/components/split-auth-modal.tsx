@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { SiGithub, SiGoogle, SiLinear, SiNotion, SiStripe, SiVercel } from "@icons-pack/react-simple-icons"
 import { ArrowLeftIcon, CheckIcon, ImageIcon, MailIcon, XIcon } from "lucide-react"
 

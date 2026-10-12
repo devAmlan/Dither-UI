@@ -1,5 +1,5 @@
 import * as React from "react"
-import { animate, motion } from "framer-motion"
+import { animate, motion } from "motion/react"
 import { TrendingDownIcon, TrophyIcon, UsersIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

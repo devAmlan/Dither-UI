@@ -11,7 +11,7 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { AgentConsole } from "@/components/agent-console"
 
 const agentConsoleCode = `import * as React from "react"
-import { AnimatePresence, animate, motion } from "framer-motion"
+import { AnimatePresence, animate, motion } from "motion/react"
 import {
   AudioLinesIcon,
   CheckIcon,

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 
 const COLLAPSED_HEIGHT = 320
 const ExpandTransition = { type: "spring", stiffness: 300, damping: 32 } as const

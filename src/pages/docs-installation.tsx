@@ -1,6 +1,6 @@
 import type * as React from "react"
 import { Link } from "@tanstack/react-router"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 import { Bezel } from "@/components/bezel"
 import { GuidePager } from "@/components/guide-pager"

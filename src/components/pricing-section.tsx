@@ -1,5 +1,5 @@
 import { SectionPath } from "@/lib/docs-nav"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { Link } from "@tanstack/react-router"
 import { CheckIcon, InfinityIcon } from "lucide-react"
 

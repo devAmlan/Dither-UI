@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { CheckIcon, FileIcon, Loader2Icon, RocketIcon, Trash2Icon, UsersIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

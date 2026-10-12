@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
 export function CopyButton({ text }: { text: string }) {

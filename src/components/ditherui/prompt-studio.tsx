@@ -1,6 +1,6 @@
 import * as React from "react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { CheckIcon, ChevronDownIcon, ImageIcon, PlusIcon, SendIcon, SquareIcon, VideoIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

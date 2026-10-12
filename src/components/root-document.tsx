@@ -1,5 +1,5 @@
 import type * as React from 'react'
-import { MotionConfig } from 'framer-motion'
+import { MotionConfig } from 'motion/react'
 import { HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 
 import { PromoBanner } from '@/components/promo-banner'

@@ -1,6 +1,6 @@
 import * as React from "react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -104,7 +104,7 @@ function DropdownMenuContent({
     <AnimatePresence>
       {isOpen && (
         <DropdownMenuPrimitive.Portal forceMount>
-          {/* Radix positions this element via its own transform — keep framer-motion off it
+          {/* Radix positions this element via its own transform — keep motion off it
               and animate a nested div instead, or the two fight over `transform`. */}
           <DropdownMenuPrimitive.Content
             forceMount

@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Accordion as AccordionPrimitive } from "radix-ui"
-import { motion, useReducedMotion } from "framer-motion"
+import { motion, useReducedMotion } from "motion/react"
 import { BarChart3Icon, Code2Icon, GiftIcon, ShieldIcon, SquarePenIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

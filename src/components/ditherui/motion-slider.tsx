@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Slider as SliderPrimitive } from "radix-ui"
-import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion"
+import { motion, useReducedMotion, useSpring, useTransform } from "motion/react"
 
 import { cn } from "@/lib/utils"
 

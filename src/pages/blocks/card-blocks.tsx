@@ -16,7 +16,7 @@ import { AgentScoreCard } from "@/components/agent-score-card"
 import { ConnectorsCard } from "@/components/connectors-card"
 
 const statCardRowCode = `import * as React from "react"
-import { animate, motion } from "framer-motion"
+import { animate, motion } from "motion/react"
 import {
   BotIcon,
   CheckCircle2Icon,
@@ -199,7 +199,7 @@ const statCardRowProps = [
 ]
 
 const framedPricingCardCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { CheckIcon, SparklesIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -314,7 +314,7 @@ const framedPricingCardProps = [
 ]
 
 const meetingCardCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { ChevronDownIcon, VideoIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -484,7 +484,7 @@ const meetingCardProps = [
 ]
 
 const agentScoreCardCode = `import * as React from "react"
-import { animate, motion } from "framer-motion"
+import { animate, motion } from "motion/react"
 import { ActivityIcon, CheckCircle2Icon, SparklesIcon, ZapIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -662,7 +662,7 @@ const agentScoreCardProps = [
 ]
 
 const connectorsCardCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { SiLinear, SiNotion, SiObsidian, SiSupabase } from "@icons-pack/react-simple-icons"
 import { CheckIcon, HashIcon, Loader2Icon, PlugIcon, RefreshCwIcon } from "lucide-react"
 

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { Link } from "@tanstack/react-router"
 import { ArrowUpRightIcon, ArchiveIcon } from "lucide-react"
 

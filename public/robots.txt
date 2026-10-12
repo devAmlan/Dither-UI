@@ -5,5 +5,6 @@ Disallow: /login
 Disallow: /signup
 Disallow: /welcome
 Disallow: /profile
+Disallow: /archieve
 
 Sitemap: https://ditherui.dev/sitemap.xml

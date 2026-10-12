@@ -1,7 +1,7 @@
 import * as React from "react"
 import { Link, useLocation } from "@tanstack/react-router"
 import { ArrowUpRightIcon } from "lucide-react"
-import { AnimatePresence } from "framer-motion"
+import { AnimatePresence } from "motion/react"
 
 import { PageToolbar, type PageToolbarTab, type PreviewDevice } from "@/components/page-toolbar"
 import { Bezel } from "@/components/bezel"

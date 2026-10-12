@@ -1,5 +1,5 @@
 import * as React from "react"
-import { animate, motion, useInView, useReducedMotion } from "framer-motion"
+import { animate, motion, useInView, useReducedMotion } from "motion/react"
 import { SiX } from "@icons-pack/react-simple-icons"
 import { InfinityIcon } from "lucide-react"
 

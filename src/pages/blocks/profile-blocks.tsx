@@ -13,7 +13,7 @@ import { ProfileCard } from "@/components/profile-card"
 import { ProfileCardTabs } from "@/components/profile-card-tabs"
 
 const profileCardCode = `import * as React from "react"
-import { AnimatePresence, animate, motion } from "framer-motion"
+import { AnimatePresence, animate, motion } from "motion/react"
 import { BadgeCheckIcon, CheckIcon, MapPinIcon, UserPlusIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -152,7 +152,7 @@ const profileCardProps = [
 ]
 
 const profileCardTabsCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import {
   BadgeCheckIcon,
   CalendarIcon,
