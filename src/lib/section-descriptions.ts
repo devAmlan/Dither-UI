@@ -114,7 +114,7 @@ const variantCounts: Record<string, number> = {
   "dashboard-blocks": 1,
   "feature-blocks": 3,
   "analytics-blocks": 4,
-  "hero-blocks": 5,
+  "hero-blocks": 4,
   "faq-blocks": 2,
   "search-blocks": 2,
   "blog-blocks": 3,

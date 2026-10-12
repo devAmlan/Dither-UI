@@ -32,6 +32,7 @@ import { Route as ArchieveAskInputRouteImport } from './routes/archieve.ask-inpu
 import { Route as ArchieveBreadcrumbRouteImport } from './routes/archieve.breadcrumb'
 import { Route as ArchieveFeatureTabsRouteImport } from './routes/archieve.feature-tabs'
 import { Route as ArchieveHearthDashboardRouteImport } from './routes/archieve.hearth-dashboard'
+import { Route as ArchieveHeroSectionRouteImport } from './routes/archieve.hero-section'
 import { Route as ArchievePopoverRouteImport } from './routes/archieve.popover'
 import { Route as ArchieveSheetRouteImport } from './routes/archieve.sheet'
 import { Route as ArchieveSketchPointerRouteImport } from './routes/archieve.sketch-pointer'
@@ -259,6 +260,11 @@ const ArchieveFeatureTabsRoute = ArchieveFeatureTabsRouteImport.update({
 const ArchieveHearthDashboardRoute = ArchieveHearthDashboardRouteImport.update({
   id: '/hearth-dashboard',
   path: '/hearth-dashboard',
+  getParentRoute: () => ArchieveRoute,
+} as any)
+const ArchieveHeroSectionRoute = ArchieveHeroSectionRouteImport.update({
+  id: '/hero-section',
+  path: '/hero-section',
   getParentRoute: () => ArchieveRoute,
 } as any)
 const ArchievePopoverRoute = ArchievePopoverRouteImport.update({
@@ -899,6 +905,7 @@ export interface FileRoutesByFullPath {
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
   '/archieve/feature-tabs': typeof ArchieveFeatureTabsRoute
   '/archieve/hearth-dashboard': typeof ArchieveHearthDashboardRoute
+  '/archieve/hero-section': typeof ArchieveHeroSectionRoute
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
@@ -1035,6 +1042,7 @@ export interface FileRoutesByTo {
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
   '/archieve/feature-tabs': typeof ArchieveFeatureTabsRoute
   '/archieve/hearth-dashboard': typeof ArchieveHearthDashboardRoute
+  '/archieve/hero-section': typeof ArchieveHeroSectionRoute
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
@@ -1174,6 +1182,7 @@ export interface FileRoutesById {
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
   '/archieve/feature-tabs': typeof ArchieveFeatureTabsRoute
   '/archieve/hearth-dashboard': typeof ArchieveHearthDashboardRoute
+  '/archieve/hero-section': typeof ArchieveHeroSectionRoute
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
@@ -1314,6 +1323,7 @@ export interface FileRouteTypes {
     | '/archieve/breadcrumb'
     | '/archieve/feature-tabs'
     | '/archieve/hearth-dashboard'
+    | '/archieve/hero-section'
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
@@ -1450,6 +1460,7 @@ export interface FileRouteTypes {
     | '/archieve/breadcrumb'
     | '/archieve/feature-tabs'
     | '/archieve/hearth-dashboard'
+    | '/archieve/hero-section'
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
@@ -1588,6 +1599,7 @@ export interface FileRouteTypes {
     | '/archieve/breadcrumb'
     | '/archieve/feature-tabs'
     | '/archieve/hearth-dashboard'
+    | '/archieve/hero-section'
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
@@ -1894,6 +1906,13 @@ declare module '@tanstack/react-router' {
       path: '/hearth-dashboard'
       fullPath: '/archieve/hearth-dashboard'
       preLoaderRoute: typeof ArchieveHearthDashboardRouteImport
+      parentRoute: typeof ArchieveRoute
+    }
+    '/archieve/hero-section': {
+      id: '/archieve/hero-section'
+      path: '/hero-section'
+      fullPath: '/archieve/hero-section'
+      preLoaderRoute: typeof ArchieveHeroSectionRouteImport
       parentRoute: typeof ArchieveRoute
     }
     '/archieve/popover': {
@@ -2696,6 +2715,7 @@ interface ArchieveRouteChildren {
   ArchieveBreadcrumbRoute: typeof ArchieveBreadcrumbRoute
   ArchieveFeatureTabsRoute: typeof ArchieveFeatureTabsRoute
   ArchieveHearthDashboardRoute: typeof ArchieveHearthDashboardRoute
+  ArchieveHeroSectionRoute: typeof ArchieveHeroSectionRoute
   ArchievePopoverRoute: typeof ArchievePopoverRoute
   ArchieveSheetRoute: typeof ArchieveSheetRoute
   ArchieveSketchPointerRoute: typeof ArchieveSketchPointerRoute
@@ -2708,6 +2728,7 @@ const ArchieveRouteChildren: ArchieveRouteChildren = {
   ArchieveBreadcrumbRoute: ArchieveBreadcrumbRoute,
   ArchieveFeatureTabsRoute: ArchieveFeatureTabsRoute,
   ArchieveHearthDashboardRoute: ArchieveHearthDashboardRoute,
+  ArchieveHeroSectionRoute: ArchieveHeroSectionRoute,
   ArchievePopoverRoute: ArchievePopoverRoute,
   ArchieveSheetRoute: ArchieveSheetRoute,
   ArchieveSketchPointerRoute: ArchieveSketchPointerRoute,

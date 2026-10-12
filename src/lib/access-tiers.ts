@@ -110,7 +110,7 @@ export const freeSections: Record<string, readonly string[]> = {
   "auth-blocks": ["signup-card"],
   "card-blocks": ["stat-card-row"],
   "calendar-blocks": ["full-calendar"],
-  "hero-blocks": ["hero-section"],
+  "hero-blocks": ["hero-handoff"],
   "faq-blocks": ["faq-morph"],
   "feedback-blocks": ["helpful-vote"],
   "search-blocks": ["expanding-search"],

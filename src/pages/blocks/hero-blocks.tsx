@@ -8,8 +8,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ComponentDocSection } from "@/components/component-doc-section"
-import { HeroSection } from "@/components/hero-section"
-import heroSectionCode from "@/components/hero-section.tsx?raw"
 import { HeroHandoff } from "@/components/hero-handoff"
 import heroHandoffCode from "@/components/hero-handoff.tsx?raw"
 import { HeroFloatingIcons } from "@/components/hero-floating-icons"
@@ -19,12 +17,6 @@ import heroDitherCode from "@/components/hero-dither.tsx?raw"
 import { HeroSunrise } from "@/components/hero-sunrise"
 import heroSunriseCode from "@/components/hero-sunrise.tsx?raw"
 import { Separator } from "@/components/ui/separator"
-
-const heroUsageCode = `import { HeroSection } from "@/components/hero-section"
-
-export function Example() {
-  return <HeroSection />
-}`
 
 const heroHandoffUsageCode = `import { HeroHandoff } from "@/components/hero-handoff"
 
@@ -75,20 +67,6 @@ export function HeroBlocksPage() {
         <h1 className="text-2xl font-semibold tracking-tight">Hero Blocks</h1>
         <p className="text-muted-foreground">Landing-page openers that introduce the product and drive the first click.</p>
       </div>
-
-      <ComponentDocSection
-        title="Hero Section"
-        description="A split landing hero. Sample copy tells the story of Lumen, a fictional sleep-tracking app — swap in your own. A shimmering announcement pill, headline, copy, an ArrowFillButton CTA and an avatar-stack proof line cascade in with a staggered spring. On the right, a smart-alarm card with a working toggle draws its sleep-stage timeline in sequence while two stat chips float gently."
-        component="hero-section"
-        fullWidth
-        code={heroSectionCode}
-        filename="components/hero-section.tsx"
-        usageCode={heroUsageCode}
-        props={heroProps}
-        renderPreview={() => <HeroSection />}
-      />
-
-      <Separator />
 
       <ComponentDocSection
         title="Hero Handoff"

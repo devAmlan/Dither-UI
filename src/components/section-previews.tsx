@@ -33,6 +33,7 @@ import { EmptyState } from "@/components/empty-state"
 import { FeatureCards } from "@/components/feature-cards"
 import { FeatureDither } from "@/components/feature-dither"
 import { StepForm } from "@/components/step-form"
+import { HeroHandoff } from "@/components/hero-handoff"
 import { HeroSection } from "@/components/hero-section"
 import { HeroDither } from "@/components/hero-dither"
 import { MorphList } from "@/components/morph-list"
@@ -323,7 +324,8 @@ const previews: Record<string, () => React.ReactNode> = {
   "feedback-blocks": () => <Scaled zoom={0.5}><FeedbackCard /></Scaled>,
   "feature-blocks": () => <Scaled zoom={0.3}><FeatureCards /></Scaled>,
   "form-blocks": () => <Scaled zoom={0.5}><StepForm /></Scaled>,
-  "hero-blocks": () => <Scaled zoom={0.25}><HeroSection /></Scaled>,
+  "hero-blocks": () => <Scaled zoom={0.25}><HeroHandoff /></Scaled>,
+  "hero-section": () => <Scaled zoom={0.25}><HeroSection /></Scaled>,
   "search-blocks": () => <ExpandingSearch />,
   "faq-blocks": () => <Scaled zoom={0.4}><FaqMorph defaultOpenId="frequency" /></Scaled>,
   "list-blocks": () => <Scaled zoom={0.5}><MorphList /></Scaled>,
