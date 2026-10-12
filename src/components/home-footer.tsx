@@ -4,7 +4,8 @@ import { Link } from "@tanstack/react-router"
 import { SiX } from "@icons-pack/react-simple-icons"
 
 import { cn } from "@/lib/utils"
-import { isCheckoutConfigured, openCheckout } from "@/lib/dodo-checkout"
+import { isCheckoutConfigured } from "@/lib/dodo-checkout"
+import { useCheckout } from "@/lib/use-checkout"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
 import { MotionButton } from "@/components/ditherui/motion-button"
 
@@ -47,6 +48,7 @@ const TAGLINE = "Animated React sections and templates, polished and ready to ow
 
 /** The closing call to action, then the site footer with the X link. */
 export function HomeFooter() {
+  const startCheckout = useCheckout()
   return (
     <>
       <section className="mx-auto max-w-screen-2xl px-4 py-16">
@@ -67,7 +69,7 @@ export function HomeFooter() {
               ripple
               className="h-12 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85"
               disabled={!isCheckoutConfigured}
-              onClick={openCheckout}
+              onClick={startCheckout}
             >
               Get All-Access
             </MotionButton>

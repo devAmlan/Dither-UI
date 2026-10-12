@@ -24,10 +24,9 @@
 			"migrations_dir": "migrations"
 		},
 		{
-			"binding": "ditherui",
-			"database_name": "ditherui",
-			"database_id": "6db4d4b2-d49a-4291-8707-f5eb8b5c6073",
-			"remote": true
+			"binding": "dither_ui",
+			"database_name": "dither-ui",
+			"database_id": "af4129b3-f188-41f5-a06a-dc9acbb22454"
 		}
 	]
 }

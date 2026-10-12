@@ -1,3 +1,5 @@
+import { BuyerIdMetadataKey } from '../lib/dodo-checkout'
+
 // Standard Webhooks verification (https://www.standardwebhooks.com), which Dodo Payments signs with.
 const MAX_SKEW_SECONDS = 300
 
@@ -24,17 +26,19 @@ export async function verifyWebhook(
 
 export const WebhookEvent = { PaymentSucceeded: 'payment.succeeded' } as const
 
-export type PaymentSucceeded = { paymentId: string; productId: string; email: string }
+export type PaymentSucceeded = { paymentId: string; productId: string; email: string; userId: string | null }
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 
 /** Pulls the fields we store out of a `payment.succeeded` payload; null for any other event or a malformed body. */
 export function parsePaymentSucceeded(payload: unknown): PaymentSucceeded | null {
   if (!isRecord(payload) || payload.type !== WebhookEvent.PaymentSucceeded || !isRecord(payload.data)) return null
-  const { payment_id, customer, product_cart } = payload.data
+  const { payment_id, customer, product_cart, metadata } = payload.data
   const email = isRecord(customer) ? customer.email : undefined
   const first: unknown = Array.isArray(product_cart) ? product_cart[0] : undefined
   const productId = isRecord(first) ? first.product_id : undefined
   if (typeof payment_id !== 'string' || typeof email !== 'string' || typeof productId !== 'string') return null
-  return { paymentId: payment_id, productId, email }
+  // Set by the checkout link (`metadata_userId`), so the purchase lands on the account that paid even if a different email was typed at checkout.
+  const userId = isRecord(metadata) && typeof metadata[BuyerIdMetadataKey] === 'string' ? metadata[BuyerIdMetadataKey] : null
+  return { paymentId: payment_id, productId, email, userId }
 }

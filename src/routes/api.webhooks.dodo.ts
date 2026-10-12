@@ -37,7 +37,10 @@ export const Route = createFileRoute('/api/webhooks/dodo')({
         if (!payment || payment.productId !== PRODUCT_ID) return new Response('ignored')
 
         const db = getDb()
-        const [buyer] = await db.select({ id: user.id }).from(user).where(eq(user.email, payment.email.toLowerCase())).limit(1)
+        // The account id tagged onto the checkout link wins; the email typed at checkout is the fallback for payments without it.
+        const [byId] = payment.userId ? await db.select({ id: user.id }).from(user).where(eq(user.id, payment.userId)).limit(1) : []
+        const [byEmail] = byId ? [] : await db.select({ id: user.id }).from(user).where(eq(user.email, payment.email.toLowerCase())).limit(1)
+        const buyer = byId ?? byEmail
         // 500 for an unknown buyer: Dodo retries, so a purchase made before signing up lands once they have an account.
         if (!buyer) return new Response('no user for this email yet', { status: 500 })
 
