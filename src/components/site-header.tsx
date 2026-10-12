@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { XProfile } from "@/lib/site-links"
 import { SectionPath } from "@/lib/docs-nav"
 import { DitherLogo } from "@/components/dither-logo"
+import { GetProButton } from "@/components/get-pro-button"
 import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ditherui/motion-dropdown-menu"
@@ -143,6 +144,7 @@ export function SiteHeader() {
           <SiX className="size-3.5" />
         </motion.a>
         <ThemeToggle />
+        <GetProButton />
         <AuthButton />
 
         <motion.button

@@ -141,7 +141,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { pathname } = useLocation()
 
   return (
-    <Sidebar {...props}>
+    <Sidebar className="top-(--banner-h) h-[calc(100svh-var(--banner-h))]" {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>

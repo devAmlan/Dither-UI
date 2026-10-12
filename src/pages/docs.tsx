@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils"
 import { SectionPath, SubPageGroup } from "@/lib/docs-nav"
 import { Link, Outlet, useLocation } from "@tanstack/react-router"
 import { motion } from "framer-motion"
+import { GetProButton } from "@/components/get-pro-button"
 import { AppSidebar } from "@/components/app-sidebar"
 import {
   SidebarInset,
@@ -55,7 +56,7 @@ export function DocsLayout() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset className="min-w-0">
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-3 backdrop-blur sm:gap-4 sm:px-4">
+        <header className="sticky top-(--banner-h) z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-3 backdrop-blur sm:gap-4 sm:px-4">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="h-4" />
           <nav aria-label="Main" className="hidden items-center gap-4 text-sm md:flex">
@@ -72,6 +73,7 @@ export function DocsLayout() {
           <DocsSearch />
           <SoundToggle />
           <ThemeToggle />
+          <GetProButton />
           <AuthButton />
         </header>
         <motion.div

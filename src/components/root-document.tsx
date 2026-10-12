@@ -2,6 +2,10 @@ import type * as React from 'react'
 import { MotionConfig } from 'framer-motion'
 import { HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 
+import { PromoBanner } from '@/components/promo-banner'
+import { PlanId } from '@/lib/plan-id'
+import { useCurrentUser } from '@/lib/use-current-user'
+
 // Runs before paint so a saved light theme never flashes dark.
 const THEME_SCRIPT = `try{if(localStorage.getItem("ditherui-theme")==="light")document.documentElement.classList.remove("dark")}catch{}`
 
@@ -22,9 +26,13 @@ export function RootDocument({ children }: { children: React.ReactNode }) {
 }
 
 export function RootLayout() {
+  const showBanner = useCurrentUser()?.plan !== PlanId.AllAccess
   return (
     <MotionConfig reducedMotion="user">
-      <Outlet />
+      <div data-no-banner={showBanner ? undefined : ""}>
+        {showBanner && <PromoBanner />}
+        <Outlet />
+      </div>
     </MotionConfig>
   )
 }
