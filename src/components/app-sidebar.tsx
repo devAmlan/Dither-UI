@@ -5,7 +5,6 @@ import { animate, motion, useMotionValue } from "framer-motion"
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarHeader,
   SidebarMenu,
@@ -16,7 +15,6 @@ import {
   SidebarMenuSubItem,
   SidebarRail,
 } from "@/components/ui/sidebar"
-import { SidebarPromo } from "@/components/sidebar-promo"
 import { DitherLogo } from "@/components/dither-logo"
 import { GUIDES_TITLE, docsNav as data } from "@/lib/docs-nav"
 
@@ -184,9 +182,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter className="p-0">
-        <SidebarPromo />
-      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   )
