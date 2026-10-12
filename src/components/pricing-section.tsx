@@ -12,7 +12,7 @@ import { DitherWaves } from "@/components/dither-waves"
 import { Button } from "@/components/ui/button"
 import { MotionButton } from "@/components/ditherui/motion-button"
 
-// ponytail: placeholder prices and perks (including the Hire me offer, which has no fixed price), edit here before launch.
+// The $50 All-Access price must match the Dodo product. Hire me has no fixed price.
 const Plan = {
   Free: {
     name: "Free",
@@ -23,7 +23,7 @@ const Plan = {
   },
   AllAccess: {
     name: "All-Access",
-    price: "$49",
+    price: "$50",
     note: "one-time payment",
     blurb: "Everything, yours to own.",
     perks: ["All components, blocks and templates", "Dither Stack and AI agent pieces", "Every future component, block and template", "New component and block drops, every week", "Use it in unlimited projects"],
