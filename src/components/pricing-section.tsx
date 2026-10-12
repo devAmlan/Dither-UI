@@ -25,7 +25,7 @@ const Plan = {
     price: "$49",
     note: "one-time payment",
     blurb: "Everything, yours to own.",
-    perks: ["All components, blocks and templates", "Dither Stack and AI agent pieces", "Every future component, block and template", "1 new component and 1 new block, every week", "Use it in unlimited projects"],
+    perks: ["All components, blocks and templates", "Dither Stack and AI agent pieces", "Every future component, block and template", "New component and block drops, every week", "Use it in unlimited projects"],
   },
   Hire: {
     name: "Hire me",
@@ -93,7 +93,7 @@ function PlanCard({ plan, featured, current, children }: { plan: (typeof Plan)[k
   )
 }
 
-const DROP_POINTS = ["+1 new component, every week", "+1 new block, every week", "New templates as they ship", "No renewals, no upgrade fees"] as const
+const DROP_POINTS = ["New component drops, every week", "New block drops, every week", "New template drops as they ship", "No renewals, no upgrade fees"] as const
 
 /** The left panel: why the one payment is worth more tomorrow than today. Spans both rows of plan cards. */
 function DropsPanel() {

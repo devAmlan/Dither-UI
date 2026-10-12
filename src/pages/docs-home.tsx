@@ -60,7 +60,7 @@ export function DocsHome() {
             <InfinityIcon className="size-4" />
           </span>
           <div>
-            <p className="font-medium">One component and one block, every week, in public</p>
+            <p className="font-medium">New component and block drops, every week, in public</p>
             <p className="mt-1 text-sm text-muted-foreground">{FutureIncluded}</p>
           </div>
         </div>

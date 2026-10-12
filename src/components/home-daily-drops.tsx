@@ -11,12 +11,12 @@ import { MotionButton } from "@/components/ditherui/motion-button"
 
 const COUNT_UP_S = 1.4
 
-const DAILY_CHIP = "+1 every week"
+const WEEKLY_CHIP = "New every week"
 
 const SHIPPED_SECTIONS = [
-  { section: Section.Components, noun: "components", chip: DAILY_CHIP },
+  { section: Section.Components, noun: "components", chip: WEEKLY_CHIP },
   { section: Section.Agents, noun: "AI agent pieces", chip: undefined },
-  { section: Section.Blocks, noun: "block pages", chip: DAILY_CHIP },
+  { section: Section.Blocks, noun: "block pages", chip: WEEKLY_CHIP },
 ] as const
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }
@@ -78,13 +78,13 @@ export function HomeDailyDrops() {
           </motion.span>
 
           <motion.h2 variants={item} className="mx-auto mt-5 max-w-3xl text-4xl font-semibold sm:text-6xl">
-            One component. One block.
+            New drops
             <br />
-            <span className="text-chart-1">Every single week.</span>
+            <span className="text-chart-1">every single week.</span>
           </motion.h2>
 
           <motion.p variants={item} className="mx-auto mt-5 max-w-2xl text-lg text-foreground/75 sm:text-xl">
-            DitherUI is not a snapshot. We ship a fresh component and a fresh block every week, openly, and you can watch every one land on X.
+            DitherUI is not a snapshot. New drops land every week, a fresh component and a fresh block, shipped openly. Watch every one arrive on X.
           </motion.p>
 
           <motion.div variants={item} className="bezel-frame mx-auto mt-10 max-w-3xl">
