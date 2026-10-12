@@ -298,4 +298,10 @@ const llms = [
 ].join("\n")
 fs.writeFileSync(path.join(ROOT, "public", "llms.txt"), llms)
 
+// Marketing pages, tools and every docs page; sign-in, welcome and API routes stay out.
+const StaticPaths = ["/", "/pricing", "/docs", "/components", "/blocks", "/ai-agents", "/dither-stack", "/tools", "/tools/ascii-halftone", "/tools/dither-art", "/tools/dither-avatar", "/tools/dither-gradient", "/tools/spring-easing", "/terms", "/privacy", "/refunds"]
+const docPaths = docsNav.navMain.flatMap((group) => group.items.map((entry) => entry.url))
+const sitemapUrls = [...new Set([...StaticPaths, ...docPaths])].map((p) => `  <url><loc>${SiteUrl}${p === "/" ? "" : p}</loc></url>`)
+fs.writeFileSync(path.join(ROOT, "public", "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join("\n")}\n</urlset>\n`)
+
 console.log(`registry: ${index.length} items -> public/r (premium go to registry-private; free ${index.filter((i) => i.tier === Access.Free).length}, premium ${index.filter((i) => i.tier !== Access.Free).length})`)

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /signup
+Disallow: /welcome
+Disallow: /profile
+
+Sitemap: https://ditherui.dev/sitemap.xml
