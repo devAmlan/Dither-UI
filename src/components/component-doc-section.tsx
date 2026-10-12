@@ -81,13 +81,12 @@ export function ComponentDocSection({
     if (needsFetch) void getPremiumSource({ data: component }).then(setFetchedSource)
   }, [needsFetch, component])
   const source = locked ? "" : code || fetchedSource || ""
-  const shownUsage = locked ? "" : usageCode
 
   // On /components/<parent>/<slug> only the matching section renders.
   if (hasSubPages && sub && sub !== ownSlug) return null
 
   const toolbar = (
-    <PageToolbar component={component} tab={tab} onTabChange={setTab} device={device} onDeviceChange={setDevice} />
+    <PageToolbar component={component} tab={tab} onTabChange={setTab} device={device} onDeviceChange={setDevice} codeLocked={locked} />
   )
 
   return (
@@ -128,7 +127,7 @@ export function ComponentDocSection({
           </div>
           {copyPage ? (
             <CopyPageMenu
-              getMarkdown={(url) => buildSectionMarkdown({ title, description, url, component, filename, code: source, usageCode: shownUsage, props })}
+              getMarkdown={(url) => buildSectionMarkdown({ title, description, url, component, filename, code: source, usageCode, props })}
             />
           ) : (
             toolbar
@@ -161,7 +160,7 @@ export function ComponentDocSection({
           <div key="usage" className="space-y-3">
             <h3 className="text-lg font-semibold">Usage</h3>
             <Bezel>
-              {locked ? <LockedPanel /> : <CodeBlock code={usageCode} filename="app/page.tsx" className="bezel-surface" />}
+              <CodeBlock code={usageCode} filename="app/page.tsx" className="bezel-surface" />
             </Bezel>
           </div>
         )}

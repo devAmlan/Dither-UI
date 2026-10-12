@@ -4,6 +4,7 @@ import {
   CheckIcon,
   ChevronsUpDownIcon,
   CopyIcon,
+  LockIcon,
   MonitorIcon,
   SmartphoneIcon,
   XIcon,
@@ -74,12 +75,15 @@ export function PageToolbar({
   onTabChange,
   device,
   onDeviceChange,
+  codeLocked = false,
 }: {
   component: string
   tab?: PageToolbarTab
   onTabChange?: (tab: PageToolbarTab) => void
   device?: PreviewDevice
   onDeviceChange?: (device: PreviewDevice) => void
+  /** Shows a lock on the Code tab, for premium source the visitor doesn't own. */
+  codeLocked?: boolean
 }) {
   const [internalTab, setInternalTab] = React.useState<PageToolbarTab>("preview")
   const activeTab = tab ?? internalTab
@@ -210,11 +214,12 @@ export function PageToolbar({
                 )}
                 <span
                   className={cn(
-                    "relative z-10 text-sm font-medium transition-colors",
+                    "relative z-10 flex items-center gap-1 text-sm font-medium transition-colors",
                     activeTab === id ? "text-foreground" : "text-muted-foreground"
                   )}
                 >
                   {label}
+                  {id === "code" && codeLocked && <LockIcon className="size-3" />}
                 </span>
               </button>
             </React.Fragment>
