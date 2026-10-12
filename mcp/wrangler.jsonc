@@ -1,0 +1,11 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "ditherui-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "routes": [{ "pattern": "mcp.ditherui.dev", "custom_domain": true }],
+  // Where the registry is served from; override with `wrangler dev --var REGISTRY_URL:http://localhost:5173`.
+  "vars": { "REGISTRY_URL": "https://ditherui.dev" }
+}

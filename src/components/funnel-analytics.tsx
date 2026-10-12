@@ -3,7 +3,7 @@ import { animate, motion } from "framer-motion"
 import { TrendingDownIcon, TrophyIcon, UsersIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Tabs, TabsList, TabsTrigger } from "@/components/motion-tabs"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ditherui/motion-tabs"
 
 const Source = {
   All: "All traffic",

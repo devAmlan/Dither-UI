@@ -4,8 +4,8 @@ import { BadgeCheckIcon, CheckIcon, MapPinIcon, UserPlusIcon } from "lucide-reac
 
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarBadge, AvatarFallback } from "@/components/ui/avatar"
-import { MotionButton } from "@/components/motion-button"
-import { IconTransition } from "@/components/motion-icon-transition"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const STATS = [
   { label: "Posts", value: 128 },
@@ -99,7 +99,7 @@ function ProfileCard({ className, ...props }: ProfileCardProps) {
         </motion.div>
 
         <motion.p variants={itemVariants} className="mt-3 text-sm text-muted-foreground">
-          Designing calm, expressive interfaces. Building MorphUI in the open.
+          Designing calm, expressive interfaces. Building DitherUI in the open.
         </motion.p>
 
         <motion.p variants={itemVariants} className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">

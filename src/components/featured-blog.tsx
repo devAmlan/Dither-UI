@@ -187,12 +187,12 @@ function FeaturedBlog({ className, ...props }: FeaturedBlogProps) {
                   src={getImageUrl(post.image, 600, 450)}
                   alt={post.title}
                   loading="lazy"
-                  className="size-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="size-full object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 transition-transform duration-500 group-hover:scale-110"
                 />
                 <span className="absolute top-2 left-2 rounded-full bg-background/80 px-2 py-0.5 font-mono text-[10px] backdrop-blur-md">
                   {String(POSTS.findIndex((p) => p.id === post.id) + 1).padStart(2, "0")}
                 </span>
-                <span className="absolute right-2 bottom-2 flex size-7 translate-y-2 items-center justify-center rounded-full bg-background text-foreground opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="absolute right-2 bottom-2 flex size-7 translate-y-2 items-center justify-center rounded-full bg-background text-foreground opacity-0 transition-[opacity,translate] duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   <ArrowRightIcon className="size-3.5" />
                 </span>
               </div>

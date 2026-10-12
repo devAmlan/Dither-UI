@@ -3,12 +3,19 @@ import { motion } from "framer-motion"
 import { Volume2Icon, VolumeXIcon } from "lucide-react"
 import { play, setEnabled } from "cuelume"
 
-import { IconTransition } from "@/components/motion-icon-transition"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
-const STORAGE_KEY = "morphui-sound"
+const STORAGE_KEY = "ditherui-sound"
 const Off = "off"
 
-function readStoredEnabled(): boolean {
+const listeners = new Set<() => void>()
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+function getSnapshot() {
   try {
     return localStorage.getItem(STORAGE_KEY) !== Off
   } catch {
@@ -16,16 +23,22 @@ function readStoredEnabled(): boolean {
   }
 }
 
+const getServerSnapshot = () => true
+
+function storeEnabled(next: boolean) {
+  try {
+    localStorage.setItem(STORAGE_KEY, next ? "on" : Off)
+  } catch {
+    // storage unavailable (private mode): the toggle still works for this session
+  }
+  listeners.forEach((listener) => listener())
+}
+
 function SoundToggle() {
-  const [enabled, setOn] = React.useState(readStoredEnabled)
+  const enabled = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
   React.useEffect(() => {
     setEnabled(enabled)
-    try {
-      localStorage.setItem(STORAGE_KEY, enabled ? "on" : Off)
-    } catch {
-      // storage unavailable (private mode): the toggle still works for this session
-    }
   }, [enabled])
 
   const toggle = () => {
@@ -34,7 +47,7 @@ function SoundToggle() {
       setEnabled(true)
       play("toggle")
     }
-    setOn(!enabled)
+    storeEnabled(!enabled)
   }
 
   return (

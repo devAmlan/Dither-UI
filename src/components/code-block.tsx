@@ -11,10 +11,12 @@ export function CodeBlock({
   code,
   lang = "tsx",
   filename,
+  className,
 }: {
   code: string
   lang?: string
   filename?: string
+  className?: string
 }) {
   const trimmed = code.trim()
   const [html, setHtml] = React.useState<string | null>(null)
@@ -54,7 +56,7 @@ export function CodeBlock({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.18, ease: "easeOut" }}
-      className="overflow-hidden rounded-xl border bg-card font-mono text-[13px]"
+      className={cn("overflow-hidden rounded-xl border bg-card font-mono text-[13px]", className)}
     >
       <div className="flex items-center justify-between gap-3 border-b bg-muted/40 px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-2 text-xs">
@@ -79,6 +81,7 @@ export function CodeBlock({
           className={cn(
             "px-0 py-4 text-[13px] leading-relaxed",
             "[&_pre]:!bg-transparent [&_pre]:!p-0",
+            "[&_pre]:[scrollbar-width:none] [&_pre::-webkit-scrollbar]:hidden",
             "[&_code]:font-mono [&_code]:text-[13px]",
             "[&_.line]:px-4",
             "[&_.highlighted]:bg-foreground/[0.07] [&_.highlighted]:border-l-2 [&_.highlighted]:border-blue-500 [&_.highlighted]:!pl-[14px]",

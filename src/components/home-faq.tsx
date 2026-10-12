@@ -1,0 +1,24 @@
+import { FutureIncluded, XProfile } from "@/lib/site-links"
+import { FaqMorph } from "@/components/faq-morph"
+
+const FAQS = [
+  { id: "future", question: "Do future components, blocks and templates cost extra?", answer: `No. ${FutureIncluded} There are no upgrade fees and no subscription.` },
+  { id: "cadence", question: "How often do you ship new things?", answer: "One new component and one new block every week, built in public. Follow along on X to see each one the moment it lands." },
+  { id: "projects", question: "Can I use it in client and commercial projects?", answer: "Yes. All-Access can be used in unlimited projects, and the code is yours to edit and restyle." },
+  { id: "stack", question: "What does it run on?", answer: "React 19, TypeScript, Tailwind CSS v4 and Framer Motion, with shadcn/ui primitives underneath. Copy the source and it works in your project." },
+  { id: "free", question: "What do I get on the free plan?", answer: "The source of every free component, live previews and props tables, usable in personal projects." },
+] as const
+
+/** Questions buyers ask before paying; the first answer repeats the future-included promise. */
+export function HomeFaq() {
+  return (
+    <section className="mx-auto max-w-5xl px-4 py-20">
+      <FaqMorph
+        items={FAQS.map(({ id, question, answer }) => ({ id, question, answer }))}
+        defaultOpenId={FAQS[0].id}
+        description="What people ask before they buy. Anything else, send us a message on X."
+        action={{ label: "Ask on X", href: XProfile.url }}
+      />
+    </section>
+  )
+}

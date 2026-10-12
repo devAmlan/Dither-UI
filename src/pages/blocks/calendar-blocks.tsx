@@ -268,7 +268,7 @@ function DateRangePicker({ className, ...props }: DateRangePickerProps) {
                         onMouseEnter={() => setHoverDate(day)}
                         onMouseLeave={() => setHoverDate(null)}
                         className={cn(
-                          "relative z-10 flex h-9 items-center justify-center text-sm transition-colors active:scale-90",
+                          "relative z-10 flex h-9 items-center justify-center text-sm transition-colors active:scale-[0.96]",
                           inCurrentMonth ? "text-foreground" : "text-muted-foreground/30"
                         )}
                       >

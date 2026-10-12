@@ -2,35 +2,44 @@ import * as React from "react"
 import { motion } from "framer-motion"
 import { MoonIcon, SunIcon } from "lucide-react"
 
-import { IconTransition } from "@/components/motion-icon-transition"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const Theme = { Light: "light", Dark: "dark" } as const
 type Theme = (typeof Theme)[keyof typeof Theme]
 
-const STORAGE_KEY = "morphui-theme"
+const STORAGE_KEY = "ditherui-theme"
 
-function readStoredTheme(): Theme | null {
+const listeners = new Set<() => void>()
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+// The no-flash script in the root document has already applied a stored light theme to <html> before this runs.
+const getSnapshot = (): Theme => (document.documentElement.classList.contains("dark") ? Theme.Dark : Theme.Light)
+const getServerSnapshot = (): Theme => Theme.Dark
+
+const NO_TRANSITIONS_CSS = "*,*::before,*::after{transition:none!important}"
+
+function applyTheme(next: Theme) {
+  // Suspend every transition for the swap so colors change at once instead of smearing.
+  const style = document.createElement("style")
+  style.textContent = NO_TRANSITIONS_CSS
+  document.head.appendChild(style)
+  document.documentElement.classList.toggle("dark", next === Theme.Dark)
+  void getComputedStyle(document.documentElement).color
+  requestAnimationFrame(() => style.remove())
   try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    return stored === Theme.Light || stored === Theme.Dark ? stored : null
+    localStorage.setItem(STORAGE_KEY, next)
   } catch {
-    return null
+    // storage unavailable (private mode): the toggle still works for this session
   }
+  listeners.forEach((listener) => listener())
 }
 
 function ThemeToggle() {
-  const [theme, setTheme] = React.useState<Theme>(
-    () => readStoredTheme() ?? (document.documentElement.classList.contains("dark") ? Theme.Dark : Theme.Light)
-  )
-
-  React.useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === Theme.Dark)
-    try {
-      localStorage.setItem(STORAGE_KEY, theme)
-    } catch {
-      // storage unavailable (private mode): the toggle still works for this session
-    }
-  }, [theme])
+  const theme = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
   const isDark = theme === Theme.Dark
 
@@ -38,7 +47,7 @@ function ThemeToggle() {
     <motion.button
       type="button"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      onClick={() => setTheme(isDark ? Theme.Light : Theme.Dark)}
+      onClick={() => applyTheme(isDark ? Theme.Light : Theme.Dark)}
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.92, rotate: 15 }}
       transition={{ type: "spring", stiffness: 500, damping: 30 }}

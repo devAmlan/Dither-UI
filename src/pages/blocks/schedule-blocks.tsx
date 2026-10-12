@@ -21,7 +21,7 @@ import { ClockIcon, CheckIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Calendar, CalendarDayButton } from "@/components/ui/calendar"
-import { ActionSwapButton } from "@/components/action-swap-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
 
 const HOST = {
   name: "Ava Chen",
@@ -55,7 +55,7 @@ function AnimatedDayButton(props: React.ComponentProps<typeof CalendarDayButton>
   return (
     <CalendarDayButton
       {...props}
-      className={cn(props.className, "transition-transform duration-150 active:scale-90")}
+      className={cn(props.className, "transition-transform duration-150 active:scale-[0.96]")}
     />
   )
 }
@@ -162,7 +162,7 @@ function BookingScheduler({ className, ...props }: BookingSchedulerProps) {
                         visible: { opacity: 1, y: 0 },
                       }}
                       whileHover={!isUnavailable ? { y: -2 } : undefined}
-                      whileTap={!isUnavailable ? { scale: 0.95 } : undefined}
+                      whileTap={!isUnavailable ? { scale: 0.96 } : undefined}
                       transition={{ type: "spring", stiffness: 500, damping: 30 }}
                       className={cn(
                         "relative rounded-lg border px-3 py-1.5 text-sm transition-colors",
@@ -229,7 +229,7 @@ import { CalendarXIcon, ChevronDownIcon, MapPinIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Calendar, CalendarDayButton } from "@/components/ui/calendar"
-import { AvatarStack } from "@/components/avatar-stack"
+import { AvatarStack } from "@/components/ditherui/avatar-stack"
 
 const EVENT_CATEGORIES = {
   meeting: {
@@ -344,7 +344,7 @@ function AnimatedDayButton(props: React.ComponentProps<typeof CalendarDayButton>
   return (
     <CalendarDayButton
       {...props}
-      className={cn(props.className, "transition-transform duration-150 active:scale-90")}
+      className={cn(props.className, "transition-transform duration-150 active:scale-[0.96]")}
     />
   )
 }

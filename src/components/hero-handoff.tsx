@@ -3,9 +3,9 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ClipboardIcon, MenuIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { AppleLogoIcon } from "@/components/apple-logo-icon"
-import { BlurHoverButton } from "@/components/blur-hover-button"
-import { MotionButton } from "@/components/motion-button"
+import { AppleLogoIcon } from "@/components/ditherui/apple-logo-icon"
+import { BlurHoverButton } from "@/components/ditherui/blur-hover-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const containerVariants = {
   hidden: {},

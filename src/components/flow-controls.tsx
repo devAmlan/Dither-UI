@@ -57,7 +57,7 @@ export function FlowControls({ mode, onModeChange, locked, onLockedChange, onUnd
               aria-label={label}
               aria-pressed={mode === value}
               onClick={() => onModeChange(value)}
-              className={cn("relative active:scale-95", mode !== value && "text-muted-foreground")}
+              className={cn("relative active:scale-[0.96]", mode !== value && "text-muted-foreground")}
             >
               {mode === value && (
                 <motion.span
@@ -71,7 +71,7 @@ export function FlowControls({ mode, onModeChange, locked, onLockedChange, onUnd
           ))}
         </div>
         <span className="h-5 w-px bg-border" />
-        <Button type="button" size="icon-sm" variant="ghost" aria-label="Zoom out" onClick={() => zoomOut({ duration: ZOOM_MS })} className="active:scale-95">
+        <Button type="button" size="icon-sm" variant="ghost" aria-label="Zoom out" onClick={() => zoomOut({ duration: ZOOM_MS })} className="active:scale-[0.96]">
           <MinusIcon />
         </Button>
         <Button
@@ -84,14 +84,14 @@ export function FlowControls({ mode, onModeChange, locked, onLockedChange, onUnd
         >
           {zoom}%
         </Button>
-        <Button type="button" size="icon-sm" variant="ghost" aria-label="Zoom in" onClick={() => zoomIn({ duration: ZOOM_MS })} className="active:scale-95">
+        <Button type="button" size="icon-sm" variant="ghost" aria-label="Zoom in" onClick={() => zoomIn({ duration: ZOOM_MS })} className="active:scale-[0.96]">
           <PlusIcon />
         </Button>
         <span className="h-5 w-px bg-border" />
-        <Button type="button" size="icon-sm" variant="ghost" aria-label="Undo" disabled={!canUndo} onClick={onUndo} className="active:scale-95">
+        <Button type="button" size="icon-sm" variant="ghost" aria-label="Undo" disabled={!canUndo} onClick={onUndo} className="enabled:active:scale-[0.96]">
           <Undo2Icon />
         </Button>
-        <Button type="button" size="icon-sm" variant="ghost" aria-label="Redo" disabled={!canRedo} onClick={onRedo} className="active:scale-95">
+        <Button type="button" size="icon-sm" variant="ghost" aria-label="Redo" disabled={!canRedo} onClick={onRedo} className="enabled:active:scale-[0.96]">
           <Redo2Icon />
         </Button>
         <span className="h-5 w-px bg-border" />
@@ -102,7 +102,7 @@ export function FlowControls({ mode, onModeChange, locked, onLockedChange, onUnd
           aria-label={locked ? "Unlock canvas" : "Lock canvas"}
           aria-pressed={locked}
           onClick={() => onLockedChange(!locked)}
-          className={cn("active:scale-95", locked && "bg-muted")}
+          className={cn("active:scale-[0.96]", locked && "bg-muted")}
         >
           <motion.span key={String(locked)} initial={{ scale: 0.6, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 500, damping: 22 }}>
             <LockToggleIcon />

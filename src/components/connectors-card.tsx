@@ -4,8 +4,8 @@ import { SiLinear, SiNotion, SiObsidian, SiSupabase } from "@icons-pack/react-si
 import { CheckIcon, HashIcon, Loader2Icon, PlugIcon, RefreshCwIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { MotionButton } from "@/components/motion-button"
-import { IconTransition } from "@/components/motion-icon-transition"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const CONNECTORS = [
   {

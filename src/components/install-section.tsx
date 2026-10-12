@@ -1,9 +1,12 @@
 import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
+import { SiBun, SiNpm, SiPnpm, SiYarn } from "@icons-pack/react-simple-icons"
 
 import { cn } from "@/lib/utils"
+import { Bezel } from "@/components/bezel"
 import { CopyButton } from "@/components/copy-button"
 import { CodeBlock } from "@/components/code-block"
+import { RegistryNamespace } from "@/lib/site-links"
 
 type Mode = "cli" | "manual"
 type PackageManager = "npm" | "pnpm" | "yarn" | "bun"
@@ -14,6 +17,8 @@ const modes: { id: Mode; label: string }[] = [
 ]
 
 const packageManagers: PackageManager[] = ["npm", "pnpm", "yarn", "bun"]
+
+const pmIcons: Record<PackageManager, React.ElementType> = { npm: SiNpm, pnpm: SiPnpm, yarn: SiYarn, bun: SiBun }
 
 const installPrefix: Record<PackageManager, string> = {
   npm: "npx shadcn@latest add",
@@ -36,24 +41,23 @@ export function InstallSection({
   const [mode, setMode] = React.useState<Mode>("cli")
   const [pm, setPm] = React.useState<PackageManager>("pnpm")
 
-  const command = `${installPrefix[pm]} ${component}`
+  const command = `${installPrefix[pm]} ${RegistryNamespace}/${component}`
 
   return (
     <div className="space-y-4">
       <h2 className="text-lg font-semibold">Install</h2>
 
-      <div className="flex h-9 w-fit items-center rounded-lg bg-muted p-1.5">
-        {modes.map(({ id, label }, i) => (
+      <div className="bezel-frame-sm flex w-fit items-center">
+        {modes.map(({ id, label }) => (
           <React.Fragment key={id}>
-            {i > 0 && <span className="mx-0.5 h-4 w-px bg-border" />}
             <button
               onClick={() => setMode(id)}
-              className="relative flex h-6 items-center justify-center rounded-md px-3"
+              className="relative flex h-6 items-center justify-center rounded-lg px-3"
             >
               {mode === id && (
                 <motion.span
                   layoutId="install-section-mode"
-                  className="absolute inset-0 rounded-md bg-background shadow-sm"
+                  className="bezel-chip absolute inset-0"
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
               )}
@@ -78,41 +82,55 @@ export function InstallSection({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15 }}
-            className="overflow-hidden rounded-xl border"
+            className="bezel-frame"
           >
-            <div className="flex items-center justify-between gap-2 border-b bg-muted/40 px-3 py-2">
-              <div className="flex h-7 items-center rounded-md bg-muted p-1">
-                {packageManagers.map((p, i) => (
-                  <React.Fragment key={p}>
-                    {i > 0 && <span className="mx-0.5 h-3.5 w-px bg-border" />}
+            <div className="bezel-surface overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-3 py-2">
+                <div className="bezel-frame-sm flex items-center rounded-full!">
+                  {packageManagers.map((p) => {
+                    const PmIcon = pmIcons[p]
+                    return (
                     <button
+                      key={p}
                       onClick={() => setPm(p)}
-                      className="relative flex h-5 items-center justify-center rounded-sm px-2"
+                      className="relative flex h-6 items-center justify-center rounded-full px-3 text-xs font-medium"
                     >
                       {pm === p && (
                         <motion.span
                           layoutId="install-section-pm"
-                          className="absolute inset-0 rounded-sm bg-background shadow-sm"
+                          className="bezel-chip absolute inset-0 rounded-full!"
                           transition={{ type: "spring", stiffness: 400, damping: 30 }}
                         />
                       )}
                       <span
                         className={cn(
-                          "relative z-10 text-xs font-medium transition-colors",
-                          pm === p ? "text-foreground" : "text-muted-foreground"
+                          "relative z-10 flex items-center gap-1.5 transition-colors",
+                          pm === p ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                         )}
                       >
+                        <PmIcon className="size-3.5" color="currentColor" />
                         {p}
                       </span>
                     </button>
-                  </React.Fragment>
-                ))}
+                    )
+                  })}
+                </div>
+                <CopyButton text={command} />
               </div>
-              <CopyButton text={command} />
-            </div>
-            <div className="px-4 py-3 font-mono text-sm">
-              <span className="text-muted-foreground">$ </span>
-              {installPrefix[pm]} <span className="text-primary">{component}</span>
+              <div className="overflow-x-auto px-4 py-4 font-mono text-sm whitespace-nowrap">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={pm}
+                    initial={{ opacity: 0, x: 8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -8 }}
+                    transition={{ duration: 0.12 }}
+                  >
+                    <span className="text-muted-foreground select-none">$ </span>
+                    {installPrefix[pm]} <span className="text-primary">{RegistryNamespace}/{component}</span>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
           </motion.div>
         ) : (
@@ -127,7 +145,9 @@ export function InstallSection({
             <p className="text-sm text-muted-foreground">
               Copy and paste the following code into your project.
             </p>
-            <CodeBlock code={manualCode} filename={manualFilename} lang={manualLang} />
+            <Bezel>
+              <CodeBlock code={manualCode} filename={manualFilename} lang={manualLang} className="bezel-surface" />
+            </Bezel>
           </motion.div>
         )}
       </AnimatePresence>

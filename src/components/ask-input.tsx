@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion"
 import { BarChart3Icon, CheckIcon, ChevronDownIcon, CodeIcon, FileTextIcon, ImageIcon, LayoutGridIcon, PaperclipIcon, PenLineIcon, SearchIcon, Trash2Icon, XIcon, type LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Progress } from "@/components/motion-progress"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/motion-dropdown-menu"
+import { Progress } from "@/components/ditherui/motion-progress"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ditherui/motion-dropdown-menu"
 
 const SPRING = { type: "spring", stiffness: 400, damping: 30 } as const
 const UPLOAD_TICK_MS = 120
@@ -69,7 +69,7 @@ function FileChip({ file, progress, onRemove }: { file: File; progress: number; 
         type="button"
         onClick={onRemove}
         aria-label={uploading ? "Cancel upload" : "Remove file"}
-        whileTap={{ scale: 0.85 }}
+        whileTap={{ scale: 0.96 }}
         className="flex size-8 shrink-0 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -174,7 +174,7 @@ function AskInput({ className, placeholder = "Ask anything from Sagehood", onSub
         <div className="flex items-center justify-end gap-1.5">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <motion.button type="button" whileTap={{ scale: 0.95 }} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-muted px-3 text-xs font-medium transition-colors hover:bg-muted/70">
+              <motion.button type="button" whileTap={{ scale: 0.96 }} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-muted px-3 text-xs font-medium transition-colors hover:bg-muted/70">
                 {agent ? <agent.icon className="size-3.5" /> : <LayoutGridIcon className="size-3.5" />}
                 {agent?.name ?? "Agents"}
                 <ChevronDownIcon className="size-3 text-muted-foreground" />
@@ -219,7 +219,7 @@ function AskInput({ className, placeholder = "Ask anything from Sagehood", onSub
             onClick={handleSend}
             disabled={!canSend}
             animate={{ opacity: canSend ? 1 : 0.5 }}
-            whileTap={canSend ? { scale: 0.93 } : undefined}
+            whileTap={canSend ? { scale: 0.96 } : undefined}
             className="h-8 rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground disabled:cursor-not-allowed"
           >
             Ask

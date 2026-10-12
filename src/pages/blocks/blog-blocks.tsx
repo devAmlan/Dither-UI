@@ -11,6 +11,8 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { BlogSection } from "@/components/blog-section"
 import { ArticleFeed } from "@/components/article-feed"
 import { FeaturedBlog } from "@/components/featured-blog"
+import { BlogReader } from "@/components/blog-reader"
+import blogReaderCode from "@/components/blog-reader.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 const blogSectionCode = `import * as React from "react"
@@ -18,7 +20,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { ArrowUpRightIcon, ClockIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Tabs, TabsList, TabsTrigger } from "@/components/motion-tabs"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ditherui/motion-tabs"
 
 const Category = {
   All: "All",
@@ -116,7 +118,7 @@ function BlogImage({ seed, alt }: { seed: string; alt: string }) {
         initial={false}
         animate={{ opacity: loaded ? 1 : 0, filter: loaded ? "blur(0px)" : "blur(16px)" }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className="size-full object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 transition-transform duration-700 ease-out group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
     </div>
@@ -195,6 +197,8 @@ export { BlogSection }`
 const blogSectionUsageCode = `import { BlogSection } from "@/components/blog-section"
 import { ArticleFeed } from "@/components/article-feed"
 import { FeaturedBlog } from "@/components/featured-blog"
+import { BlogReader } from "@/components/blog-reader"
+import blogReaderCode from "@/components/blog-reader.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 export function Example() {
@@ -394,12 +398,12 @@ function FeaturedBlog({ className, ...props }: FeaturedBlogProps) {
                   src={getImageUrl(post.image, 600, 450)}
                   alt={post.title}
                   loading="lazy"
-                  className="size-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="size-full object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 transition-transform duration-500 group-hover:scale-110"
                 />
                 <span className="absolute top-2 left-2 rounded-full bg-background/80 px-2 py-0.5 font-mono text-[10px] backdrop-blur-md">
                   {String(POSTS.findIndex((p) => p.id === post.id) + 1).padStart(2, "0")}
                 </span>
-                <span className="absolute right-2 bottom-2 flex size-7 translate-y-2 items-center justify-center rounded-full bg-background text-foreground opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="absolute right-2 bottom-2 flex size-7 translate-y-2 items-center justify-center rounded-full bg-background text-foreground opacity-0 transition-[opacity,translate] duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   <ArrowRightIcon className="size-3.5" />
                 </span>
               </div>
@@ -422,6 +426,8 @@ export { FeaturedBlog }`
 
 const featuredBlogUsageCode = `import { ArticleFeed } from "@/components/article-feed"
 import { FeaturedBlog } from "@/components/featured-blog"
+import { BlogReader } from "@/components/blog-reader"
+import blogReaderCode from "@/components/blog-reader.tsx?raw"
 
 export function Example() {
   return <FeaturedBlog />
@@ -436,7 +442,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { BookmarkIcon, HeartIcon, MessageCircleIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Tabs, TabsList, TabsTrigger } from "@/components/motion-tabs"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ditherui/motion-tabs"
 
 const FeedTab = {
   ForYou: "for-you",
@@ -605,7 +611,7 @@ function ArticleRow({
             onClick={onToggleLike}
             aria-pressed={liked}
             aria-label="Like"
-            whileTap={{ scale: 0.88 }}
+            whileTap={{ scale: 0.96 }}
             className={cn("flex items-center gap-1.5 transition-colors hover:text-foreground", liked && "text-rose-500 hover:text-rose-500")}
           >
             <motion.span key={String(liked)} initial={{ scale: liked ? 0.4 : 1 }} animate={{ scale: 1 }} transition={SPRING}>
@@ -624,7 +630,7 @@ function ArticleRow({
             onClick={onToggleSave}
             aria-pressed={saved}
             aria-label={saved ? "Remove from saved" : "Save"}
-            whileTap={{ scale: 0.85 }}
+            whileTap={{ scale: 0.96 }}
             className={cn("ml-auto transition-colors hover:text-foreground", saved && "text-foreground")}
           >
             <motion.span key={String(saved)} initial={{ y: saved ? -6 : 0, scale: saved ? 0.7 : 1 }} animate={{ y: 0, scale: 1 }} transition={SPRING} className="block">
@@ -639,7 +645,7 @@ function ArticleRow({
           src={getImageUrl(article.image)}
           alt={article.title}
           loading="lazy"
-          className="size-full object-cover transition-transform duration-500 group-hover/row:scale-105"
+          className="size-full object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 transition-transform duration-500 group-hover/row:scale-105"
         />
       </div>
     </motion.article>
@@ -732,6 +738,17 @@ const articleFeedProps = [
   { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
 ]
 
+const blogReaderUsageCode = `import { BlogReader } from "@/components/blog-reader"
+
+export function Example() {
+  return <BlogReader />
+}`
+
+const blogReaderProps = [
+  { name: "posts", type: "Post[]", default: "four sample posts" },
+  { name: "className", type: "string", default: "—" },
+]
+
 export function BlogBlocksPage() {
   return (
     <div className="space-y-10">
@@ -789,6 +806,24 @@ export function BlogBlocksPage() {
         usageCode={articleFeedUsageCode}
         props={articleFeedProps}
         renderPreview={() => <ArticleFeed />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Blog Reader"
+        description="A blog grid that opens into a full article page. Click a card and its cover grows into the article hero with a shared-layout transition, the headline and paragraphs resolve in one after another. Back returns to the grid. Posts carry their own body, so swap in your CMS data."
+        component="blog-reader"
+        fullWidth
+        code={blogReaderCode}
+        filename="components/blog-reader.tsx"
+        usageCode={blogReaderUsageCode}
+        props={blogReaderProps}
+        renderPreview={() => (
+          <div className="mx-auto w-full max-w-4xl p-6">
+            <BlogReader />
+          </div>
+        )}
       />
     </div>
   )

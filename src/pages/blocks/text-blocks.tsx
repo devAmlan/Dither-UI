@@ -14,7 +14,7 @@ const annotatedTextCode = `import * as React from "react"
 import { motion, type Variants } from "framer-motion"
 import { RefreshCwIcon, SparklesIcon, ZapIcon } from "lucide-react"
 
-import { IconTransition } from "@/components/motion-icon-transition"
+import { IconTransition } from "@/components/ditherui/motion-icon-transition"
 
 const containerVariants: Variants = {
   hidden: {},
@@ -143,7 +143,7 @@ function AnnotatedText() {
         type="button"
         onClick={() => setReplayKey((k) => k + 1)}
         whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        whileTap={{ scale: 0.96 }}
         transition={hoverSpring}
         className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       >

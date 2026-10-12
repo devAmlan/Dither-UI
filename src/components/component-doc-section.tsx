@@ -4,10 +4,18 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { AnimatePresence } from "framer-motion"
 
 import { PageToolbar, type PageToolbarTab, type PreviewDevice } from "@/components/page-toolbar"
+import { Bezel } from "@/components/bezel"
 import { CodeBlock } from "@/components/code-block"
 import { DevicePreview } from "@/components/device-preview"
 import { InstallSection } from "@/components/install-section"
+import { CopyPageMenu } from "@/components/copy-page-menu"
+import { buildSectionMarkdown } from "@/lib/section-markdown"
 import { cn } from "@/lib/utils"
+import { isSectionFree } from "@/lib/access-tiers"
+import { PlanId } from "@/lib/plan-id"
+import { useCurrentUser } from "@/lib/use-current-user"
+import { LockedPanel } from "@/components/locked-panel"
+import { getPremiumSource } from "@/server/premium-source"
 import { SUB_PAGE_PARENTS, SubPageGroup, docsNav } from "@/lib/docs-nav"
 import {
   Breadcrumb,
@@ -32,6 +40,7 @@ export function ComponentDocSection({
   renderPreview,
   previewClassName,
   fullWidth = false,
+  copyPage = true,
 }: {
   title: string
   description: string
@@ -46,6 +55,8 @@ export function ComponentDocSection({
   previewClassName?: string
   /** Full-bleed blocks (heroes, banners): no padding between the preview box, device frame and content. */
   fullWidth?: boolean
+  /** Show the Copy Page menu (copy as markdown, view it, open it in an assistant) beside the title. On by default; pass `false` to hide it. */
+  copyPage?: boolean
 }) {
   const [tab, setTab] = React.useState<PageToolbarTab>("preview")
   const [device, setDevice] = React.useState<PreviewDevice>("desktop")
@@ -60,8 +71,24 @@ export function ComponentDocSection({
   const ownUrl: string = `${parentUrl}/${ownSlug}`
   const parentTitle = docsNav.navMain.flatMap((g) => g.items).find((item) => item.url === parentUrl)?.title ?? parentSlug
 
+  const premium = !isSectionFree(`/docs/${group}/${parent}`, ownSlug)
+  const isOwner = useCurrentUser()?.plan === PlanId.AllAccess
+  const locked = premium && !isOwner
+  // Premium source is blanked from the browser bundle, so owners load it from the server.
+  const [fetchedSource, setFetchedSource] = React.useState<string | null>(null)
+  const needsFetch = premium && !locked && code === ""
+  React.useEffect(() => {
+    if (needsFetch) void getPremiumSource({ data: component }).then(setFetchedSource)
+  }, [needsFetch, component])
+  const source = locked ? "" : code || fetchedSource || ""
+  const shownUsage = locked ? "" : usageCode
+
   // On /components/<parent>/<slug> only the matching section renders.
   if (hasSubPages && sub && sub !== ownSlug) return null
+
+  const toolbar = (
+    <PageToolbar component={component} tab={tab} onTabChange={setTab} device={device} onDeviceChange={setDevice} />
+  )
 
   return (
     <div className="space-y-6">
@@ -88,7 +115,7 @@ export function ComponentDocSection({
       )}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
             {hasSubPages && !sub && (
               <Link
@@ -99,62 +126,70 @@ export function ComponentDocSection({
               </Link>
             )}
           </div>
-          <PageToolbar
-            component={component}
-            tab={tab}
-            onTabChange={setTab}
-            device={device}
-            onDeviceChange={setDevice}
-          />
+          {copyPage ? (
+            <CopyPageMenu
+              getMarkdown={(url) => buildSectionMarkdown({ title, description, url, component, filename, code: source, usageCode: shownUsage, props })}
+            />
+          ) : (
+            toolbar
+          )}
         </div>
         <p className="text-muted-foreground">{description}</p>
+        {copyPage && <div className="pt-3">{toolbar}</div>}
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
         {tab === "code" ? (
-          <CodeBlock key="code" code={code} filename={filename} />
+          <Bezel key="code">
+            {locked ? <LockedPanel /> : <CodeBlock code={source} filename={filename} className="bezel-surface" />}
+          </Bezel>
         ) : tab === "preview" ? (
-          <div
-            key="preview"
-            className={cn(
-              "relative flex min-h-64 items-center justify-center rounded-xl border",
-              fullWidth && device === "desktop" ? "overflow-hidden" : "p-8",
-              previewClassName ?? "bg-muted/30"
-            )}
-          >
-            <DevicePreview device={device} fullWidth={fullWidth}>
-              {renderPreview(device)}
-            </DevicePreview>
-          </div>
+          <Bezel key="preview">
+            <div
+              className={cn(
+                "bezel-surface flex min-h-64 items-center justify-center",
+                fullWidth && device === "desktop" ? "overflow-hidden" : "p-4 sm:p-8",
+                previewClassName
+              )}
+            >
+              <DevicePreview device={device} fullWidth={fullWidth}>
+                {renderPreview(device)}
+              </DevicePreview>
+            </div>
+          </Bezel>
         ) : (
           <div key="usage" className="space-y-3">
             <h3 className="text-lg font-semibold">Usage</h3>
-            <CodeBlock code={usageCode} filename="app/page.tsx" />
+            <Bezel>
+              {locked ? <LockedPanel /> : <CodeBlock code={usageCode} filename="app/page.tsx" className="bezel-surface" />}
+            </Bezel>
           </div>
         )}
       </AnimatePresence>
 
-      <InstallSection component={component} manualCode={code} manualFilename={filename} />
+      {!locked && <InstallSection component={component} manualCode={source} manualFilename={filename} />}
 
       <div className="space-y-3">
         <h3 className="text-lg font-semibold">Props</h3>
-        <div className="overflow-hidden rounded-xl border">
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] gap-4 border-b bg-muted/40 px-4 py-2 text-xs font-medium text-muted-foreground uppercase">
-            <span>Prop</span>
-            <span>Type</span>
-            <span>Default</span>
-          </div>
-          {props.map((prop) => (
-            <div
-              key={prop.name}
-              className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] gap-4 border-b px-4 py-3 text-sm last:border-b-0"
-            >
-              <code className="font-mono text-foreground">{prop.name}</code>
-              <code className="font-mono text-xs break-words text-muted-foreground">{prop.type}</code>
-              <code className="font-mono text-xs text-muted-foreground">{prop.default}</code>
+        <Bezel>
+          <div className="bezel-surface overflow-hidden">
+            <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] gap-4 border-b bg-muted/40 px-4 py-2 text-xs sm:grid font-medium text-muted-foreground uppercase">
+              <span>Prop</span>
+              <span>Type</span>
+              <span>Default</span>
             </div>
-          ))}
+            {props.map((prop) => (
+              <div
+                key={prop.name}
+                className="grid gap-1 border-b px-4 py-3 text-sm last:border-b-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] sm:gap-4"
+              >
+                <code className="font-mono text-foreground">{prop.name}</code>
+                <code className="font-mono text-xs break-words text-muted-foreground">{prop.type}</code>
+                <code className="font-mono text-xs text-muted-foreground">{prop.default}</code>
+              </div>
+            ))}
         </div>
+        </Bezel>
       </div>
     </div>
   )

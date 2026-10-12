@@ -22,11 +22,11 @@ import { ArrowLeftIcon, CalendarXIcon, CheckIcon, ChevronDownIcon, ChevronLeftIc
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { DatePicker } from "@/components/motion-date-picker"
+import { DatePicker } from "@/components/ditherui/motion-date-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/motion-dialog"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ditherui/motion-dialog"
 
 const CATEGORIES = {
   meeting: { label: "Meeting", dot: "bg-sky-500", chip: "bg-sky-500/10 text-sky-600 dark:text-sky-400" },

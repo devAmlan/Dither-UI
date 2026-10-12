@@ -3,10 +3,10 @@ import { motion, useReducedMotion } from "framer-motion"
 import { ArrowRightIcon, FlameIcon, MoonIcon, SparklesIcon, type LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { AvatarStack, type AvatarStackItem } from "@/components/avatar-stack"
-import { ArrowFillButton } from "@/components/arrow-fill-button"
-import { Switch } from "@/components/motion-switch"
-import { TextShimmer } from "@/components/text-shimmer"
+import { AvatarStack, type AvatarStackItem } from "@/components/ditherui/avatar-stack"
+import { ArrowFillButton } from "@/components/ditherui/arrow-fill-button"
+import { Switch } from "@/components/ditherui/motion-switch"
+import { TextShimmer } from "@/components/ditherui/text-shimmer"
 
 const MEMBERS: AvatarStackItem[] = [
   { name: "Ada Lovelace" },

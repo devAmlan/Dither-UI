@@ -32,6 +32,8 @@ const tabs: { id: PageToolbarTab; label: string }[] = [
   { id: "code", label: "Code" },
 ]
 
+import { RegistryNamespace } from "@/lib/site-links"
+
 type PackageManager = "npm" | "pnpm" | "yarn" | "bun"
 
 const packageManagers: PackageManager[] = ["npm", "pnpm", "yarn", "bun"]
@@ -97,24 +99,24 @@ export function PageToolbar({
     onDeviceChange?.(next)
   }
 
-  const command = `${installPrefix[pm]} ${component}`
+  const command = `${installPrefix[pm]} ${RegistryNamespace}/${component}`
 
   return (
     <LayoutGroup id={component}>
-      <div className="flex items-center gap-2">
+      <div className="flex max-w-full flex-wrap items-center gap-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {installOpen ? (
             <motion.div
               key="expanded"
               layoutId="install-toolbar"
               transition={boxTransition}
-              className="flex h-9 items-center gap-2 overflow-hidden rounded-lg bg-muted px-3"
+              className="bezel-frame-sm flex max-w-full items-center overflow-x-auto [scrollbar-width:none]"
             >
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={contentFade}
-                className="flex items-center gap-2"
+                className="flex h-6 items-center gap-2 px-2"
               >
                 <ToolbarIconButton label="Close" onClick={() => setInstallOpen(false)}>
                   <XIcon className="size-3.5" />
@@ -142,7 +144,7 @@ export function PageToolbar({
                 <span className="h-4 w-px shrink-0 bg-border" />
 
                 <code className="whitespace-nowrap text-sm text-muted-foreground">
-                  {installPrefix[pm]} <span className="text-primary">{component}</span>
+                  {installPrefix[pm]} <span className="text-primary">{RegistryNamespace}/{component}</span>
                 </code>
 
                 <ToolbarIconButton
@@ -178,27 +180,31 @@ export function PageToolbar({
               layoutId="install-toolbar"
               transition={boxTransition}
               onClick={() => setInstallOpen(true)}
-              className="flex h-9 items-center gap-1.5 overflow-hidden rounded-lg bg-muted px-4 text-sm font-medium hover:bg-muted/70"
+              className="bezel-frame-sm flex items-center overflow-hidden text-sm font-medium"
             >
-              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={contentFade}>
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={contentFade}
+                className="bezel-chip flex h-6 items-center px-3"
+              >
                 Install
               </motion.span>
             </motion.button>
           )}
         </AnimatePresence>
 
-        <div className="flex h-9 items-center rounded-lg bg-muted p-1.5">
-          {tabs.map(({ id, label }, i) => (
+        <div className="bezel-frame-sm flex items-center">
+          {tabs.map(({ id, label }) => (
             <React.Fragment key={id}>
-              {i > 0 && <span className="mx-0.5 h-4 w-px bg-border" />}
-              <button
+                            <button
                 onClick={() => setTab(id)}
-                className="relative flex h-6 items-center justify-center rounded-md px-2.5"
+                className="relative flex h-6 items-center justify-center rounded-lg px-3"
               >
                 {activeTab === id && (
                   <motion.span
                     layoutId="page-toolbar-active"
-                    className="absolute inset-0 rounded-md bg-background shadow-sm"
+                    className="bezel-chip absolute inset-0"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}
@@ -223,20 +229,19 @@ export function PageToolbar({
               animate={{ opacity: 1, scale: 1, width: "auto" }}
               exit={{ opacity: 0, scale: 0.9, width: 0 }}
               transition={{ type: "spring", stiffness: 400, damping: 32 }}
-              className="flex h-9 items-center overflow-hidden rounded-lg bg-muted p-1.5"
+              className="bezel-frame-sm hidden items-center overflow-hidden sm:flex"
             >
-              {devices.map(({ id, label, icon: Icon }, i) => (
+              {devices.map(({ id, label, icon: Icon }) => (
                 <React.Fragment key={id}>
-                  {i > 0 && <span className="mx-0.5 h-4 w-px bg-border" />}
-                  <button
+                                    <button
                     aria-label={label}
                     onClick={() => setDevice(id)}
-                    className="relative flex size-6 items-center justify-center rounded-md"
+                    className="relative flex size-6 items-center justify-center rounded-lg"
                   >
                     {activeDevice === id && (
                       <motion.span
                         layoutId="page-toolbar-device-active"
-                        className="absolute inset-0 rounded-md bg-background shadow-sm"
+                        className="bezel-chip absolute inset-0"
                         transition={{ type: "spring", stiffness: 400, damping: 30 }}
                       />
                     )}

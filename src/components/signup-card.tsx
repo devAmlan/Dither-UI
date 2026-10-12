@@ -5,9 +5,9 @@ import { CheckIcon, EyeIcon, EyeOffIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Checkbox } from "@/components/motion-checkbox"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Checkbox } from "@/components/ditherui/motion-checkbox"
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/
 
@@ -116,7 +116,7 @@ function SignupCard({ className, ...props }: SignupCardProps) {
     >
       <div className="space-y-1.5">
         <h2 className="text-xl font-semibold tracking-tight">Create an account</h2>
-        <p className="text-sm text-muted-foreground">Start building with MorphUI in seconds.</p>
+        <p className="text-sm text-muted-foreground">Start building with DitherUI in seconds.</p>
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-2">
@@ -157,7 +157,7 @@ function SignupCard({ className, ...props }: SignupCardProps) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="ava@morphui.dev"
+            placeholder="ava@ditherui.dev"
           />
         </div>
 

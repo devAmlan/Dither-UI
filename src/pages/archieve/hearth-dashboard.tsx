@@ -1,0 +1,54 @@
+import { Link } from "@tanstack/react-router"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { ComponentDocSection } from "@/components/component-doc-section"
+import { HearthDashboard } from "@/components/hearth-dashboard"
+import hearthDashboardCode from "@/components/hearth-dashboard.tsx?raw"
+
+const hearthDashboardUsageCode = `import { HearthDashboard } from "@/components/hearth-dashboard"
+
+export function Example() {
+  return <HearthDashboard />
+}`
+
+const hearthDashboardProps = [
+  { name: "className / ...div props", type: 'React.ComponentProps<"div">', default: "—" },
+]
+
+export function HearthDashboardPage() {
+  return (
+    <div className="space-y-10">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link to="/archieve">Archive</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Hearth Life OS Dashboard</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      <ComponentDocSection
+        title="Hearth Life OS Dashboard"
+        description="A minimal Life OS dashboard for goals and daily planning: clean monospace type throughout, and a soft hero where layered mountains rise in over a gently floating sun. Category tabs filter the Active Targets, whose line charts draw themselves and bar charts grow; Life Pillars, Quick Stats and the Vision Board cascade in. Sample copy is for Hearth, a fictional app — swap in your own."
+        component="hearth-dashboard"
+        fullWidth
+        code={hearthDashboardCode}
+        filename="components/hearth-dashboard.tsx"
+        usageCode={hearthDashboardUsageCode}
+        props={hearthDashboardProps}
+        renderPreview={() => <HearthDashboard />}
+      />
+    </div>
+  )
+}

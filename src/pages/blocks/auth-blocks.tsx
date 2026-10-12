@@ -11,6 +11,56 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { SignupCard } from "@/components/signup-card"
 import { JoinCard } from "@/components/join-card"
+import { LogoutDialog } from "@/components/logout-dialog"
+import logoutDialogCode from "@/components/logout-dialog.tsx?raw"
+import { SplitLoginModal, SplitSignupModal } from "@/components/split-auth-modal"
+import splitAuthModalCode from "@/components/split-auth-modal.tsx?raw"
+
+const splitSignupModalUsageCode = `import { SplitSignupModal } from "@/components/split-auth-modal"
+
+export function Example() {
+  return (
+    <SplitSignupModal
+      media={<img src="/signup.jpg" alt="" className="size-full rounded-2xl object-cover" />}
+      onGoogle={() => startGoogleSignIn()}
+      onEmail={(email, password) => createAccount(email, password)}
+    />
+  )
+}`
+
+const splitLoginModalUsageCode = `import { SplitLoginModal } from "@/components/split-auth-modal"
+
+export function Example() {
+  return (
+    <SplitLoginModal
+      media={<img src="/login.jpg" alt="" className="size-full rounded-2xl object-cover" />}
+      onGoogle={() => startGoogleSignIn()}
+      onEmail={(email, password) => signIn(email, password)}
+      onForgotPassword={() => openPasswordReset()}
+    />
+  )
+}`
+
+const splitLoginModalProps = [
+  { name: "media", type: "ReactNode", default: "placeholder" },
+  { name: "onGoogle", type: "() => void", default: "—" },
+  { name: "showGoogle", type: "boolean", default: "true" },
+  { name: "onGithub", type: "() => void", default: "— (button hidden)" },
+  { name: "showEmail", type: "boolean", default: "true" },
+  { name: "onEmail", type: "(email: string, password: string) => void", default: "—" },
+  { name: "onMagicLink", type: "(email: string) => Promise<string | null>", default: "— (passwordless when set)" },
+  { name: "onForgotPassword", type: "() => void", default: "—" },
+  { name: "copy", type: "Partial<AuthCopy>", default: "—" },
+  { name: "footer", type: "ReactNode", default: "integrations strip" },
+  { name: "onSwitch", type: "() => void", default: "—" },
+]
+
+const splitSignupModalProps = [
+  { name: "media", type: "ReactNode", default: "placeholder" },
+  { name: "onGoogle", type: "() => void", default: "—" },
+  { name: "onEmail", type: "(email: string, password: string) => void", default: "—" },
+  { name: "onSwitch", type: "() => void", default: "—" },
+]
 
 const signupCardCode = `import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
@@ -19,9 +69,9 @@ import { CheckIcon, EyeIcon, EyeOffIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { Checkbox } from "@/components/motion-checkbox"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { Checkbox } from "@/components/ditherui/motion-checkbox"
 
 const EMAIL_RE = /^\\S+@\\S+\\.\\S+$/
 
@@ -130,7 +180,7 @@ function SignupCard({ className, ...props }: SignupCardProps) {
     >
       <div className="space-y-1.5">
         <h2 className="text-xl font-semibold tracking-tight">Create an account</h2>
-        <p className="text-sm text-muted-foreground">Start building with MorphUI in seconds.</p>
+        <p className="text-sm text-muted-foreground">Start building with DitherUI in seconds.</p>
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-2">
@@ -171,7 +221,7 @@ function SignupCard({ className, ...props }: SignupCardProps) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="ava@morphui.dev"
+            placeholder="ava@ditherui.dev"
           />
         </div>
 
@@ -294,10 +344,10 @@ import {
   DialogContent,
   DialogTitle,
   DialogDescription,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { AvatarStack } from "@/components/avatar-stack"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { AvatarStack } from "@/components/ditherui/avatar-stack"
 
 const EMAIL_RE = /^\\S+@\\S+\\.\\S+$/
 const OTP_LENGTH = 6
@@ -336,7 +386,7 @@ export type JoinCardProps = {
   memberCount?: number
 }
 
-function JoinCard({ workspace = "MorphUI", memberCount = 1855 }: JoinCardProps) {
+function JoinCard({ workspace = "DitherUI", memberCount = 1855 }: JoinCardProps) {
   const [open, setOpen] = React.useState(false)
   const [step, setStep] = React.useState<Step>("email")
   const [email, setEmail] = React.useState("")
@@ -575,8 +625,20 @@ export function Example() {
 }`
 
 const joinCardProps = [
-  { name: "workspace", type: "string", default: '"MorphUI"' },
+  { name: "workspace", type: "string", default: '"DitherUI"' },
   { name: "memberCount", type: "number", default: "1855" },
+]
+
+const logoutDialogUsageCode = `import { LogoutDialog } from "@/components/logout-dialog"
+
+export function Example() {
+  return <LogoutDialog email="maya@acme.com" onSignOut={() => authClient.signOut()} />
+}`
+
+const logoutDialogProps = [
+  { name: "email", type: "string", default: '"maya@acme.com"' },
+  { name: "onSignOut", type: "() => void", default: "— (called as the dialog closes)" },
+  { name: "trigger", type: "ReactNode", default: "outline Sign out button" },
 ]
 
 export function AuthBlocksPage() {
@@ -626,6 +688,45 @@ export function AuthBlocksPage() {
         usageCode={joinCardUsageCode}
         props={joinCardProps}
         renderPreview={() => <JoinCard />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Split Sign-up Modal"
+        description="A sign-up modal on the Center Morph Modal with the pitch on the left and an image slot on the right, which is a dashed placeholder until you pass your own element to the media prop (it is hidden on phones). Google is the primary path. Continue with email collapses the Google button so the email field glides up into its place, then password, a Create account button and a back link open out beneath it one after another; submitting confirms the account and closes the modal. A works-with row of integration logos closes the pitch. Sample copy is for Relay, a fictional API monitor, so swap in your own."
+        component="split-signup-modal"
+        code={splitAuthModalCode}
+        filename="components/split-auth-modal.tsx"
+        usageCode={splitSignupModalUsageCode}
+        props={splitSignupModalProps}
+        renderPreview={() => <SplitSignupModal />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Split Login Modal"
+        description="The login twin of the Split Sign-up Modal, built from the same file so the two stay visually identical: the same Center Morph unfold, image slot and email flow. Continue with email collapses the Google button and the email field glides up, then password, Forgot password?, Log in and a back link open out beneath it, and a confirmation closes the modal. Pass onSwitch to either modal to show a link to the other. Sample copy is for Relay, a fictional API monitor."
+        component="split-login-modal"
+        code={splitAuthModalCode}
+        filename="components/split-auth-modal.tsx"
+        usageCode={splitLoginModalUsageCode}
+        props={splitLoginModalProps}
+        renderPreview={() => <SplitLoginModal />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Logout Dialog"
+        description="A sign-out confirmation on the Motion Dialog. A warning badge springs in with a slow pulse ring and an arrow that keeps nudging out, the account email sits under the copy so it is clear which session is ending, and the footer is a full-bleed split by dividers: Stay signed in on the left, Sign out on the right. Sign out spins, flips to a green Signed out confirmation, then the dialog closes by itself and calls onSignOut."
+        component="logout-dialog"
+        code={logoutDialogCode}
+        filename="components/logout-dialog.tsx"
+        usageCode={logoutDialogUsageCode}
+        props={logoutDialogProps}
+        renderPreview={() => <LogoutDialog />}
       />
     </div>
   )

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { BookmarkIcon, HeartIcon, MessageCircleIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Tabs, TabsList, TabsTrigger } from "@/components/motion-tabs"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ditherui/motion-tabs"
 
 const FeedTab = {
   ForYou: "for-you",
@@ -172,7 +172,7 @@ function ArticleRow({
             onClick={onToggleLike}
             aria-pressed={liked}
             aria-label="Like"
-            whileTap={{ scale: 0.88 }}
+            whileTap={{ scale: 0.96 }}
             className={cn("flex items-center gap-1.5 transition-colors hover:text-foreground", liked && "text-rose-500 hover:text-rose-500")}
           >
             <motion.span key={String(liked)} initial={{ scale: liked ? 0.4 : 1 }} animate={{ scale: 1 }} transition={SPRING}>
@@ -191,7 +191,7 @@ function ArticleRow({
             onClick={onToggleSave}
             aria-pressed={saved}
             aria-label={saved ? "Remove from saved" : "Save"}
-            whileTap={{ scale: 0.85 }}
+            whileTap={{ scale: 0.96 }}
             className={cn("ml-auto transition-colors hover:text-foreground", saved && "text-foreground")}
           >
             <motion.span key={String(saved)} initial={{ y: saved ? -6 : 0, scale: saved ? 0.7 : 1 }} animate={{ y: 0, scale: 1 }} transition={SPRING} className="block">
@@ -206,7 +206,7 @@ function ArticleRow({
           src={getImageUrl(article.image)}
           alt={article.title}
           loading="lazy"
-          className="size-full object-cover transition-transform duration-500 group-hover/row:scale-105"
+          className="size-full object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 transition-transform duration-500 group-hover/row:scale-105"
         />
       </div>
     </motion.article>

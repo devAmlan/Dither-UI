@@ -16,6 +16,8 @@ import { HeroFloatingIcons } from "@/components/hero-floating-icons"
 import heroFloatingIconsCode from "@/components/hero-floating-icons.tsx?raw"
 import { HeroDither } from "@/components/hero-dither"
 import heroDitherCode from "@/components/hero-dither.tsx?raw"
+import { HeroSunrise } from "@/components/hero-sunrise"
+import heroSunriseCode from "@/components/hero-sunrise.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 const heroUsageCode = `import { HeroSection } from "@/components/hero-section"
@@ -40,6 +42,12 @@ const heroDitherUsageCode = `import { HeroDither } from "@/components/hero-dithe
 
 export function Example() {
   return <HeroDither />
+}`
+
+const heroSunriseUsageCode = `import { HeroSunrise } from "@/components/hero-sunrise"
+
+export function Example() {
+  return <HeroSunrise />
 }`
 
 const heroProps = [
@@ -120,6 +128,20 @@ export function HeroBlocksPage() {
         usageCode={heroDitherUsageCode}
         props={heroProps}
         renderPreview={() => <HeroDither />}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Hero Sunrise"
+        description="A centered hero set straight on a painted sunrise (src/assets/lake-sunrise.png), with no card between the words and the picture. The painting drifts in a slow zoom and leans toward the pointer, the sun glows on a gentle pulse, the accent word is set in italic serif with a hand-drawn underline that draws itself in. Dark ink tokens and a light wash keep the copy readable on the painting in light and dark themes, and the layout scales down to phone width. Everything blurs into focus with a stagger, under the shared hero navbar. Sample copy is for Stillwater, a fictional mindful-mornings app — swap in your own, and the image for yours."
+        component="hero-sunrise"
+        fullWidth
+        code={heroSunriseCode}
+        filename="components/hero-sunrise.tsx"
+        usageCode={heroSunriseUsageCode}
+        props={heroProps}
+        renderPreview={() => <HeroSunrise />}
       />
     </div>
   )

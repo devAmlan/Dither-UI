@@ -9,10 +9,10 @@ import {
   DialogContent,
   DialogTitle,
   DialogDescription,
-} from "@/components/motion-dialog"
-import { MotionButton } from "@/components/motion-button"
-import { ActionSwapButton } from "@/components/action-swap-button"
-import { AvatarStack } from "@/components/avatar-stack"
+} from "@/components/ditherui/motion-dialog"
+import { MotionButton } from "@/components/ditherui/motion-button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
+import { AvatarStack } from "@/components/ditherui/avatar-stack"
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/
 const OTP_LENGTH = 6
@@ -51,7 +51,7 @@ export type JoinCardProps = {
   memberCount?: number
 }
 
-function JoinCard({ workspace = "MorphUI", memberCount = 1855 }: JoinCardProps) {
+function JoinCard({ workspace = "DitherUI", memberCount = 1855 }: JoinCardProps) {
   const [open, setOpen] = React.useState(false)
   const [step, setStep] = React.useState<Step>("email")
   const [email, setEmail] = React.useState("")

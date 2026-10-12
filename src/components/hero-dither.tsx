@@ -4,8 +4,8 @@ import { ArrowRightIcon, SparklesIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { useDitherSpot } from "@/lib/use-dither-spot"
-import { BevelButton } from "@/components/bevel-button"
-import { MotionButton } from "@/components/motion-button"
+import { BevelButton } from "@/components/ditherui/bevel-button"
+import { MotionButton } from "@/components/ditherui/motion-button"
 
 const CELL_PX = 5
 const SPOT_RADIUS = 0.3 // of the hero width
@@ -34,7 +34,7 @@ function HeroDither({ className, ...props }: HeroDitherProps) {
   return (
     <section
       data-slot="hero-dither"
-      className={cn("@container relative flex min-h-[34rem] w-full flex-col items-center justify-center gap-8 overflow-hidden px-6 py-16 text-center", className)}
+      className={cn("@container relative flex min-h-[max(36rem,85svh)] w-full flex-col items-center justify-center gap-8 overflow-hidden px-4 @md:px-6 py-16 text-center", className)}
       {...handlers}
       {...props}
     >
@@ -44,20 +44,20 @@ function HeroDither({ className, ...props }: HeroDitherProps) {
         className="pointer-events-none absolute inset-0 size-full text-violet-500 opacity-40 [image-rendering:pixelated]"
       />
 
-      <motion.div variants={containerVariants} initial="hidden" animate="visible" className="relative flex max-w-xl flex-col items-center gap-5">
+      <motion.div variants={containerVariants} initial="hidden" animate="visible" className="relative flex max-w-3xl flex-col items-center gap-6">
         <motion.span
           variants={itemVariants}
-          className="inline-flex items-center gap-1.5 rounded-full border bg-muted/50 px-3 py-1 text-xs text-muted-foreground"
+          className="inline-flex items-center gap-1.5 rounded-full border bg-muted/50 px-3 py-1 text-[clamp(0.6875rem,3.2cqw,0.75rem)] text-muted-foreground"
         >
           <SparklesIcon className="size-3.5 text-violet-500" />
           Muse 2 is thinking in pixels
         </motion.span>
 
-        <motion.h1 variants={itemVariants} className="text-4xl font-semibold tracking-tight text-balance @md:text-5xl">
+        <motion.h1 variants={itemVariants} className="font-park text-[clamp(2rem,8cqw,4rem)] leading-[0.98] font-bold tracking-tight text-balance">
           An AI that thinks before it speaks
         </motion.h1>
 
-        <motion.p variants={itemVariants} className="text-base text-pretty text-muted-foreground">
+        <motion.p variants={itemVariants} className="font-park max-w-2xl text-[clamp(1rem,4.6cqw,1.375rem)] leading-relaxed text-pretty text-muted-foreground">
           Muse reasons through your question out loud, so you see every step take shape — then hands you an answer you can trust.
         </motion.p>
 

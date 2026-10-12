@@ -25,6 +25,9 @@ export const SUB_PAGE_PARENTS = {
     "analytics-blocks",
     "blog-blocks",
     "hero-blocks",
+    "faq-blocks",
+    "feedback-blocks",
+    "search-blocks",
     "feature-blocks",
     "dashboard-blocks",
   ],
@@ -35,9 +38,15 @@ export type SubPageGroup = (typeof SubPageGroup)[keyof typeof SubPageGroup]
 
 // A curated cross-section: these pages also live in their own groups, so search skips this one.
 export const DITHER_STACK_TITLE = "Dither Stack"
+export const GUIDES_TITLE = "Guides"
 
 export const docsNav: { navMain: NavGroup[] } = {
   navMain: [
+    {
+      title: GUIDES_TITLE,
+      url: "#",
+      items: [{ title: "AI Agents", url: "/docs/ai-agents", description: "Use DitherUI from your coding agent: MCP server, registry and llms.txt." }],
+    },
     {
       title: "AI Agents",
       url: "#",
@@ -46,16 +55,17 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Agent Task List", url: "/docs/components/agent-task-list" },
         { title: "Code Block", url: "/docs/components/code-block" },
         { title: "Inline Diff", url: "/docs/components/agent-inline-diff" },
-        { title: "Agent Console", url: "/docs/components/agent-console" },
         { title: "Agent Run", url: "/docs/components/agent-run" },
         { title: "Agent Flow", url: "/docs/components/agent-flow" },
         { title: "Dither Loader", url: "/docs/components/dither-loader" },
+        { title: "Loader", url: "/docs/components/loading" },
         { title: "Citations", url: "/docs/components/citations" },
         { title: "Model Selector", url: "/docs/components/model-selector" },
         { title: "Reasoning Trail", url: "/docs/components/reasoning-trail" },
-        { title: "Ask Input", url: "/docs/components/ask-input" },
         { title: "AI Questionnaire", url: "/docs/components/ai-questionnaire" },
         { title: "Image Generation", url: "/docs/components/image-generation" },
+        { title: "AI Chart Card", url: "/docs/components/ai-chart-card" },
+        { title: "Thinking Text", url: "/docs/components/thinking-text" },
       ],
     },
     {
@@ -64,6 +74,8 @@ export const docsNav: { navMain: NavGroup[] } = {
       items: [
         { title: "Button", url: "/docs/components/button" },
         { title: "Dither Button", url: "/docs/components/dither-button" },
+        { title: "Pixel Burst", url: "/docs/components/pixel-burst" },
+        { title: "Dither Avatar", url: "/docs/components/dither-avatar" },
         { title: "Avatar", url: "/docs/components/avatar" },
         { title: "Select", url: "/docs/components/select" },
         { title: "Checkbox", url: "/docs/components/checkbox" },
@@ -71,7 +83,6 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Switch", url: "/docs/components/switch" },
         { title: "Dialog", url: "/docs/components/dialog" },
         { title: "Tabs", url: "/docs/components/tabs" },
-        { title: "Popover", url: "/docs/components/popover" },
         { title: "Accordion", url: "/docs/components/accordion" },
         { title: "Table", url: "/docs/components/table" },
         { title: "Icon Transition", url: "/docs/components/icon-transition" },
@@ -80,19 +91,22 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Slider", url: "/docs/components/slider" },
         { title: "Textarea", url: "/docs/components/textarea" },
         { title: "Pagination", url: "/docs/components/pagination" },
-        { title: "Breadcrumb", url: "/docs/components/breadcrumb" },
         { title: "Command Menu", url: "/docs/components/command-menu" },
         { title: "Combobox", url: "/docs/components/combobox" },
         { title: "Multi Select", url: "/docs/components/multi-select" },
         { title: "Tooltip", url: "/docs/components/tooltip" },
-        { title: "Sheet", url: "/docs/components/sheet" },
         { title: "Calendar", url: "/docs/components/calendar" },
         { title: "Date Picker", url: "/docs/components/date-picker" },
+        { title: "Time Picker", url: "/docs/components/time-picker" },
+        { title: "Color Picker", url: "/docs/components/color-picker" },
+        { title: "Split Button", url: "/docs/components/split-button" },
         { title: "Skeleton", url: "/docs/components/skeleton" },
         { title: "Toast", url: "/docs/components/toast" },
+        { title: "Logo Marquee", url: "/docs/components/logo-marquee" },
+        { title: "People Picker", url: "/docs/components/people-picker" },
         { title: "Dropdown Menu", url: "/docs/components/dropdown-menu" },
         { title: "Mention Input", url: "/docs/components/mention-input" },
-        { title: "Sketch Pointer", url: "/docs/components/sketch-pointer" },
+        { title: "Chart", url: "/docs/components/chart" },
       ],
     },
     {
@@ -109,6 +123,9 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Hero Blocks", url: "/docs/blocks/hero-blocks" },
         { title: "Feature Blocks", url: "/docs/blocks/feature-blocks" },
         { title: "Form Blocks", url: "/docs/blocks/form-blocks" },
+        { title: "FAQ Blocks", url: "/docs/blocks/faq-blocks" },
+        { title: "Feedback Blocks", url: "/docs/blocks/feedback-blocks" },
+        { title: "Search Blocks", url: "/docs/blocks/search-blocks" },
         { title: "Blog Blocks", url: "/docs/blocks/blog-blocks" },
         { title: "Analytics Blocks", url: "/docs/blocks/analytics-blocks" },
         { title: "Dashboard Blocks", url: "/docs/blocks/dashboard-blocks" },
@@ -123,16 +140,12 @@ export const docsNav: { navMain: NavGroup[] } = {
       items: [
         { title: "Dither Button", url: "/docs/components/dither-button", description: "A square-cornered button with a dithered fill that follows the pointer." },
         { title: "Dither Loader", url: "/docs/components/dither-loader", description: "Dithered orbs, swirls and ripples for thinking and generating states." },
+        { title: "Dither Avatar", url: "/docs/components/dither-avatar", description: "Pixel-art avatars generated from a name, with checker-dithered cells." },
         { title: "Image Generation", url: "/docs/components/image-generation", description: "Prompt-to-image cards that dither away to reveal the picture." },
         { title: "Reasoning Trail", url: "/docs/components/reasoning-trail", description: "A collapsible trail of the reasoning steps behind a response, with a dithered thinking orb." },
         { title: "Hero Dither", url: "/docs/blocks/hero-blocks/hero-dither", description: "A centered hero whose backdrop dithers in under the pointer." },
         { title: "Feature Dither", url: "/docs/blocks/feature-blocks/feature-dither", description: "Square feature cards with an accent-colored dither spotlight on hover." },
       ],
-    },
-    {
-      title: "Animations",
-      url: "#",
-      items: [],
     },
   ],
 }

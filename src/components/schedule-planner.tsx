@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion"
 import { format } from "date-fns"
 
 import { cn } from "@/lib/utils"
-import { MotionCalendar } from "@/components/motion-calendar"
-import { ActionSwapButton } from "@/components/action-swap-button"
+import { MotionCalendar } from "@/components/ditherui/motion-calendar"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
 
 const Durations = [15, 30, 60] as const
 type Duration = (typeof Durations)[number]
