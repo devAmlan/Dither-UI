@@ -1,92 +1,50 @@
-# React + TypeScript + Vite
+# DitherUI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Animated React components, blocks and AI-agent pieces you copy, own and ship. Built with React 19, TanStack Start, Tailwind CSS v4 and shadcn/ui, deployed on Cloudflare Workers.
 
-Currently, two official plugins are available:
+Live site and docs: https://ditherui.dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Use it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-## Recording preview videos
-
-`pnpm record <slug> [seconds=8] [index=0]` records a component's live preview as an MP4 for sharing (e.g. on X).
+Free items install with the shadcn CLI:
 
 ```bash
-pnpm dev                    # terminal 1
-pnpm record calendar 8      # terminal 2 → videos/calendar.mp4
+pnpm dlx shadcn@latest add https://ditherui.dev/r/<name>.json
 ```
 
-- Opens `/docs/components/<slug>`, records with Playwright, and crops to the preview `Bezel` only (no page chrome, no device switcher).
-- Interactive: a visible cursor glides to controls inside the Bezel (buttons, switches, tabs, checkboxes, radios, options, inputs, links), clicks, pauses, repeats for the whole clip. Click order is a fixed spread over the controls, not a scripted sequence.
-- `index` picks which Bezel on the page when there are several (0 is the first).
-- Dev server on another port: `BASE_URL=http://localhost:5174 pnpm record calendar 8`.
-- Output is H.264 at 30fps in `videos/<slug>.mp4` (git-ignored). Requires `ffmpeg` on your PATH.
-- First time only: `pnpm exec playwright install chromium`.
-- Source: `scripts/record-preview.ts`.
+All-Access items need your API key (`Authorization: Bearer <key>`), also usable through the MCP server at `https://mcp.ditherui.dev/mcp`. See `/docs/ai-agents` on the site.
+
+## Develop
+
+```bash
+pnpm install
+cp .env.example .env   # fill in the values, see below
+pnpm dev               # http://localhost:5173
+pnpm lint && pnpm build
+```
+
+- `pnpm build` first runs `pnpm registry`, which builds the shadcn registry (`public/r`, premium items in `registry-private`), `llms.txt` and `sitemap.xml`.
+- `pnpm deploy` builds and runs `wrangler deploy`. The MCP worker deploys separately with `pnpm mcp:deploy`.
+
+### Environment
+
+See `.env.example`. In production set secrets with `wrangler secret put <NAME>`.
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_DODO_PRODUCT_ID`, `VITE_DODO_MODE` | Dodo Payments product and `test` / `live` mode. Read at build time. |
+| `DODO_WEBHOOK_SECRET` | Signing secret for `/api/webhooks/dodo`. |
+| `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Better Auth. `BETTER_AUTH_URL` is a single URL. |
+| `AUTH_EXTRA_ORIGINS` | Optional, comma-separated extra origins for local dev ports. |
+| `GITHUB_CLIENT_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET` | Optional social sign-in. |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Magic-link email. |
+
+The D1 database id in `wrangler.jsonc` must be replaced with your own (`wrangler d1 create ditherui`), then run `wrangler d1 migrations apply ditherui`.
+
+## Project layout
+
+See `CLAUDE.md` for the stack, code rules and the docs-page and block patterns.
+
+## License
+
+Proprietary, see `LICENSE`.

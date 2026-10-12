@@ -20,7 +20,7 @@ export function Example() {
   return (
     <ModelSelector
       defaultModelId="claude-opus"
-      onChange={(model, level) => console.log(model.name, level)}
+      onChange={(model, level) => saveChoice(model.name, level)}
     />
   )
 }`

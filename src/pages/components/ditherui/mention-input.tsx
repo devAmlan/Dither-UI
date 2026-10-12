@@ -35,7 +35,7 @@ export function Example() {
     <MentionInput
       sources={sources}
       placeholder="Type @ to mention or # for a channel"
-      onChange={(value, mentions) => console.log(value, mentions)}
+      onChange={(value, mentions) => saveDraft(value, mentions)}
     />
   )
 }`
