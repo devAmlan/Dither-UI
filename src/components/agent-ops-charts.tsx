@@ -1,5 +1,5 @@
 import * as React from "react"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { BAR_SERIES, buildSmoothPath, formatCompact, type AgentRuns, type SeriesKey } from "@/lib/agent-ops-data"

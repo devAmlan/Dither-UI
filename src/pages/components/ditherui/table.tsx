@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Link } from "@tanstack/react-router"
-import { AnimatePresence } from "framer-motion"
+import { AnimatePresence } from "motion/react"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -24,7 +24,7 @@ import { MotionButton } from "@/components/ditherui/motion-button"
 import tableCode from "@/components/ditherui/motion-table.tsx?raw"
 
 const tableUsageCode = `import * as React from "react"
-import { AnimatePresence } from "framer-motion"
+import { AnimatePresence } from "motion/react"
 
 import {
   Table,
@@ -93,7 +93,7 @@ export function Example() {
 
 const tableProps = [
   { name: "TableRow layout", type: "boolean", default: "true" },
-  { name: "TableRow initial / animate / exit", type: "framer-motion variants", default: "—" },
+  { name: "TableRow initial / animate / exit", type: "motion variants", default: "—" },
   { name: "TableBody / TableRow", type: "HTMLMotionProps<\"tbody\"> / HTMLMotionProps<\"tr\">", default: "—" },
 ]
 
@@ -143,7 +143,7 @@ export function Example() {
 const stripedTableProps = [
   { name: "TableRow className", type: "string", default: "—" },
   { name: "odd:bg-muted/40", type: "Tailwind utility for the zebra stripe", default: "—" },
-  { name: "TableRow initial / animate", type: "framer-motion variants", default: "—" },
+  { name: "TableRow initial / animate", type: "motion variants", default: "—" },
   { name: "TableRow transition delay", type: "number (per-row stagger)", default: "index * 0.06" },
 ]
 

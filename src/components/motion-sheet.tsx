@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Dialog as SheetPrimitive } from "radix-ui"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

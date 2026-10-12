@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { CopyIcon, EyeIcon, KeyRoundIcon } from "lucide-react"
 
 const STEPS = [

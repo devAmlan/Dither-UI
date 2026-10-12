@@ -16,7 +16,7 @@ import blogReaderCode from "@/components/blog-reader.tsx?raw"
 import { Separator } from "@/components/ui/separator"
 
 const blogSectionCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { ArrowUpRightIcon, ClockIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -210,7 +210,7 @@ const blogSectionProps = [
 ]
 
 const featuredBlogCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { ArrowRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -438,7 +438,7 @@ const featuredBlogProps = [
 ]
 
 const articleFeedCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { BookmarkIcon, HeartIcon, MessageCircleIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

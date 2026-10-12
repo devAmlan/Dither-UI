@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { motion, type HTMLMotionProps } from "framer-motion"
+import { motion, type HTMLMotionProps } from "motion/react"
 import { type VariantProps } from "class-variance-authority"
 import { XIcon } from "lucide-react"
 

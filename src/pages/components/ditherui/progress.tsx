@@ -14,7 +14,7 @@ import { MotionButton } from "@/components/ditherui/motion-button"
 
 const progressCode = `import * as React from "react"
 import { Progress as ProgressPrimitive } from "radix-ui"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -74,7 +74,7 @@ export function ProgressPage() {
 
       <ComponentDocSection
         title="Progress"
-        description="The Radix Progress indicator with its fill driven by a framer-motion spring instead of a CSS transition, so jumps between values settle with a little weight instead of snapping."
+        description="The Radix Progress indicator with its fill driven by a motion spring instead of a CSS transition, so jumps between values settle with a little weight instead of snapping."
         component="progress"
         code={progressCode}
         filename="components/ditherui/motion-progress.tsx"

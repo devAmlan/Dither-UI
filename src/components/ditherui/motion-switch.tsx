@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Switch as SwitchPrimitive } from "radix-ui"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 

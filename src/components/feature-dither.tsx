@@ -1,5 +1,5 @@
 import * as React from "react"
-import { animate, motion, useReducedMotion, type AnimationPlaybackControls } from "framer-motion"
+import { animate, motion, useReducedMotion, type AnimationPlaybackControls } from "motion/react"
 import { ArrowRightIcon, BrainIcon, QuoteIcon, ZapIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

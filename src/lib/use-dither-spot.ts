@@ -1,5 +1,5 @@
 import * as React from "react"
-import { animate, useReducedMotion, type AnimationPlaybackControls } from "framer-motion"
+import { animate, useReducedMotion, type AnimationPlaybackControls } from "motion/react"
 
 import { drawDitherSpot } from "@/lib/dither"
 

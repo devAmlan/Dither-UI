@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 import { SectionPath, SubPageGroup } from "@/lib/docs-nav"
 import { Link, Outlet, useLocation } from "@tanstack/react-router"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { GetProButton } from "@/components/get-pro-button"
 import { AppSidebar } from "@/components/app-sidebar"
 import {

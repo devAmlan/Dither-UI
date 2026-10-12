@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 import { Bezel } from "@/components/bezel"
 import { SiteHeader } from "@/components/site-header"

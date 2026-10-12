@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { useRouter, type ErrorComponentProps } from "@tanstack/react-router"
 
 import { Button } from "@/components/ui/button"

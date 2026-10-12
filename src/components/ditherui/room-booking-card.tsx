@@ -10,7 +10,7 @@ import {
   PresentationIcon,
   VideoIcon,
 } from "lucide-react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { ActionSwapButton } from "@/components/ditherui/action-swap-button"

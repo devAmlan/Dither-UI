@@ -1,6 +1,6 @@
 import { SectionPath } from "@/lib/docs-nav"
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { Link, useRouter } from "@tanstack/react-router"
 import { CheckIcon, ClockIcon, LoaderCircleIcon, MailIcon } from "lucide-react"
 

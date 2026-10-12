@@ -1,5 +1,5 @@
 import * as React from "react"
-import { motion, useReducedMotion } from "framer-motion"
+import { motion, useReducedMotion } from "motion/react"
 import { ArrowLeftIcon, ArrowUpRightIcon, ClockIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

@@ -15,7 +15,7 @@ import { StatNumberCards } from "@/components/stat-number-cards"
 import { AnalyticsTracker } from "@/components/analytics-tracker"
 
 const analyticsTrackerCode = `import * as React from "react"
-import { animate, motion } from "framer-motion"
+import { animate, motion } from "motion/react"
 import { ActivityIcon, GaugeIcon, SearchIcon, TrendingDownIcon, TrendingUpIcon, UsersIcon, type LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -261,7 +261,7 @@ const analyticsTrackerProps = [
 ]
 
 const statNumberCardsCode = `import * as React from "react"
-import { animate, motion, type HTMLMotionProps } from "framer-motion"
+import { animate, motion, type HTMLMotionProps } from "motion/react"
 import { ArrowDownRightIcon, ArrowUpRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -459,7 +459,7 @@ const statNumberCardsProps = [
 ]
 
 const apiUptimeDashboardCode = `import * as React from "react"
-import { AnimatePresence, animate, motion } from "framer-motion"
+import { AnimatePresence, animate, motion } from "motion/react"
 import {
   ArrowDownRightIcon,
   ArrowUpRightIcon,
@@ -1012,7 +1012,7 @@ const apiUptimeDashboardProps = [
 ]
 
 const funnelAnalyticsCode = `import * as React from "react"
-import { animate, motion } from "framer-motion"
+import { animate, motion } from "motion/react"
 import { TrendingDownIcon, TrophyIcon, UsersIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

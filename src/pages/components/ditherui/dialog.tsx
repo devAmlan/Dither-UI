@@ -30,7 +30,7 @@ import { Input } from "@/components/ui/input"
 
 const dialogCode = `import * as React from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -375,7 +375,7 @@ const fluidDialogProps = [
   { name: "FluidDialogFooter", type: "shrink-0, border-t — stays put", default: "—" },
 ]
 
-const centerMorphDialogCode = `// Radius stays constant across both keyframes so framer-motion interpolates
+const centerMorphDialogCode = `// Radius stays constant across both keyframes so motion interpolates
 // clip-path as one continuous unfold instead of snapping between two
 // differently-shaped strings.
 const CENTER_MORPH_FOLDED_CLIP = "inset(50% round 28px)"

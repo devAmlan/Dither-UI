@@ -1,5 +1,5 @@
 import * as React from "react"
-import { motion, type Variants } from "framer-motion"
+import { motion, type Variants } from "motion/react"
 import { RefreshCwIcon, SparklesIcon, ZapIcon } from "lucide-react"
 
 import { IconTransition } from "@/components/ditherui/motion-icon-transition"

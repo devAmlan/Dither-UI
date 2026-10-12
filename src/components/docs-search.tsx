@@ -1,7 +1,7 @@
 import * as React from "react"
 import { useNavigate } from "@tanstack/react-router"
 import { BotIcon, CornerDownLeftIcon, LayoutGridIcon, PuzzleIcon, SearchIcon, type LucideIcon } from "lucide-react"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 import { DITHER_STACK_TITLE, docsNav } from "@/lib/docs-nav"
 import { sectionDescriptions } from "@/lib/section-descriptions"

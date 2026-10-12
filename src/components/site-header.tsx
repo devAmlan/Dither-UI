@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { SiX } from "@icons-pack/react-simple-icons"
 import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react"
 

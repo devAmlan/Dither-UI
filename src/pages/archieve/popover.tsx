@@ -22,7 +22,7 @@ import { Input } from "@/components/ui/input"
 
 const popoverCode = `import * as React from "react"
 import { Popover as PopoverPrimitive } from "radix-ui"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 

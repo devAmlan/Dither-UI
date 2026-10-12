@@ -24,7 +24,7 @@ const fullCalendarProps = [
 ]
 
 const dateRangePickerCode = `import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import {
   addDays,
   addMonths,

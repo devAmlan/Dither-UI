@@ -4,7 +4,7 @@ import {
   motion,
   useReducedMotion,
   type HTMLMotionProps,
-} from "framer-motion"
+} from "motion/react"
 import { type VariantProps } from "class-variance-authority"
 import { LoaderCircleIcon } from "lucide-react"
 

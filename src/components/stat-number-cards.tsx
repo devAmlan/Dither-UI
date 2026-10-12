@@ -1,5 +1,5 @@
 import * as React from "react"
-import { animate, motion, type HTMLMotionProps } from "framer-motion"
+import { animate, motion, type HTMLMotionProps } from "motion/react"
 import { ArrowDownRightIcon, ArrowUpRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"

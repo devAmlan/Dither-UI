@@ -11,7 +11,7 @@ import { ComponentDocSection } from "@/components/component-doc-section"
 import { MorphList } from "@/components/morph-list"
 
 const morphListCode = `import * as React from "react"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import {
   BarChart3Icon,
   CodeIcon,

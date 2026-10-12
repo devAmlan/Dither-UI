@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Loader2Icon, SearchIcon, XIcon } from "lucide-react"
 
 import { DEFAULT_SEARCH_ITEMS, filterItems, type SearchItem } from "@/lib/search"

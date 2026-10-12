@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { addDays, format, startOfToday } from "date-fns"
 import { CalendarXIcon, ChevronDownIcon, MapPinIcon } from "lucide-react"
 

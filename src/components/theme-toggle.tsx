@@ -1,5 +1,5 @@
 import * as React from "react"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { MoonIcon, SunIcon } from "lucide-react"
 
 import { IconTransition } from "@/components/ditherui/motion-icon-transition"

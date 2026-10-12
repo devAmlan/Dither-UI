@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { Panel, useReactFlow, useStore } from "@xyflow/react"
 import {
   HandIcon,

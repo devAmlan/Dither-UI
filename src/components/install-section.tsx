@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 import { SiBun, SiNpm, SiPnpm, SiYarn } from "@icons-pack/react-simple-icons"
 
 import { cn } from "@/lib/utils"

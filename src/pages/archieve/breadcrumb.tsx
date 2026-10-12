@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Link } from "@tanstack/react-router"
-import { AnimatePresence } from "framer-motion"
+import { AnimatePresence } from "motion/react"
 import { FolderIcon, HomeIcon, RotateCcwIcon } from "lucide-react"
 import {
   Breadcrumb,

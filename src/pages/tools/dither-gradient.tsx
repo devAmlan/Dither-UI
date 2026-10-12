@@ -1,6 +1,6 @@
 import * as React from "react"
 import { ArrowLeftRightIcon, CheckIcon, CodeIcon, DownloadIcon } from "lucide-react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"

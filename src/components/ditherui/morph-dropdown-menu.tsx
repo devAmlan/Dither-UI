@@ -1,6 +1,6 @@
 import * as React from "react"
 import { ChevronDownIcon } from "lucide-react"
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { useControllableState } from "@/lib/use-controllable-state"
