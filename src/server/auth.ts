@@ -17,10 +17,18 @@ export function getEnabledProviders() {
   }
 }
 
+/** `BETTER_AUTH_URL` may list several origins, comma-separated (e.g. dev ports 5173,5174,5175); the first is the fallback and each host is allowed. */
+function getBaseURL(urls: string) {
+  const origins = urls.split(',').map((u) => u.trim()).filter(Boolean)
+  if (origins.length < 2) return origins[0]
+  return { allowedHosts: origins.map((o) => new URL(o).host), fallback: origins[0] }
+}
+
 /** Built per request: D1 and the secrets are only reachable from inside one. */
 export function getAuth() {
   return betterAuth({
-    baseURL: env.BETTER_AUTH_URL,
+    baseURL: getBaseURL(env.BETTER_AUTH_URL),
+    trustedOrigins: env.BETTER_AUTH_URL.split(',').map((u) => u.trim()),
     secret: env.BETTER_AUTH_SECRET,
     database: drizzleAdapter(getDb(), { provider: 'sqlite', schema }),
     socialProviders: {
