@@ -2,6 +2,7 @@ import type * as React from "react"
 import { motion } from "framer-motion"
 
 import { Bezel } from "@/components/bezel"
+import { GuidePager } from "@/components/guide-pager"
 import { CodeBlock } from "@/components/code-block"
 import { RegistryNamespace, RegistryPath } from "@/lib/site-links"
 import { registryConfig } from "@/lib/registry-snippets"
@@ -144,6 +145,9 @@ export function AiAgentsPage() {
           ))}
         </ol>
       </motion.section>
+      <motion.div variants={item}>
+        <GuidePager current="/docs/ai-agents" />
+      </motion.div>
     </motion.div>
   )
 }

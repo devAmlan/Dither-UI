@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router"
 import { motion } from "framer-motion"
 
 import { Bezel } from "@/components/bezel"
+import { GuidePager } from "@/components/guide-pager"
 import { CodeBlock } from "@/components/code-block"
 import { ApiKeyEnv, registryConfig } from "@/lib/registry-snippets"
 import { RegistryNamespace, RegistryPath, SiteUrl } from "@/lib/site-links"
@@ -105,6 +106,9 @@ export function InstallationPage() {
           ))}
         </ul>
       </motion.section>
+      <motion.div variants={item}>
+        <GuidePager current="/docs/installation" />
+      </motion.div>
     </motion.div>
   )
 }

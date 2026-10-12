@@ -4,6 +4,7 @@ import { SiFramer, SiReact, SiShadcnui, SiTailwindcss, SiTypescript, SiX } from 
 import { ArrowUpRightIcon, InfinityIcon } from "lucide-react"
 
 import { Bezel } from "@/components/bezel"
+import { GuidePager } from "@/components/guide-pager"
 import { docsNav } from "@/lib/docs-nav"
 import { Section, sectionBlurbs } from "@/lib/section-descriptions"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
@@ -123,6 +124,9 @@ export function IntroductionPage() {
           ))}
         </ol>
       </motion.section>
+      <motion.div variants={item}>
+        <GuidePager current="/docs/introduction" />
+      </motion.div>
     </motion.div>
   )
 }
