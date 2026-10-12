@@ -42,18 +42,18 @@ export function HomeHero() {
           </motion.span>
 
           <motion.h1 variants={item} className="mt-5 text-4xl font-semibold sm:text-7xl">
-            Ship finished UI,
+            Your next UI shouldn't
             <br />
-            <span className="text-chart-1">not boilerplate.</span>
+            <span className="text-chart-1">look like AI made it.</span>
           </motion.h1>
 
           <motion.p variants={item} className="mt-5 max-w-2xl text-xl text-foreground/75 sm:text-2xl">
-            Polished, responsive, motion-first components and blocks for AI agents and apps. Copy the source, drop it in, and make it yours.
+            Stop shipping generic AI interfaces. Give your coding agent polished, motion-first components in React, Tailwind and Framer Motion.
           </motion.p>
 
           <motion.div variants={item} className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <MotionButton ripple className="h-12 gap-2.5 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85 [&_svg]:size-5" onClick={() => navigate({ to: "/docs" })}>
-              Explore the docs <ArrowRightIcon />
+              Browse the components <ArrowRightIcon />
             </MotionButton>
           </motion.div>
 
