@@ -1,17 +1,10 @@
 import * as React from 'react'
-import { useNavigate } from '@tanstack/react-router'
 
 import { openCheckout } from './dodo-checkout'
 import { useCurrentUser } from './use-current-user'
 
-const PricingPath = '/pricing'
-
-/** Buy-button handler: signed-in visitors go to Dodo checkout; everyone else signs in first and lands back on pricing. */
+/** Buy-button handler: straight to Dodo checkout for everyone. A signed-in buyer's account is tagged on; a guest gets an account from the payment webhook. */
 export function useCheckout() {
   const user = useCurrentUser()
-  const navigate = useNavigate()
-  return React.useCallback(() => {
-    if (user) openCheckout({ id: user.id, email: user.email })
-    else void navigate({ to: '/login', search: { redirect: PricingPath } })
-  }, [user, navigate])
+  return React.useCallback(() => openCheckout(user ? { id: user.id, email: user.email } : undefined), [user])
 }

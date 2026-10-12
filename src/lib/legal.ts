@@ -57,7 +57,7 @@ export const PrivacySections: LegalSection[] = [
   {
     heading: "What we collect",
     body: [
-      "Account data: your name, email address and profile image, from Google or GitHub, or just your email if you use an emailed link.",
+      "Account data: your name, email address and profile image, from Google or GitHub, or just your email if you use an emailed link or pay without signing in first. In that case we create your account from the email you paid with.",
       "Purchase data: the Dodo payment id, the product and the payment status. We do not receive or store your card details.",
       "API key: only a one-way hash of it is stored, never the key itself.",
       "Technical data: sign-in sessions, the request logs our host (Cloudflare) keeps to run and secure the service, and anonymous page-view statistics (page, referrer, country, device type) from Cloudflare Web Analytics.",

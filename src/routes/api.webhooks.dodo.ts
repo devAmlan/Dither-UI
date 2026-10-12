@@ -2,10 +2,17 @@ import { createFileRoute } from '@tanstack/react-router'
 import { env } from 'cloudflare:workers'
 import { eq } from 'drizzle-orm'
 
+import { WelcomePath } from '@/lib/dodo-checkout'
 import { PaidStatus } from '@/lib/plan-id'
 import { getDb } from '@/server/db'
 import { parsePaymentSucceeded, verifyWebhook } from '@/server/dodo-webhook'
+import { sendPurchaseEmail } from '@/server/email'
 import { purchase, user } from '@/server/schema'
+
+const SignInPath = '/login'
+
+/** The login page, returning to /welcome so a new buyer sees their unlock. */
+const buildSignInUrl = (origin: string) => `${origin}${SignInPath}?redirect=${encodeURIComponent(WelcomePath)}`
 
 const PRODUCT_ID: string | undefined = import.meta.env.VITE_DODO_PRODUCT_ID
 
@@ -37,17 +44,32 @@ export const Route = createFileRoute('/api/webhooks/dodo')({
         if (!payment || payment.productId !== PRODUCT_ID) return new Response('ignored')
 
         const db = getDb()
-        // The account id tagged onto the checkout link wins; the email typed at checkout is the fallback for payments without it.
+        const email = payment.email.toLowerCase()
+        // The account id tagged onto the checkout link wins. Otherwise the buyer paid as a guest: find the account for the email typed at checkout, or create it so the purchase has an owner right away.
         const [byId] = payment.userId ? await db.select({ id: user.id }).from(user).where(eq(user.id, payment.userId)).limit(1) : []
-        const [byEmail] = byId ? [] : await db.select({ id: user.id }).from(user).where(eq(user.email, payment.email.toLowerCase())).limit(1)
-        const buyer = byId ?? byEmail
-        // 500 for an unknown buyer: Dodo retries, so a purchase made before signing up lands once they have an account.
-        if (!buyer) return new Response('no user for this email yet', { status: 500 })
+        if (!byId) {
+          const now = new Date()
+          await db
+            .insert(user)
+            .values({ id: crypto.randomUUID(), name: payment.name ?? email.split('@')[0], email, emailVerified: true, createdAt: now, updatedAt: now })
+            .onConflictDoNothing({ target: user.email })
+        }
+        const [buyer] = byId ? [byId] : await db.select({ id: user.id }).from(user).where(eq(user.email, email)).limit(1)
+        if (!buyer) return new Response('could not resolve the buyer', { status: 500 })
 
-        await db
+        const inserted = await db
           .insert(purchase)
           .values({ id: crypto.randomUUID(), userId: buyer.id, dodoPaymentId: payment.paymentId, productId: payment.productId, status: PaidStatus, createdAt: new Date() })
           .onConflictDoNothing({ target: purchase.dodoPaymentId })
+          .returning({ id: purchase.id })
+        // Only a new guest purchase gets the email, so Dodo retries never send it twice. A failed send must not fail the webhook: the purchase is already stored and /welcome offers sign-in.
+        if (inserted.length > 0 && !payment.userId) {
+          try {
+            await sendPurchaseEmail(email, buildSignInUrl(env.BETTER_AUTH_URL))
+          } catch {
+            // ponytail: the buyer can still sign in from /welcome; add a retry queue if emails are lost in practice.
+          }
+        }
         return new Response('ok')
       },
     },

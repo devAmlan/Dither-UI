@@ -2,8 +2,9 @@ import { SectionPath } from "@/lib/docs-nav"
 import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Link, useRouter } from "@tanstack/react-router"
-import { CheckIcon, ClockIcon, LoaderCircleIcon } from "lucide-react"
+import { CheckIcon, ClockIcon, LoaderCircleIcon, MailIcon } from "lucide-react"
 
+import { WelcomePath } from "@/lib/dodo-checkout"
 import { PlanId } from "@/lib/plan-id"
 import { useCurrentUser } from "@/lib/use-current-user"
 import { getMyPlan } from "@/server/session"
@@ -14,12 +15,18 @@ import { MotionButton } from "@/components/ditherui/motion-button"
 const PollIntervalMs = 2000
 const MaxPolls = 15
 
-const WelcomeStatus = { Activating: "activating", Ready: "ready", Delayed: "delayed" } as const
+const WelcomeStatus = { SignIn: "sign-in", Activating: "activating", Ready: "ready", Delayed: "delayed" } as const
 type WelcomeStatus = (typeof WelcomeStatus)[keyof typeof WelcomeStatus]
 
 const Spring = { type: "spring", stiffness: 260, damping: 24 } as const
 
 const StatusCopy: Record<WelcomeStatus, { title: string; description: string; icon: React.ReactNode; tone: string }> = {
+  "sign-in": {
+    title: "Payment received. Sign in to unlock it.",
+    description: "Sign in with the email address you paid with, by emailed link, Google or GitHub. All-Access is already waiting on that account, and we've emailed you the same instructions.",
+    icon: <MailIcon className="size-6" />,
+    tone: "bg-chart-1 text-black",
+  },
   activating: {
     title: "Activating your All-Access…",
     description: "Payment received. We're waiting for Dodo to confirm it, which usually takes a few seconds.",
@@ -43,19 +50,20 @@ const StatusCopy: Record<WelcomeStatus, { title: string; description: string; ic
 /** Where Dodo sends the buyer after checkout. The webhook that grants All-Access can land after the redirect, so this polls the plan until it does. */
 export function WelcomePage() {
   const router = useRouter()
-  const owned = useCurrentUser()?.plan === PlanId.AllAccess
+  const user = useCurrentUser()
+  const owned = user?.plan === PlanId.AllAccess
   const [attempt, setAttempt] = React.useState(0)
   const timedOut = attempt >= MaxPolls
-  const status: WelcomeStatus = owned ? WelcomeStatus.Ready : timedOut ? WelcomeStatus.Delayed : WelcomeStatus.Activating
+  const status: WelcomeStatus = !user ? WelcomeStatus.SignIn : owned ? WelcomeStatus.Ready : timedOut ? WelcomeStatus.Delayed : WelcomeStatus.Activating
 
   React.useEffect(() => {
-    if (owned || timedOut) return
+    if (!user || owned || timedOut) return
     const timer = window.setTimeout(async () => {
       if ((await getMyPlan()) === PlanId.AllAccess) await router.invalidate()
       else setAttempt((count) => count + 1)
     }, PollIntervalMs)
     return () => window.clearTimeout(timer)
-  }, [owned, timedOut, attempt, router])
+  }, [user, owned, timedOut, attempt, router])
 
   const copy = StatusCopy[status]
   return (
@@ -90,6 +98,13 @@ export function WelcomePage() {
                   <Link to="/profile">Get your API key</Link>
                 </Button>
               </div>
+            )}
+            {status === WelcomeStatus.SignIn && (
+              <Button asChild className="mt-2">
+                <Link to="/login" search={{ redirect: WelcomePath }}>
+                  Sign in to unlock
+                </Link>
+              </Button>
             )}
             {status === WelcomeStatus.Delayed && (
               <MotionButton ripple onClick={() => setAttempt(0)}>

@@ -1,11 +1,6 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 
-import { WelcomePath } from '@/lib/dodo-checkout'
 import { WelcomePage } from '@/pages/welcome'
 
-export const Route = createFileRoute('/welcome')({
-  beforeLoad: ({ context }) => {
-    if (!context.user) throw redirect({ to: '/login', search: { redirect: WelcomePath } })
-  },
-  component: WelcomePage,
-})
+// Open to guests: a buyer who paid without an account lands here and signs in to claim it.
+export const Route = createFileRoute('/welcome')({ component: WelcomePage })

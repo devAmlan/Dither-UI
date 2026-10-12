@@ -26,7 +26,7 @@ export async function verifyWebhook(
 
 export const WebhookEvent = { PaymentSucceeded: 'payment.succeeded' } as const
 
-export type PaymentSucceeded = { paymentId: string; productId: string; email: string; userId: string | null }
+export type PaymentSucceeded = { paymentId: string; productId: string; email: string; name: string | null; userId: string | null }
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 
@@ -35,10 +35,11 @@ export function parsePaymentSucceeded(payload: unknown): PaymentSucceeded | null
   if (!isRecord(payload) || payload.type !== WebhookEvent.PaymentSucceeded || !isRecord(payload.data)) return null
   const { payment_id, customer, product_cart, metadata } = payload.data
   const email = isRecord(customer) ? customer.email : undefined
+  const name = isRecord(customer) && typeof customer.name === 'string' && customer.name.trim() ? customer.name.trim() : null
   const first: unknown = Array.isArray(product_cart) ? product_cart[0] : undefined
   const productId = isRecord(first) ? first.product_id : undefined
   if (typeof payment_id !== 'string' || typeof email !== 'string' || typeof productId !== 'string') return null
   // Set by the checkout link (`metadata_userId`), so the purchase lands on the account that paid even if a different email was typed at checkout.
   const userId = isRecord(metadata) && typeof metadata[BuyerIdMetadataKey] === 'string' ? metadata[BuyerIdMetadataKey] : null
-  return { paymentId: payment_id, productId, email, userId }
+  return { paymentId: payment_id, productId, email, name, userId }
 }
