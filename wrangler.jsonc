@@ -2,9 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "ditherui",
 	"compatibility_date": "2026-10-01",
-	"compatibility_flags": [
-		"nodejs_compat"
-	],
+	"compatibility_flags": ["nodejs_compat"],
 	"main": "@tanstack/react-start/server-entry",
 	"observability": {
 		"enabled": true
@@ -19,14 +17,8 @@
 		{
 			"binding": "DB",
 			"database_name": "ditherui",
-			// Local dev ignores this id. Replace it with the id printed by `wrangler d1 create ditherui` before deploying.
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "94d251c7-3fd4-4ac7-8ed6-5c681461ebcd",
 			"migrations_dir": "migrations"
-		},
-		{
-			"binding": "dither_ui",
-			"database_name": "dither-ui",
-			"database_id": "af4129b3-f188-41f5-a06a-dc9acbb22454"
 		}
 	]
 }
