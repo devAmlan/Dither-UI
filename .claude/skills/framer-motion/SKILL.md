@@ -33,7 +33,7 @@ Motion (formerly Framer Motion) is a production-ready animation library for Reac
 Convert any HTML/SVG element into an animatable component by prefixing with `motion.`:
 
 ```jsx
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 
 // Regular HTML becomes motion component
 <motion.div />
@@ -285,7 +285,7 @@ Make elements draggable with the `drag` prop:
 Animate components when they're removed from the DOM using `AnimatePresence`:
 
 ```jsx
-import { AnimatePresence } from "framer-motion"
+import { AnimatePresence } from "motion/react"
 
 // Basic exit animation
 <AnimatePresence>
@@ -548,7 +548,7 @@ Motion provides declarative gesture handlers:
 Manually control animations with the `useAnimate` hook:
 
 ```jsx
-import { useAnimate } from "framer-motion"
+import { useAnimate } from "motion/react"
 
 function Component() {
   const [scope, animate] = useAnimate()
@@ -590,7 +590,7 @@ controls.time = 0  // Seek to start
 Create spring-animated motion values:
 
 ```jsx
-import { useSpring } from "framer-motion"
+import { useSpring } from "motion/react"
 
 function Component() {
   const x = useSpring(0, { stiffness: 300, damping: 20 })
@@ -608,7 +608,7 @@ function Component() {
 Detect when an element is in viewport:
 
 ```jsx
-import { useInView } from "framer-motion"
+import { useInView } from "motion/react"
 
 function Component() {
   const ref = useRef(null)
@@ -629,7 +629,7 @@ function Component() {
 Combine Motion for React state-based animations and GSAP for complex timelines:
 
 ```jsx
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import gsap from "gsap"
 
 function Component() {
@@ -658,7 +658,7 @@ function Component() {
 Animate 3D objects using Motion values:
 
 ```jsx
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { useFrame } from "@react-three/fiber"
 
 function Box() {
@@ -690,7 +690,7 @@ function Box() {
 Animate form validation states:
 
 ```jsx
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence } from "motion/react"
 
 function FormField({ error }) {
   return (
@@ -750,7 +750,7 @@ Motion supports individual transform properties for cleaner code:
 Respect user preferences for reduced motion:
 
 ```jsx
-import { useReducedMotion } from "framer-motion"
+import { useReducedMotion } from "motion/react"
 
 function Component() {
   const shouldReduceMotion = useReducedMotion()
