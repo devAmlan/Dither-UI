@@ -39,6 +39,7 @@ import { Route as DocsIndexRouteImport } from './routes/docs.index'
 import { Route as DocsAgentsRouteImport } from './routes/docs.agents'
 import { Route as DocsAiAgentsRouteImport } from './routes/docs.ai-agents'
 import { Route as DocsInstallationRouteImport } from './routes/docs.installation'
+import { Route as DocsIntroductionRouteImport } from './routes/docs.introduction'
 import { Route as RNameRouteImport } from './routes/r.$name'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsAsciiHalftoneRouteImport } from './routes/tools.ascii-halftone'
@@ -293,6 +294,11 @@ const DocsAiAgentsRoute = DocsAiAgentsRouteImport.update({
 const DocsInstallationRoute = DocsInstallationRouteImport.update({
   id: '/installation',
   path: '/installation',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsIntroductionRoute = DocsIntroductionRouteImport.update({
+  id: '/introduction',
+  path: '/introduction',
   getParentRoute: () => DocsRoute,
 } as any)
 const RNameRoute = RNameRouteImport.update({
@@ -899,6 +905,7 @@ export interface FileRoutesByFullPath {
   '/docs/agents': typeof DocsAgentsRoute
   '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/docs/installation': typeof DocsInstallationRoute
+  '/docs/introduction': typeof DocsIntroductionRoute
   '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
@@ -1034,6 +1041,7 @@ export interface FileRoutesByTo {
   '/docs/agents': typeof DocsAgentsRoute
   '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/docs/installation': typeof DocsInstallationRoute
+  '/docs/introduction': typeof DocsIntroductionRoute
   '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
@@ -1172,6 +1180,7 @@ export interface FileRoutesById {
   '/docs/agents': typeof DocsAgentsRoute
   '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/docs/installation': typeof DocsInstallationRoute
+  '/docs/introduction': typeof DocsIntroductionRoute
   '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
@@ -1311,6 +1320,7 @@ export interface FileRouteTypes {
     | '/docs/agents'
     | '/docs/ai-agents'
     | '/docs/installation'
+    | '/docs/introduction'
     | '/r/$name'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
@@ -1446,6 +1456,7 @@ export interface FileRouteTypes {
     | '/docs/agents'
     | '/docs/ai-agents'
     | '/docs/installation'
+    | '/docs/introduction'
     | '/r/$name'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
@@ -1583,6 +1594,7 @@ export interface FileRouteTypes {
     | '/docs/agents'
     | '/docs/ai-agents'
     | '/docs/installation'
+    | '/docs/introduction'
     | '/r/$name'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
@@ -1931,6 +1943,13 @@ declare module '@tanstack/react-router' {
       path: '/installation'
       fullPath: '/docs/installation'
       preLoaderRoute: typeof DocsInstallationRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/introduction': {
+      id: '/docs/introduction'
+      path: '/introduction'
+      fullPath: '/docs/introduction'
+      preLoaderRoute: typeof DocsIntroductionRouteImport
       parentRoute: typeof DocsRoute
     }
     '/r/$name': {
@@ -2703,6 +2722,7 @@ interface DocsRouteChildren {
   DocsAgentsRoute: typeof DocsAgentsRoute
   DocsAiAgentsRoute: typeof DocsAiAgentsRoute
   DocsInstallationRoute: typeof DocsInstallationRoute
+  DocsIntroductionRoute: typeof DocsIntroductionRoute
   DocsIndexRoute: typeof DocsIndexRoute
   DocsBlocksAnalyticsBlocksRoute: typeof DocsBlocksAnalyticsBlocksRoute
   DocsBlocksAuthBlocksRoute: typeof DocsBlocksAuthBlocksRoute
@@ -2806,6 +2826,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsAgentsRoute: DocsAgentsRoute,
   DocsAiAgentsRoute: DocsAiAgentsRoute,
   DocsInstallationRoute: DocsInstallationRoute,
+  DocsIntroductionRoute: DocsIntroductionRoute,
   DocsIndexRoute: DocsIndexRoute,
   DocsBlocksAnalyticsBlocksRoute: DocsBlocksAnalyticsBlocksRoute,
   DocsBlocksAuthBlocksRoute: DocsBlocksAuthBlocksRoute,

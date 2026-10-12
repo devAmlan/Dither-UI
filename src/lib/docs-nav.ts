@@ -49,6 +49,7 @@ export const docsNav: { navMain: NavGroup[] } = {
       title: GUIDES_TITLE,
       url: "#",
       items: [
+        { title: "Introduction", url: "/docs/introduction", description: "What DitherUI is, what is inside and how it works." },
         { title: "Installation", url: "/docs/installation", description: "Register the DitherUI registry with the shadcn CLI and install components." },
         { title: "AI Agents", url: "/docs/ai-agents", description: "Use DitherUI from your coding agent: MCP server, registry and llms.txt." },
       ],

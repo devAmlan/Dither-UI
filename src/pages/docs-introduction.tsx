@@ -31,8 +31,8 @@ const item = {
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 280, damping: 26 } },
 } as const
 
-/** The docs landing page: what DitherUI is, what is inside, how to use it, and the weekly-drop promise. */
-export function DocsHome() {
+/** The Introduction guide, where /docs lands: what DitherUI is, what is inside, how to use it, and the weekly-drop promise. */
+export function IntroductionPage() {
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="space-y-10">
       <motion.div variants={item}>

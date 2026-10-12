@@ -1,4 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { DocsHome } from '@/pages/docs-home'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/docs/')({ component: DocsHome })
+export const Route = createFileRoute('/docs/')({
+  beforeLoad: () => {
+    throw redirect({ to: '/docs/introduction', statusCode: 301 })
+  },
+})
