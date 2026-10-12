@@ -76,7 +76,6 @@ export const sectionDescriptions: Record<string, string> = {
   "/docs/blocks/schedule-blocks": "Booking and scheduling layouts with animated time slots.",
   "/docs/blocks/auth-blocks": "Sign-in, sign-up and join cards.",
   "/docs/blocks/card-blocks": "Meeting, connector and score cards to drop into dashboards.",
-  "/docs/blocks/list-blocks": "Lists with animated entrances and quick actions.",
   "/docs/blocks/calendar-blocks": "Event calendars with color-coded entries.",
   "/docs/blocks/empty-state-blocks": "Friendly empty states with a clear next step.",
   "/docs/blocks/hero-blocks": "Landing hero sections with motion built in.",

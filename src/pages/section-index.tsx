@@ -45,13 +45,15 @@ export function SectionIndexPage({ section, embedded = false }: { section: Secti
   const Shell = embedded ? EmbeddedShell : PageShell
   return (
     <Shell>
+        <div className="@container">
+        <div className="flex flex-col gap-6 @2xl:flex-row @2xl:items-end @2xl:justify-between">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
           <p className="text-sm font-medium text-chart-1">{items.length} {SECTION_NOUN[section]}</p>
           <h1 className="mt-1 text-3xl font-semibold sm:text-4xl">{section}</h1>
           <p className="mt-2 text-muted-foreground">{sectionBlurbs[section]}</p>
         </motion.div>
 
-        <div className="bezel-frame-sm relative mt-6 max-w-md focus-within:border-foreground/30">
+        <div className="bezel-frame-sm relative w-full shrink-0 focus-within:border-foreground/30 @2xl:w-80">
           <SearchIcon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             type="search"
@@ -76,6 +78,8 @@ export function SectionIndexPage({ section, embedded = false }: { section: Secti
               </motion.button>
             )}
           </AnimatePresence>
+        </div>
+        </div>
         </div>
 
         <motion.ul
