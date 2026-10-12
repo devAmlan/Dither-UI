@@ -13,7 +13,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { ActionSwapButton } from "@/components/ditherui/action-swap-button"
 import { MorphSelect, type MorphSelectOption } from "@/components/ditherui/morph-select"
 
 const iconClass = "size-4 text-muted-foreground"
@@ -113,9 +113,7 @@ function RoomBookingCard({ className, ...props }: RoomBookingCardProps) {
             )
           })}
         </div>
-        <Button size="sm" className="shrink-0">
-          Book room
-        </Button>
+        <ActionSwapButton mode="pulse" idleLabel="Book room" activeLabel="Booked!" resetAfter={1600} size="sm" className="shrink-0" />
       </div>
     </div>
   )
