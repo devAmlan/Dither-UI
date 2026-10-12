@@ -2,7 +2,8 @@ import { motion } from "framer-motion"
 import { Link } from "@tanstack/react-router"
 import { CheckIcon, InfinityIcon } from "lucide-react"
 
-import { isCheckoutConfigured, openCheckout } from "@/lib/dodo-checkout"
+import { isCheckoutConfigured } from "@/lib/dodo-checkout"
+import { useCheckout } from "@/lib/use-checkout"
 import { useCurrentUser } from "@/lib/use-current-user"
 import { PlanId } from "@/lib/plan-id"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
@@ -157,6 +158,7 @@ function HireCard() {
 
 /** Free vs All-Access pricing. The All-Access button opens the hosted Dodo Payments checkout. */
 export function PricingSection() {
+  const startCheckout = useCheckout()
   const plan = useCurrentUser()?.plan
   const owned = plan === PlanId.AllAccess
   return (
@@ -187,7 +189,7 @@ export function PricingSection() {
           </Button>
         </PlanCard>
         <PlanCard plan={Plan.AllAccess} featured current={owned}>
-          <MotionButton ripple className="h-10 w-full bg-chart-1 text-black hover:bg-chart-1/85" disabled={owned || !isCheckoutConfigured} onClick={openCheckout}>
+          <MotionButton ripple className="h-10 w-full bg-chart-1 text-black hover:bg-chart-1/85" disabled={owned || !isCheckoutConfigured} onClick={startCheckout}>
             {owned ? "You own All-Access" : "Get All-Access"}
           </MotionButton>
         </PlanCard>

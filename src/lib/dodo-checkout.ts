@@ -10,9 +10,19 @@ export function parseDodoMode(value: string | undefined): DodoMode {
   return value === DodoMode.Live ? DodoMode.Live : DodoMode.Test
 }
 
-/** Pure: the hosted Dodo Payments checkout link for a product; the buyer returns to `redirectUrl` afterwards. */
-export function buildCheckoutUrl(productId: string, mode: DodoMode, redirectUrl: string) {
-  const params = new URLSearchParams({ quantity: "1", redirect_url: redirectUrl })
+export type CheckoutBuyer = { id: string; email: string }
+
+/** Dodo echoes `metadata_<key>` query params back on the payment, so the webhook can credit the account that paid. */
+export const BuyerIdMetadataKey = "userId"
+
+/** Pure: the hosted Dodo Payments checkout link for a product, pre-filled with the buyer's email and tagged with their account id; the buyer returns to `redirectUrl` afterwards. */
+export function buildCheckoutUrl(productId: string, mode: DodoMode, redirectUrl: string, buyer: CheckoutBuyer) {
+  const params = new URLSearchParams({
+    quantity: "1",
+    redirect_url: redirectUrl,
+    email: buyer.email,
+    [`metadata_${BuyerIdMetadataKey}`]: buyer.id,
+  })
   return `${CHECKOUT_HOSTS[mode]}/buy/${encodeURIComponent(productId)}?${params.toString()}`
 }
 
@@ -22,8 +32,10 @@ const MODE = parseDodoMode(import.meta.env.VITE_DODO_MODE)
 /** False until VITE_DODO_PRODUCT_ID is set, so buy buttons can disable themselves. */
 export const isCheckoutConfigured = Boolean(PRODUCT_ID)
 
-/** Sends the buyer to the hosted Dodo Payments checkout for the All-Access product, returning them to this site afterwards. */
-export function openCheckout() {
+export const WelcomePath = "/welcome"
+
+/** Sends the signed-in buyer to the hosted Dodo Payments checkout for the All-Access product, returning them to the welcome page afterwards. */
+export function openCheckout(buyer: CheckoutBuyer) {
   if (!PRODUCT_ID) return
-  window.location.assign(buildCheckoutUrl(PRODUCT_ID, MODE, window.location.origin))
+  window.location.assign(buildCheckoutUrl(PRODUCT_ID, MODE, `${window.location.origin}${WelcomePath}`, buyer))
 }

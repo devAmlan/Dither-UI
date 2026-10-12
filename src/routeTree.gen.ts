@@ -21,6 +21,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as ApiAccessRouteImport } from './routes/api.access'
 import { Route as ArchieveIndexRouteImport } from './routes/archieve.index'
 import { Route as ArchieveAgentConsoleRouteImport } from './routes/archieve.agent-console'
@@ -194,6 +195,11 @@ const ProfileRoute = ProfileRouteImport.update({
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAccessRoute = ApiAccessRouteImport.update({
@@ -828,6 +834,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
+  '/welcome': typeof WelcomeRoute
   '/api/access': typeof ApiAccessRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
@@ -954,6 +961,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
+  '/welcome': typeof WelcomeRoute
   '/api/access': typeof ApiAccessRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
@@ -1083,6 +1091,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
+  '/welcome': typeof WelcomeRoute
   '/api/access': typeof ApiAccessRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
@@ -1213,6 +1222,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/profile'
     | '/signup'
+    | '/welcome'
     | '/api/access'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
@@ -1339,6 +1349,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/profile'
     | '/signup'
+    | '/welcome'
     | '/api/access'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
@@ -1467,6 +1478,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/profile'
     | '/signup'
+    | '/welcome'
     | '/api/access'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
@@ -1596,6 +1608,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   ProfileRoute: typeof ProfileRoute
   SignupRoute: typeof SignupRoute
+  WelcomeRoute: typeof WelcomeRoute
   ApiAccessRoute: typeof ApiAccessRoute
   RNameRoute: typeof RNameRoute
   ToolsAsciiHalftoneRoute: typeof ToolsAsciiHalftoneRoute
@@ -1692,6 +1705,13 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/access': {
@@ -2734,6 +2754,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   ProfileRoute: ProfileRoute,
   SignupRoute: SignupRoute,
+  WelcomeRoute: WelcomeRoute,
   ApiAccessRoute: ApiAccessRoute,
   RNameRoute: RNameRoute,
   ToolsAsciiHalftoneRoute: ToolsAsciiHalftoneRoute,

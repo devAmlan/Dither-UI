@@ -13,3 +13,9 @@ export const getSessionUser = createServerFn({ method: 'GET' }).handler(async ()
 })
 
 export const getLoginOptions = createServerFn({ method: 'GET' }).handler(async () => getEnabledProviders())
+
+/** The signed-in user's current plan, or null when signed out. The welcome page polls this while the Dodo webhook lands. */
+export const getMyPlan = createServerFn({ method: 'GET' }).handler(async () => {
+  const session = await getAuth().api.getSession({ headers: getRequestHeaders() })
+  return session ? getPlan(session.user.id) : null
+})
