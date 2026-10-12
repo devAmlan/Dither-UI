@@ -11,7 +11,7 @@ import { AgentTaskList } from "@/components/ditherui/agent-task-list"
 import { AIQuestionnaire } from "@/components/ditherui/ai-questionnaire"
 import { AskInput } from "@/components/ask-input"
 import { Citations } from "@/components/ditherui/citations"
-import { Loader } from "@/components/ditherui/loader"
+import { FeedbackCard } from "@/components/feedback-card"
 import { DitherLoader } from "@/components/ditherui/dither-loader"
 import { ImageGeneration } from "@/components/ditherui/image-generation"
 import { ModelSelector } from "@/components/ditherui/model-selector"
@@ -318,6 +318,7 @@ const previews: Record<string, () => React.ReactNode> = {
   "hearth-dashboard": () => <Scaled zoom={0.25}><HearthDashboard /></Scaled>,
   "feature-tabs": () => <Scaled zoom={0.3}><FeatureTabs /></Scaled>,
   "empty-state-blocks": () => <Scaled zoom={0.4}><EmptyState /></Scaled>,
+  "feedback-blocks": () => <Scaled zoom={0.5}><FeedbackCard /></Scaled>,
   "feature-blocks": () => <Scaled zoom={0.3}><FeatureCards /></Scaled>,
   "form-blocks": () => <Scaled zoom={0.5}><StepForm /></Scaled>,
   "hero-blocks": () => <Scaled zoom={0.25}><HeroSection /></Scaled>,
@@ -336,7 +337,6 @@ const previews: Record<string, () => React.ReactNode> = {
   "agent-console": () => <Scaled zoom={0.45}><AgentConsole /></Scaled>,
   "agent-run": () => <Scaled zoom={0.8}><AgentRun name="Refactor agent" steps={runSteps} /></Scaled>,
   "agent-flow": () => <Scaled zoom={0.4}><AgentFlow /></Scaled>,
-  loading: () => <Loader size={24} />,
   "dither-loader": () => <DitherLoader className="justify-center" />,
   citations: () => <Scaled zoom={0.6}><Citations /></Scaled>,
   "model-selector": () => <ModelSelector />,

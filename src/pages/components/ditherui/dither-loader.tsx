@@ -10,6 +10,9 @@ import {
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { DitherOrb, DitherLoader, type DitherColor, type DitherPattern } from "@/components/ditherui/dither-loader"
 import ditherLoaderCode from "@/components/ditherui/dither-loader.tsx?raw"
+import { Separator } from "@/components/ui/separator"
+import { Loader } from "@/components/ditherui/loader"
+import loaderCode from "@/components/ditherui/loader.tsx?raw"
 
 const ditherLoaderUsageCode = `import { DitherLoader } from "@/components/ditherui/dither-loader"
 
@@ -23,6 +26,20 @@ const ditherLoaderProps = [
   { name: "color", type: '"violet" | "emerald" | "sky" | "amber" | "rose"', default: '"violet"' },
   { name: "interval", type: "number", default: "2200" },
   { name: "speed", type: "number", default: "1" },
+  { name: "paused", type: "boolean", default: "false" },
+  { name: "className", type: "string", default: "—" },
+]
+
+const loaderUsageCode = `import { Loader } from "@/components/ditherui/loader"
+
+export function Example() {
+  return <Loader variant="dither" size={24} />
+}`
+
+const loaderProps = [
+  { name: "variant", type: '"dither"', default: '"dither"' },
+  { name: "size", type: "number", default: "24" },
+  { name: "duration", type: "number", default: "1.6" },
   { name: "paused", type: "boolean", default: "false" },
   { name: "className", type: "string", default: "—" },
 ]
@@ -68,6 +85,23 @@ export function DitherLoaderPage() {
                 </div>
               </div>
             ))}
+          </div>
+        )}
+      />
+
+      <Separator />
+
+      <ComponentDocSection
+        title="Loader"
+        description="A compact loading indicator. Nine blocks in a 3x3 cube; a wave sweeps diagonally from the top-left block to the bottom-right, each block swelling from a dot to full size and dimming back."
+        component="loading"
+        code={loaderCode}
+        filename="components/ditherui/loader.tsx"
+        usageCode={loaderUsageCode}
+        props={loaderProps}
+        renderPreview={() => (
+          <div className="flex items-center justify-center py-8">
+            <Loader size={24} />
           </div>
         )}
       />

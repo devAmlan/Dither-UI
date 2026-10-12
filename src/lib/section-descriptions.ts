@@ -23,8 +23,7 @@ export const sectionDescriptions: Record<string, string> = {
   "/docs/components/agent-inline-diff": "Inline additions and removals so users can review what an agent changed.",
   "/docs/components/agent-run": "A step-by-step run timeline with tool calls and approval gates.",
   "/docs/components/agent-flow": "A draggable node canvas that runs an agent workflow, built on React Flow.",
-  "/docs/components/loading": "Loading indicators, starting with a shining 3x3 dither cube.",
-  "/docs/components/dither-loader": "Retro dithered loaders for thinking and generating states.",
+  "/docs/components/dither-loader": "Retro dithered loaders for thinking and generating states, plus a compact 3x3 cube.",
   "/docs/components/citations": "Source chips and cards that show where an answer came from.",
   "/docs/components/model-selector": "A model picker with a sliding highlight and capability hints.",
   "/docs/components/reasoning-trail": "A collapsible trail of the reasoning steps behind a response.",
@@ -126,7 +125,7 @@ const variantCounts: Record<string, number> = {
   "agent-run": 2,
   "model-selector": 2,
   "agent-task-list": 2,
-  "dither-loader": 3,
+  "dither-loader": 2,
 }
 
 export const getVariantCount = (url: string) => variantCounts[url.split("/").pop() ?? ""] ?? 1

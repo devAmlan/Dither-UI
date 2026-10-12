@@ -1,4 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { LoaderPage } from '@/pages/components/ditherui/loader'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/docs/components/loading')({ component: LoaderPage })
+// Merged into the Dither Loader page.
+export const Route = createFileRoute('/docs/components/loading')({
+  beforeLoad: () => {
+    throw redirect({ to: '/docs/components/dither-loader', statusCode: 301 })
+  },
+})
