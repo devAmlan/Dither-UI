@@ -3,7 +3,8 @@ import { motion } from "framer-motion"
 
 import { Bezel } from "@/components/bezel"
 import { CodeBlock } from "@/components/code-block"
-import { RegistryNamespace, RegistryPath, SiteUrl } from "@/lib/site-links"
+import { RegistryNamespace, RegistryPath } from "@/lib/site-links"
+import { registryConfig } from "@/lib/registry-snippets"
 
 const McpUrl = "https://mcp.ditherui.dev/mcp"
 
@@ -22,12 +23,6 @@ const mcpConfig = `{
       "url": "${McpUrl}",
       "headers": { "Authorization": "Bearer <your-api-key>" }
     }
-  }
-}`
-
-const registryConfig = `{
-  "registries": {
-    "${RegistryNamespace}": "${SiteUrl}${RegistryPath}/{name}.json"
   }
 }`
 

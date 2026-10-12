@@ -38,6 +38,7 @@ import { Route as ArchieveSketchPointerRouteImport } from './routes/archieve.ske
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
 import { Route as DocsAgentsRouteImport } from './routes/docs.agents'
 import { Route as DocsAiAgentsRouteImport } from './routes/docs.ai-agents'
+import { Route as DocsInstallationRouteImport } from './routes/docs.installation'
 import { Route as RNameRouteImport } from './routes/r.$name'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsAsciiHalftoneRouteImport } from './routes/tools.ascii-halftone'
@@ -286,6 +287,11 @@ const DocsAgentsRoute = DocsAgentsRouteImport.update({
 const DocsAiAgentsRoute = DocsAiAgentsRouteImport.update({
   id: '/ai-agents',
   path: '/ai-agents',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsInstallationRoute = DocsInstallationRouteImport.update({
+  id: '/installation',
+  path: '/installation',
   getParentRoute: () => DocsRoute,
 } as any)
 const RNameRoute = RNameRouteImport.update({
@@ -885,6 +891,7 @@ export interface FileRoutesByFullPath {
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
   '/docs/agents': typeof DocsAgentsRoute
   '/docs/ai-agents': typeof DocsAiAgentsRoute
+  '/docs/installation': typeof DocsInstallationRoute
   '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
@@ -1018,6 +1025,7 @@ export interface FileRoutesByTo {
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
   '/docs/agents': typeof DocsAgentsRoute
   '/docs/ai-agents': typeof DocsAiAgentsRoute
+  '/docs/installation': typeof DocsInstallationRoute
   '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
@@ -1154,6 +1162,7 @@ export interface FileRoutesById {
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
   '/docs/agents': typeof DocsAgentsRoute
   '/docs/ai-agents': typeof DocsAiAgentsRoute
+  '/docs/installation': typeof DocsInstallationRoute
   '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
@@ -1291,6 +1300,7 @@ export interface FileRouteTypes {
     | '/archieve/sketch-pointer'
     | '/docs/agents'
     | '/docs/ai-agents'
+    | '/docs/installation'
     | '/r/$name'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
@@ -1424,6 +1434,7 @@ export interface FileRouteTypes {
     | '/archieve/sketch-pointer'
     | '/docs/agents'
     | '/docs/ai-agents'
+    | '/docs/installation'
     | '/r/$name'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
@@ -1559,6 +1570,7 @@ export interface FileRouteTypes {
     | '/archieve/sketch-pointer'
     | '/docs/agents'
     | '/docs/ai-agents'
+    | '/docs/installation'
     | '/r/$name'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
@@ -1899,6 +1911,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-agents'
       fullPath: '/docs/ai-agents'
       preLoaderRoute: typeof DocsAiAgentsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/installation': {
+      id: '/docs/installation'
+      path: '/installation'
+      fullPath: '/docs/installation'
+      preLoaderRoute: typeof DocsInstallationRouteImport
       parentRoute: typeof DocsRoute
     }
     '/r/$name': {
@@ -2663,6 +2682,7 @@ const ArchieveRouteWithChildren = ArchieveRoute._addFileChildren(
 interface DocsRouteChildren {
   DocsAgentsRoute: typeof DocsAgentsRoute
   DocsAiAgentsRoute: typeof DocsAiAgentsRoute
+  DocsInstallationRoute: typeof DocsInstallationRoute
   DocsIndexRoute: typeof DocsIndexRoute
   DocsBlocksAnalyticsBlocksRoute: typeof DocsBlocksAnalyticsBlocksRoute
   DocsBlocksAuthBlocksRoute: typeof DocsBlocksAuthBlocksRoute
@@ -2764,6 +2784,7 @@ interface DocsRouteChildren {
 const DocsRouteChildren: DocsRouteChildren = {
   DocsAgentsRoute: DocsAgentsRoute,
   DocsAiAgentsRoute: DocsAiAgentsRoute,
+  DocsInstallationRoute: DocsInstallationRoute,
   DocsIndexRoute: DocsIndexRoute,
   DocsBlocksAnalyticsBlocksRoute: DocsBlocksAnalyticsBlocksRoute,
   DocsBlocksAuthBlocksRoute: DocsBlocksAuthBlocksRoute,
