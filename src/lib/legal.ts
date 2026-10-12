@@ -60,13 +60,13 @@ export const PrivacySections: LegalSection[] = [
       "Account data: your name, email address and profile image, from Google or GitHub, or just your email if you use an emailed link.",
       "Purchase data: the Dodo payment id, the product and the payment status. We do not receive or store your card details.",
       "API key: only a one-way hash of it is stored, never the key itself.",
-      "Technical data: sign-in sessions, and the request logs our host (Cloudflare) keeps to run and secure the service.",
+      "Technical data: sign-in sessions, the request logs our host (Cloudflare) keeps to run and secure the service, and anonymous page-view statistics (page, referrer, country, device type) from Cloudflare Web Analytics.",
     ],
   },
   {
     heading: "How we use it",
     body: [
-      "To sign you in, to unlock what you bought, to send your sign-in links, and to keep the service secure. We do not sell your data and do not use third-party advertising or analytics trackers.",
+      "To sign you in, to unlock what you bought, to send your sign-in links, and to keep the service secure. We do not sell your data and do not use advertising trackers. We measure traffic with Cloudflare Web Analytics, which is cookieless and does not track you across sites.",
     ],
   },
   {
