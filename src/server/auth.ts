@@ -17,18 +17,24 @@ export function getEnabledProviders() {
   }
 }
 
-/** `BETTER_AUTH_URL` may list several origins, comma-separated (e.g. dev ports 5173,5174,5175); the first is the fallback and each host is allowed. */
-function getBaseURL(urls: string) {
-  const origins = urls.split(',').map((u) => u.trim()).filter(Boolean)
+/** Every origin the app may be served from: `BETTER_AUTH_URL` plus the comma-separated `AUTH_EXTRA_ORIGINS` (e.g. other dev ports). */
+function getOrigins() {
+  const extra = (env.AUTH_EXTRA_ORIGINS ?? '').split(',').map((u) => u.trim()).filter(Boolean)
+  return [env.BETTER_AUTH_URL, ...extra]
+}
+
+/** One origin keeps Better Auth's plain `baseURL`; several switch it to per-request host matching, with `BETTER_AUTH_URL` as the fallback. Better Auth also reads `BETTER_AUTH_URL` itself, so that variable must stay a single URL. */
+function getBaseURL(origins: string[]) {
   if (origins.length < 2) return origins[0]
   return { allowedHosts: origins.map((o) => new URL(o).host), fallback: origins[0] }
 }
 
 /** Built per request: D1 and the secrets are only reachable from inside one. */
 export function getAuth() {
+  const origins = getOrigins()
   return betterAuth({
-    baseURL: getBaseURL(env.BETTER_AUTH_URL),
-    trustedOrigins: env.BETTER_AUTH_URL.split(',').map((u) => u.trim()),
+    baseURL: getBaseURL(origins),
+    trustedOrigins: origins,
     secret: env.BETTER_AUTH_SECRET,
     database: drizzleAdapter(getDb(), { provider: 'sqlite', schema }),
     socialProviders: {
