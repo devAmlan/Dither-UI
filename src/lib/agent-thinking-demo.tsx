@@ -4,18 +4,18 @@ import type { ThinkingSource, ThinkingStep } from "@/components/ditherui/agent-t
 
 /** Sample run shared by the docs page and the index card. */
 export const demoSources: ThinkingSource[] = [
-  { id: "notion", label: "Notion – Offsite plan", icon: <SiNotion /> },
-  { id: "x", label: "X – @lisbonguide", icon: <SiX /> },
-  { id: "wiki", label: "Wikipedia – Lisbon", icon: <SiWikipedia /> },
-  { id: "github", label: "GitHub – offsite-itinerary", icon: <SiGithub /> },
-  { id: "s5", label: "Trip notes" },
-  { id: "s6", label: "Flight options" },
-  { id: "s7", label: "Hotel shortlist" },
+  { id: "notion", label: "Notion – Q3 funnel report", icon: <SiNotion /> },
+  { id: "github", label: "GitHub – checkout-service", icon: <SiGithub /> },
+  { id: "x", label: "X – @payments_status", icon: <SiX /> },
+  { id: "wiki", label: "Wikipedia – Conversion rate", icon: <SiWikipedia /> },
+  { id: "logs", label: "Error logs" },
+  { id: "releases", label: "Release notes" },
+  { id: "analytics", label: "Analytics export" },
 ]
 
 export const demoSteps: ThinkingStep[] = [
-  { id: "read", label: "Reading 7 sources about the trip" },
-  { id: "compare", label: "Comparing flights and hotels" },
-  { id: "dates", label: "Checking dates against the team calendar" },
-  { id: "draft", label: "Drafting the offsite agenda" },
+  { id: "read", label: "Reading 7 sources about the drop" },
+  { id: "deploys", label: "Matching deploys against traffic" },
+  { id: "errors", label: "Checking error rates by region" },
+  { id: "draft", label: "Drafting a summary" },
 ]

@@ -15,14 +15,14 @@ import { demoSources, demoSteps } from "@/lib/agent-thinking-demo"
 const agentThinkingUsageCode = `import { AgentThinking } from "@/components/ditherui/agent-thinking"
 
 const sources = [
-  { id: "notion", label: "Notion – Offsite plan" },
-  { id: "wiki", label: "Wikipedia – Lisbon" },
-  { id: "x", label: "X – @lisbonguide" },
+  { id: "funnel", label: "Q3 funnel report" },
+  { id: "deploys", label: "checkout-service deploys" },
+  { id: "errors", label: "Error logs" },
 ]
 
 const steps = [
-  { id: "read", label: "Reading 3 sources about the trip" },
-  { id: "draft", label: "Drafting the offsite agenda" },
+  { id: "read", label: "Reading 3 sources about the drop" },
+  { id: "draft", label: "Drafting a summary" },
 ]
 
 export function Example() {
@@ -57,7 +57,7 @@ export function AgentThinkingPage() {
 
       <ComponentDocSection
         title="Agent Thinking"
-        description="An agent's reasoning, shown the way chat apps do: a collapsible 'Thinking 3s' header with a live timer, a search row whose source chips spring in one by one with a '+N more' overflow, then the steps it takes, each shimmering while active and settling once done. It ends on a 'Worked for 8s' header and a 'Finished thinking' check, then loops."
+        description="An agent's reasoning, shown the way chat apps do: a collapsible header with a live timer, a search row whose source chips spring in one by one with a '+N more' overflow, then the steps it takes, each shimmering while active and settling once done. It ends on a 'Worked for' summary and a check, then loops."
         component="agent-thinking"
         code={agentThinkingCode}
         filename="components/ditherui/agent-thinking.tsx"
