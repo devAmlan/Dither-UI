@@ -71,6 +71,7 @@ export const docsNav: { navMain: NavGroup[] } = {
         { title: "Image Generation", url: "/docs/components/image-generation" },
         { title: "AI Chart Card", url: "/docs/components/ai-chart-card" },
         { title: "Thinking Text", url: "/docs/components/thinking-text" },
+        { title: "Agent Thinking", url: "/docs/components/agent-thinking" },
       ],
     },
     {

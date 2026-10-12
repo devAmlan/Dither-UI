@@ -71,6 +71,7 @@ import { Route as DocsComponentsAgentFlowRouteImport } from './routes/docs.compo
 import { Route as DocsComponentsAgentInlineDiffRouteImport } from './routes/docs.components.agent-inline-diff'
 import { Route as DocsComponentsAgentRunRouteImport } from './routes/docs.components.agent-run'
 import { Route as DocsComponentsAgentTaskListRouteImport } from './routes/docs.components.agent-task-list'
+import { Route as DocsComponentsAgentThinkingRouteImport } from './routes/docs.components.agent-thinking'
 import { Route as DocsComponentsAiChartCardRouteImport } from './routes/docs.components.ai-chart-card'
 import { Route as DocsComponentsAiQuestionnaireRouteImport } from './routes/docs.components.ai-questionnaire'
 import { Route as DocsComponentsAreaChartRouteImport } from './routes/docs.components.area-chart'
@@ -460,6 +461,12 @@ const DocsComponentsAgentTaskListRoute =
   DocsComponentsAgentTaskListRouteImport.update({
     id: '/components/agent-task-list',
     path: '/components/agent-task-list',
+    getParentRoute: () => DocsRoute,
+  } as any)
+const DocsComponentsAgentThinkingRoute =
+  DocsComponentsAgentThinkingRouteImport.update({
+    id: '/components/agent-thinking',
+    path: '/components/agent-thinking',
     getParentRoute: () => DocsRoute,
   } as any)
 const DocsComponentsAiChartCardRoute =
@@ -924,6 +931,7 @@ export interface FileRoutesByFullPath {
   '/docs/components/agent-inline-diff': typeof DocsComponentsAgentInlineDiffRoute
   '/docs/components/agent-run': typeof DocsComponentsAgentRunRoute
   '/docs/components/agent-task-list': typeof DocsComponentsAgentTaskListRoute
+  '/docs/components/agent-thinking': typeof DocsComponentsAgentThinkingRoute
   '/docs/components/ai-chart-card': typeof DocsComponentsAiChartCardRoute
   '/docs/components/ai-questionnaire': typeof DocsComponentsAiQuestionnaireRoute
   '/docs/components/area-chart': typeof DocsComponentsAreaChartRoute
@@ -1058,6 +1066,7 @@ export interface FileRoutesByTo {
   '/docs/components/agent-inline-diff': typeof DocsComponentsAgentInlineDiffRoute
   '/docs/components/agent-run': typeof DocsComponentsAgentRunRoute
   '/docs/components/agent-task-list': typeof DocsComponentsAgentTaskListRoute
+  '/docs/components/agent-thinking': typeof DocsComponentsAgentThinkingRoute
   '/docs/components/ai-chart-card': typeof DocsComponentsAiChartCardRoute
   '/docs/components/ai-questionnaire': typeof DocsComponentsAiQuestionnaireRoute
   '/docs/components/area-chart': typeof DocsComponentsAreaChartRoute
@@ -1195,6 +1204,7 @@ export interface FileRoutesById {
   '/docs/components/agent-inline-diff': typeof DocsComponentsAgentInlineDiffRoute
   '/docs/components/agent-run': typeof DocsComponentsAgentRunRoute
   '/docs/components/agent-task-list': typeof DocsComponentsAgentTaskListRoute
+  '/docs/components/agent-thinking': typeof DocsComponentsAgentThinkingRoute
   '/docs/components/ai-chart-card': typeof DocsComponentsAiChartCardRoute
   '/docs/components/ai-questionnaire': typeof DocsComponentsAiQuestionnaireRoute
   '/docs/components/area-chart': typeof DocsComponentsAreaChartRoute
@@ -1333,6 +1343,7 @@ export interface FileRouteTypes {
     | '/docs/components/agent-inline-diff'
     | '/docs/components/agent-run'
     | '/docs/components/agent-task-list'
+    | '/docs/components/agent-thinking'
     | '/docs/components/ai-chart-card'
     | '/docs/components/ai-questionnaire'
     | '/docs/components/area-chart'
@@ -1467,6 +1478,7 @@ export interface FileRouteTypes {
     | '/docs/components/agent-inline-diff'
     | '/docs/components/agent-run'
     | '/docs/components/agent-task-list'
+    | '/docs/components/agent-thinking'
     | '/docs/components/ai-chart-card'
     | '/docs/components/ai-questionnaire'
     | '/docs/components/area-chart'
@@ -1603,6 +1615,7 @@ export interface FileRouteTypes {
     | '/docs/components/agent-inline-diff'
     | '/docs/components/agent-run'
     | '/docs/components/agent-task-list'
+    | '/docs/components/agent-thinking'
     | '/docs/components/ai-chart-card'
     | '/docs/components/ai-questionnaire'
     | '/docs/components/area-chart'
@@ -2142,6 +2155,13 @@ declare module '@tanstack/react-router' {
       path: '/components/agent-task-list'
       fullPath: '/docs/components/agent-task-list'
       preLoaderRoute: typeof DocsComponentsAgentTaskListRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/components/agent-thinking': {
+      id: '/docs/components/agent-thinking'
+      path: '/components/agent-thinking'
+      fullPath: '/docs/components/agent-thinking'
+      preLoaderRoute: typeof DocsComponentsAgentThinkingRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/ai-chart-card': {
@@ -2705,6 +2725,7 @@ interface DocsRouteChildren {
   DocsComponentsAgentInlineDiffRoute: typeof DocsComponentsAgentInlineDiffRoute
   DocsComponentsAgentRunRoute: typeof DocsComponentsAgentRunRoute
   DocsComponentsAgentTaskListRoute: typeof DocsComponentsAgentTaskListRoute
+  DocsComponentsAgentThinkingRoute: typeof DocsComponentsAgentThinkingRoute
   DocsComponentsAiChartCardRoute: typeof DocsComponentsAiChartCardRoute
   DocsComponentsAiQuestionnaireRoute: typeof DocsComponentsAiQuestionnaireRoute
   DocsComponentsAreaChartRoute: typeof DocsComponentsAreaChartRoute
@@ -2807,6 +2828,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsComponentsAgentInlineDiffRoute: DocsComponentsAgentInlineDiffRoute,
   DocsComponentsAgentRunRoute: DocsComponentsAgentRunRoute,
   DocsComponentsAgentTaskListRoute: DocsComponentsAgentTaskListRoute,
+  DocsComponentsAgentThinkingRoute: DocsComponentsAgentThinkingRoute,
   DocsComponentsAiChartCardRoute: DocsComponentsAiChartCardRoute,
   DocsComponentsAiQuestionnaireRoute: DocsComponentsAiQuestionnaireRoute,
   DocsComponentsAreaChartRoute: DocsComponentsAreaChartRoute,

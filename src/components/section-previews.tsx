@@ -7,6 +7,8 @@ import { AgentConsole } from "@/components/agent-console"
 import { AgentFlow } from "@/components/ditherui/agent-flow"
 import { AgentInlineDiff } from "@/components/ditherui/agent-inline-diff"
 import { AgentRun } from "@/components/ditherui/agent-run"
+import { AgentThinking } from "@/components/ditherui/agent-thinking"
+import { demoSources, demoSteps } from "@/lib/agent-thinking-demo"
 import { AgentTaskList } from "@/components/ditherui/agent-task-list"
 import { AIQuestionnaire } from "@/components/ditherui/ai-questionnaire"
 import { AskInput } from "@/components/ask-input"
@@ -331,6 +333,7 @@ const previews: Record<string, () => React.ReactNode> = {
   "dialog-blocks": () => <DialogPreview />,
   // AI Agents
   "prompt-input": () => <Scaled zoom={0.7}><PromptInput /></Scaled>,
+  "agent-thinking": () => <Scaled zoom={0.8}><AgentThinking sources={demoSources} steps={demoSteps} /></Scaled>,
   "agent-task-list": () => <Scaled zoom={0.7}><AgentTaskList tasks={agentTasks} /></Scaled>,
   "code-block": () => <Scaled zoom={0.8}><AgentCodeBlock code={"const sum = (a: number, b: number) => a + b\nconsole.info(sum(2, 3))"} lang="ts" filename="sum.ts" /></Scaled>,
   "agent-inline-diff": () => <Scaled zoom={0.65}><AgentInlineDiff lines={[...diffLines]} lang="ts" filename="format-price.ts" /></Scaled>,

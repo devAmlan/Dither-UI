@@ -18,6 +18,7 @@ export const sectionBlurbs: Record<Section, string> = {
 export const sectionDescriptions: Record<string, string> = {
   // AI Agents
   "/docs/components/prompt-input": "An auto-resizing prompt box with attachments and animated submit states.",
+  "/docs/components/agent-thinking": "A collapsible Thinking header with live timer, source chips and step-by-step reasoning.",
   "/docs/components/agent-task-list": "A live checklist that shows an agent's plan ticking off as it works.",
   "/docs/components/code-block": "Syntax-highlighted code with copy feedback and a tidy header.",
   "/docs/components/agent-inline-diff": "Inline additions and removals so users can review what an agent changed.",

@@ -68,6 +68,7 @@ export const pageAccess: Record<string, Access> = {
   "image-generation": Access.Premium,
   "ai-chart-card": Access.Premium,
   "thinking-text": Access.Free,
+  "agent-thinking": Access.Premium,
   // Blocks
   "dialog-blocks": Access.Mixed,
   "schedule-blocks": Access.Mixed,
