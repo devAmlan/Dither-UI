@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils"
-import { SubPageGroup } from "@/lib/docs-nav"
+import { SectionPath, SubPageGroup } from "@/lib/docs-nav"
 import { Link, Outlet, useLocation } from "@tanstack/react-router"
 import { motion } from "framer-motion"
 import { AppSidebar } from "@/components/app-sidebar"
@@ -29,7 +29,15 @@ const PageVariants = {
   },
 } as const
 
-const topNav = ["Components", "Blocks", "Agents"]
+// Each link also counts as current for its docs section, so the highlight follows you through /docs/<section>/...
+const topNav = [
+  { label: "Components", to: SectionPath.Components, match: [SectionPath.Components] },
+  { label: "Blocks", to: SectionPath.Blocks, match: [SectionPath.Blocks] },
+  { label: "Agents", to: SectionPath.Agents, match: [SectionPath.Agents, "/docs/ai-agents"] },
+  { label: "Free Tools", to: "/tools", match: ["/tools"] },
+] as const
+
+const isCurrent = (pathname: string, match: readonly string[]) => match.some((base) => pathname === base || pathname.startsWith(`${base}/`))
 
 // /docs/<components|blocks>/<parent>/<slug>: one item of a multi-item page, shown alone.
 const isSubPage = (pathname: string) => {
@@ -50,18 +58,15 @@ export function DocsLayout() {
         <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-3 backdrop-blur sm:gap-4 sm:px-4">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="h-4" />
-          <Link to="/" className="font-medium">
-            DitherUI
-          </Link>
-          <nav className="ml-4 hidden items-center gap-4 text-sm text-muted-foreground md:flex">
-            {topNav.map((item, i) => (
-              <a
-                key={item}
-                href="#"
-                className={i === topNav.length - 1 ? "font-medium text-foreground" : "hover:text-foreground"}
+          <nav aria-label="Main" className="hidden items-center gap-4 text-sm md:flex">
+            {topNav.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={cn("transition-colors", isCurrent(pathname, item.match) ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground")}
               >
-                {item}
-              </a>
+                {item.label}
+              </Link>
             ))}
           </nav>
           <DocsSearch />

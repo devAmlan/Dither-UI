@@ -1,3 +1,4 @@
+import { SectionPath } from "@/lib/docs-nav"
 import * as React from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Link, useRouter } from "@tanstack/react-router"
@@ -83,7 +84,7 @@ export function WelcomePage() {
             {status === WelcomeStatus.Ready && (
               <div className="mt-2 flex flex-wrap justify-center gap-3">
                 <Button asChild>
-                  <Link to="/components">Browse components</Link>
+                  <Link to={SectionPath.Components}>Browse components</Link>
                 </Button>
                 <Button asChild variant="outline">
                   <Link to="/profile">Get your API key</Link>

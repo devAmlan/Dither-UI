@@ -33,6 +33,9 @@ export const SUB_PAGE_PARENTS = {
   ],
 } as const
 
+/** Where each section's index (the card gallery) lives. Agents is /docs/agents because /docs/ai-agents is the "use it from your coding agent" guide. */
+export const SectionPath = { Components: "/docs/components", Blocks: "/docs/blocks", Agents: "/docs/agents" } as const
+
 export const SubPageGroup = { Components: "components", Blocks: "blocks" } as const
 export type SubPageGroup = (typeof SubPageGroup)[keyof typeof SubPageGroup]
 

@@ -32,7 +32,7 @@ const FRAME_MS = 1000 / 30
 const MARK_INK_VAR = "--chart-1"
 const TEXT_INK_VAR = "--foreground"
 
-const Sizes = { sm: 3, md: 4, lg: 6 } as const
+const Sizes = { xs: 2, sm: 3, md: 4, lg: 6 } as const
 type LogoSize = keyof typeof Sizes
 
 /** Pure: the wordmark as lit cell coordinates, with each letter's empty edge columns trimmed. */

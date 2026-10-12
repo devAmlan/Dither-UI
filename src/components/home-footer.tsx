@@ -8,15 +8,16 @@ import { isCheckoutConfigured } from "@/lib/dodo-checkout"
 import { useCheckout } from "@/lib/use-checkout"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
 import { LegalPath } from "@/lib/legal"
+import { SectionPath } from "@/lib/docs-nav"
 import { MotionButton } from "@/components/ditherui/motion-button"
 
 const FOOTER_COLUMNS = [
   {
     title: "Library",
     links: [
-      { label: "Components", to: "/components" },
-      { label: "Blocks", to: "/blocks" },
-      { label: "AI Agents", to: "/ai-agents" },
+      { label: "Components", to: SectionPath.Components },
+      { label: "Blocks", to: SectionPath.Blocks },
+      { label: "AI Agents", to: SectionPath.Agents },
       { label: "Dither Stack", to: "/dither-stack" },
     ],
   },

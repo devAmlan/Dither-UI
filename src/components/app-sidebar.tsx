@@ -17,7 +17,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 import { SidebarPromo } from "@/components/sidebar-promo"
-import { GalleryVerticalEndIcon } from "lucide-react"
+import { DitherLogo } from "@/components/dither-logo"
 import { GUIDES_TITLE, docsNav as data } from "@/lib/docs-nav"
 
 // The pill slides straight to the new item on a critically damped spring: no stretch, no overshoot, same height as the item.
@@ -149,16 +149,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link to="/">
-                <motion.div
-                  whileHover={{ rotate: -8, scale: 1.06 }}
-                  whileTap={{ scale: 0.96 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                  className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
-                >
-                  <GalleryVerticalEndIcon className="size-4" />
-                </motion.div>
-                <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="font-semibold tracking-tight">DitherUI</span>
+                <div className="flex flex-col gap-1.5 leading-none">
+                  <DitherLogo size="xs" />
                   <span className="text-xs text-muted-foreground">Documentation · v1.0.0</span>
                 </div>
               </Link>

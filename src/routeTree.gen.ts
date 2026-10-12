@@ -36,6 +36,7 @@ import { Route as ArchievePopoverRouteImport } from './routes/archieve.popover'
 import { Route as ArchieveSheetRouteImport } from './routes/archieve.sheet'
 import { Route as ArchieveSketchPointerRouteImport } from './routes/archieve.sketch-pointer'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as DocsAgentsRouteImport } from './routes/docs.agents'
 import { Route as DocsAiAgentsRouteImport } from './routes/docs.ai-agents'
 import { Route as RNameRouteImport } from './routes/r.$name'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
@@ -46,6 +47,7 @@ import { Route as ToolsDitherGradientRouteImport } from './routes/tools.dither-g
 import { Route as ToolsSpringEasingRouteImport } from './routes/tools.spring-easing'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as ApiWebhooksDodoRouteImport } from './routes/api.webhooks.dodo'
+import { Route as DocsBlocksIndexRouteImport } from './routes/docs.blocks.index'
 import { Route as DocsBlocksAnalyticsBlocksRouteImport } from './routes/docs.blocks.analytics-blocks'
 import { Route as DocsBlocksAuthBlocksRouteImport } from './routes/docs.blocks.auth-blocks'
 import { Route as DocsBlocksBlogBlocksRouteImport } from './routes/docs.blocks.blog-blocks'
@@ -62,6 +64,7 @@ import { Route as DocsBlocksHeroBlocksRouteImport } from './routes/docs.blocks.h
 import { Route as DocsBlocksListBlocksRouteImport } from './routes/docs.blocks.list-blocks'
 import { Route as DocsBlocksScheduleBlocksRouteImport } from './routes/docs.blocks.schedule-blocks'
 import { Route as DocsBlocksSearchBlocksRouteImport } from './routes/docs.blocks.search-blocks'
+import { Route as DocsComponentsIndexRouteImport } from './routes/docs.components.index'
 import { Route as DocsComponentsAccordionRouteImport } from './routes/docs.components.accordion'
 import { Route as DocsComponentsAgentFlowRouteImport } from './routes/docs.components.agent-flow'
 import { Route as DocsComponentsAgentInlineDiffRouteImport } from './routes/docs.components.agent-inline-diff'
@@ -275,6 +278,11 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsAgentsRoute = DocsAgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsAiAgentsRoute = DocsAiAgentsRouteImport.update({
   id: '/ai-agents',
   path: '/ai-agents',
@@ -324,6 +332,11 @@ const ApiWebhooksDodoRoute = ApiWebhooksDodoRouteImport.update({
   id: '/api/webhooks/dodo',
   path: '/api/webhooks/dodo',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DocsBlocksIndexRoute = DocsBlocksIndexRouteImport.update({
+  id: '/blocks/',
+  path: '/blocks/',
+  getParentRoute: () => DocsRoute,
 } as any)
 const DocsBlocksAnalyticsBlocksRoute =
   DocsBlocksAnalyticsBlocksRouteImport.update({
@@ -409,6 +422,11 @@ const DocsBlocksScheduleBlocksRoute =
 const DocsBlocksSearchBlocksRoute = DocsBlocksSearchBlocksRouteImport.update({
   id: '/blocks/search-blocks',
   path: '/blocks/search-blocks',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsComponentsIndexRoute = DocsComponentsIndexRouteImport.update({
+  id: '/components/',
+  path: '/components/',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsComponentsAccordionRoute = DocsComponentsAccordionRouteImport.update({
@@ -865,6 +883,7 @@ export interface FileRoutesByFullPath {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/docs/agents': typeof DocsAgentsRoute
   '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
@@ -947,6 +966,8 @@ export interface FileRoutesByFullPath {
   '/docs/components/time-picker': typeof DocsComponentsTimePickerRoute
   '/docs/components/toast': typeof DocsComponentsToastRoute
   '/docs/components/tooltip': typeof DocsComponentsTooltipRoute
+  '/docs/blocks/': typeof DocsBlocksIndexRoute
+  '/docs/components/': typeof DocsComponentsIndexRoute
   '/docs/blocks/analytics-blocks/$sub': typeof DocsBlocksAnalyticsBlocksSubRoute
   '/docs/blocks/auth-blocks/$sub': typeof DocsBlocksAuthBlocksSubRoute
   '/docs/blocks/blog-blocks/$sub': typeof DocsBlocksBlogBlocksSubRoute
@@ -995,6 +1016,7 @@ export interface FileRoutesByTo {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/docs/agents': typeof DocsAgentsRoute
   '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
@@ -1077,6 +1099,8 @@ export interface FileRoutesByTo {
   '/docs/components/time-picker': typeof DocsComponentsTimePickerRoute
   '/docs/components/toast': typeof DocsComponentsToastRoute
   '/docs/components/tooltip': typeof DocsComponentsTooltipRoute
+  '/docs/blocks': typeof DocsBlocksIndexRoute
+  '/docs/components': typeof DocsComponentsIndexRoute
   '/docs/blocks/analytics-blocks/$sub': typeof DocsBlocksAnalyticsBlocksSubRoute
   '/docs/blocks/auth-blocks/$sub': typeof DocsBlocksAuthBlocksSubRoute
   '/docs/blocks/blog-blocks/$sub': typeof DocsBlocksBlogBlocksSubRoute
@@ -1128,6 +1152,7 @@ export interface FileRoutesById {
   '/archieve/popover': typeof ArchievePopoverRoute
   '/archieve/sheet': typeof ArchieveSheetRoute
   '/archieve/sketch-pointer': typeof ArchieveSketchPointerRoute
+  '/docs/agents': typeof DocsAgentsRoute
   '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
@@ -1210,6 +1235,8 @@ export interface FileRoutesById {
   '/docs/components/time-picker': typeof DocsComponentsTimePickerRoute
   '/docs/components/toast': typeof DocsComponentsToastRoute
   '/docs/components/tooltip': typeof DocsComponentsTooltipRoute
+  '/docs/blocks/': typeof DocsBlocksIndexRoute
+  '/docs/components/': typeof DocsComponentsIndexRoute
   '/docs/blocks/analytics-blocks_/$sub': typeof DocsBlocksAnalyticsBlocksSubRoute
   '/docs/blocks/auth-blocks_/$sub': typeof DocsBlocksAuthBlocksSubRoute
   '/docs/blocks/blog-blocks_/$sub': typeof DocsBlocksBlogBlocksSubRoute
@@ -1262,6 +1289,7 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/docs/agents'
     | '/docs/ai-agents'
     | '/r/$name'
     | '/tools/ascii-halftone'
@@ -1344,6 +1372,8 @@ export interface FileRouteTypes {
     | '/docs/components/time-picker'
     | '/docs/components/toast'
     | '/docs/components/tooltip'
+    | '/docs/blocks/'
+    | '/docs/components/'
     | '/docs/blocks/analytics-blocks/$sub'
     | '/docs/blocks/auth-blocks/$sub'
     | '/docs/blocks/blog-blocks/$sub'
@@ -1392,6 +1422,7 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/docs/agents'
     | '/docs/ai-agents'
     | '/r/$name'
     | '/tools/ascii-halftone'
@@ -1474,6 +1505,8 @@ export interface FileRouteTypes {
     | '/docs/components/time-picker'
     | '/docs/components/toast'
     | '/docs/components/tooltip'
+    | '/docs/blocks'
+    | '/docs/components'
     | '/docs/blocks/analytics-blocks/$sub'
     | '/docs/blocks/auth-blocks/$sub'
     | '/docs/blocks/blog-blocks/$sub'
@@ -1524,6 +1557,7 @@ export interface FileRouteTypes {
     | '/archieve/popover'
     | '/archieve/sheet'
     | '/archieve/sketch-pointer'
+    | '/docs/agents'
     | '/docs/ai-agents'
     | '/r/$name'
     | '/tools/ascii-halftone'
@@ -1606,6 +1640,8 @@ export interface FileRouteTypes {
     | '/docs/components/time-picker'
     | '/docs/components/toast'
     | '/docs/components/tooltip'
+    | '/docs/blocks/'
+    | '/docs/components/'
     | '/docs/blocks/analytics-blocks_/$sub'
     | '/docs/blocks/auth-blocks_/$sub'
     | '/docs/blocks/blog-blocks_/$sub'
@@ -1851,6 +1887,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsIndexRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/agents': {
+      id: '/docs/agents'
+      path: '/agents'
+      fullPath: '/docs/agents'
+      preLoaderRoute: typeof DocsAgentsRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/ai-agents': {
       id: '/docs/ai-agents'
       path: '/ai-agents'
@@ -1920,6 +1963,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/webhooks/dodo'
       preLoaderRoute: typeof ApiWebhooksDodoRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/docs/blocks/': {
+      id: '/docs/blocks/'
+      path: '/blocks'
+      fullPath: '/docs/blocks/'
+      preLoaderRoute: typeof DocsBlocksIndexRouteImport
+      parentRoute: typeof DocsRoute
     }
     '/docs/blocks/analytics-blocks': {
       id: '/docs/blocks/analytics-blocks'
@@ -2031,6 +2081,13 @@ declare module '@tanstack/react-router' {
       path: '/blocks/search-blocks'
       fullPath: '/docs/blocks/search-blocks'
       preLoaderRoute: typeof DocsBlocksSearchBlocksRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/components/': {
+      id: '/docs/components/'
+      path: '/components'
+      fullPath: '/docs/components/'
+      preLoaderRoute: typeof DocsComponentsIndexRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/components/accordion': {
@@ -2604,6 +2661,7 @@ const ArchieveRouteWithChildren = ArchieveRoute._addFileChildren(
 )
 
 interface DocsRouteChildren {
+  DocsAgentsRoute: typeof DocsAgentsRoute
   DocsAiAgentsRoute: typeof DocsAiAgentsRoute
   DocsIndexRoute: typeof DocsIndexRoute
   DocsBlocksAnalyticsBlocksRoute: typeof DocsBlocksAnalyticsBlocksRoute
@@ -2676,6 +2734,8 @@ interface DocsRouteChildren {
   DocsComponentsTimePickerRoute: typeof DocsComponentsTimePickerRoute
   DocsComponentsToastRoute: typeof DocsComponentsToastRoute
   DocsComponentsTooltipRoute: typeof DocsComponentsTooltipRoute
+  DocsBlocksIndexRoute: typeof DocsBlocksIndexRoute
+  DocsComponentsIndexRoute: typeof DocsComponentsIndexRoute
   DocsBlocksAnalyticsBlocksSubRoute: typeof DocsBlocksAnalyticsBlocksSubRoute
   DocsBlocksAuthBlocksSubRoute: typeof DocsBlocksAuthBlocksSubRoute
   DocsBlocksBlogBlocksSubRoute: typeof DocsBlocksBlogBlocksSubRoute
@@ -2702,6 +2762,7 @@ interface DocsRouteChildren {
 }
 
 const DocsRouteChildren: DocsRouteChildren = {
+  DocsAgentsRoute: DocsAgentsRoute,
   DocsAiAgentsRoute: DocsAiAgentsRoute,
   DocsIndexRoute: DocsIndexRoute,
   DocsBlocksAnalyticsBlocksRoute: DocsBlocksAnalyticsBlocksRoute,
@@ -2774,6 +2835,8 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsComponentsTimePickerRoute: DocsComponentsTimePickerRoute,
   DocsComponentsToastRoute: DocsComponentsToastRoute,
   DocsComponentsTooltipRoute: DocsComponentsTooltipRoute,
+  DocsBlocksIndexRoute: DocsBlocksIndexRoute,
+  DocsComponentsIndexRoute: DocsComponentsIndexRoute,
   DocsBlocksAnalyticsBlocksSubRoute: DocsBlocksAnalyticsBlocksSubRoute,
   DocsBlocksAuthBlocksSubRoute: DocsBlocksAuthBlocksSubRoute,
   DocsBlocksBlogBlocksSubRoute: DocsBlocksBlogBlocksSubRoute,

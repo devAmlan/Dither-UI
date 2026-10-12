@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router"
 import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { docsNav } from "@/lib/docs-nav"
+import { SectionPath, docsNav } from "@/lib/docs-nav"
 import { Section } from "@/lib/section-descriptions"
 import { DitherSpotlight } from "@/components/dither-spotlight"
 import { SectionPreview } from "@/components/section-previews"
@@ -27,7 +27,7 @@ const Feature = "lg:col-span-2 lg:row-span-2"
 const SECTIONS: BentoSection[] = [
   {
     section: Section.Components,
-    to: "/components",
+    to: SectionPath.Components,
     eyebrowNoun: "components",
     heading: "Components that move.",
     blurb: "Every primitive ships with springs, shared highlights and micro-interactions already built in.",
@@ -42,7 +42,7 @@ const SECTIONS: BentoSection[] = [
   },
   {
     section: Section.Agents,
-    to: "/ai-agents",
+    to: SectionPath.Agents,
     eyebrowNoun: "AI agent pieces",
     heading: "Interfaces for AI agents.",
     blurb: "Chat, tool calls, reasoning and runs: the screens every agent product ends up building, done.",
@@ -55,7 +55,7 @@ const SECTIONS: BentoSection[] = [
   },
   {
     section: Section.Blocks,
-    to: "/blocks",
+    to: SectionPath.Blocks,
     eyebrowNoun: "block pages",
     heading: "Whole screens, ready to paste.",
     blurb: "Real compositions of the components: dashboards, sign-up, schedules and empty states.",

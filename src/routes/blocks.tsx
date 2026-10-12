@@ -1,7 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { SectionIndexPage } from '@/pages/section-index'
-import { Section } from '@/lib/section-descriptions'
+import { createFileRoute, redirect } from '@tanstack/react-router'
+import { SectionPath } from '@/lib/docs-nav'
 
+// The gallery moved into the docs; old links keep working.
 export const Route = createFileRoute('/blocks')({
-  component: () => <SectionIndexPage section={Section.Blocks} />,
+  beforeLoad: () => {
+    throw redirect({ to: SectionPath.Blocks, statusCode: 301 })
+  },
 })

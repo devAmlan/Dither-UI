@@ -50,7 +50,7 @@ export function DocsSearch() {
         <SearchIcon className="size-4" />
       </motion.button>
 
-      <CommandDialog open={open} onOpenChange={setOpen} className="bezel-frame rounded-2xl! p-1.5! sm:max-w-2xl" title="Search" description="Search components and blocks">
+      <CommandDialog open={open} onOpenChange={setOpen} className="top-1/2 -translate-y-1/2 bezel-frame rounded-2xl! p-1.5! sm:max-w-2xl" title="Search" description="Search components and blocks">
         <Command className="bezel-surface rounded-xl! bg-background! p-0! [&_[data-slot=command-input-wrapper]]:p-3 [&_[data-slot=command-input-wrapper]]:pb-2">
           <CommandInput large placeholder="Search components, blocks..." />
           <CommandList className="max-h-96 px-2 pb-2">

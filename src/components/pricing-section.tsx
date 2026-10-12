@@ -1,3 +1,4 @@
+import { SectionPath } from "@/lib/docs-nav"
 import { motion } from "framer-motion"
 import { Link } from "@tanstack/react-router"
 import { CheckIcon, InfinityIcon } from "lucide-react"
@@ -185,7 +186,7 @@ export function PricingSection() {
         <DropsPanel />
         <PlanCard plan={Plan.Free} current={plan === PlanId.Free}>
           <Button asChild variant="outline" className="h-10 w-full">
-            <Link to="/components">Browse components</Link>
+            <Link to={SectionPath.Components}>Browse components</Link>
           </Button>
         </PlanCard>
         <PlanCard plan={Plan.AllAccess} featured current={owned}>

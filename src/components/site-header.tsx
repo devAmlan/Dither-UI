@@ -6,6 +6,7 @@ import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { XProfile } from "@/lib/site-links"
+import { SectionPath } from "@/lib/docs-nav"
 import { DitherLogo } from "@/components/dither-logo"
 import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -15,9 +16,9 @@ const LibraryKey = "library"
 const LibraryTag = "New"
 
 const libraryLinks = [
-  { label: "Components", to: "/components", description: "Animated primitives you copy and own.", tag: undefined },
-  { label: "Blocks", to: "/blocks", description: "Finished sections, ready to drop in.", tag: undefined },
-  { label: "AI Agents", to: "/ai-agents", description: "Agent UI pieces and the MCP server.", tag: undefined },
+  { label: "Components", to: SectionPath.Components, description: "Animated primitives you copy and own.", tag: undefined },
+  { label: "Blocks", to: SectionPath.Blocks, description: "Finished sections, ready to drop in.", tag: undefined },
+  { label: "AI Agents", to: SectionPath.Agents, description: "Agent UI pieces and the MCP server.", tag: undefined },
   { label: "Dither Stack", to: "/dither-stack", description: "The signature dithered pieces.", tag: LibraryTag },
 ] as const
 
@@ -66,7 +67,7 @@ export function SiteHeader() {
   return (
     <header className="relative z-30 mx-auto flex max-w-screen-2xl items-center justify-between gap-4 px-4 py-5">
       <Link to="/" aria-label="DitherUI home">
-        <DitherLogo size="sm" />
+        <DitherLogo size="xs" />
       </Link>
 
       <nav aria-label="Main" className="flex items-center gap-1">

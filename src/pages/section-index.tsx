@@ -22,7 +22,19 @@ const item = {
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 26 } },
 } as const
 
-export function SectionIndexPage({ section }: { section: Section }) {
+function PageShell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="min-h-svh bg-background">
+      <SiteHeader />
+      <main className="mx-auto max-w-screen-2xl px-4 pb-20 pt-10">{children}</main>
+    </div>
+  )
+}
+
+const EmbeddedShell = ({ children }: { children: React.ReactNode }) => <div>{children}</div>
+
+/** `embedded` renders just the gallery, for use inside the docs layout, which already has its own header and padding. */
+export function SectionIndexPage({ section, embedded = false }: { section: Section; embedded?: boolean }) {
   const [query, setQuery] = React.useState("")
   const items = docsNav.navMain.find((group) => group.title === section)?.items ?? []
   const needle = query.trim().toLowerCase()
@@ -30,10 +42,9 @@ export function SectionIndexPage({ section }: { section: Section }) {
     (entry) => entry.title.toLowerCase().includes(needle) || (sectionDescriptions[entry.url] ?? "").toLowerCase().includes(needle),
   )
 
+  const Shell = embedded ? EmbeddedShell : PageShell
   return (
-    <div className="min-h-svh bg-background">
-      <SiteHeader />
-      <main className="mx-auto max-w-screen-2xl px-4 pb-20 pt-10">
+    <Shell>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
           <p className="text-sm font-medium text-chart-1">{items.length} {SECTION_NOUN[section]}</p>
           <h1 className="mt-1 text-3xl font-semibold sm:text-4xl">{section}</h1>
@@ -104,7 +115,6 @@ export function SectionIndexPage({ section }: { section: Section }) {
             Nothing matches &ldquo;{query.trim()}&rdquo; in {section}.
           </motion.p>
         )}
-      </main>
-    </div>
+    </Shell>
   )
 }
