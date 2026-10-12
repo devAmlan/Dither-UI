@@ -19,8 +19,11 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as IsometricIllustrationsRouteImport } from './routes/isometric-illustrations'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as ApiAccessRouteImport } from './routes/api.access'
 import { Route as ArchieveIndexRouteImport } from './routes/archieve.index'
@@ -187,14 +190,29 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RefundsRoute = RefundsRouteImport.update({
+  id: '/refunds',
+  path: '/refunds',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WelcomeRoute = WelcomeRouteImport.update({
@@ -832,8 +850,11 @@ export interface FileRoutesByFullPath {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
+  '/refunds': typeof RefundsRoute
   '/signup': typeof SignupRoute
+  '/terms': typeof TermsRoute
   '/welcome': typeof WelcomeRoute
   '/api/access': typeof ApiAccessRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
@@ -959,8 +980,11 @@ export interface FileRoutesByTo {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
+  '/refunds': typeof RefundsRoute
   '/signup': typeof SignupRoute
+  '/terms': typeof TermsRoute
   '/welcome': typeof WelcomeRoute
   '/api/access': typeof ApiAccessRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
@@ -1089,8 +1113,11 @@ export interface FileRoutesById {
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
+  '/refunds': typeof RefundsRoute
   '/signup': typeof SignupRoute
+  '/terms': typeof TermsRoute
   '/welcome': typeof WelcomeRoute
   '/api/access': typeof ApiAccessRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
@@ -1220,8 +1247,11 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/privacy'
     | '/profile'
+    | '/refunds'
     | '/signup'
+    | '/terms'
     | '/welcome'
     | '/api/access'
     | '/archieve/agent-console'
@@ -1347,8 +1377,11 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/privacy'
     | '/profile'
+    | '/refunds'
     | '/signup'
+    | '/terms'
     | '/welcome'
     | '/api/access'
     | '/archieve/agent-console'
@@ -1476,8 +1509,11 @@ export interface FileRouteTypes {
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
+    | '/privacy'
     | '/profile'
+    | '/refunds'
     | '/signup'
+    | '/terms'
     | '/welcome'
     | '/api/access'
     | '/archieve/agent-console'
@@ -1606,8 +1642,11 @@ export interface RootRouteChildren {
   IsometricIllustrationsRoute: typeof IsometricIllustrationsRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
+  RefundsRoute: typeof RefundsRoute
   SignupRoute: typeof SignupRoute
+  TermsRoute: typeof TermsRoute
   WelcomeRoute: typeof WelcomeRoute
   ApiAccessRoute: typeof ApiAccessRoute
   RNameRoute: typeof RNameRoute
@@ -1693,6 +1732,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile': {
       id: '/profile'
       path: '/profile'
@@ -1700,11 +1746,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/refunds': {
+      id: '/refunds'
+      path: '/refunds'
+      fullPath: '/refunds'
+      preLoaderRoute: typeof RefundsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/welcome': {
@@ -2752,8 +2812,11 @@ const rootRouteChildren: RootRouteChildren = {
   IsometricIllustrationsRoute: IsometricIllustrationsRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
+  RefundsRoute: RefundsRoute,
   SignupRoute: SignupRoute,
+  TermsRoute: TermsRoute,
   WelcomeRoute: WelcomeRoute,
   ApiAccessRoute: ApiAccessRoute,
   RNameRoute: RNameRoute,

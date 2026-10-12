@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { isCheckoutConfigured } from "@/lib/dodo-checkout"
 import { useCheckout } from "@/lib/use-checkout"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
+import { LegalPath } from "@/lib/legal"
 import { MotionButton } from "@/components/ditherui/motion-button"
 
 const FOOTER_COLUMNS = [
@@ -25,6 +26,14 @@ const FOOTER_COLUMNS = [
       { label: "Docs", to: "/docs" },
       { label: "Free tools", to: "/tools" },
       { label: "Pricing", to: "/pricing" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Terms", to: LegalPath.Terms },
+      { label: "Privacy", to: LegalPath.Privacy },
+      { label: "Refunds", to: LegalPath.Refunds },
     ],
   },
 ] as const
