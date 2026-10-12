@@ -1,24 +1,38 @@
 import * as React from "react"
-import { Link, useRouterState } from "@tanstack/react-router"
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router"
 import { AnimatePresence, motion } from "framer-motion"
 import { SiX } from "@icons-pack/react-simple-icons"
-import { MenuIcon, XIcon } from "lucide-react"
+import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { XProfile } from "@/lib/site-links"
 import { DitherLogo } from "@/components/dither-logo"
 import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ditherui/motion-dropdown-menu"
+
+const LibraryKey = "library"
+const LibraryTag = "New"
+
+const libraryLinks = [
+  { label: "Components", to: "/components", description: "Animated primitives you copy and own.", tag: undefined },
+  { label: "Blocks", to: "/blocks", description: "Finished sections, ready to drop in.", tag: undefined },
+  { label: "AI Agents", to: "/ai-agents", description: "Agent UI pieces and the MCP server.", tag: undefined },
+  { label: "Dither Stack", to: "/dither-stack", description: "The signature dithered pieces.", tag: LibraryTag },
+] as const
 
 const navLinks = [
-  { label: "AI Agents", to: "/ai-agents" },
-  { label: "Components", to: "/components" },
-  { label: "Blocks", to: "/blocks" },
-  { label: "Dither Stack", to: "/dither-stack" },
   { label: "Docs", to: "/docs" },
   { label: "Free Tools", to: "/tools" },
   { label: "Pricing", to: "/pricing" },
 ] as const
+
+/** Flat list for the mobile menu: the Library entries sit inline, in the same order as the desktop dropdown. */
+const mobileLinks = [...libraryLinks, ...navLinks] as ReadonlyArray<{ label: string; to: string; tag?: string }>
+
+const Tag = ({ children }: { children: React.ReactNode }) => (
+  <span className="rounded-full bg-chart-1/15 px-1.5 py-0.5 text-[10px] leading-none font-medium text-chart-1">{children}</span>
+)
 
 const Spring = { type: "spring", stiffness: 500, damping: 36 } as const
 
@@ -34,9 +48,11 @@ function isActivePath(pathname: string, to: string) {
 /** The site navbar: a pill glides under the hovered link, the current page gets a dot, and below `lg` the links fold into an animated menu. */
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const navigate = useNavigate()
   const pillId = React.useId()
   const [hovered, setHovered] = React.useState<string | null>(null)
   const [menuOpen, setMenuOpen] = React.useState(false)
+  const libraryActive = libraryLinks.some((link) => isActivePath(pathname, link.to))
 
   React.useEffect(() => {
     if (!menuOpen) return
@@ -55,6 +71,40 @@ export function SiteHeader() {
 
       <nav aria-label="Main" className="flex items-center gap-1">
         <ul className="hidden items-center lg:flex" onMouseLeave={() => setHovered(null)}>
+          <li className="relative">
+            {hovered === LibraryKey && <motion.span layoutId={pillId} transition={Spring} className="absolute inset-0 rounded-md bg-muted" />}
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                onMouseEnter={() => setHovered(LibraryKey)}
+                onFocus={() => setHovered(LibraryKey)}
+                className={cn(
+                  "group relative flex cursor-pointer items-center gap-1 rounded-md px-3 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+                  libraryActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                Library
+                <ChevronDownIcon className="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
+                {libraryActive && <motion.span layoutId={`${pillId}-dot`} transition={Spring} className="size-1.5 rounded-full bg-chart-1" />}
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" sideOffset={8} wrapperClassName="w-64" className="p-1.5">
+                {libraryLinks.map((link) => (
+                  <DropdownMenuItem
+                    key={link.to}
+                    onSelect={() => void navigate({ to: link.to })}
+                    className="cursor-pointer items-start rounded-lg px-2.5 py-2"
+                  >
+                    <span className="flex flex-col gap-0.5">
+                      <span className="flex items-center gap-2 font-medium">
+                        {link.label}
+                        {link.tag && <Tag>{link.tag}</Tag>}
+                      </span>
+                      <span className="text-xs text-muted-foreground">{link.description}</span>
+                    </span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </li>
           {navLinks.map((link) => {
             const active = isActivePath(pathname, link.to)
             return (
@@ -128,7 +178,7 @@ export function SiteHeader() {
             className="absolute inset-x-4 top-full origin-top rounded-3xl border bg-card p-2 shadow-xl lg:hidden"
           >
             <motion.ul initial="hidden" animate="visible" transition={{ staggerChildren: 0.05, delayChildren: 0.05 }} className="flex flex-col gap-1">
-              {navLinks.map((link) => (
+              {mobileLinks.map((link) => (
                 <motion.li key={link.to} variants={menuItemVariants}>
                   <Link
                     to={link.to}
@@ -138,7 +188,10 @@ export function SiteHeader() {
                       isActivePath(pathname, link.to) ? "bg-muted/60 text-foreground" : "text-muted-foreground"
                     )}
                   >
-                    {link.label}
+                    <span className="flex items-center gap-2">
+                      {link.label}
+                      {link.tag && <Tag>{link.tag}</Tag>}
+                    </span>
                     {isActivePath(pathname, link.to) && <span className="size-1.5 rounded-full bg-chart-1" />}
                   </Link>
                 </motion.li>

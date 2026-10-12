@@ -85,10 +85,14 @@ function DropdownMenuTrigger(props: DropdownMenuTriggerProps) {
   return <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
 }
 
-export type DropdownMenuContentProps = React.ComponentProps<typeof DropdownMenuPrimitive.Content>
+export type DropdownMenuContentProps = React.ComponentProps<typeof DropdownMenuPrimitive.Content> & {
+  /** Classes for the outer positioned wrapper, which is trigger-width by default; pass a `w-*` here to widen the menu. */
+  wrapperClassName?: string
+}
 
 function DropdownMenuContent({
   className,
+  wrapperClassName,
   align = "start",
   sideOffset = 4,
   children,
@@ -106,7 +110,7 @@ function DropdownMenuContent({
             forceMount
             sideOffset={sideOffset}
             align={align}
-            className="z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-32 overflow-hidden rounded-lg"
+            className={cn("z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-32 overflow-hidden rounded-lg", wrapperClassName)}
             {...props}
           >
             <motion.div
