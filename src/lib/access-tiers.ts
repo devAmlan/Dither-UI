@@ -5,11 +5,11 @@
 export const Access = { Free: "free", Premium: "premium", Mixed: "mixed" } as const
 export type Access = (typeof Access)[keyof typeof Access]
 
-/** While true every docs page and section is free, whatever the tables below say, except the AI agent pages listed in `PaidAgentPages`. Set to false to bring back all the All-Access tiers. See LAUNCH-LOG.md. */
+/** While true every docs page and section is free, whatever the tables below say, except the pages listed in `PaidPages` and the sections in `PaidSections`. Set to false to bring back all the All-Access tiers. See LAUNCH-LOG.md. */
 export const AllComponentsFree: boolean = true
 
-/** AI agent pages that stay paid (and hidden before launch) even while everything else is free. The other agent pages (Prompt Input, Agent Task List, Code Block, Inline Diff, Dither Loader, Citations, Model Selector, Image Generation, Thinking Text) are free. */
-export const PaidAgentPages: readonly string[] = ["agent-run", "agent-flow", "agent-console", "reasoning-trail", "ask-input", "ai-questionnaire", "ai-chart-card", "agent-thinking", "loading"]
+/** Pages that stay paid (and hidden before launch) even while everything else is free: the paid AI agent pages plus a few components. The free agent pages (Prompt Input, Agent Task List, Code Block, Inline Diff, Dither Loader, Citations, Model Selector, Image Generation, Thinking Text) are free. */
+export const PaidPages: readonly string[] = ["agent-run", "agent-flow", "agent-console", "reasoning-trail", "ask-input", "ai-questionnaire", "ai-chart-card", "agent-thinking", "loading", "morph-select", "people-picker", "mention-input", "split-button", "logo-marquee"]
 
 export const pageAccess: Record<string, Access> = {
   // Components
@@ -31,7 +31,7 @@ export const pageAccess: Record<string, Access> = {
   "icon-transition": Access.Free,
   badge: Access.Free,
   progress: Access.Free,
-  slider: Access.Free,
+  slider: Access.Mixed,
   textarea: Access.Free,
   pagination: Access.Free,
   breadcrumb: Access.Free,
@@ -44,12 +44,12 @@ export const pageAccess: Record<string, Access> = {
   "date-picker": Access.Premium,
   "time-picker": Access.Premium,
   "color-picker": Access.Premium,
-  "split-button": Access.Free,
+  "split-button": Access.Premium,
   skeleton: Access.Mixed,
   toast: Access.Free,
-  "logo-marquee": Access.Free,
+  "logo-marquee": Access.Premium,
   "people-picker": Access.Premium,
-  "dropdown-menu": Access.Free,
+  "dropdown-menu": Access.Mixed,
   "mention-input": Access.Premium,
   "sketch-pointer": Access.Premium,
   chart: Access.Mixed,
@@ -100,6 +100,11 @@ export const pageAccess: Record<string, Access> = {
 export const PaidSections: Record<string, readonly string[]> = {
   "dither-loader": ["loading"],
   citations: ["citations-numbered"],
+  dialog: ["center-morph-dialog"],
+  accordion: ["faq-accordion"],
+  slider: ["slosh-slider"],
+  "multi-select": ["multi-select-blur"],
+  "dropdown-menu": ["morph-dropdown-menu"],
   "model-selector": ["model-selector-dialog"],
   "prompt-input": ["prompt-composer"],
 }
@@ -126,13 +131,15 @@ export const freeSections: Record<string, readonly string[]> = {
   "analytics-blocks": ["analytics-tracker", "stat-number-cards"],
   "dither-loader": ["dither-loader"],
   citations: ["citations"],
+  slider: ["slider"],
+  "dropdown-menu": ["dropdown-menu"],
   "model-selector": ["model-selector-menu"],
   "prompt-input": ["prompt-input-basic", "prompt-studio"],
 }
 
 const lastSegment = (url: string) => url.split("/").pop() ?? ""
 
-const isEverythingFree = (url: string) => AllComponentsFree && !PaidAgentPages.includes(lastSegment(url))
+const isEverythingFree = (url: string) => AllComponentsFree && !PaidPages.includes(lastSegment(url))
 
 export function getPageAccess(url: string): Access {
   if (isEverythingFree(url)) return Access.Free
