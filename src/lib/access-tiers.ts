@@ -8,8 +8,8 @@ export type Access = (typeof Access)[keyof typeof Access]
 export const pageAccess: Record<string, Access> = {
   // Components
   button: Access.Mixed,
-  "dither-button": Access.Premium,
-  "dither-avatar": Access.Premium,
+  "dither-button": Access.Free,
+  "dither-avatar": Access.Free,
   "pixel-burst": Access.Free,
   avatar: Access.Free,
   select: Access.Free,
@@ -62,7 +62,7 @@ export const pageAccess: Record<string, Access> = {
   loading: Access.Premium,
   citations: Access.Mixed,
   "model-selector": Access.Mixed,
-  "reasoning-trail": Access.Premium,
+  "reasoning-trail": Access.Free,
   "ask-input": Access.Premium,
   "ai-questionnaire": Access.Premium,
   "image-generation": Access.Free,
@@ -76,7 +76,7 @@ export const pageAccess: Record<string, Access> = {
   "card-blocks": Access.Mixed,
   "calendar-blocks": Access.Mixed,
   "empty-state-blocks": Access.Free,
-  "hero-blocks": Access.Premium,
+  "hero-blocks": Access.Mixed,
   "faq-blocks": Access.Mixed,
   "search-blocks": Access.Mixed,
   "feature-blocks": Access.Mixed,
@@ -86,8 +86,8 @@ export const pageAccess: Record<string, Access> = {
   "dashboard-blocks": Access.Premium,
   "feedback-blocks": Access.Free,
   // Dither Stack extras (the rest are listed above)
-  "hero-dither": Access.Premium,
-  "feature-dither": Access.Premium,
+  "hero-dither": Access.Free,
+  "feature-dither": Access.Free,
 }
 
 // On a Mixed page, only these sections (the ComponentDocSection slug, or its component when it has none) are free.
@@ -107,7 +107,8 @@ export const freeSections: Record<string, readonly string[]> = {
   "calendar-blocks": ["full-calendar"],
   "faq-blocks": ["faq-morph"],
   "search-blocks": ["expanding-search"],
-  "feature-blocks": ["feature-cards"],
+  "feature-blocks": ["feature-cards", "feature-dither"],
+  "hero-blocks": ["hero-dither"],
   "blog-blocks": ["blog-section"],
   "analytics-blocks": ["analytics-tracker", "stat-number-cards"],
   "dither-loader": ["dither-loader"],
