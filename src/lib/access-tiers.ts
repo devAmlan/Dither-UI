@@ -5,8 +5,11 @@
 export const Access = { Free: "free", Premium: "premium", Mixed: "mixed" } as const
 export type Access = (typeof Access)[keyof typeof Access]
 
-/** While true every docs page and section is free, whatever the tables below say. Set to false to bring back the All-Access tiers. See LAUNCH-LOG.md. */
+/** While true every docs page and section is free, whatever the tables below say, except the AI agent pages listed in `PaidAgentPages`. Set to false to bring back all the All-Access tiers. See LAUNCH-LOG.md. */
 export const AllComponentsFree: boolean = true
+
+/** AI agent pages that stay paid (and hidden before launch) even while everything else is free. The other agent pages (Prompt Input, Agent Task List, Code Block, Inline Diff, Dither Loader, Citations, Model Selector, Image Generation, Thinking Text) are free. */
+export const PaidAgentPages: readonly string[] = ["agent-run", "agent-flow", "agent-console", "reasoning-trail", "ask-input", "ai-questionnaire", "ai-chart-card", "agent-thinking", "loading"]
 
 export const pageAccess: Record<string, Access> = {
   // Components
@@ -57,18 +60,18 @@ export const pageAccess: Record<string, Access> = {
   "prompt-input": Access.Free,
   "agent-task-list": Access.Free,
   "code-block": Access.Free,
-  "agent-inline-diff": Access.Premium,
+  "agent-inline-diff": Access.Free,
   "agent-console": Access.Premium,
-  "agent-run": Access.Free,
+  "agent-run": Access.Premium,
   "agent-flow": Access.Premium,
   "dither-loader": Access.Free,
-  loading: Access.Free,
-  citations: Access.Premium,
+  loading: Access.Premium,
+  citations: Access.Free,
   "model-selector": Access.Free,
   "reasoning-trail": Access.Premium,
   "ask-input": Access.Premium,
   "ai-questionnaire": Access.Premium,
-  "image-generation": Access.Premium,
+  "image-generation": Access.Free,
   "ai-chart-card": Access.Premium,
   "thinking-text": Access.Free,
   "agent-thinking": Access.Premium,
@@ -117,14 +120,16 @@ export const freeSections: Record<string, readonly string[]> = {
 
 const lastSegment = (url: string) => url.split("/").pop() ?? ""
 
+const isEverythingFree = (url: string) => AllComponentsFree && !PaidAgentPages.includes(lastSegment(url))
+
 export function getPageAccess(url: string): Access {
-  if (AllComponentsFree) return Access.Free
+  if (isEverythingFree(url)) return Access.Free
   return pageAccess[lastSegment(url)] ?? Access.Premium
 }
 
 /** Whether one section of a docs page is free: whole pages by their tier, Mixed pages by `freeSections`. */
 export function isSectionFree(pageUrl: string, sectionSlug: string) {
-  if (AllComponentsFree) return true
+  if (isEverythingFree(pageUrl)) return true
   const access = getPageAccess(pageUrl)
   if (access === Access.Mixed) return freeSections[lastSegment(pageUrl)]?.includes(sectionSlug) ?? false
   return access === Access.Free
