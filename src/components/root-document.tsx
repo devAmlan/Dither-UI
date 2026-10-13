@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react'
 import { HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 
 import { PromoBanner } from '@/components/promo-banner'
+import { PreLaunch } from '@/lib/launch-flags'
 import { PlanId } from '@/lib/plan-id'
 import { useCurrentUser } from '@/lib/use-current-user'
 
@@ -26,10 +27,12 @@ export function RootDocument({ children }: { children: React.ReactNode }) {
 }
 
 export function RootLayout() {
-  const showBanner = useCurrentUser()?.plan !== PlanId.AllAccess
+  // PRE-LAUNCH: no payment banner. See LAUNCH-LOG.md.
+  const owned = useCurrentUser()?.plan === PlanId.AllAccess
+  const showBanner = !PreLaunch && !owned
   return (
     <MotionConfig reducedMotion="user">
-      <div data-no-banner={showBanner ? undefined : ""}>
+      <div data-no-banner={showBanner ? undefined : ""} data-pre-launch={PreLaunch ? "" : undefined}>
         {showBanner && <PromoBanner />}
         <Outlet />
       </div>

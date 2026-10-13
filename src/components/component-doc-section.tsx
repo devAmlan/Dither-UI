@@ -12,6 +12,7 @@ import { CopyPageMenu } from "@/components/copy-page-menu"
 import { buildSectionMarkdown } from "@/lib/section-markdown"
 import { cn } from "@/lib/utils"
 import { isSectionFree } from "@/lib/access-tiers"
+import { PreLaunch } from "@/lib/launch-flags"
 import { PlanId } from "@/lib/plan-id"
 import { useCurrentUser } from "@/lib/use-current-user"
 import { LockedPanel } from "@/components/locked-panel"
@@ -84,6 +85,8 @@ export function ComponentDocSection({
 
   // On /components/<parent>/<slug> only the matching section renders.
   if (hasSubPages && sub && sub !== ownSlug) return null
+  // PRE-LAUNCH: premium sections are hidden, not locked. See LAUNCH-LOG.md.
+  if (PreLaunch && premium) return null
 
   const toolbar = (
     <PageToolbar component={component} tab={tab} onTabChange={setTab} device={device} onDeviceChange={setDevice} codeLocked={locked} />

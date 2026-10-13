@@ -5,6 +5,7 @@ import { SiX } from "@icons-pack/react-simple-icons"
 import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { PreLaunch } from "@/lib/launch-flags"
 import { XProfile } from "@/lib/site-links"
 import { SectionPath } from "@/lib/docs-nav"
 import { DitherLogo } from "@/components/dither-logo"
@@ -16,18 +17,22 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 const LibraryKey = "library"
 const LibraryTag = "New"
 
-const libraryLinks = [
+const allLibraryLinks = [
   { label: "Components", to: SectionPath.Components, description: "Animated primitives you copy and own.", tag: undefined },
   { label: "Blocks", to: SectionPath.Blocks, description: "Finished sections, ready to drop in.", tag: undefined },
   { label: "AI Agents", to: SectionPath.Agents, description: "Agent UI pieces and the MCP server.", tag: undefined },
   { label: "Dither Stack", to: "/dither-stack", description: "The signature dithered pieces.", tag: LibraryTag },
 ] as const
 
+// PRE-LAUNCH: no AI Agents entry. See LAUNCH-LOG.md.
+const libraryLinks = PreLaunch ? allLibraryLinks.filter((link) => link.to !== SectionPath.Agents) : allLibraryLinks
+
+// PRE-LAUNCH: no Pricing link. See LAUNCH-LOG.md.
 const navLinks = [
   { label: "Docs", to: "/docs" },
   { label: "Free Tools", to: "/tools" },
-  { label: "Pricing", to: "/pricing" },
-] as const
+  ...(PreLaunch ? [] : [{ label: "Pricing", to: "/pricing" }]),
+] as ReadonlyArray<{ label: string; to: string }>
 
 /** Flat list for the mobile menu: the Library entries sit inline, in the same order as the desktop dropdown. */
 const mobileLinks = [...libraryLinks, ...navLinks] as ReadonlyArray<{ label: string; to: string; tag?: string }>
@@ -144,8 +149,12 @@ export function SiteHeader() {
           <SiX className="size-3.5" />
         </motion.a>
         <ThemeToggle />
-        <GetProButton />
-        <AuthButton />
+        {!PreLaunch && (
+          <>
+            <GetProButton />
+            <AuthButton />
+          </>
+        )}
 
         <motion.button
           type="button"

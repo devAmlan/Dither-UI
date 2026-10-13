@@ -5,6 +5,7 @@ import { InfinityIcon } from "lucide-react"
 
 import { docsNav } from "@/lib/docs-nav"
 import { Section, getVariantCount } from "@/lib/section-descriptions"
+import { PreLaunch } from "@/lib/launch-flags"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
 import { DitherWaves } from "@/components/dither-waves"
 import { MotionButton } from "@/components/ditherui/motion-button"
@@ -106,13 +107,16 @@ export function HomeDailyDrops() {
           </ul>
           </motion.div>
 
-          <motion.p variants={item} className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2.5 text-sm sm:text-base">
-            <InfinityIcon className="mt-0.5 size-4 shrink-0 text-chart-1" />
-            <span>
-              <span className="font-semibold">Pay once, get it all. </span>
-              {FutureIncluded}
-            </span>
-          </motion.p>
+          {/* PRE-LAUNCH: no payment promise. See LAUNCH-LOG.md. */}
+          {!PreLaunch && (
+            <motion.p variants={item} className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2.5 text-sm sm:text-base">
+              <InfinityIcon className="mt-0.5 size-4 shrink-0 text-chart-1" />
+              <span>
+                <span className="font-semibold">Pay once, get it all. </span>
+                {FutureIncluded}
+              </span>
+            </motion.p>
+          )}
 
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <MotionButton

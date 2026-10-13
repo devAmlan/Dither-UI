@@ -4,6 +4,7 @@ import { motion } from "motion/react"
 import { Bezel } from "@/components/bezel"
 import { GuidePager } from "@/components/guide-pager"
 import { CodeBlock } from "@/components/code-block"
+import { PreLaunch } from "@/lib/launch-flags"
 import { RegistryNamespace, RegistryPath } from "@/lib/site-links"
 import { registryConfig } from "@/lib/registry-snippets"
 
@@ -89,28 +90,31 @@ export function AiAgentsPage() {
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">AI Agents</h1>
         <p className="mt-2 text-muted-foreground">
           Let your coding agent use DitherUI directly. It can search the library, read a component's source and props, and install it into your project
-          without you copying anything. Free and premium items are both served; each item's <code>meta.tier</code> says which it is.
+          without you copying anything. Each item's <code>meta.tier</code> says whether it is free or premium.
         </p>
       </motion.div>
 
-      <motion.section variants={item} className="space-y-4">
-        <Heading note="Coming soon">MCP server</Heading>
-        <p className="text-sm text-muted-foreground">
-          A remote MCP server for All-Access members. Create an API key on your profile page, then add the server to Claude Code with one command, or to any client that supports HTTP MCP servers.
-        </p>
-        <BezelCode code={claudeCodeCommand} lang="bash" />
-        <BezelCode code={mcpConfig} lang="json" filename="mcp.json" />
-        <ul className="grid gap-2 sm:grid-cols-2">
-          {tools.map(({ name, body }) => (
-            <li key={name}>
-              <BezelCard>
-                <code className="font-medium">{name}</code>
-                <p className="mt-1 text-muted-foreground">{body}</p>
-              </BezelCard>
-            </li>
-          ))}
-        </ul>
-      </motion.section>
+      {/* PRE-LAUNCH: the MCP server is for All-Access members. See LAUNCH-LOG.md. */}
+      {!PreLaunch && (
+        <motion.section variants={item} className="space-y-4">
+          <Heading note="Coming soon">MCP server</Heading>
+          <p className="text-sm text-muted-foreground">
+            A remote MCP server for All-Access members. Create an API key on your profile page, then add the server to Claude Code with one command, or to any client that supports HTTP MCP servers.
+          </p>
+          <BezelCode code={claudeCodeCommand} lang="bash" />
+          <BezelCode code={mcpConfig} lang="json" filename="mcp.json" />
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {tools.map(({ name, body }) => (
+              <li key={name}>
+                <BezelCard>
+                  <code className="font-medium">{name}</code>
+                  <p className="mt-1 text-muted-foreground">{body}</p>
+                </BezelCard>
+              </li>
+            ))}
+          </ul>
+        </motion.section>
+      )}
 
       <motion.section variants={item} className="space-y-4">
         <Heading>Registry</Heading>

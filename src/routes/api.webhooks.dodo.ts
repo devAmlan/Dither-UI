@@ -3,6 +3,7 @@ import { env } from 'cloudflare:workers'
 import { eq } from 'drizzle-orm'
 
 import { WelcomePath } from '@/lib/dodo-checkout'
+import { PreLaunch } from '@/lib/launch-flags'
 import { PaidStatus } from '@/lib/plan-id'
 import { getDb } from '@/server/db'
 import { parsePaymentSucceeded, verifyWebhook } from '@/server/dodo-webhook'
@@ -20,6 +21,8 @@ export const Route = createFileRoute('/api/webhooks/dodo')({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        // PRE-LAUNCH: payments are off. See LAUNCH-LOG.md.
+        if (PreLaunch) return new Response('Not found', { status: 404 })
         const body = await request.text()
         const valid = await verifyWebhook(
           env.DODO_WEBHOOK_SECRET,

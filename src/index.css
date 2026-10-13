@@ -418,3 +418,10 @@
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
+
+/* PRE-LAUNCH: hidden premium sections leave their dividers behind; drop the ones that border nothing. See LAUNCH-LOG.md. */
+[data-pre-launch] [data-slot="separator"]:last-child,
+[data-pre-launch] [data-slot="separator"] + [data-slot="separator"],
+[data-pre-launch] [data-slot="breadcrumb"] + [data-slot="separator"] {
+  display: none;
+}
