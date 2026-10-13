@@ -4,6 +4,7 @@ import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { SectionPath, docsNav } from "@/lib/docs-nav"
+import { isHiddenPreLaunch, PreLaunch } from "@/lib/launch-flags"
 import { Section } from "@/lib/section-descriptions"
 import { DitherSpotlight } from "@/components/dither-spotlight"
 import { SectionPreview } from "@/components/section-previews"
@@ -69,6 +70,11 @@ const SECTIONS: BentoSection[] = [
   },
 ]
 
+// PRE-LAUNCH: no AI Agents section, and no tile that links to a hidden page. See LAUNCH-LOG.md.
+const VisibleSections = PreLaunch
+  ? SECTIONS.filter((s) => s.section !== Section.Agents).map((s) => ({ ...s, tiles: s.tiles.filter((tile) => !isHiddenPreLaunch(tile.url)) }))
+  : SECTIONS
+
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } }
 const item = {
   hidden: { opacity: 0, y: 20 },
@@ -103,7 +109,7 @@ function BentoTile({ tile }: { tile: Tile }) {
 export function HomeBento() {
   return (
     <>
-      {SECTIONS.map((s) => {
+      {VisibleSections.map((s) => {
         const count = docsNav.navMain.find((group) => group.title === s.section)?.items.length ?? 0
         return (
           <section key={s.section} className="mx-auto max-w-screen-2xl px-4 py-14">

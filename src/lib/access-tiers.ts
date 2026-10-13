@@ -5,6 +5,9 @@
 export const Access = { Free: "free", Premium: "premium", Mixed: "mixed" } as const
 export type Access = (typeof Access)[keyof typeof Access]
 
+/** While true every docs page and section is free, whatever the tables below say. Set to false to bring back the All-Access tiers. See LAUNCH-LOG.md. */
+export const AllComponentsFree: boolean = true
+
 export const pageAccess: Record<string, Access> = {
   // Components
   button: Access.Mixed,
@@ -119,11 +122,13 @@ export const freeSections: Record<string, readonly string[]> = {
 const lastSegment = (url: string) => url.split("/").pop() ?? ""
 
 export function getPageAccess(url: string): Access {
+  if (AllComponentsFree) return Access.Free
   return pageAccess[lastSegment(url)] ?? Access.Premium
 }
 
 /** Whether one section of a docs page is free: whole pages by their tier, Mixed pages by `freeSections`. */
 export function isSectionFree(pageUrl: string, sectionSlug: string) {
+  if (AllComponentsFree) return true
   const access = getPageAccess(pageUrl)
   if (access === Access.Mixed) return freeSections[lastSegment(pageUrl)]?.includes(sectionSlug) ?? false
   return access === Access.Free

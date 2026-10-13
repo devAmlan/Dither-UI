@@ -20,6 +20,9 @@ const SHIPPED_SECTIONS = [
   { section: Section.Blocks, noun: "block pages", chip: WEEKLY_CHIP },
 ] as const
 
+// PRE-LAUNCH: the AI Agents section is hidden, so it is not counted. See LAUNCH-LOG.md.
+const VisibleShippedSections = PreLaunch ? SHIPPED_SECTIONS.filter(({ section }) => section !== Section.Agents) : SHIPPED_SECTIONS
+
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }
 const item = {
   hidden: { opacity: 0, y: 20 },
@@ -44,7 +47,7 @@ function CountUp({ value }: { value: number }) {
 /** The highlighted "we ship weekly, in public" section: the reason to buy now, and to keep the one-time payment in mind. */
 export function HomeDailyDrops() {
   const itemsOf = (section: Section) => docsNav.navMain.find((group) => group.title === section)?.items ?? []
-  const stats = SHIPPED_SECTIONS.map(({ section, noun, chip }) => {
+  const stats = VisibleShippedSections.map(({ section, noun, chip }) => {
     const items = itemsOf(section)
     return { noun, chip, value: items.length, variants: items.reduce((sum, entry) => sum + getVariantCount(entry.url), 0) }
   })
