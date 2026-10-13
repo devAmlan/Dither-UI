@@ -70,9 +70,9 @@ const SECTIONS: BentoSection[] = [
   },
 ]
 
-// PRE-LAUNCH: no AI Agents section, and no tile that links to a hidden page. See LAUNCH-LOG.md.
+// PRE-LAUNCH: no tile that links to a hidden page. See LAUNCH-LOG.md.
 const VisibleSections = PreLaunch
-  ? SECTIONS.filter((s) => s.section !== Section.Agents).map((s) => ({ ...s, tiles: s.tiles.filter((tile) => !isHiddenPreLaunch(tile.url)) }))
+  ? SECTIONS.map((s) => ({ ...s, tiles: s.tiles.filter((tile) => !isHiddenPreLaunch(tile.url)) }))
   : SECTIONS
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } }

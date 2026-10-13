@@ -18,7 +18,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Components", to: SectionPath.Components },
       { label: "Blocks", to: SectionPath.Blocks },
-      ...(PreLaunch ? [] : [{ label: "AI Agents", to: SectionPath.Agents }]),
+      { label: "AI Agents", to: SectionPath.Agents },
       { label: "Dither Stack", to: "/dither-stack" },
     ],
   },

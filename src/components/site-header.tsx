@@ -17,15 +17,12 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 const LibraryKey = "library"
 const LibraryTag = "New"
 
-const allLibraryLinks = [
+const libraryLinks = [
   { label: "Components", to: SectionPath.Components, description: "Animated primitives you copy and own.", tag: undefined },
   { label: "Blocks", to: SectionPath.Blocks, description: "Finished sections, ready to drop in.", tag: undefined },
   { label: "AI Agents", to: SectionPath.Agents, description: "Agent UI pieces and the MCP server.", tag: undefined },
   { label: "Dither Stack", to: "/dither-stack", description: "The signature dithered pieces.", tag: LibraryTag },
 ] as const
-
-// PRE-LAUNCH: no AI Agents entry. See LAUNCH-LOG.md.
-const libraryLinks = PreLaunch ? allLibraryLinks.filter((link) => link.to !== SectionPath.Agents) : allLibraryLinks
 
 // PRE-LAUNCH: no Pricing link. See LAUNCH-LOG.md.
 const navLinks = [
