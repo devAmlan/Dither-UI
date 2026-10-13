@@ -25,6 +25,8 @@ One flag controls all of it: `PreLaunch` in `src/lib/launch-flags.ts`. Every gat
 
 **All components are free for now.** `AllComponentsFree` in `src/lib/access-tiers.ts` makes every docs page and section free, so none of the premium gating above hides anything, and the registry/`llms.txt`/sitemap include everything. Set it to `false` to bring back the All-Access tiers (the tier tables are untouched). The AI Agents index and guide pages stay hidden by the pre-launch path list.
 
+Installation page: npm/pnpm/yarn/bun tabs (`src/components/package-manager-command.tsx`, choice shared and remembered via `src/lib/package-manager.ts`). While `AllComponentsFree` is true, `components.json` has no Authorization header (`src/lib/registry-snippets.ts`), because the CLI errors when its env var is unset; the API-key step and key errors show only when `PreLaunch` and `AllComponentsFree` are both false.
+
 Decisions: Auth Blocks stays live (UI recipes, not real auth). Feedback Blocks is fully free (both blocks) via `src/lib/access-tiers.ts`; this one is permanent, not pre-launch. `/api/access`, API keys and the MCP worker were left alone.
 
 ## Launch-day checklist
