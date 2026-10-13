@@ -84,7 +84,7 @@ export const pageAccess: Record<string, Access> = {
   "blog-blocks": Access.Mixed,
   "analytics-blocks": Access.Mixed,
   "dashboard-blocks": Access.Premium,
-  "feedback-blocks": Access.Mixed,
+  "feedback-blocks": Access.Free,
   // Dither Stack extras (the rest are listed above)
   "hero-dither": Access.Premium,
   "feature-dither": Access.Premium,
@@ -110,7 +110,6 @@ export const freeSections: Record<string, readonly string[]> = {
   "card-blocks": ["stat-card-row"],
   "calendar-blocks": ["full-calendar"],
   "faq-blocks": ["faq-morph"],
-  "feedback-blocks": ["helpful-vote"],
   "search-blocks": ["expanding-search"],
   "feature-blocks": ["feature-cards"],
   "blog-blocks": ["blog-section"],

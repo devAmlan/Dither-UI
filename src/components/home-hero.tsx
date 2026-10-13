@@ -6,6 +6,7 @@ import { MotionButton } from "@/components/ditherui/motion-button"
 import { Bezel } from "@/components/bezel"
 import { AgentFlow } from "@/components/ditherui/agent-flow"
 import { HomeDitherStack } from "@/components/home-dither-stack"
+import { PreLaunch } from "@/lib/launch-flags"
 import { PricingSection } from "@/components/pricing-section"
 import { HomeBento } from "@/components/home-bento"
 import { HomeDailyDrops } from "@/components/home-daily-drops"
@@ -94,7 +95,8 @@ export function HomeHero() {
       <HomeDitherStack />
       <HomeHowItWorks />
       <HomeDailyDrops />
-      <PricingSection />
+      {/* PRE-LAUNCH: no pricing. See LAUNCH-LOG.md. */}
+      {!PreLaunch && <PricingSection />}
       <HomeFaq />
       <HomeFooter />
     </div>

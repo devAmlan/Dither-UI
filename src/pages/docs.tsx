@@ -12,6 +12,7 @@ import {
 import { SuggestedComponents } from "@/components/suggested-components"
 import { DocsSearch } from "@/components/docs-search"
 import { SoundToggle } from "@/components/sound-toggle"
+import { PreLaunch } from "@/lib/launch-flags"
 import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Separator } from "@/components/ui/separator"
@@ -73,8 +74,12 @@ export function DocsLayout() {
           <DocsSearch />
           <SoundToggle />
           <ThemeToggle />
-          <GetProButton />
-          <AuthButton />
+          {!PreLaunch && (
+            <>
+              <GetProButton />
+              <AuthButton />
+            </>
+          )}
         </header>
         <motion.div
           key={pathname}

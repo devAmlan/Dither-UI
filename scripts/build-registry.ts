@@ -5,8 +5,9 @@ import fs from "node:fs"
 import path from "node:path"
 import vm from "node:vm"
 import ts from "typescript"
-import { docsNav, SUB_PAGE_PARENTS } from "../src/lib/docs-nav.ts"
+import { fullDocsNav as docsNav, SUB_PAGE_PARENTS } from "../src/lib/docs-nav.ts"
 import { Access, isSectionFree } from "../src/lib/access-tiers.ts"
+import { isHiddenPreLaunch, PreLaunch } from "../src/lib/launch-flags.ts"
 import { SiteUrl as DefaultSiteUrl, RegistryPath } from "../src/lib/site-links.ts"
 
 // Override for local installs: SITE_URL=http://localhost:8765 pnpm registry
@@ -292,7 +293,7 @@ const llms = [
   ...(Object.values(Kind) as Kind[]).flatMap((kind) => [
     `## ${KindLabels[kind]}s`,
     "",
-    ...index.filter((i) => i.kind === kind).map((i) => `- [${i.title}](${SiteUrl}${RegistryPath}/${i.name}.json): ${firstSentence(i.description)}`),
+    ...index.filter((i) => i.kind === kind && (!PreLaunch || i.tier === Access.Free)).map((i) => `- [${i.title}](${SiteUrl}${RegistryPath}/${i.name}.json): ${firstSentence(i.description)}`),
     "",
   ]),
 ].join("\n")
@@ -300,10 +301,12 @@ fs.writeFileSync(path.join(ROOT, "public", "llms.txt"), llms)
 
 // Marketing pages, tools and every docs page; sign-in, welcome and API routes stay out.
 const StaticPaths = ["/", "/pricing", "/docs/components", "/docs/blocks", "/docs/agents", "/dither-stack", "/tools", "/tools/ascii-halftone", "/tools/dither-art", "/tools/dither-avatar", "/tools/dither-gradient", "/tools/spring-easing", "/terms", "/privacy", "/refunds"]
+// PRE-LAUNCH: the registry is built from the full nav (premium source must still be blanked from the bundle); the sitemap drops hidden pages here. See LAUNCH-LOG.md.
+const isVisible = (p: string) => !PreLaunch || !isHiddenPreLaunch(p)
 const docPaths = docsNav.navMain.flatMap((group) => group.items.map((entry) => entry.url))
 // Parent pages that hold several items also serve each one at /docs/<group>/<parent>/<slug>.
 const subPaths = sections.filter((s) => (SUB_PAGE_PARENTS[s.pageUrl.split("/")[2] as keyof typeof SUB_PAGE_PARENTS] as readonly string[] | undefined)?.includes(s.pageUrl.split("/")[3] ?? "")).map((s) => `${s.pageUrl}/${s.slug}`)
-const sitemapUrls = [...new Set([...StaticPaths, ...docPaths, ...subPaths])].map((p) => `  <url><loc>${SiteUrl}${p === "/" ? "" : p}</loc></url>`)
+const sitemapUrls = [...new Set([...StaticPaths, ...docPaths, ...subPaths])].filter(isVisible).map((p) => `  <url><loc>${SiteUrl}${p === "/" ? "" : p}</loc></url>`)
 fs.writeFileSync(path.join(ROOT, "public", "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join("\n")}\n</urlset>\n`)
 
 console.log(`registry: ${index.length} items -> public/r (premium go to registry-private; free ${index.filter((i) => i.tier === Access.Free).length}, premium ${index.filter((i) => i.tier !== Access.Free).length})`)

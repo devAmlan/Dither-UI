@@ -6,6 +6,7 @@ import { Bezel } from "@/components/bezel"
 import { GuidePager } from "@/components/guide-pager"
 import { CodeBlock } from "@/components/code-block"
 import { ApiKeyEnv, registryConfig } from "@/lib/registry-snippets"
+import { PreLaunch } from "@/lib/launch-flags"
 import { RegistryNamespace, RegistryPath, SiteUrl } from "@/lib/site-links"
 
 const initCommand = "pnpm dlx shadcn@latest init"
@@ -13,12 +14,14 @@ const envFile = `${ApiKeyEnv}=ditherui_xxxxxxxx`
 const installCommand = `pnpm dlx shadcn@latest add ${RegistryNamespace}/switch`
 const urlCommand = `pnpm dlx shadcn@latest add ${SiteUrl}${RegistryPath}/switch.json`
 
-const problems = [
-  { error: "401 Unauthorized", fix: `The item is premium. Create an API key on your profile page and set ${ApiKeyEnv} before running the command. Free items never need it.` },
+// PRE-LAUNCH: entries marked `needsKey` are hidden while there are no API keys. See LAUNCH-LOG.md.
+const allProblems: ReadonlyArray<{ error: string; fix: string; needsKey?: true }> = [
+  { error: "401 Unauthorized", fix: `The item is premium. Create an API key on your profile page and set ${ApiKeyEnv} before running the command. Free items never need it.`, needsKey: true },
   { error: `Unknown registry "${RegistryNamespace}"`, fix: "The registries entry is missing from components.json, or it is not valid JSON." },
   { error: "404 Not found", fix: "The item name is wrong. Copy the command from the component's page, or browse the names in the registry index." },
-  { error: "Missing environment variable", fix: `The CLI could not see ${ApiKeyEnv}. Export it in your shell or put it in .env.local in the project root.` },
-] as const
+  { error: "Missing environment variable", fix: `The CLI could not see ${ApiKeyEnv}. Export it in your shell or put it in .env.local in the project root.`, needsKey: true },
+]
+const problems = PreLaunch ? allProblems.filter((problem) => !problem.needsKey) : allProblems
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } }
 const item = {
@@ -73,14 +76,17 @@ export function InstallationPage() {
         <BezelCode code={registryConfig} lang="json" filename="components.json" />
       </Step>
 
-      <Step number={3} title="Add your API key">
-        <p className="text-sm text-muted-foreground">
-          Free items install without one. For All-Access items, create a key on your <Link to="/profile" className="underline underline-offset-4">profile page</Link> and make it available to the CLI as <code>{ApiKeyEnv}</code>.
-        </p>
-        <BezelCode code={envFile} lang="bash" filename=".env.local" />
-      </Step>
+      {/* PRE-LAUNCH: no API keys yet. See LAUNCH-LOG.md. */}
+      {!PreLaunch && (
+        <Step number={3} title="Add your API key">
+          <p className="text-sm text-muted-foreground">
+            Free items install without one. For All-Access items, create a key on your <Link to="/profile" className="underline underline-offset-4">profile page</Link> and make it available to the CLI as <code>{ApiKeyEnv}</code>.
+          </p>
+          <BezelCode code={envFile} lang="bash" filename=".env.local" />
+        </Step>
+      )}
 
-      <Step number={4} title="Install a component">
+      <Step number={PreLaunch ? 3 : 4} title="Install a component">
         <p className="text-sm text-muted-foreground">
           Every docs page shows its own command. The files land in your project, so you own and can edit them. Use <code>npx</code>, <code>yarn dlx</code> or <code>bunx</code> in place of <code>pnpm dlx</code> if you prefer.
         </p>

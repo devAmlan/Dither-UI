@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { getRequestHeaders } from '@tanstack/react-start/server'
 
+import { PreLaunch } from '../lib/launch-flags'
 import { PlanId } from '../lib/plan-id'
 import { getAuth } from './auth'
 import { getPlan } from './plan'
@@ -15,6 +16,8 @@ const isSourceFile = (value: unknown): value is { content: string } =>
 export const getPremiumSource = createServerFn({ method: 'GET' })
   .inputValidator((name: string) => name)
   .handler(async ({ data: name }) => {
+    // PRE-LAUNCH: no premium source is served. See LAUNCH-LOG.md.
+    if (PreLaunch) return null
     const session = await getAuth().api.getSession({ headers: getRequestHeaders() })
     if (!session || (await getPlan(session.user.id)) !== PlanId.AllAccess || !NamePattern.test(name)) return null
     const text = await loadPremiumItem(`${name}.json`)

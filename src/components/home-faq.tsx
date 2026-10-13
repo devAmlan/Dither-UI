@@ -1,3 +1,4 @@
+import { PreLaunch } from "@/lib/launch-flags"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
 import { FaqMorph } from "@/components/faq-morph"
 
@@ -9,13 +10,17 @@ const FAQS = [
   { id: "free", question: "What do I get on the free plan?", answer: "The source of every free component, live previews and props tables, usable in personal projects." },
 ] as const
 
+// PRE-LAUNCH: these answers talk about All-Access or the free plan. See LAUNCH-LOG.md.
+const PaidFaqIds: ReadonlyArray<string> = ["future", "projects", "free"]
+const VisibleFaqs = PreLaunch ? FAQS.filter((faq) => !PaidFaqIds.includes(faq.id)) : FAQS
+
 /** Questions buyers ask before paying; the first answer repeats the future-included promise. */
 export function HomeFaq() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-20">
       <FaqMorph
-        items={FAQS.map(({ id, question, answer }) => ({ id, question, answer }))}
-        defaultOpenId={FAQS[0].id}
+        items={VisibleFaqs.map(({ id, question, answer }) => ({ id, question, answer }))}
+        defaultOpenId={VisibleFaqs[0].id}
         description="What people ask before they buy. Anything else, send us a message on X."
         action={{ label: "Ask on X", href: XProfile.url }}
       />
