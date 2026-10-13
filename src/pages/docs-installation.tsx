@@ -6,7 +6,6 @@ import { Bezel } from "@/components/bezel"
 import { GuidePager } from "@/components/guide-pager"
 import { CodeBlock } from "@/components/code-block"
 import { PackageManagerCommand } from "@/components/package-manager-command"
-import { AllComponentsFree } from "@/lib/access-tiers"
 import { ApiKeyEnv, registryConfig } from "@/lib/registry-snippets"
 import { PreLaunch } from "@/lib/launch-flags"
 import { RegistryNamespace, RegistryPath, SiteUrl } from "@/lib/site-links"
@@ -24,8 +23,8 @@ export function Example() {
   return <Switch defaultChecked />
 }`
 
-// API keys only matter once there are premium items. See LAUNCH-LOG.md.
-const KeysEnabled = !PreLaunch && !AllComponentsFree
+// API keys only matter once premium items can be bought. See LAUNCH-LOG.md.
+const KeysEnabled = !PreLaunch
 
 // Entries marked `needsKey` are hidden while there are no API keys.
 const allProblems: ReadonlyArray<{ error: string; fix: string; needsKey?: true }> = [

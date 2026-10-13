@@ -5,12 +5,6 @@
 export const Access = { Free: "free", Premium: "premium", Mixed: "mixed" } as const
 export type Access = (typeof Access)[keyof typeof Access]
 
-/** While true every docs page and section is free, whatever the tables below say, except the pages listed in `PaidPages` and the sections in `PaidSections`. Set to false to bring back all the All-Access tiers. See LAUNCH-LOG.md. */
-export const AllComponentsFree: boolean = true
-
-/** Pages that stay paid (and hidden before launch) even while everything else is free: the paid AI agent pages plus a few components. The free agent pages (Prompt Input, Agent Task List, Code Block, Inline Diff, Dither Loader, Citations, Model Selector, Image Generation, Thinking Text) are free. */
-export const PaidPages: readonly string[] = ["agent-run", "agent-flow", "agent-console", "reasoning-trail", "ask-input", "ai-questionnaire", "ai-chart-card", "agent-thinking", "loading", "morph-select", "people-picker", "mention-input", "split-button", "logo-marquee"]
-
 export const pageAccess: Record<string, Access> = {
   // Components
   button: Access.Mixed,
@@ -96,19 +90,6 @@ export const pageAccess: Record<string, Access> = {
   "feature-dither": Access.Premium,
 }
 
-// While `AllComponentsFree` is on, these sections of otherwise-free pages stay paid (and hidden before launch).
-export const PaidSections: Record<string, readonly string[]> = {
-  "dither-loader": ["loading"],
-  citations: ["citations-numbered"],
-  dialog: ["center-morph-dialog"],
-  accordion: ["faq-accordion"],
-  slider: ["slosh-slider"],
-  "multi-select": ["multi-select-blur"],
-  "dropdown-menu": ["morph-dropdown-menu"],
-  "model-selector": ["model-selector-dialog"],
-  "prompt-input": ["prompt-composer"],
-}
-
 // On a Mixed page, only these sections (the ComponentDocSection slug, or its component when it has none) are free.
 export const freeSections: Record<string, readonly string[]> = {
   button: ["motion-button"],
@@ -134,21 +115,17 @@ export const freeSections: Record<string, readonly string[]> = {
   slider: ["slider"],
   "dropdown-menu": ["dropdown-menu"],
   "model-selector": ["model-selector-menu"],
-  "prompt-input": ["prompt-input-basic", "prompt-studio"],
+  "prompt-input": ["prompt-input-basic"],
 }
 
 const lastSegment = (url: string) => url.split("/").pop() ?? ""
 
-const isEverythingFree = (url: string) => AllComponentsFree && !PaidPages.includes(lastSegment(url))
-
 export function getPageAccess(url: string): Access {
-  if (isEverythingFree(url)) return Access.Free
   return pageAccess[lastSegment(url)] ?? Access.Premium
 }
 
 /** Whether one section of a docs page is free: whole pages by their tier, Mixed pages by `freeSections`. */
 export function isSectionFree(pageUrl: string, sectionSlug: string) {
-  if (isEverythingFree(pageUrl)) return !PaidSections[lastSegment(pageUrl)]?.includes(sectionSlug)
   const access = getPageAccess(pageUrl)
   if (access === Access.Mixed) return freeSections[lastSegment(pageUrl)]?.includes(sectionSlug) ?? false
   return access === Access.Free
