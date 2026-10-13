@@ -17,8 +17,8 @@ One flag controls all of it: `PreLaunch` in `src/lib/launch-flags.ts`. Every gat
 | `src/components/root-document.tsx` | No promo banner. Sets `data-pre-launch`. |
 | `src/components/site-header.tsx`, `src/pages/docs.tsx` | No Pricing link, Get All-Access button or Sign in. |
 | `src/components/home-hero.tsx` | Hero showcase is Analytics Tracker (free) instead of Agent Flow (premium). Optional: swap back on launch day. |
-| `src/components/home-bento.tsx`, `home-daily-drops.tsx` | Bento tiles that link to hidden pages are dropped. |
-| `src/router.tsx`, `src/components/root-document.tsx` | The landing page opens at the top on refresh (scroll restoration off for `/`, plus an early script setting `history.scrollRestoration = "manual"`). Permanent, not pre-launch. |
+| `src/components/home-bento.tsx`, `home-daily-drops.tsx` | Bento tiles that link to hidden pages are dropped. The bento lists hold free pages only (Components, Forms and inputs, Feedback and overlays, AI Agents, Blocks); after launch add the paid tiles back (e.g. Command Menu, Calendar, Agent Flow, Dashboard). |
+| `src/router.tsx`, `src/components/root-document.tsx` | The landing page opens at the top on refresh (scroll restoration off for `/`, plus an early script in `root-document.tsx` that holds the page at the top for the first 2 seconds of a load, until the visitor scrolls or touches it). Permanent, not pre-launch. |
 | `src/components/home-footer.tsx`, `home-hero.tsx`, `home-daily-drops.tsx`, `home-faq.tsx` | No pay CTA, pricing section, "pay once" line, or the three FAQs about All-Access/free plan; no Pricing footer link. |
 | `src/pages/docs-installation.tsx`, `docs-ai-agents.tsx` | No API-key step or key errors; no MCP-for-members section. |
 | `scripts/build-registry.ts` | `public/sitemap.xml` and `public/llms.txt` (both generated at build) leave out hidden pages and premium items. The registry itself is still built from the full nav, so premium source stays blanked from the bundle. |
