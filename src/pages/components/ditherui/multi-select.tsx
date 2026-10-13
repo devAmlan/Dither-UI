@@ -19,7 +19,7 @@ const SKILLS: MultiSelectOption[] = [
   { value: "react", label: "React" },
   { value: "typescript", label: "TypeScript" },
   { value: "tailwind", label: "Tailwind CSS" },
-  { value: "motion", label: "Framer Motion" },
+  { value: "motion", label: "Motion" },
   { value: "next", label: "Next.js" },
   { value: "vite", label: "Vite" },
   { value: "node", label: "Node.js" },

@@ -86,7 +86,7 @@ export function AccordionPage() {
 
       <ComponentDocSection
         title="Accordion"
-        description="One connected card with divider lines between rows instead of shadcn's underlined list — opening a row expands it in place rather than pushing a gap through the group. Content height animates to a measured pixel value rather than Framer Motion's built-in 'auto' interpolation, which is what makes the reveal feel exact instead of janky."
+        description="One connected card with divider lines between rows instead of shadcn's underlined list — opening a row expands it in place rather than pushing a gap through the group. Content height animates to a measured pixel value rather than Motion's built-in 'auto' interpolation, which is what makes the reveal feel exact instead of janky."
         component="accordion"
         slug="motion-accordion"
         code={accordionCode}
@@ -112,7 +112,7 @@ export function AccordionPage() {
             <AccordionItem value="item-3">
               <AccordionTrigger>How is the height animated?</AccordionTrigger>
               <AccordionContent>
-                A ResizeObserver measures the content's real pixel height, and Framer Motion
+                A ResizeObserver measures the content's real pixel height, and Motion
                 springs to that exact number instead of interpolating to "auto".
               </AccordionContent>
             </AccordionItem>

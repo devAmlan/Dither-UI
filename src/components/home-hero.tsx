@@ -4,7 +4,7 @@ import { ArrowRightIcon, SparklesIcon } from "lucide-react"
 
 import { MotionButton } from "@/components/ditherui/motion-button"
 import { Bezel } from "@/components/bezel"
-import { AgentFlow } from "@/components/ditherui/agent-flow"
+import { AnalyticsTracker } from "@/components/analytics-tracker"
 import { HomeDitherStack } from "@/components/home-dither-stack"
 import { PreLaunch } from "@/lib/launch-flags"
 import { PricingSection } from "@/components/pricing-section"
@@ -49,7 +49,7 @@ export function HomeHero() {
           </motion.h1>
 
           <motion.p variants={item} className="mt-5 max-w-2xl text-xl text-foreground/75 sm:text-2xl">
-            Stop shipping generic AI interfaces. Give your coding agent polished, motion-first components in React, Tailwind and Framer Motion.
+            Stop shipping generic AI interfaces. Give your coding agent polished, motion-first components in React, Tailwind and Motion.
           </motion.p>
 
           <motion.div variants={item} className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -69,7 +69,8 @@ export function HomeHero() {
           <div aria-hidden className="absolute -inset-x-6 -inset-y-4 -z-10 rounded-[2rem] bg-chart-1/10 blur-3xl" />
           {/* Whatever sits in this frame is the day's drop. Preview only, the landing page never shows source. */}
           <Link
-            to="/docs/components/agent-flow"
+            to="/docs/blocks/analytics-blocks/$sub"
+            params={{ sub: "analytics-tracker" }}
             className="bezel-chip group mb-4 flex w-fit items-center gap-2 rounded-full! py-1 pr-3 pl-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="relative flex size-2">
@@ -81,11 +82,13 @@ export function HomeHero() {
               <span className="relative inline-flex size-2 rounded-full bg-chart-1" />
             </span>
             Today&apos;s drop
-            <span className="text-muted-foreground">Agent Flow</span>
+            <span className="text-muted-foreground">Analytics Tracker</span>
             <ArrowRightIcon className="size-3.5 text-chart-1 transition-transform group-hover:translate-x-0.5" />
           </Link>
           <Bezel>
-            <AgentFlow className="bezel-surface rounded-xl! bg-background!" />
+            <div className="bezel-surface flex items-center justify-center rounded-xl! bg-background! p-4 sm:p-8">
+              <AnalyticsTracker />
+            </div>
           </Bezel>
         </motion.div>
       </main>

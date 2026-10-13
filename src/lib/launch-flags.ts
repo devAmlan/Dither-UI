@@ -5,8 +5,8 @@ import { Access, getPageAccess, isSectionFree } from "./access-tiers.ts"
 /** Flip to false on launch day to bring back auth, payments, pricing and premium content. See LAUNCH-LOG.md for the full checklist. */
 export const PreLaunch: boolean = true
 
-/** Auth, payment and AI Agents pages that don't exist before launch. */
-export const PreLaunchHiddenPaths = ["/login", "/signup", "/profile", "/welcome", "/pricing", "/ai-agents", "/docs/agents", "/docs/ai-agents"] as const
+/** Auth and payment pages that don't exist before launch. */
+export const PreLaunchHiddenPaths = ["/login", "/signup", "/profile", "/welcome", "/pricing"] as const
 
 const DocsGroup = { Components: "components", Blocks: "blocks" } as const
 const isDocsGroup = (value: string | undefined): value is (typeof DocsGroup)[keyof typeof DocsGroup] =>

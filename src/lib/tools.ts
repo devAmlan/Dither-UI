@@ -28,7 +28,7 @@ export const Tools: readonly ToolEntry[] = [
   {
     to: "/tools/spring-easing",
     title: "Spring & Easing Visualiser",
-    description: "Tune spring stiffness and damping or a cubic-bezier, watch the curve and a live preview, copy the Framer Motion config.",
+    description: "Tune spring stiffness and damping or a cubic-bezier, watch the curve and a live preview, copy the Motion config.",
     icon: SlidersHorizontalIcon,
   },
   {

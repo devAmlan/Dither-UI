@@ -191,6 +191,7 @@ export function SliderPage() {
         title="Slosh Slider"
         description="A slider whose fill has weight: drag fast and it sloshes past the handle, then settles back."
         component="slider"
+        slug="slosh-slider"
         code={sliderCode}
         filename="components/ditherui/motion-slider.tsx"
         usageCode={sloshUsageCode}

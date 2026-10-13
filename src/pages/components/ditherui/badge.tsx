@@ -44,7 +44,7 @@ const badgeProps = [
 ]
 
 export function BadgePage() {
-  const [tags, setTags] = React.useState(["React", "Tailwind", "Framer Motion"])
+  const [tags, setTags] = React.useState(["React", "Tailwind", "Motion"])
 
   return (
     <div className="space-y-10">

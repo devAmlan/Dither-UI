@@ -1,6 +1,5 @@
 // Single source of truth for sidebar + command search.
 import { isHiddenPreLaunch, PreLaunch } from "./launch-flags.ts"
-import { Section } from "./section-descriptions.ts"
 
 export type NavItem = { title: string; url: string; description?: string }
 export type NavGroup = { title: string; url: string; items: NavItem[] }
@@ -159,10 +158,9 @@ export const fullDocsNav: { navMain: NavGroup[] } = {
   ],
 }
 
-/** Pure: `nav` without the pages hidden before launch (the AI Agents group and every premium page); groups left empty are dropped. */
+/** Pure: `nav` without the pages hidden before launch (every premium page); groups left empty are dropped. */
 function filterHiddenPages(nav: { navMain: NavGroup[] }) {
   const navMain = nav.navMain
-    .filter((group) => group.title !== Section.Agents)
     .map((group) => ({ ...group, items: group.items.filter((item) => !isHiddenPreLaunch(item.url)) }))
     .filter((group) => group.items.length > 0)
   return { navMain }

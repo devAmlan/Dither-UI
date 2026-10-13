@@ -117,7 +117,7 @@ export function CheckboxPage() {
 
       <ComponentDocSection
         title="Checkbox"
-        description="The shadcn Checkbox with a spring pop between checked, unchecked, and indeterminate states via Framer Motion."
+        description="The shadcn Checkbox with a spring pop between checked, unchecked, and indeterminate states via Motion."
         component="checkbox"
         code={checkboxCode}
         filename="components/ditherui/motion-checkbox.tsx"
