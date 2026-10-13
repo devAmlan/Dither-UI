@@ -137,7 +137,7 @@ export function SpringEasingPage() {
               <div className="space-y-1">
                 <h2 className="text-balance text-xl font-semibold tracking-tight">Spring & Easing Visualiser</h2>
                 <p className="max-w-md text-sm text-muted-foreground">
-                  Tweak a spring or a cubic-bezier, see its curve and a live preview, then copy the Framer Motion config.
+                  Tweak a spring or a cubic-bezier, see its curve and a live preview, then copy the Motion config.
                 </p>
               </div>
 
@@ -196,7 +196,7 @@ export function SpringEasingPage() {
 
               <div className="overflow-hidden rounded-xl border bg-background">
                 <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
-                  <span className="text-xs font-medium text-muted-foreground">Framer Motion</span>
+                  <span className="text-xs font-medium text-muted-foreground">Motion</span>
                   <div className="flex gap-2">
                     {([
                       { target: CopyTarget.Transition, label: "Copy transition", text: transitionCode, primary: false },

@@ -1,7 +1,7 @@
 import { motion } from "motion/react"
 import { Link } from "@tanstack/react-router"
-import { SiFramer, SiReact, SiShadcnui, SiTailwindcss, SiTypescript, SiX } from "@icons-pack/react-simple-icons"
-import { ArrowUpRightIcon, InfinityIcon } from "lucide-react"
+import { SiReact, SiShadcnui, SiTailwindcss, SiTypescript, SiX } from "@icons-pack/react-simple-icons"
+import { ArrowUpRightIcon, InfinityIcon, ZapIcon } from "lucide-react"
 
 import { Bezel } from "@/components/bezel"
 import { GuidePager } from "@/components/guide-pager"
@@ -11,12 +11,12 @@ import { FutureIncluded, XProfile } from "@/lib/site-links"
 
 const SECTIONS = [Section.Components, Section.Agents, Section.Blocks, Section.Dither] as const
 
-// Brand colors come from the icon set; Framer and shadcn/ui are black, so they follow the text color to stay visible in dark mode.
+// Brand colors come from the icon set; Motion (a plain icon, the icon set has no logo for it) and shadcn/ui are black, so they follow the text color to stay visible in dark mode.
 const STACK = [
   { name: "React 19", icon: SiReact, color: "default" },
   { name: "TypeScript", icon: SiTypescript, color: "default" },
   { name: "Tailwind CSS v4", icon: SiTailwindcss, color: "default" },
-  { name: "Framer Motion", icon: SiFramer, color: "currentColor" },
+  { name: "Motion", icon: ZapIcon, color: "currentColor" },
   { name: "shadcn/ui", icon: SiShadcnui, color: "currentColor" },
 ] as const
 

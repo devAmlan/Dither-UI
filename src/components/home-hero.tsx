@@ -49,7 +49,7 @@ export function HomeHero() {
           </motion.h1>
 
           <motion.p variants={item} className="mt-5 max-w-2xl text-xl text-foreground/75 sm:text-2xl">
-            Stop shipping generic AI interfaces. Give your coding agent polished, motion-first components in React, Tailwind and Framer Motion.
+            Stop shipping generic AI interfaces. Give your coding agent polished, motion-first components in React, Tailwind and Motion.
           </motion.p>
 
           <motion.div variants={item} className="mt-7 flex flex-wrap items-center justify-center gap-3">

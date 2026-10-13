@@ -488,7 +488,7 @@ export function ButtonPage() {
 
       <ComponentDocSection
         title="Motion Button"
-        description="The shadcn Button with a subtle spring scale on hover and press, an optional ripple, and respect for reduced-motion preferences — all via Framer Motion."
+        description="The shadcn Button with a subtle spring scale on hover and press, an optional ripple, and respect for reduced-motion preferences — all via Motion."
         component="button"
         slug="motion-button"
         code={buttonCode}

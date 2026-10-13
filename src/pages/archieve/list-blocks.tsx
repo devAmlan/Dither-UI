@@ -220,7 +220,7 @@ export function ListBlocksPage() {
 
       <ComponentDocSection
         title="Morph List"
-        description="A roster of AI agents that reshapes itself between a compact row list and a two-up card grid, using the same items rather than swapping content — each icon tile, name, and run count slides and resizes into its new spot (Framer Motion's shared layout animation) instead of cross-fading two separate layouts. The model badge (a colored gem plus the model name, standing in for an edition number) rides along, sliding from the row's far right into its own line under the card. The view toggle is the same sliding-pill segmented control used elsewhere in the app, and the whole list checks itself in with a staggered entrance on mount."
+        description="A roster of AI agents that reshapes itself between a compact row list and a two-up card grid, using the same items rather than swapping content — each icon tile, name, and run count slides and resizes into its new spot (Motion's shared layout animation) instead of cross-fading two separate layouts. The model badge (a colored gem plus the model name, standing in for an edition number) rides along, sliding from the row's far right into its own line under the card. The view toggle is the same sliding-pill segmented control used elsewhere in the app, and the whole list checks itself in with a staggered entrance on mount."
         component="morph-list"
         code={morphListCode}
         filename="components/morph-list.tsx"

@@ -3,7 +3,7 @@ import { SiteUrl } from "./site-links"
 export const SiteName = "DitherUI"
 export const SiteTitle = "DitherUI: animated React components and blocks"
 export const SiteDescription =
-  "Stop shipping generic AI interfaces. Polished, motion-first React components, blocks and AI-agent pieces built with Tailwind CSS and Framer Motion. Copy the source and make it yours."
+  "Stop shipping generic AI interfaces. Polished, motion-first React components, blocks and AI-agent pieces built with Tailwind CSS and Motion. Copy the source and make it yours."
 
 const SocialImage = { path: "/og.png", width: 1200, height: 630, alt: "DitherUI: ship finished UI, not boilerplate." } as const
 
