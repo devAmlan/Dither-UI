@@ -57,17 +57,17 @@ export const pageAccess: Record<string, Access> = {
   "area-chart": Access.Premium,
   "pie-chart": Access.Mixed,
   // AI Agents
-  "prompt-input": Access.Free,
+  "prompt-input": Access.Mixed,
   "agent-task-list": Access.Free,
   "code-block": Access.Free,
   "agent-inline-diff": Access.Free,
   "agent-console": Access.Premium,
   "agent-run": Access.Premium,
   "agent-flow": Access.Premium,
-  "dither-loader": Access.Free,
+  "dither-loader": Access.Mixed,
   loading: Access.Premium,
-  citations: Access.Free,
-  "model-selector": Access.Free,
+  citations: Access.Mixed,
+  "model-selector": Access.Mixed,
   "reasoning-trail": Access.Premium,
   "ask-input": Access.Premium,
   "ai-questionnaire": Access.Premium,
@@ -96,6 +96,14 @@ export const pageAccess: Record<string, Access> = {
   "feature-dither": Access.Premium,
 }
 
+// While `AllComponentsFree` is on, these sections of otherwise-free pages stay paid (and hidden before launch).
+export const PaidSections: Record<string, readonly string[]> = {
+  "dither-loader": ["loading"],
+  citations: ["citations-numbered"],
+  "model-selector": ["model-selector-dialog"],
+  "prompt-input": ["prompt-composer"],
+}
+
 // On a Mixed page, only these sections (the ComponentDocSection slug, or its component when it has none) are free.
 export const freeSections: Record<string, readonly string[]> = {
   button: ["motion-button"],
@@ -116,6 +124,10 @@ export const freeSections: Record<string, readonly string[]> = {
   "feature-blocks": ["feature-cards"],
   "blog-blocks": ["blog-section"],
   "analytics-blocks": ["analytics-tracker", "stat-number-cards"],
+  "dither-loader": ["dither-loader"],
+  citations: ["citations"],
+  "model-selector": ["model-selector-menu"],
+  "prompt-input": ["prompt-input-basic", "prompt-studio"],
 }
 
 const lastSegment = (url: string) => url.split("/").pop() ?? ""
@@ -129,7 +141,7 @@ export function getPageAccess(url: string): Access {
 
 /** Whether one section of a docs page is free: whole pages by their tier, Mixed pages by `freeSections`. */
 export function isSectionFree(pageUrl: string, sectionSlug: string) {
-  if (isEverythingFree(pageUrl)) return true
+  if (isEverythingFree(pageUrl)) return !PaidSections[lastSegment(pageUrl)]?.includes(sectionSlug)
   const access = getPageAccess(pageUrl)
   if (access === Access.Mixed) return freeSections[lastSegment(pageUrl)]?.includes(sectionSlug) ?? false
   return access === Access.Free
