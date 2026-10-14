@@ -306,6 +306,9 @@ const isVisible = (p: string) => !PreLaunch || !isHiddenPreLaunch(p)
 const docPaths = docsNav.navMain.flatMap((group) => group.items.map((entry) => entry.url))
 // Parent pages that hold several items also serve each one at /docs/<group>/<parent>/<slug>.
 const subPaths = sections.filter((s) => (SUB_PAGE_PARENTS[s.pageUrl.split("/")[2] as keyof typeof SUB_PAGE_PARENTS] as readonly string[] | undefined)?.includes(s.pageUrl.split("/")[3] ?? "")).map((s) => `${s.pageUrl}/${s.slug}`)
+// Sub-pages get their own title and description for the docs <head> (src/lib/docs-head.ts).
+const subPageMeta = Object.fromEntries(sections.filter((s) => subPaths.includes(`${s.pageUrl}/${s.slug}`)).map((s) => [`${s.pageUrl}/${s.slug}`, { title: s.title, description: s.description }]))
+fs.writeFileSync(path.join(ROOT, "src", "lib", "sub-page-meta.json"), `${JSON.stringify(subPageMeta, null, 2)}\n`)
 const sitemapUrls = [...new Set([...StaticPaths, ...docPaths, ...subPaths])].filter(isVisible).map((p) => `  <url><loc>${SiteUrl}${p === "/" ? "" : p}</loc></url>`)
 fs.writeFileSync(path.join(ROOT, "public", "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join("\n")}\n</urlset>\n`)
 

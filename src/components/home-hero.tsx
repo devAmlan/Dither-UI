@@ -39,7 +39,7 @@ export function HomeHero() {
             className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground"
           >
             <SparklesIcon className="size-3.5 text-chart-1" />
-            Dithered, animated React sections
+            Free animated React components, blocks and agent UI
           </motion.span>
 
           <motion.h1 variants={item} className="mt-5 text-4xl font-semibold sm:text-7xl">
@@ -49,12 +49,12 @@ export function HomeHero() {
           </motion.h1>
 
           <motion.p variants={item} className="mt-5 max-w-2xl text-xl text-foreground/75 sm:text-2xl">
-            Stop shipping generic AI interfaces. Give your coding agent polished, motion-first components in React, Tailwind and Motion.
+            Install with the shadcn CLI or let your coding agent pull them over MCP. React, Tailwind and Motion, with the source in your repo.
           </motion.p>
 
           <motion.div variants={item} className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <MotionButton ripple className="h-12 gap-2.5 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85 [&_svg]:size-5" onClick={() => navigate({ to: "/docs" })}>
-              Browse the components <ArrowRightIcon />
+              Browse free components <ArrowRightIcon />
             </MotionButton>
           </motion.div>
 

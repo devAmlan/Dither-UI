@@ -70,6 +70,8 @@ const ScaleRange = DitherRanges.scale
 const BrightnessRange = DitherRanges.brightness
 const ContrastRange = DitherRanges.contrast
 const MIN_STAGE_PX = 64
+const CREDIT_TEXT = "ditherui.dev"
+const CREDIT_HEIGHT_RATIO = 0.03
 
 function ToggleRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) {
   return (
@@ -87,6 +89,7 @@ export function DitherArtPage() {
   const [stage, setStage] = React.useState({ width: 0, height: 0 })
   const [codeOpen, setCodeOpen] = React.useState(false)
   const [dragging, setDragging] = React.useState(false)
+  const [credit, setCredit] = React.useState(false)
   const stageRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
@@ -152,6 +155,14 @@ export function DitherArtPage() {
     if (!ctx) return
     ctx.imageSmoothingEnabled = false
     ctx.drawImage(canvas, 0, 0, big.width, big.height)
+    if (credit) {
+      const fontPx = Math.max(10, Math.round(big.height * CREDIT_HEIGHT_RATIO))
+      ctx.font = `${fontPx}px monospace`
+      ctx.textAlign = "right"
+      ctx.textBaseline = "bottom"
+      ctx.fillStyle = config.front
+      ctx.fillText(CREDIT_TEXT, big.width - fontPx, big.height - fontPx)
+    }
     const link = document.createElement("a")
     link.download = "dither-art.png"
     link.href = big.toDataURL("image/png")
@@ -168,7 +179,7 @@ export function DitherArtPage() {
             <ExploreLink label="Explore DitherUI" size="sm" />
           </div>
           <p className="max-w-xl text-sm text-muted-foreground">
-            Drop an image on the canvas or upload one, pick a style, then download the PNG. Runs in your browser — nothing is uploaded.
+            Drop an image on the canvas or upload one, pick a style, then download the PNG. Runs in your browser, so nothing is uploaded.
           </p>
         </div>
 
@@ -243,6 +254,7 @@ export function DitherArtPage() {
                   <ColorPicker label="Highlights" value={config.highlight} onValueChange={(hex) => update("highlight", hex)} />
                   <ToggleRow label="Keep image colors" checked={config.originalColors} onChange={(checked) => update("originalColors", checked)} />
                   <ToggleRow label="Invert" checked={config.inverted} onChange={(checked) => update("inverted", checked)} />
+                  <ToggleRow label="Add ditherui.dev credit to PNG" checked={credit} onChange={setCredit} />
                 </div>
               </ControlGroup>
 

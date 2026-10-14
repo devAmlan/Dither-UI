@@ -81,11 +81,11 @@ export function HomeDailyDrops() {
           <motion.h2 variants={item} className="mx-auto mt-5 max-w-3xl text-4xl font-semibold sm:text-6xl">
             New drops
             <br />
-            <span className="text-chart-1">every single week.</span>
+            <span className="text-chart-1">every week.</span>
           </motion.h2>
 
           <motion.p variants={item} className="mx-auto mt-5 max-w-2xl text-lg text-foreground/75 sm:text-xl">
-            DitherUI is not a snapshot. New drops land every week, a fresh component and a fresh block, shipped openly. Watch every one arrive on X.
+            DitherUI grows every week. Each drop is a fresh component and a fresh block, built in public. Follow on X to see each one land.
           </motion.p>
 
           <motion.div variants={item} className="bezel-frame mx-auto mt-10 max-w-3xl">

@@ -7,11 +7,12 @@ const FAQS = [
   { id: "cadence", question: "How often do you ship new things?", answer: "New drops every week: a fresh component and a fresh block, built in public. Follow along on X to see each one the moment it lands." },
   { id: "projects", question: "Can I use it in client and commercial projects?", answer: "Yes. All-Access can be used in unlimited projects, and the code is yours to edit and restyle." },
   { id: "stack", question: "What does it run on?", answer: "React 19, TypeScript, Tailwind CSS v4 and Motion, with shadcn/ui primitives underneath. Copy the source and it works in your project." },
+  { id: "agents", question: "Does it work with my coding agent?", answer: "Yes. Any agent can install components with the shadcn CLI, and llms.txt lists every item. All-Access members also get an MCP server for Claude Code and other clients that support HTTP MCP." },
   { id: "free", question: "What do I get on the free plan?", answer: "The source of every free component, live previews and props tables, usable in personal projects." },
 ] as const
 
 // PRE-LAUNCH: these answers talk about All-Access or the free plan. See LAUNCH-LOG.md.
-const PaidFaqIds: ReadonlyArray<string> = ["future", "projects", "free"]
+const PaidFaqIds: ReadonlyArray<string> = ["future", "projects", "agents", "free"]
 const VisibleFaqs = PreLaunch ? FAQS.filter((faq) => !PaidFaqIds.includes(faq.id)) : FAQS
 
 /** Questions buyers ask before paying; the first answer repeats the future-included promise. */

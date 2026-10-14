@@ -1,0 +1,266 @@
+{
+  "/docs/components/accordion/motion-accordion": {
+    "title": "Accordion",
+    "description": "One connected card with divider lines between rows instead of shadcn's underlined list — opening a row expands it in place rather than pushing a gap through the group. Content height animates to a measured pixel value rather than Motion's built-in 'auto' interpolation, which is what makes the reveal feel exact instead of janky."
+  },
+  "/docs/components/accordion/faq-accordion": {
+    "title": "FAQ Accordion",
+    "description": "A dark, icon-led variant for support/FAQ sections — each row's icon pops up, tilts, and shifts to full color when its row opens, the trailing indicator morphs from a plus into a minus instead of rotating a chevron, and the open row's question bolds up while its answer blurs into focus and indents to sit under the question text rather than the icon."
+  },
+  "/docs/components/agent-flow/support-flow": {
+    "title": "Agent Flow",
+    "description": "A workflow canvas where an inbound ticket is classified by an agent, then branches to paging on-call (urgent) or drafting and sending a reply (routine). Nodes spring in, edges draw themselves as the run advances, status chips move idle → running → success, and a shared ring slides to whichever node you select. Run it twice to see both branches. Built on React Flow (@xyflow/react), so nodes drag and the canvas pans and zooms; sample copy is fictional. A floating toolbar adds select/pan modes, zoom, undo/redo and a canvas lock; it needs components/flow-controls.tsx and lib/flow-interaction.ts alongside this file."
+  },
+  "/docs/components/agent-flow/ticket-flow-builder": {
+    "title": "Ticket Agent Builder",
+    "description": "An editable agent flow for a support-ticket pipeline. Add step opens a dialog where you pick a step type, name it and choose what it connects after (needs components/add-step-dialog.tsx); the new step springs in wired to it; select a step for a toolbar to duplicate or delete it, drag handles to connect steps yourself, and press Run flow to watch edges draw through whatever graph you built. Built on React Flow; sample copy is fictional. A floating toolbar adds select/pan modes, zoom, undo/redo and a canvas lock; it needs components/flow-controls.tsx and lib/flow-interaction.ts alongside this file."
+  },
+  "/docs/components/agent-run/run-timeline": {
+    "title": "Agent Run",
+    "description": "A single agent run as a card: a pulsing avatar, a live status and timer, a progress line, and tool-call steps that spin, tick off and expand to show their output."
+  },
+  "/docs/components/agent-run/agent-run-approval": {
+    "title": "Agent Run with Approval",
+    "description": "A chat-style agent run: a segmented progress rail, steps that open to show their live process while they run, then a final accordion that pauses on a diff for you to approve or reject."
+  },
+  "/docs/components/agent-task-list/task-list": {
+    "title": "Agent Task List",
+    "description": "Shows the steps an agent is working through: the active task shimmers (using the reusable TextShimmer component) while it's being worked on, tasks complete one at a time in order, and the progress dots and count turn green once every task is done, before looping back to the first task."
+  },
+  "/docs/components/agent-task-list/text-shimmer": {
+    "title": "Text Shimmer",
+    "description": "A reusable shimmer-text effect for whatever's actively running — an in-progress task, a streaming response, a loading label. Built on the shimmer utility already shipped by this project's shadcn Tailwind layer."
+  },
+  "/docs/components/button/motion-button": {
+    "title": "Motion Button",
+    "description": "The shadcn Button with a subtle spring scale on hover and press, an optional ripple, and respect for reduced-motion preferences — all via Motion."
+  },
+  "/docs/components/button/arrow-fill-button": {
+    "title": "Arrow Fill Button",
+    "description": "A dark button with a gradient arrow tile. On hover it fills white from the exact spot the pointer entered while the label rolls to a new line of copy and the arrow slides in from the left; it drains back toward wherever the pointer leaves."
+  },
+  "/docs/components/button/bevel-button": {
+    "title": "Bevel Button",
+    "description": "A glossy button, in six colors, with a bevelled top highlight and a leading icon. Hover lifts it with a soft glow while the icon tilts; press springs it down."
+  },
+  "/docs/components/button/emboss-button": {
+    "title": "Emboss Button",
+    "description": "A solid rose button with a dark outline, a soft top highlight and a drop glow. Hover lifts it and brightens the glow; press springs it down."
+  },
+  "/docs/components/button/stitched-button": {
+    "title": "Stitched Button",
+    "description": "A gradient button with a solid outer ring and a dashed white line stitched just inside it, in six colors. Hover lifts it while the arrow slides forward; press springs it down."
+  },
+  "/docs/components/button/blur-hover-button": {
+    "title": "Blur Hover Button",
+    "description": "Hover and the label dissolves letter by letter into a blur while the icon slides up from the bottom edge — out of focus, then springing sharp at the center. Move away and everything blurs back. The width never changes, so nothing around it shifts."
+  },
+  "/docs/components/button/action-swap-button": {
+    "title": "Action Swap Button",
+    "description": "A button whose label and icon swap on click. Pulse mode reverts back on its own (a confirmation like 'Copied!'); toggle mode stays swapped until clicked again (a persistent state like light/dark) — switch between them with the mode prop."
+  },
+  "/docs/components/dialog/motion-dialog": {
+    "title": "Dialog",
+    "description": "Big soft corners, a heavy backdrop blur that pulls focus onto the card, and a divider that separates the footer's actions from the body instead of shadcn's boxed, muted-background footer. The card springs in with a gentle overshoot; closing is a fast, spring-free fade so dismissal never lingers."
+  },
+  "/docs/components/dialog/fluid-dialog": {
+    "title": "Fluid Dialog",
+    "description": "A large-format dialog for content-heavy flows — fixed to 4/5 of the viewport, with a sticky header and footer flanking a scrollable body, so the title and actions stay put while the middle scrolls."
+  },
+  "/docs/components/dialog/center-morph-dialog": {
+    "title": "Center Morph Modal",
+    "description": "A composable modal whose full-size surface unfolds from its exact center toward every edge on open, then folds back the same way on close — via a clip-path inset instead of a scale/translate entrance."
+  },
+  "/docs/components/model-selector/model-selector-menu": {
+    "title": "Model Selector",
+    "description": "A model picker built on the Command menu, where the trigger itself morphs into the panel: one surface grows from the pill to the full picker in width and height, with the pill staying on top and its chevron riding the right edge. Click outside or press Escape to fold it back. Search across providers, each model with its brand logo and a one-line description. Models that can think harder also get a reasoning-effort level (Low, Medium, High, Max): a sliding pill picks it, a four-bar gauge on the trigger shows it at a glance, and switching to a model that doesn't support your level falls back to its default. Models with no adjustable reasoning say so instead."
+  },
+  "/docs/components/model-selector/model-selector-dialog": {
+    "title": "Model Selector Dialog",
+    "description": "The command-menu take on the model picker: a button with a ⌘J hint opens a centered modal (press ⌘J or Ctrl+J from anywhere). Search and arrow through the models on the left while a detail pane on the right follows the highlighted row — big logo, provider, description and its own reasoning-effort levels, which you can set without leaving the keyboard-driven list. Enter picks the highlighted model and closes."
+  },
+  "/docs/components/prompt-input/prompt-input-basic": {
+    "title": "Prompt Input",
+    "description": "The composer agents and chat UIs use to receive a message: an attach button, a model picker, a mic toggle, and a send button, all in one pill."
+  },
+  "/docs/components/prompt-input/prompt-composer": {
+    "title": "Prompt Composer",
+    "description": "A card-style AI chat composer — a Private mode toggle tints the card violet (no explanatory text, the color says it), an empty focused field blinks a caret that cycles through four brand colors, a '+' button opens an Add context menu (files, screenshot, repo, database) that drops a removable chip in above the field, a toggleable Research pill, and a model dropdown that grows open from the trigger's corner (width and height together, no blur) rather than just fading in, a mic that 'records' with a pulsing ring and then appends a transcript, and an animated send/stop button."
+  },
+  "/docs/components/prompt-input/prompt-studio": {
+    "title": "Prompt Studio",
+    "description": "A generation-focused prompt bar — mode, quality, and aspect-ratio pills each open a small dropdown that grows from its own corner, a two-line model picker shows a checkmark on the current selection, and the send button swaps to a stop icon while 'generating'."
+  },
+  "/docs/components/skeleton/motion-skeleton": {
+    "title": "Skeleton",
+    "description": "A shimmer sweep instead of a flat pulse — the loading affordance that reads as premium instead of merely 'not broken.' Pure CSS, no JS animation loop."
+  },
+  "/docs/components/table/motion-table": {
+    "title": "Table",
+    "description": "The shadcn Table with staggered row entrance and exit animations, paired with the Checkbox and Button components for row selection and bulk actions."
+  },
+  "/docs/components/table/table-striped": {
+    "title": "Striped Table",
+    "description": "A borderless, zebra-striped style for dense data — no outer box, alternating row tint instead of dividers. Rows fade and slide in with a staggered delay on mount."
+  },
+  "/docs/blocks/analytics-blocks/analytics-tracker": {
+    "title": "Analytics Tracker",
+    "description": "A four-metric site tracker covering API uptime, SEO score, visitors and error budget. Each card pairs a count-up number and a trend chip with a bar of fine ticks that recolor left to right to show progress against target. A 24h / 7d / 30d switcher (sliding pill) swaps the readings: numbers roll from their previous value, ticks re-sweep, and chips pop in. Cards enter with a staggered blur-in and lift on hover."
+  },
+  "/docs/blocks/analytics-blocks/stat-number-cards": {
+    "title": "Stat Number Cards",
+    "description": "Four headline numbers in a single row (two-by-two on medium widths, one column on phones). Each card pairs a large count-up figure with a trend arrow and a sparkline that draws itself in, then fills with a soft tint. Cards enter with a staggered spring, lift on hover, and the trend arrow nudges forward."
+  },
+  "/docs/blocks/analytics-blocks/api-uptime-dashboard": {
+    "title": "API Uptime Dashboard",
+    "description": "A complete monitoring screen for one story: is the API up, where is the traffic, and which endpoints are hurting. A breadcrumb with a pulsing Production dot, a 1h / 24h / 7d range switcher (morph tabs) and a Live toggle sit above three cards. Uptime shows a count-up percentage over a 60-day status strip whose bars grow in sequence and dim around the hovered day. Traffic by region is a donut that draws itself, with a legend that spotlights a segment and swaps the centre readout. Latency tracks p95 against Fast / Slow / Critical zones with a spring-driven marker that moves on every live tick. The Endpoint Explorer below filters with morph tabs, slides rows in and out, and exports through a confirm-swap button."
+  },
+  "/docs/blocks/analytics-blocks/funnel-analytics": {
+    "title": "Funnel Analytics",
+    "description": "A five-stage signup funnel (Visited to Retained) drawn as columns joined by translucent ribbons, so drop-off reads as a shape, not just a number. Bars grow from the baseline in sequence, counts roll up, and a drop-off chip sits on each ribbon. Hovering a stage spotlights it and its neighbouring ribbons while dimming the rest. The morph tabs switch the traffic source (All, Organic, Paid, Referral): bars and ribbons spring to their new heights, and the summary tiles below recompute overall conversion, the biggest drop-off and the best-retaining stage."
+  },
+  "/docs/blocks/auth-blocks/signup-card": {
+    "title": "Signup Card",
+    "description": "Social buttons, name/email fields where only the very first character pops up from below — animating every keystroke reads as noisy, not delightful — a live 4-segment password-strength meter, a show/hide toggle that crossfades its icon, and the Checkbox component's grow-in tick for the terms row — Create account stays disabled until name, email, an 8+ character password, and the terms checkbox are all satisfied."
+  },
+  "/docs/blocks/auth-blocks/join-card": {
+    "title": "Join Card",
+    "description": "A two-step passwordless flow, not just a single form — social-proof (the same AvatarStack component, reused for 'N members'), Google as the primary path, and an email step that crossfades into a 6-digit OTP step once you continue. Each OTP box springs in staggered, auto-advances focus as you type, and the header badge swaps icon between steps. A back arrow returns to the email step without losing what you typed."
+  },
+  "/docs/blocks/auth-blocks/split-signup-modal": {
+    "title": "Split Sign-up Modal",
+    "description": "A sign-up modal on the Center Morph Modal with the pitch on the left and an image slot on the right, which is a dashed placeholder until you pass your own element to the media prop (it is hidden on phones). Google is the primary path. Continue with email collapses the Google button so the email field glides up into its place, then password, a Create account button and a back link open out beneath it one after another; submitting confirms the account and closes the modal. A works-with row of integration logos closes the pitch. Sample copy is for Relay, a fictional API monitor, so swap in your own."
+  },
+  "/docs/blocks/auth-blocks/split-login-modal": {
+    "title": "Split Login Modal",
+    "description": "The login twin of the Split Sign-up Modal, built from the same file so the two stay visually identical: the same Center Morph unfold, image slot and email flow. Continue with email collapses the Google button and the email field glides up, then password, Forgot password?, Log in and a back link open out beneath it, and a confirmation closes the modal. Pass onSwitch to either modal to show a link to the other. Sample copy is for Relay, a fictional API monitor."
+  },
+  "/docs/blocks/auth-blocks/logout-dialog": {
+    "title": "Logout Dialog",
+    "description": "A sign-out confirmation on the Motion Dialog. A warning badge springs in with a slow pulse ring and an arrow that keeps nudging out, the account email sits under the copy so it is clear which session is ending, and the footer is a full-bleed split by dividers: Stay signed in on the left, Sign out on the right. Sign out spins, flips to a green Signed out confirmation, then the dialog closes by itself and calls onSignOut."
+  },
+  "/docs/blocks/blog-blocks/blog-section": {
+    "title": "Blog Section",
+    "description": "A blog grid with capsule category tabs. The tabs reuse the motion Tabs component with a sliding pill; switching category filters the grid with a layout animation, so remaining cards glide into their new slots while others scale out and new ones spring in. Cover photos fade in from a blur as they load, zoom slowly on hover, and each card lifts with a spring while its arrow nudges forward."
+  },
+  "/docs/blocks/blog-blocks/featured-blog": {
+    "title": "Featured Blog",
+    "description": "One story takes the spotlight: a full-bleed cover with a slow settle-in zoom, a pulsing Featured tag and a staggered text reveal. The rest wait in a strip of numbered cards below. Click any of them and it is promoted into the spotlight with a blur crossfade, while the previous feature drops into the strip with a spring."
+  },
+  "/docs/blocks/blog-blocks/article-feed": {
+    "title": "Article Feed",
+    "description": "A reading-list feed: author line, bold headline, a two-line standfirst and a thumbnail, split by hairlines. Like and Save are live: the heart pops with a spring while its count rolls to the new number, and the bookmark drops into place and feeds a badge on the Saved tab. Switching between the underline tabs blurs the current list out and the next one in, its rows resolving one after another (the same reveal plays on first render), un-saving on the Saved tab slides the story out, and hovering a row dims the rest so you can focus on one."
+  },
+  "/docs/blocks/blog-blocks/blog-reader": {
+    "title": "Blog Reader",
+    "description": "A blog grid that opens into a full article page. Click a card and its cover grows into the article hero with a shared-layout transition, the headline and paragraphs resolve in one after another. Back returns to the grid. Posts carry their own body, so swap in your CMS data."
+  },
+  "/docs/blocks/calendar-blocks/full-calendar": {
+    "title": "Full Calendar",
+    "description": "Month and Week live in one sliding-pill toggle; switching between them crossfades, while paging through time (prev/next, Today) slides in the direction you're actually moving. Tapping a day no longer swaps out the whole calendar for a different view — it opens that day's agenda in a modal, list items checking in with a staggered entrance and each one disclosing its location on tap. New event (or Add event inside the modal) slides over to a create form — title, date, time, a category picker with a shared sliding ring, and an optional location — and confirming with Created! returns you to the agenda with the new event slotted in time order. Today breathes a soft pulsing ring, the selected cell's highlight glides between days via a shared layout animation, and the grid fills the full width of its container."
+  },
+  "/docs/blocks/calendar-blocks/date-range-picker": {
+    "title": "Date Range Picker",
+    "description": "A booking calendar — tap two days, or take a shortcut like Weekend or 2 weeks. Every preset switch reshapes the same handful of elements instead of swapping them: the two knobs glide to their new days via a shared layout animation, the connecting fill bar (placed with CSS grid-column, not pixel math) reflows on a quick spring, and its color trails a beat behind on a slower tween — so it reads as one continuous move, not four things updating at once. Hovering a day after picking check-in previews the range with a hollow ring before it's committed, and the check-in/check-out underline slides to whichever field is next."
+  },
+  "/docs/blocks/card-blocks/stat-card-row": {
+    "title": "Stat Card Row",
+    "description": "An agent-activity KPI strip — each value counts up from zero on mount, a per-stat kebab menu opens the shared dropdown for quick actions, and every card lifts slightly on hover. Status is never color-alone: each trend pill pairs an icon with its text, color-coded neutral/good/bad/warn."
+  },
+  "/docs/blocks/card-blocks/framed-pricing-card": {
+    "title": "Framed Pricing Card",
+    "description": "A tight double-border frame — a faint outer ring with a thin gap before the real card border, a gradient 'Most popular' badge floating right in that gap. The whole card lifts on hover, a monthly/yearly Switch crossfades the price instead of just swapping it, and the feature list checks itself in with a staggered entrance."
+  },
+  "/docs/blocks/card-blocks/meeting-card": {
+    "title": "Meeting Card",
+    "description": "A single card, not a paired layout — a soft ambient color wash behind the header instead of a hard top-edge bar, crossfading from sky to red as the meeting goes live, with a matching dot on the type badge and a gentle lift on hover. The countdown actually ticks down every second and flips to a pulsing 'Live now' at zero, and an Agenda disclosure expands in place instead of always showing the description. Join call pulses to 'Joining…' before it would hand off to the call."
+  },
+  "/docs/blocks/card-blocks/agent-score-card": {
+    "title": "Agent Score Card",
+    "description": "An always-dark hero stat card framed with a double border — a faint outer ring, a gap, then the real edge — instead of a drop shadow, with a soft violet glow tucked in the corner for depth. The run-activity grid renders four real intensity levels in the card's own violet accent, its bottom-left cluster breathing gently as the agent's current streak of successful runs, while the count-up score and tasks/tokens/tool calls/uptime rows file in staggered on the right, each behind its own colored icon chip and highlighting on hover."
+  },
+  "/docs/blocks/card-blocks/connectors-card": {
+    "title": "Connectors Card",
+    "description": "A settings-panel connector list with real brand marks (via @icons-pack/react-simple-icons) — each logo resolves out of a blur into focus one at a time as the list mounts (the same IconTransition used by the Connect button), while its name and description settle in with their own subtle fade-up a beat later, staggered row by row. Connect runs a real idle → connecting → connected sequence: a spinner while it 'works', then the button turns green with a check once done — independent per row. Hit Replay to reset every connector and watch the whole entrance sequence again."
+  },
+  "/docs/blocks/dashboard-blocks/agent-ops-dashboard": {
+    "title": "Agent Ops Dashboard",
+    "description": "An operations dashboard for a fleet of AI agents. A 24h / 7d / 30d switch re-counts the stat cards, redraws the token-usage area chart and regrows the bars. The grouped bar chart puts each agent's succeeded (solid blue) and escalated (hatched coral) runs side by side — hover a pair for exact counts, or click the legend to hide a series and watch its bars collapse. Needs lib/agent-ops-data.ts, components/agent-ops-charts.tsx and components/agent-ops-roster.tsx alongside; sample data is fictional."
+  },
+  "/docs/blocks/dialog-blocks/cookie-preferences-dialog": {
+    "title": "Cookie Preference Dialog",
+    "description": "A real-world composition, not a new primitive — the compact Dialog, the Switch, per-category icons, and the ActionSwapButton for the save action, which confirms 'Saved!' before the dialog closes itself."
+  },
+  "/docs/blocks/dialog-blocks/tool-approval-dialog": {
+    "title": "Agent Tool Approval Dialog",
+    "description": "The pattern every agentic AI app needs before it runs something on the user's behalf — the risk badge, the literal command it's about to execute, an 'always allow' escape hatch for repeat calls, and Deny/Approve actions with the same confirm-then-close ActionSwapButton pattern as the cookie dialog. It opens as a Center Morph Modal: the dialog unfolds from its exact center and folds back the same way."
+  },
+  "/docs/blocks/dialog-blocks/invite-collaborators-dialog": {
+    "title": "Invite Collaborators Dialog",
+    "description": "An email chip input for inviting teammates: type-or-paste-and-Enter to add, a per-row role Select, and a Send button whose label pluralizes with the pending count before confirming and closing — the flow every team workspace or shared AI project needs."
+  },
+  "/docs/blocks/dialog-blocks/profile-settings-dialog": {
+    "title": "Profile Settings Dialog",
+    "description": "A settings surface with a tabbed sidebar instead of a form wall — an animated pill tracks the active tab, theme cards share a selection ring, the avatar reveals a change overlay on hover, Billing shows plan usage and invoice history as read-only actions, and an unsaved-changes bar slides in only once the draft actually differs from what's saved, with Discard reverting it exactly."
+  },
+  "/docs/blocks/dialog-blocks/delete-project-dialog": {
+    "title": "Delete Project Confirmation",
+    "description": "A type-to-confirm delete dialog on the Center Morph Modal, for the actions people regret. It unfolds from its center, lists exactly what will be lost, and keeps Delete locked until the project name is typed exactly, with a check appearing in the field when it matches. Delete then runs Deleting, Deleted and closes itself, and the dialog cannot be dismissed mid-delete. Enter submits from the field. Sample project is fictional, swap in your own and wire onDelete to your API."
+  },
+  "/docs/blocks/faq-blocks/faq-morph": {
+    "title": "FAQ Morph",
+    "description": "A two-column FAQ with a heading and a support link beside the questions. The questions sit in a rounded tray as filled pills; the open one lifts onto a lighter card that morphs from question to question, with one surface sliding and resizing to whichever is open instead of each item growing its own box. The answer unblurs into view as its height opens, and the plus turns into a cross. Click the open one to close it. Sample copy is for Relay, a fictional API monitor."
+  },
+  "/docs/blocks/feature-blocks/feature-cards": {
+    "title": "Feature Cards",
+    "description": "Three cards, each with a live mini-preview of the feature above its copy. Search narrows results as the query cycles, the shortcut keys press down and open a history popup, and the privacy toggles are real switches that flip their status text. Cards blur and rise in with a stagger as they scroll into view and lift on hover. Sample copy is for Clipwise, a fictional Mac clipboard app."
+  },
+  "/docs/blocks/feature-blocks/feature-dither": {
+    "title": "Feature Dither",
+    "description": "Three square-cornered feature cards joined by hairlines. Hover a card and a dithered spotlight in its accent color (emerald, amber, sky) springs up under the pointer, follows it around the card, and shrinks away when you leave. It is drawn faint and fades to nothing at its edge, so the copy stays readable. Cards blur and rise in with a stagger as they scroll into view. Sample copy is for Muse, a fictional reasoning AI."
+  },
+  "/docs/blocks/feature-blocks/feature-iso": {
+    "title": "Feature Isometric",
+    "description": "Three alternating rows (Understand, Automate, Decide), each pairing copy with an isometric line-art figure that plays on its own (and still responds if you press it): pick a document and the processor turns it into an answer card, run a workflow and a task moves station to station ticking off checkmarks, or pick a signal and the decision dial swings to a recommended action. Rows blur and rise in with a stagger as they scroll into view, and each figure lifts on hover."
+  },
+  "/docs/blocks/feedback-blocks/feedback-card": {
+    "title": "Feedback Card",
+    "description": "A three-step card. Pick a face from five moods, then choose a topic on a sliding switch and add an optional note, then confirm. Moods lift and press on hover and tap, steps crossfade, Send spins before it flips to a green check with a spring pop, and Send another starts over."
+  },
+  "/docs/blocks/feedback-blocks/helpful-vote": {
+    "title": "Helpful Vote",
+    "description": "An inline Was this page helpful? strip for the end of an article. Thumbs up thanks you straight away. Thumbs down opens a row of reason chips that you can toggle, plus Send. The strip grows and shrinks with a spring, the active thumb uses a sliding highlight, and Undo brings the question back."
+  },
+  "/docs/blocks/hero-blocks/hero-handoff": {
+    "title": "Hero Handoff",
+    "description": "A full-height, centered hero over a soft emerald glow with a responsive navbar — hover-sliding link highlight on desktop, an animated hamburger menu on mobile. The headline, copy and CTA (BlurHoverButton) each blur into focus as they rise in with a staggered spring. Sample copy is for Clipwise, a fictional Mac clipboard-history app — swap in your own."
+  },
+  "/docs/blocks/hero-blocks/hero-floating-icons": {
+    "title": "Hero Floating Icons",
+    "description": "A frameless centered hero with a responsive navbar (sliding link highlight on wide layouts, a floating animated menu on narrow ones) over a faded dot grid, with real brand logos (from the simple-icons package) floating around the edges. Every logo sits in an identical square tile with a double border and a dark gradient face; near-black logos render in white so they stay visible. Tiles pop in with a spring, then bob and tilt on their own loops, and grow on hover. The badge, headline, copy and CTA blur and rise in with a stagger. Small screens keep only the four corner logos so the copy stays clear. Sample copy is for Orbit, a fictional integrations workspace."
+  },
+  "/docs/blocks/hero-blocks/hero-dither": {
+    "title": "Hero Dither",
+    "description": "A centered hero with an interactive dither backdrop: move the pointer over the section and a faint violet dithered spotlight springs up under it, follows it around, and shrinks away when it leaves — the same effect as Feature Dither's cards, just larger. The badge, headline, copy and buttons blur into focus with a stagger. Sample copy is for Muse, a fictional reasoning AI — swap in your own."
+  },
+  "/docs/blocks/hero-blocks/hero-sunrise": {
+    "title": "Hero Sunrise",
+    "description": "A centered hero set straight on a painted sunrise (src/assets/lake-sunrise.png), with no card between the words and the picture. The painting drifts in a slow zoom and leans toward the pointer, the sun glows on a gentle pulse, the accent word is set in italic serif with a hand-drawn underline that draws itself in. Dark ink tokens and a light wash keep the copy readable on the painting in light and dark themes, and the layout scales down to phone width. Everything blurs into focus with a stagger, under the shared hero navbar. Sample copy is for Stillwater, a fictional mindful-mornings app — swap in your own, and the image for yours."
+  },
+  "/docs/blocks/schedule-blocks/booking-scheduler": {
+    "title": "Booking Scheduler",
+    "description": "shadcn's Calendar as the base, with the micro-interactions it doesn't ship: a host profile up top (with a pulsing available-now indicator) so you know who you're booking, a crossfade between months, a press-squish on every day cell, a staggered entrance for the time-slot grid, a sliding highlight on the selected slot, and a Book → Booked! confirmation before it resets."
+  },
+  "/docs/blocks/schedule-blocks/event-calendar": {
+    "title": "Event Calendar",
+    "description": "The other half of 'calendar views' — an agenda view instead of a booking flow. Days with events get a small dot, picking a day crossfades in its agenda with a staggered entrance, and each event card gets a category color-bar and badge, an attendee stack, and — when there's a location or description — expands in place with a rotating chevron instead of needing a separate dialog."
+  },
+  "/docs/blocks/search-blocks/expanding-search": {
+    "title": "Expanding Search",
+    "description": "A search pill that opens a results tray beneath it. Focusing it lifts the pill and suggests a few results; typing swaps the magnifier for a spinner and shows shimmering placeholder rows for a beat, then the matches stagger in with your text highlighted, and a highlight slides between them. Arrow keys move, and Enter or a click chooses a result: its title drops into the field and the tray closes. Escape clears. Misses show the isometric no-results figure, a grid of empty slots under a magnifying glass, and the X spins on hover. Needs lib/search.ts, components/search-results.tsx, components/empty-state-figures.tsx, components/iso-parts.tsx and lib/iso.ts alongside. Sample docs are for Relay, a fictional API monitor."
+  },
+  "/docs/blocks/search-blocks/search-modal": {
+    "title": "Search Modal",
+    "description": "A search icon button that opens a Center Morph Modal: the dialog unfolds from its exact centre with the field already focused and suggestions listed. It shares the Expanding Search's behaviour: a spinner and shimmering rows while you type, matches that stagger in with your text highlighted, a sliding highlight, the isometric no-results figure, and arrow keys and Enter. The body has a fixed height so the modal holds still while the results change. Choosing a result calls onSelect and closes it. Pass shortcut to also open on Ctrl or Cmd + K. Needs lib/search.ts, components/search-results.tsx, components/empty-state-figures.tsx, components/iso-parts.tsx and lib/iso.ts alongside."
+  }
+}

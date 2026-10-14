@@ -55,7 +55,7 @@ function handleWordmarkLeave(event: React.PointerEvent<HTMLElement>) {
   event.currentTarget.style.setProperty("--on", "0")
 }
 
-const TAGLINE = "Animated React sections and templates, polished and ready to own."
+const TAGLINE = "Animated React components, blocks and AI-agent UI. Install with the shadcn CLI and own the source."
 
 /** The closing call to action, then the site footer with the X link. */
 export function HomeFooter() {
