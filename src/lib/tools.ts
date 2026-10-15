@@ -1,4 +1,4 @@
-import { ImageIcon, PaletteIcon, SlidersHorizontalIcon, TypeIcon, UserRoundIcon, type LucideIcon } from "lucide-react"
+import { ImageIcon, PaletteIcon, ScanSearchIcon, SlidersHorizontalIcon, TypeIcon, UserRoundIcon, type LucideIcon } from "lucide-react"
 
 export type ToolEntry = {
   to:
@@ -7,6 +7,7 @@ export type ToolEntry = {
     | "/tools/spring-easing"
     | "/tools/dither-gradient"
     | "/tools/dither-avatar"
+    | "/tools/slop-check"
   title: string
   description: string
   icon: LucideIcon
@@ -42,5 +43,11 @@ export const Tools: readonly ToolEntry[] = [
     title: "Dither Avatar Maker",
     description: "Type a name or handle and get a unique pixel avatar. Download it as PNG or SVG.",
     icon: UserRoundIcon,
+  },
+  {
+    to: "/tools/slop-check",
+    title: "AI Slop Checker",
+    description: "Paste a website address and get a 0-100 AI slop score, the tells behind it, and the DitherUI components that fix each one.",
+    icon: ScanSearchIcon,
   },
 ]

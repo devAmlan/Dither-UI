@@ -14,6 +14,12 @@ type AppEnv = {
   RESEND_API_KEY?: string
   /** Verified sender for magic-link mail, e.g. "DitherUI <login@yourdomain.com>". */
   EMAIL_FROM?: string
+  /** OpenAI key for the /tools/slop-check evaluator. Unset turns the tool off. */
+  OPENAI_API_KEY?: string
+  /** Chat model for the slop check; defaults in src/server/slop-check.ts. */
+  OPENAI_MODEL?: string
+  /** Workers rate-limit binding, per client IP. */
+  SLOP_LIMIT: { limit: (options: { key: string }) => Promise<{ success: boolean }> }
 }
 
 declare module 'cloudflare:workers' {
