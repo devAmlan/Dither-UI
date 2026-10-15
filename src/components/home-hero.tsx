@@ -1,10 +1,10 @@
 import { motion } from "motion/react"
 import { Link, useNavigate } from "@tanstack/react-router"
-import { ArrowRightIcon, SparklesIcon } from "lucide-react"
+import { ArrowRightIcon } from "lucide-react"
 
 import { MotionButton } from "@/components/ditherui/motion-button"
 import { Bezel } from "@/components/bezel"
-import { AnalyticsTracker } from "@/components/analytics-tracker"
+import { HomeBookingSchedulerDemo } from "@/components/home-booking-scheduler-demo"
 import { HomeDitherStack } from "@/components/home-dither-stack"
 import { PreLaunch } from "@/lib/launch-flags"
 import { PricingSection } from "@/components/pricing-section"
@@ -34,13 +34,26 @@ export function HomeHero() {
 
       <main className="relative mx-auto max-w-screen-2xl px-4 pb-20 pt-12 sm:pt-20">
         <motion.div variants={container} initial="hidden" animate="show" className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <motion.span
-            variants={item}
-            className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground"
-          >
-            <SparklesIcon className="size-3.5 text-chart-1" />
-            Free animated React components, blocks and agent UI
-          </motion.span>
+          <motion.div variants={item}>
+            <Link to="/docs" className="group block rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] transition-transform">
+              <Bezel className="rounded-full! p-1">
+                <span className="bezel-surface relative flex items-center gap-2 overflow-hidden rounded-full! bg-background! py-1.5 pr-3.5 pl-2 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+                  <motion.span
+                    aria-hidden
+                    initial={{ x: "-150%", skewX: -20 }}
+                    animate={{ x: "350%", skewX: -20 }}
+                    transition={{ duration: 2.4, ease: [0.4, 0, 0.2, 1], repeat: Infinity, repeatDelay: 2.5 }}
+                    className="pointer-events-none absolute inset-y-0 left-0 z-10 flex w-1/3 items-stretch justify-center bg-linear-to-r from-transparent via-foreground/25 to-transparent"
+                  >
+                    <span className="w-px bg-linear-to-b from-transparent via-foreground/70 to-transparent" />
+                  </motion.span>
+                  <span className="relative rounded-full bg-chart-1/15 px-2 py-0.5 font-semibold text-chart-1">Free</span>
+                  <span className="relative">Animated React components, blocks and agent UI</span>
+                  <ArrowRightIcon className="relative size-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Bezel>
+            </Link>
+          </motion.div>
 
           <motion.h1 variants={item} className="mt-5 text-4xl font-semibold sm:text-7xl">
             Your next UI shouldn't
@@ -69,25 +82,30 @@ export function HomeHero() {
           <div aria-hidden className="absolute -inset-x-6 -inset-y-4 -z-10 rounded-[2rem] bg-chart-1/10 blur-3xl" />
           {/* Whatever sits in this frame is the day's drop. Preview only, the landing page never shows source. */}
           <Link
-            to="/docs/blocks/analytics-blocks/$sub"
-            params={{ sub: "analytics-tracker" }}
-            className="bezel-chip group mb-4 flex w-fit items-center gap-2 rounded-full! py-1 pr-3 pl-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            to="/docs/blocks/schedule-blocks"
+            className="group relative z-10 mb-3 ml-2 flex w-fit items-center gap-1 rounded-lg bg-background/90 px-3 py-1 backdrop-blur-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="relative flex size-2">
-              <motion.span
-                animate={{ scale: [1, 2.2], opacity: [0.6, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
-                className="absolute inline-flex size-full rounded-full bg-chart-1"
-              />
-              <span className="relative inline-flex size-2 rounded-full bg-chart-1" />
+            <span className="-rotate-3 font-hand text-2xl leading-none text-foreground transition-transform group-hover:-rotate-6">
+              Today&apos;s pick: Booking Scheduler
             </span>
-            Today&apos;s drop
-            <span className="text-muted-foreground">Analytics Tracker</span>
-            <ArrowRightIcon className="size-3.5 text-chart-1 transition-transform group-hover:translate-x-0.5" />
+            <svg aria-hidden viewBox="0 0 48 40" fill="none" className="size-10 shrink-0 text-foreground" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <motion.path
+                d="M4 6 C 22 2, 38 12, 34 30"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.7, ease: "easeOut", delay: 0.9 }}
+              />
+              <motion.path
+                d="M25 24 L34 32 L39 20"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.3, ease: "easeOut", delay: 1.55 }}
+              />
+            </svg>
           </Link>
           <Bezel>
             <div className="bezel-surface flex items-center justify-center rounded-xl! bg-background! p-4 sm:p-8">
-              <AnalyticsTracker />
+              <HomeBookingSchedulerDemo />
             </div>
           </Bezel>
         </motion.div>
