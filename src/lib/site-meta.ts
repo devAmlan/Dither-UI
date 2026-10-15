@@ -5,7 +5,7 @@ export const SiteTitle = "DitherUI: animated React components and blocks"
 export const SiteDescription =
   "Animated React components, blocks and AI-agent UI for Tailwind and Motion. Install with the shadcn CLI or MCP, and own the source."
 
-const SocialImage = { path: "/og.png", width: 1200, height: 630, alt: "DitherUI: ship finished UI, not boilerplate." } as const
+const SocialImage = { path: "/og.png?v=2", width: 1200, height: 630, alt: "DitherUI: your next UI shouldn't look like AI made it." } as const
 
 /** Pure: the description, Open Graph and Twitter tags for the shell; individual routes can override with their own `head`. */
 export function buildSiteMeta(siteUrl: string = SiteUrl) {
