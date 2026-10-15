@@ -1,9 +1,12 @@
 import * as React from "react"
+import { SiBun, SiNpm, SiPnpm, SiYarn } from "@icons-pack/react-simple-icons"
 
 export const PackageManager = { Npm: "npm", Pnpm: "pnpm", Yarn: "yarn", Bun: "bun" } as const
 export type PackageManager = (typeof PackageManager)[keyof typeof PackageManager]
 
 export const PackageManagers: readonly PackageManager[] = [PackageManager.Npm, PackageManager.Pnpm, PackageManager.Yarn, PackageManager.Bun]
+
+export const pmIcons: Record<PackageManager, React.ElementType> = { npm: SiNpm, pnpm: SiPnpm, yarn: SiYarn, bun: SiBun }
 
 const DefaultPackageManager = PackageManager.Pnpm
 const StorageKey = "ditherui-package-manager"

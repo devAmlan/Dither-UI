@@ -37,7 +37,7 @@ export const pageAccess: Record<string, Access> = {
   calendar: Access.Premium,
   "date-picker": Access.Premium,
   "time-picker": Access.Premium,
-  "color-picker": Access.Premium,
+  "color-picker": Access.Free,
   "split-button": Access.Premium,
   skeleton: Access.Mixed,
   toast: Access.Free,
@@ -94,7 +94,7 @@ export const pageAccess: Record<string, Access> = {
 export const freeSections: Record<string, readonly string[]> = {
   button: ["motion-button"],
   dialog: ["motion-dialog"],
-  accordion: ["motion-accordion"],
+  accordion: ["motion-accordion", "bouncy-accordion"],
   table: ["motion-table"],
   skeleton: ["motion-skeleton"],
   chart: ["basic-bar-chart"],
