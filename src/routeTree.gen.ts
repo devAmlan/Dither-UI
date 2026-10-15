@@ -26,6 +26,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as ApiAccessRouteImport } from './routes/api.access'
+import { Route as ApiSlopCheckRouteImport } from './routes/api.slop-check'
 import { Route as ArchieveIndexRouteImport } from './routes/archieve.index'
 import { Route as ArchieveAgentConsoleRouteImport } from './routes/archieve.agent-console'
 import { Route as ArchieveAskInputRouteImport } from './routes/archieve.ask-input'
@@ -48,6 +49,7 @@ import { Route as ToolsAsciiHalftoneRouteImport } from './routes/tools.ascii-hal
 import { Route as ToolsDitherArtRouteImport } from './routes/tools.dither-art'
 import { Route as ToolsDitherAvatarRouteImport } from './routes/tools.dither-avatar'
 import { Route as ToolsDitherGradientRouteImport } from './routes/tools.dither-gradient'
+import { Route as ToolsSlopCheckRouteImport } from './routes/tools.slop-check'
 import { Route as ToolsSpringEasingRouteImport } from './routes/tools.spring-easing'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as ApiWebhooksDodoRouteImport } from './routes/api.webhooks.dodo'
@@ -232,6 +234,11 @@ const ApiAccessRoute = ApiAccessRouteImport.update({
   path: '/api/access',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSlopCheckRoute = ApiSlopCheckRouteImport.update({
+  id: '/api/slop-check',
+  path: '/api/slop-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArchieveIndexRoute = ArchieveIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -340,6 +347,11 @@ const ToolsDitherAvatarRoute = ToolsDitherAvatarRouteImport.update({
 const ToolsDitherGradientRoute = ToolsDitherGradientRouteImport.update({
   id: '/tools/dither-gradient',
   path: '/tools/dither-gradient',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsSlopCheckRoute = ToolsSlopCheckRouteImport.update({
+  id: '/tools/slop-check',
+  path: '/tools/slop-check',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToolsSpringEasingRoute = ToolsSpringEasingRouteImport.update({
@@ -900,6 +912,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/welcome': typeof WelcomeRoute
   '/api/access': typeof ApiAccessRoute
+  '/api/slop-check': typeof ApiSlopCheckRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
@@ -919,6 +932,7 @@ export interface FileRoutesByFullPath {
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
   '/tools/dither-gradient': typeof ToolsDitherGradientRoute
+  '/tools/slop-check': typeof ToolsSlopCheckRoute
   '/tools/spring-easing': typeof ToolsSpringEasingRoute
   '/archieve/': typeof ArchieveIndexRoute
   '/docs/': typeof DocsIndexRoute
@@ -1037,6 +1051,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/welcome': typeof WelcomeRoute
   '/api/access': typeof ApiAccessRoute
+  '/api/slop-check': typeof ApiSlopCheckRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
@@ -1056,6 +1071,7 @@ export interface FileRoutesByTo {
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
   '/tools/dither-gradient': typeof ToolsDitherGradientRoute
+  '/tools/slop-check': typeof ToolsSlopCheckRoute
   '/tools/spring-easing': typeof ToolsSpringEasingRoute
   '/archieve': typeof ArchieveIndexRoute
   '/docs': typeof DocsIndexRoute
@@ -1177,6 +1193,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/welcome': typeof WelcomeRoute
   '/api/access': typeof ApiAccessRoute
+  '/api/slop-check': typeof ApiSlopCheckRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
@@ -1196,6 +1213,7 @@ export interface FileRoutesById {
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
   '/tools/dither-gradient': typeof ToolsDitherGradientRoute
+  '/tools/slop-check': typeof ToolsSlopCheckRoute
   '/tools/spring-easing': typeof ToolsSpringEasingRoute
   '/archieve/': typeof ArchieveIndexRoute
   '/docs/': typeof DocsIndexRoute
@@ -1318,6 +1336,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/welcome'
     | '/api/access'
+    | '/api/slop-check'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
     | '/archieve/breadcrumb'
@@ -1337,6 +1356,7 @@ export interface FileRouteTypes {
     | '/tools/dither-art'
     | '/tools/dither-avatar'
     | '/tools/dither-gradient'
+    | '/tools/slop-check'
     | '/tools/spring-easing'
     | '/archieve/'
     | '/docs/'
@@ -1455,6 +1475,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/welcome'
     | '/api/access'
+    | '/api/slop-check'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
     | '/archieve/breadcrumb'
@@ -1474,6 +1495,7 @@ export interface FileRouteTypes {
     | '/tools/dither-art'
     | '/tools/dither-avatar'
     | '/tools/dither-gradient'
+    | '/tools/slop-check'
     | '/tools/spring-easing'
     | '/archieve'
     | '/docs'
@@ -1594,6 +1616,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/welcome'
     | '/api/access'
+    | '/api/slop-check'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
     | '/archieve/breadcrumb'
@@ -1613,6 +1636,7 @@ export interface FileRouteTypes {
     | '/tools/dither-art'
     | '/tools/dither-avatar'
     | '/tools/dither-gradient'
+    | '/tools/slop-check'
     | '/tools/spring-easing'
     | '/archieve/'
     | '/docs/'
@@ -1734,11 +1758,13 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   WelcomeRoute: typeof WelcomeRoute
   ApiAccessRoute: typeof ApiAccessRoute
+  ApiSlopCheckRoute: typeof ApiSlopCheckRoute
   RNameRoute: typeof RNameRoute
   ToolsAsciiHalftoneRoute: typeof ToolsAsciiHalftoneRoute
   ToolsDitherArtRoute: typeof ToolsDitherArtRoute
   ToolsDitherAvatarRoute: typeof ToolsDitherAvatarRoute
   ToolsDitherGradientRoute: typeof ToolsDitherGradientRoute
+  ToolsSlopCheckRoute: typeof ToolsSlopCheckRoute
   ToolsSpringEasingRoute: typeof ToolsSpringEasingRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -1864,6 +1890,13 @@ declare module '@tanstack/react-router' {
       path: '/api/access'
       fullPath: '/api/access'
       preLoaderRoute: typeof ApiAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/slop-check': {
+      id: '/api/slop-check'
+      path: '/api/slop-check'
+      fullPath: '/api/slop-check'
+      preLoaderRoute: typeof ApiSlopCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/archieve/': {
@@ -2018,6 +2051,13 @@ declare module '@tanstack/react-router' {
       path: '/tools/dither-gradient'
       fullPath: '/tools/dither-gradient'
       preLoaderRoute: typeof ToolsDitherGradientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/slop-check': {
+      id: '/tools/slop-check'
+      path: '/tools/slop-check'
+      fullPath: '/tools/slop-check'
+      preLoaderRoute: typeof ToolsSlopCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools/spring-easing': {
@@ -2967,11 +3007,13 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   WelcomeRoute: WelcomeRoute,
   ApiAccessRoute: ApiAccessRoute,
+  ApiSlopCheckRoute: ApiSlopCheckRoute,
   RNameRoute: RNameRoute,
   ToolsAsciiHalftoneRoute: ToolsAsciiHalftoneRoute,
   ToolsDitherArtRoute: ToolsDitherArtRoute,
   ToolsDitherAvatarRoute: ToolsDitherAvatarRoute,
   ToolsDitherGradientRoute: ToolsDitherGradientRoute,
+  ToolsSlopCheckRoute: ToolsSlopCheckRoute,
   ToolsSpringEasingRoute: ToolsSpringEasingRoute,
   ToolsIndexRoute: ToolsIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
