@@ -1,9 +1,10 @@
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { useControllableState } from "@/lib/use-controllable-state"
-import { MorphPopover, MorphPopoverContent, MorphPopoverTrigger } from "@/components/ditherui/popover-morph"
+import { MorphSelect } from "@/components/ditherui/morph-select"
 
 export type Hsv = { h: number; s: number; v: number }
 
@@ -13,6 +14,35 @@ const KEY_STEP = 0.01
 const KEY_STEP_LARGE = 0.1
 const HUE_STOPS = [0, 60, 120, 180, 240, 300, 360]
 const ThumbSpring = { type: "spring", stiffness: 500, damping: 28 } as const
+const PanelSpring = { type: "spring", stiffness: 240, damping: 30, mass: 0.9 } as const
+const PanelWidth = 256
+const OpenRadius = 24
+/** Header padding in px: the capsule's own inset when closed, the panel's 12px edge gap when open so all four corners match. */
+const HeaderClosed = { paddingTop: 4, paddingLeft: 4, paddingBottom: 4, paddingRight: 20 } as const
+const HeaderOpen = { paddingTop: 12, paddingLeft: 12, paddingBottom: 4, paddingRight: 12 } as const
+const SurfaceBorder = 2 // both sides of the surface's 1px border
+const subscribeNever = () => () => undefined
+
+/** Panel rows settle in one after another as the surface morphs open; closing resets them at once. */
+const PanelItem = {
+  closed: { opacity: 0, y: 10, scale: 0.97, filter: "blur(4px)", transition: { duration: 0.1 } },
+  open: (index: number) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.06 + index * 0.05 },
+  } as const),
+} as const
+
+const ColorFormat = { Hex: "hex", Rgb: "rgb", Hsl: "hsl" } as const
+type ColorFormat = (typeof ColorFormat)[keyof typeof ColorFormat]
+const FormatOptions = [
+  { label: "HEX", value: ColorFormat.Hex },
+  { label: "RGB", value: ColorFormat.Rgb },
+  { label: "HSL", value: ColorFormat.Hsl },
+]
+const isColorFormat = (value: string): value is ColorFormat => FormatOptions.some((option) => option.value === value)
 
 const DefaultSwatches = [
   "#ef4444", "#f97316", "#f59e0b", "#22c55e", "#14b8a6", "#3b82f6",
@@ -55,6 +85,37 @@ function hsvToHex({ h, s, v }: Hsv) {
   const toHex = (channel: number) => Math.round((channel + offset) * 255).toString(16).padStart(2, "0")
   return "#" + toHex(r) + toHex(g) + toHex(b)
 }
+
+/** Pure: hsv plus its hex to the text shown for a format ("#rrggbb", "r, g, b" or "h, s%, l%"). */
+function formatColor({ h, s, v }: Hsv, hex: string, format: ColorFormat) {
+  if (format === ColorFormat.Rgb) {
+    const value = parseInt(hex.slice(1), 16)
+    return [(value >> 16) & 255, (value >> 8) & 255, value & 255].join(", ")
+  }
+  if (format === ColorFormat.Hsl) {
+    const l = v * (1 - s / 2)
+    const sl = l === 0 || l === 1 ? 0 : (v - l) / Math.min(l, 1 - l)
+    return Math.round(h) + ", " + Math.round(sl * 100) + "%, " + Math.round(l * 100) + "%"
+  }
+  return hex
+}
+
+type CapsuleFaceProps = { color: string; label?: string; text: string }
+
+/** The trigger capsule's contents; the panel wears the same face while closed so it reads as the capsule itself. */
+function CapsuleFace({ color, label, text }: CapsuleFaceProps) {
+  return (
+    <>
+      <span className="size-8 shrink-0 rounded-full border" style={{ background: color }} />
+      <span className="flex flex-col items-start leading-tight">
+        {label && <span className="text-xs text-muted-foreground">{label}</span>}
+        <FadingHex text={text} className="font-mono text-sm uppercase" />
+      </span>
+    </>
+  )
+}
+
+const CapsuleClass = "flex items-center gap-3 rounded-full border bg-muted/40 p-1 pr-5 text-sm"
 
 type DragSurfaceProps = {
   label: string
@@ -117,6 +178,19 @@ function DragSurface({ label, valueText, className, style, onMove, onNudge, chil
   )
 }
 
+/** Hex text where each character fades in when it changes. */
+function FadingHex({ text, className }: { text: string; className?: string }) {
+  return (
+    <span aria-hidden className={cn("inline-flex", className)}>
+      {[...text].map((char, index) => (
+        <motion.span key={`${index}-${char}`} initial={{ opacity: 0.3 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>
+          {char}
+        </motion.span>
+      ))}
+    </span>
+  )
+}
+
 function Thumb({ left, top, color }: { left: string; top: string; color: string }) {
   return (
     <motion.span
@@ -157,7 +231,7 @@ export function ColorPicker({
   label,
   swatches = DefaultSwatches,
   disabled = false,
-  align = "end",
+  align = "start",
   className,
   ...props
 }: ColorPickerProps) {
@@ -166,6 +240,17 @@ export function ColorPicker({
   const [hsv, setHsv] = React.useState(() => hexToHsv(value))
   const [synced, setSynced] = React.useState(value)
   const [draft, setDraft] = React.useState<string | null>(null)
+  const [open, setOpen] = React.useState(false)
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
+  const surfaceRef = React.useRef<HTMLDivElement>(null)
+  const contentRef = React.useRef<HTMLDivElement>(null)
+  const measureTriggerRef = React.useRef<() => void>(undefined)
+  const [contentHeight, setContentHeight] = React.useState(0)
+  const [triggerBox, setTriggerBox] = React.useState({ width: 0, height: 0, left: 0, right: 0, top: 0 })
+  // The surface lives in a portal so no ancestor's overflow or stacking can clip it; it's positioned from the capsule's rect.
+  const mounted = React.useSyncExternalStore(subscribeNever, () => true, () => false)
+  const [format, setFormat] = React.useState<ColorFormat>(ColorFormat.Hex)
   const current = hsvToHex(hsv)
 
   // Follow outside changes (presets, resets). Hue lives in state because a hex can't remember it at zero saturation.
@@ -181,34 +266,139 @@ export function ColorPicker({
     setValue(hex)
   }
 
+  // The panel opens on top of the capsule and grows from its exact box, so track it.
+  React.useLayoutEffect(() => {
+    const el = triggerRef.current
+    if (!el) return
+    const measure = () => {
+      const rect = el.getBoundingClientRect()
+      setTriggerBox({ width: el.offsetWidth, height: el.offsetHeight, left: rect.left, right: window.innerWidth - rect.right, top: rect.top })
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    measure()
+    measureTriggerRef.current = measure
+    window.addEventListener("scroll", measure, true)
+    window.addEventListener("resize", measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("scroll", measure, true)
+      window.removeEventListener("resize", measure)
+    }
+  }, [])
+
+  // The surface animates to the content's measured height; "auto" would be sampled while the header padding is still mid-spring.
+  React.useLayoutEffect(() => {
+    const el = contentRef.current
+    if (!el) return
+    const observer = new ResizeObserver(() => setContentHeight(el.offsetHeight))
+    observer.observe(el)
+    setContentHeight(el.offsetHeight)
+    return () => observer.disconnect()
+  }, [mounted])
+
+  React.useEffect(() => {
+    if (!open) return
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!(event.target instanceof Node)) return
+      if (!rootRef.current?.contains(event.target) && !surfaceRef.current?.contains(event.target)) setOpen(false)
+    }
+    const handleKeyDown = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false)
+    document.addEventListener("pointerdown", handlePointerDown)
+    document.addEventListener("keydown", handleKeyDown)
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown)
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [open])
+
+  const editable = format === ColorFormat.Hex
+  const shownText = formatColor(hsv, current, format)
   const draftInvalid = draft !== null && normalizeHex(draft) === null
 
   return (
-    <MorphPopover>
-      <MorphPopoverTrigger asChild>
-        <button data-slot="color-picker" {...props}
-          type="button"
-          disabled={disabled}
-          className={cn(
-            "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg py-1 text-sm outline-none transition-opacity focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
-            className
-          )}
-        >
-          {label && <span>{label}</span>}
-          <span className="ml-auto flex items-center gap-2">
-            <span className="text-xs text-muted-foreground uppercase">{current}</span>
-            <motion.span
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.96 }}
-              transition={ThumbSpring}
-              className="size-6 rounded-md border transition-colors"
-              style={{ background: current }}
-            />
-          </span>
-        </button>
-      </MorphPopoverTrigger>
+    <div ref={rootRef} className={cn("w-fit", className)}>
+      <button data-slot="color-picker" {...props}
+        ref={triggerRef}
+        type="button"
+        disabled={disabled}
+        aria-expanded={open}
+        onClick={() => {
+          measureTriggerRef.current?.() // layout may have shifted since the last scroll/resize
+          setOpen((wasOpen) => !wasOpen)
+        }}
+        className={cn(
+          CapsuleClass,
+          "cursor-pointer outline-none transition-colors hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
+        )}
+      >
+        <CapsuleFace color={current} label={label} text={shownText} />
+      </button>
 
-      <MorphPopoverContent align={align} className="w-64 gap-3 p-3">
+      {/* One surface grows out of the capsule's box (width, height, radius) on a spring, pinned to the aligned edge; the capsule stays put underneath. */}
+      {mounted && createPortal(
+      <motion.div
+        ref={surfaceRef}
+        inert={!open}
+        initial={false}
+        animate={{
+          width: open ? PanelWidth : triggerBox.width - SurfaceBorder,
+          height: open && contentHeight > 0 ? contentHeight : triggerBox.height - SurfaceBorder,
+          borderRadius: open ? OpenRadius : triggerBox.height / 2,
+          opacity: open ? 1 : 0,
+          boxShadow: open ? "0 18px 36px -10px rgba(0,0,0,0.35)" : "0 0 0 0 rgba(0,0,0,0)",
+        }}
+        transition={{ ...PanelSpring, opacity: open ? { duration: 0 } : { duration: 0.15, delay: 0.3 } }}
+        style={{ top: triggerBox.top, ...(align === "end" ? { right: triggerBox.right } : { left: triggerBox.left }) }}
+        className="fixed z-50 box-content overflow-hidden border bg-popover"
+      >
+      <div ref={contentRef} style={{ width: PanelWidth }}>
+      {/* The capsule stays as the panel's header, same box and position, so closed and open read as one object. */}
+      <motion.div
+        initial={false}
+        animate={open ? HeaderOpen : HeaderClosed}
+        transition={PanelSpring}
+        className="flex items-center gap-3 text-sm"
+      >
+        <CapsuleFace color={current} label={label} text={shownText} />
+      </motion.div>
+      <div className="flex flex-col gap-3 p-3 pt-2">
+        <motion.div variants={PanelItem} custom={0} initial={false} animate={open ? "open" : "closed"} className="relative z-10 flex items-start gap-2">
+          <MorphSelect
+            options={FormatOptions}
+            value={format}
+            onValueChange={(next) => isColorFormat(next) && setFormat(next)}
+            openWidth={96}
+            className="w-20 shrink-0 font-mono uppercase [&_button]:text-xs"
+            aria-label="Color format"
+          />
+          <div className="relative min-w-0 flex-1">
+          <input
+            value={editable ? (draft ?? current) : formatColor(hsv, current, format)}
+            readOnly={!editable}
+            spellCheck={false}
+            aria-label="Hex color"
+            aria-invalid={draftInvalid}
+            onFocus={() => setDraft(current)}
+            onChange={(event) => {
+              setDraft(event.target.value)
+              const hex = normalizeHex(event.target.value)
+              if (hex) commit(hexToHsv(hex))
+            }}
+            onBlur={() => setDraft(null)}
+            className={cn(
+              "h-7 w-full rounded-lg border bg-background px-2 font-mono text-xs uppercase outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+              editable && draft === null && "text-transparent",
+              draftInvalid && "border-destructive"
+            )}
+          />
+          {editable && draft === null && (
+            <FadingHex text={current} className="pointer-events-none absolute inset-y-0 left-2 items-center font-mono text-xs uppercase" />
+          )}
+          </div>
+        </motion.div>
+
+        <motion.div variants={PanelItem} custom={1} initial={false} animate={open ? "open" : "closed"}>
         <DragSurface
           label="Saturation and brightness"
           valueText={Math.round(hsv.s * 100) + "% saturation, " + Math.round(hsv.v * 100) + "% brightness"}
@@ -222,7 +412,9 @@ export function ColorPicker({
         >
           <Thumb left={hsv.s * 100 + "%"} top={(1 - hsv.v) * 100 + "%"} color={current} />
         </DragSurface>
+        </motion.div>
 
+        <motion.div variants={PanelItem} custom={2} initial={false} animate={open ? "open" : "closed"}>
         <DragSurface
           label="Hue"
           valueText={Math.round(hsv.h) + " degrees"}
@@ -233,25 +425,9 @@ export function ColorPicker({
         >
           <Thumb left={(hsv.h / HUE_MAX) * 100 + "%"} top="50%" color={"hsl(" + hsv.h + " 100% 50%)"} />
         </DragSurface>
+        </motion.div>
 
-        <input
-          value={draft ?? current}
-          spellCheck={false}
-          aria-label="Hex color"
-          aria-invalid={draftInvalid}
-          onChange={(event) => {
-            setDraft(event.target.value)
-            const hex = normalizeHex(event.target.value)
-            if (hex) commit(hexToHsv(hex))
-          }}
-          onBlur={() => setDraft(null)}
-          className={cn(
-            "h-8 w-full rounded-md border bg-background px-2 font-mono text-xs uppercase outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
-            draftInvalid && "border-destructive"
-          )}
-        />
-
-        <div className="grid grid-cols-6 gap-2">
+        <motion.div variants={PanelItem} custom={3} initial={false} animate={open ? "open" : "closed"} className="grid grid-cols-6 gap-2">
           {swatches.map((swatch) => {
             const active = normalizeHex(swatch) === current
             return (
@@ -260,7 +436,7 @@ export function ColorPicker({
                 type="button"
                 aria-label={swatch}
                 onClick={() => commit(hexToHsv(swatch))}
-                className="relative size-7 cursor-pointer rounded-md border transition-transform outline-none hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.96]"
+                className="relative aspect-square w-full cursor-pointer rounded-md border transition-transform outline-none hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.96]"
                 style={{ background: swatch }}
               >
                 {active && (
@@ -273,8 +449,12 @@ export function ColorPicker({
               </button>
             )
           })}
-        </div>
-      </MorphPopoverContent>
-    </MorphPopover>
+        </motion.div>
+      </div>
+      </div>
+      </motion.div>,
+      document.body
+      )}
+    </div>
   )
 }

@@ -71,7 +71,7 @@ function BookingScheduler({ className, ...props }: BookingSchedulerProps) {
       className={cn("@container w-full rounded-2xl border bg-background p-4", className)}
       {...props}
     >
-      <div className="mb-4 flex items-center gap-3 border-b pb-4">
+      <div className="mb-4 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-3 border-b pb-4 @md:grid-cols-[auto_1fr_auto]">
         <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,_oklch(0.78_0.13_250),_oklch(0.5_0.22_288)_75%)] text-sm font-medium text-white/95">
           {HOST.initials}
           {HOST.available && (
@@ -83,18 +83,19 @@ function BookingScheduler({ className, ...props }: BookingSchedulerProps) {
         </span>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{HOST.name}</p>
-          <p className="flex items-center gap-1 truncate text-sm text-muted-foreground">
-            {HOST.title} ·
-            <ClockIcon className="size-3.5 shrink-0" />
-            {HOST.duration}
-          </p>
+          <p className="truncate text-sm text-muted-foreground">{HOST.title}</p>
         </div>
+        <span className="col-span-full flex w-full items-center justify-center gap-1.5 rounded-full border bg-muted/50 px-2.5 py-1 @md:col-span-1 @md:w-fit text-xs text-muted-foreground">
+          <ClockIcon className="size-3.5 shrink-0" />
+          {HOST.duration}
+        </span>
       </div>
 
       <div className="flex flex-col gap-6 @lg:flex-row">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={month.toDateString()}
+            className="w-full @lg:w-auto"
             initial={{ opacity: 0, x: 8 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -8 }}
@@ -108,6 +109,7 @@ function BookingScheduler({ className, ...props }: BookingSchedulerProps) {
               onSelect={handleSelectDate}
               disabled={{ before: startOfToday() }}
               components={{ DayButton: AnimatedDayButton }}
+              classNames={{ root: "w-full @lg:w-fit" }}
               className="rounded-xl border p-3"
             />
           </motion.div>
@@ -174,7 +176,7 @@ function BookingScheduler({ className, ...props }: BookingSchedulerProps) {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-4 border-t pt-4">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t pt-4">
         <p className="text-sm text-muted-foreground">
           {selectedDate && selectedTime
             ? `${format(selectedDate, "EEE, MMM d")} · ${selectedTime}`

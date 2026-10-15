@@ -7,6 +7,10 @@
     "title": "FAQ Accordion",
     "description": "A dark, icon-led variant for support/FAQ sections — each row's icon pops up, tilts, and shifts to full color when its row opens, the trailing indicator morphs from a plus into a minus instead of rotating a chevron, and the open row's question bolds up while its answer blurs into focus and indents to sit under the question text rather than the icon."
   },
+  "/docs/components/accordion/bouncy-accordion": {
+    "title": "Bouncy Accordion",
+    "description": "Separate cards instead of one connected list, the round chevron flips with a bounce and squishes on press, while the height uses a softer spring so the answer glides open without jitter."
+  },
   "/docs/components/agent-flow/support-flow": {
     "title": "Agent Flow",
     "description": "A workflow canvas where an inbound ticket is classified by an agent, then branches to paging on-call (urgent) or drafting and sending a reply (routine). Nodes spring in, edges draw themselves as the run advances, status chips move idle → running → success, and a shared ring slides to whichever node you select. Run it twice to see both branches. Built on React Flow (@xyflow/react), so nodes drag and the canvas pans and zooms; sample copy is fictional. A floating toolbar adds select/pan modes, zoom, undo/redo and a canvas lock; it needs components/flow-controls.tsx and lib/flow-interaction.ts alongside this file."

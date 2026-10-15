@@ -7,7 +7,6 @@ import {
   LockIcon,
   MonitorIcon,
   SmartphoneIcon,
-  XIcon,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -34,6 +33,7 @@ const tabs: { id: PageToolbarTab; label: string }[] = [
 ]
 
 import { RegistryNamespace } from "@/lib/site-links"
+import { pmIcons } from "@/lib/package-manager"
 
 type PackageManager = "npm" | "pnpm" | "yarn" | "bun"
 
@@ -45,9 +45,6 @@ const installPrefix: Record<PackageManager, string> = {
   yarn: "yarn dlx shadcn@latest add",
   bun: "bunx shadcn@latest add",
 }
-
-const boxTransition = { type: "spring", stiffness: 500, damping: 34, mass: 0.7 } as const
-const contentFade = { duration: 0.16, delay: 0.05 }
 
 function ToolbarIconButton({
   label,
@@ -89,7 +86,6 @@ export function PageToolbar({
   const activeTab = tab ?? internalTab
   const [internalDevice, setInternalDevice] = React.useState<PreviewDevice>("desktop")
   const activeDevice = device ?? internalDevice
-  const [installOpen, setInstallOpen] = React.useState(false)
   const [pm, setPm] = React.useState<PackageManager>("pnpm")
   const [copied, setCopied] = React.useState(false)
 
@@ -103,101 +99,72 @@ export function PageToolbar({
     onDeviceChange?.(next)
   }
 
+  const TriggerIcon = pmIcons[pm]
   const command = `${installPrefix[pm]} ${RegistryNamespace}/${component}`
 
   return (
     <LayoutGroup id={component}>
       <div className="flex max-w-full flex-wrap items-center gap-2">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {installOpen ? (
-            <motion.div
-              key="expanded"
-              layoutId="install-toolbar"
-              transition={boxTransition}
-              className="bezel-frame-sm flex max-w-full items-center overflow-x-auto [scrollbar-width:none]"
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={contentFade}
-                className="flex h-6 items-center gap-2 px-2"
-              >
-                <ToolbarIconButton label="Close" onClick={() => setInstallOpen(false)}>
-                  <XIcon className="size-3.5" />
-                </ToolbarIconButton>
-
-                <DropdownMenu>
-                  <DropdownMenuTrigger className="flex shrink-0 items-center gap-1 text-sm font-medium outline-none">
-                    {pm}
-                    <ChevronsUpDownIcon className="size-3 text-muted-foreground" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start" className="min-w-24">
-                    <DropdownMenuRadioGroup
-                      value={pm}
-                      onValueChange={(value) => setPm(value as PackageManager)}
-                    >
-                      {packageManagers.map((p) => (
-                        <DropdownMenuRadioItem key={p} value={p} className="py-2 pl-2.5">
-                          {p}
-                        </DropdownMenuRadioItem>
-                      ))}
-                    </DropdownMenuRadioGroup>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-
-                <span className="h-4 w-px shrink-0 bg-border" />
-
-                <code className="whitespace-nowrap text-sm text-muted-foreground">
-                  {installPrefix[pm]} <span className="text-primary">{RegistryNamespace}/{component}</span>
-                </code>
-
-                <ToolbarIconButton
-                  label="Copy install command"
-                  onClick={async () => {
-                    await navigator.clipboard.writeText(command)
-                    setCopied(true)
-                    setTimeout(() => setCopied(false), 1500)
-                  }}
+        <motion.div
+          className="bezel-frame-sm flex max-w-full items-center overflow-x-auto [scrollbar-width:none]"
+        >
+          <motion.div
+            className="flex h-6 items-center gap-2 px-2"
+          >
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex shrink-0 items-center gap-1 text-sm font-medium outline-none">
+                <TriggerIcon className="size-3.5" color="currentColor" />
+                {pm}
+                <ChevronsUpDownIcon className="size-3 text-muted-foreground" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="min-w-28">
+                <DropdownMenuRadioGroup
+                  value={pm}
+                  onValueChange={(value) => setPm(value as PackageManager)}
                 >
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.span
-                      key={copied ? "check" : "copy"}
-                      initial={{ opacity: 0, scale: 0.6 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.6 }}
-                      transition={{ duration: 0.15 }}
-                      className="inline-flex"
-                    >
-                      {copied ? (
-                        <CheckIcon className="size-3.5 text-status-good" />
-                      ) : (
-                        <CopyIcon className="size-3.5" />
-                      )}
-                    </motion.span>
-                  </AnimatePresence>
-                </ToolbarIconButton>
-              </motion.div>
-            </motion.div>
-          ) : (
-            <motion.button
-              key="collapsed"
-              layoutId="install-toolbar"
-              transition={boxTransition}
-              onClick={() => setInstallOpen(true)}
-              className="bezel-frame-sm flex items-center overflow-hidden text-sm font-medium"
-            >
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={contentFade}
-                className="bezel-chip flex h-6 items-center px-3"
-              >
-                Install
-              </motion.span>
-            </motion.button>
-          )}
-        </AnimatePresence>
+                  {packageManagers.map((p) => (
+                    <DropdownMenuRadioItem key={p} value={p} className="gap-2 py-2 pl-2.5">
+                      {React.createElement(pmIcons[p], { className: "size-3.5", color: "currentColor" })}
+                      {p}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
 
+            <span className="h-4 w-px shrink-0 bg-border" />
+
+            <code className="whitespace-nowrap text-sm text-muted-foreground">
+              {installPrefix[pm]} <span className="text-primary">{RegistryNamespace}/{component}</span>
+            </code>
+
+            <ToolbarIconButton
+              label="Copy install command"
+              onClick={async () => {
+                await navigator.clipboard.writeText(command)
+                setCopied(true)
+                setTimeout(() => setCopied(false), 1500)
+              }}
+            >
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={copied ? "check" : "copy"}
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.6 }}
+                  transition={{ duration: 0.15 }}
+                  className="inline-flex"
+                >
+                  {copied ? (
+                    <CheckIcon className="size-3.5 text-status-good" />
+                  ) : (
+                    <CopyIcon className="size-3.5" />
+                  )}
+                </motion.span>
+              </AnimatePresence>
+            </ToolbarIconButton>
+          </motion.div>
+        </motion.div>
         <div className="bezel-frame-sm flex items-center">
           {tabs.map(({ id, label }) => (
             <React.Fragment key={id}>

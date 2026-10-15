@@ -71,21 +71,21 @@ function MorphPopoverContent({
           .morph-popover-surface {
             clip-path: inset(0% 0% 0% 0% round 12px);
             filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.16));
-            transition: clip-path 320ms cubic-bezier(0.16, 1, 0.3, 1);
+            transition: clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1);
           }
           @media (prefers-reduced-motion: no-preference) {
-            .morph-popover-shell[data-state="closed"][data-side="bottom"][data-align="start"] .morph-popover-surface { clip-path: inset(0% 82% 82% 0% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="bottom"][data-align="center"] .morph-popover-surface { clip-path: inset(0% 38% 82% 38% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="bottom"][data-align="end"] .morph-popover-surface { clip-path: inset(0% 0% 82% 82% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="top"][data-align="start"] .morph-popover-surface { clip-path: inset(82% 82% 0% 0% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="top"][data-align="center"] .morph-popover-surface { clip-path: inset(82% 38% 0% 38% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="top"][data-align="end"] .morph-popover-surface { clip-path: inset(82% 0% 0% 82% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="left"][data-align="start"] .morph-popover-surface { clip-path: inset(0% 0% 82% 82% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="left"][data-align="center"] .morph-popover-surface { clip-path: inset(38% 0% 38% 82% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="left"][data-align="end"] .morph-popover-surface { clip-path: inset(82% 0% 0% 82% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="right"][data-align="start"] .morph-popover-surface { clip-path: inset(0% 82% 82% 0% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="right"][data-align="center"] .morph-popover-surface { clip-path: inset(38% 82% 38% 0% round 12px); }
-            .morph-popover-shell[data-state="closed"][data-side="right"][data-align="end"] .morph-popover-surface { clip-path: inset(82% 82% 0% 0% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="bottom"][data-align="start"] .morph-popover-surface { clip-path: inset(0% 90% 90% 0% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="bottom"][data-align="center"] .morph-popover-surface { clip-path: inset(0% 45% 90% 45% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="bottom"][data-align="end"] .morph-popover-surface { clip-path: inset(0% 0% 90% 90% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="top"][data-align="start"] .morph-popover-surface { clip-path: inset(90% 90% 0% 0% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="top"][data-align="center"] .morph-popover-surface { clip-path: inset(90% 45% 0% 45% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="top"][data-align="end"] .morph-popover-surface { clip-path: inset(90% 0% 0% 90% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="left"][data-align="start"] .morph-popover-surface { clip-path: inset(0% 0% 90% 90% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="left"][data-align="center"] .morph-popover-surface { clip-path: inset(45% 0% 45% 90% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="left"][data-align="end"] .morph-popover-surface { clip-path: inset(90% 0% 0% 90% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="right"][data-align="start"] .morph-popover-surface { clip-path: inset(0% 90% 90% 0% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="right"][data-align="center"] .morph-popover-surface { clip-path: inset(45% 90% 45% 0% round 12px); }
+            .morph-popover-shell[data-state="closed"][data-side="right"][data-align="end"] .morph-popover-surface { clip-path: inset(90% 90% 0% 0% round 12px); }
           }
         `}</style>
         <motion.div

@@ -1,12 +1,9 @@
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { SiBun, SiNpm, SiPnpm, SiYarn } from "@icons-pack/react-simple-icons"
 
 import { cn } from "@/lib/utils"
-import { buildRunCommand, PackageManager, PackageManagers, usePackageManager } from "@/lib/package-manager"
+import { buildRunCommand, PackageManagers, pmIcons, usePackageManager } from "@/lib/package-manager"
 import { CopyButton } from "@/components/copy-button"
-
-const pmIcons: Record<PackageManager, React.ElementType> = { npm: SiNpm, pnpm: SiPnpm, yarn: SiYarn, bun: SiBun }
 
 /** A shell command with npm / pnpm / yarn / bun tabs. The choice is shared by every command on the site and remembered. `target` is the last argument, shown highlighted. */
 export function PackageManagerCommand({ args, target }: { args: string; target?: string }) {

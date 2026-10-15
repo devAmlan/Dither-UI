@@ -32,27 +32,10 @@ const colorPickerProps = [
   { name: "className", type: "string", default: "—" },
 ]
 
-const CustomSwatches = ["#0ea5e9", "#6366f1", "#d946ef", "#f43f5e", "#84cc16", "#eab308"] as const
-
 function ColorPickerPreview() {
   const [brand, setBrand] = React.useState("#8b5cf6")
-  const [accent, setAccent] = React.useState("#22c55e")
 
-  return (
-    <div className="flex w-72 flex-col gap-4">
-      <div className="space-y-1 rounded-xl border bg-card p-3">
-        <ColorPicker label="Brand color" value={brand} onValueChange={setBrand} />
-        <ColorPicker label="Custom swatches" value={accent} onValueChange={setAccent} swatches={CustomSwatches} />
-        <ColorPicker label="Disabled" value="#a3a3a3" onValueChange={() => undefined} disabled />
-      </div>
-      <div
-        className="flex h-20 items-center justify-center rounded-xl border text-sm font-medium text-white transition-colors"
-        style={{ background: "linear-gradient(135deg, " + brand + ", " + accent + ")" }}
-      >
-        Live preview
-      </div>
-    </div>
-  )
+  return <ColorPicker label="Brand color" value={brand} onValueChange={setBrand} />
 }
 
 export function ColorPickerPage() {
@@ -74,7 +57,7 @@ export function ColorPickerPage() {
 
       <ComponentDocSection
         title="Color Picker"
-        description="A swatch-and-hex row that unfolds into a picker: a draggable saturation and brightness field, a hue bar, a hex input and preset swatches. Thumbs spring up under your finger, the selected swatch ring slides between swatches, and everything works from the keyboard (arrow keys, Shift for bigger steps). Needs the Morph Popover."
+        description="A swatch-and-hex row that unfolds into a picker: a draggable saturation and brightness field, a hue bar, a hex input and preset swatches. Thumbs spring up under your finger, the selected swatch ring slides between swatches, and everything works from the keyboard (arrow keys, Shift for bigger steps)."
         component="color-picker"
         code={colorPickerCode}
         filename="components/ditherui/motion-color-picker.tsx"
