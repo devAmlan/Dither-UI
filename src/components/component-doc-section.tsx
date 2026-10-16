@@ -4,6 +4,7 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { AnimatePresence } from "motion/react"
 
 import { PageToolbar, type PageToolbarTab, type PreviewDevice } from "@/components/page-toolbar"
+import { NewBadge } from "@/components/new-badge"
 import { Bezel } from "@/components/bezel"
 import { CodeBlock } from "@/components/code-block"
 import { DevicePreview } from "@/components/device-preview"
@@ -42,6 +43,7 @@ export function ComponentDocSection({
   previewClassName,
   fullWidth = false,
   copyPage = true,
+  isNew = false,
 }: {
   title: string
   description: string
@@ -58,6 +60,8 @@ export function ComponentDocSection({
   fullWidth?: boolean
   /** Show the Copy Page menu (copy as markdown, view it, open it in an assistant) beside the title. On by default; pass `false` to hide it. */
   copyPage?: boolean
+  /** Tag the header with a "New" badge. */
+  isNew?: boolean
 }) {
   const [tab, setTab] = React.useState<PageToolbarTab>("preview")
   const [device, setDevice] = React.useState<PreviewDevice>("desktop")
@@ -119,6 +123,7 @@ export function ComponentDocSection({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
             <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+            {isNew && <NewBadge />}
             {hasSubPages && !sub && (
               <Link
                 to={ownUrl}

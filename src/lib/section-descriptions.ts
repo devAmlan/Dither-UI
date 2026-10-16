@@ -25,6 +25,7 @@ export const sectionDescriptions: Record<string, string> = {
   "/docs/components/agent-run": "A step-by-step run timeline with tool calls and approval gates.",
   "/docs/components/agent-flow": "A draggable node canvas that runs an agent workflow, built on React Flow.",
   "/docs/components/dither-loader": "Retro dithered loaders for thinking and generating states, plus a compact 3x3 cube.",
+  "/docs/components/dither-voice-orb": "A tappable dithered orb that swells and ripples with the voice level.",
   "/docs/components/citations": "Source chips and cards that show where an answer came from.",
   "/docs/components/model-selector": "A model picker with a sliding highlight and capability hints.",
   "/docs/components/reasoning-trail": "A collapsible trail of the reasoning steps behind a response.",

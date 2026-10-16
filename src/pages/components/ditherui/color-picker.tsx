@@ -57,6 +57,7 @@ export function ColorPickerPage() {
 
       <ComponentDocSection
         title="Color Picker"
+        isNew
         description="A swatch-and-hex row that unfolds into a picker: a draggable saturation and brightness field, a hue bar, a hex input and preset swatches. Thumbs spring up under your finger, the selected swatch ring slides between swatches, and everything works from the keyboard (arrow keys, Shift for bigger steps)."
         component="color-picker"
         code={colorPickerCode}
