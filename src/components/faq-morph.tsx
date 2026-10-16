@@ -4,12 +4,22 @@ import { ArrowUpRightIcon, PlusIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-export type FaqMorphItem = { id: string; question: string; answer: string }
+export type FaqMorphItem = {
+  id: string
+  question: string
+  answer: string
+  /** Rendered under the answer, e.g. a code block. */
+  extra?: React.ReactNode
+}
 
 export type FaqMorphProps = {
   items?: FaqMorphItem[]
   /** Which question starts open; none when omitted. */
   defaultOpenId?: string
+  /** Small label above the heading. */
+  eyebrow?: string
+  /** The heading. */
+  title?: string
   /** Text under the heading. */
   description?: string
   /** Link under the description; pass `null` to hide it. */
@@ -33,7 +43,7 @@ const SurfaceSpring = { type: "spring", stiffness: 380, damping: 36 } as const
 const Instant = { duration: 0 } as const
 
 /** An FAQ in a rounded tray of filled question pills. The open answer sits on a lighter card that morphs from question to question: one surface slides and resizes to whichever is open, the answer unblurs into view, and the plus turns into a cross. */
-function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, description = DEFAULT_DESCRIPTION, action = DEFAULT_ACTION, className }: FaqMorphProps) {
+function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, eyebrow = "FAQ", title = "Questions, answered.", description = DEFAULT_DESCRIPTION, action = DEFAULT_ACTION, className }: FaqMorphProps) {
   const reduceMotion = useReducedMotion()
   const surfaceId = React.useId()
   const [openId, setOpenId] = React.useState<string | undefined>(defaultOpenId)
@@ -41,8 +51,8 @@ function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, description = DEFAULT_
   return (
     <div className={cn("grid w-full gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16", className)}>
       <div className="max-w-sm">
-        <p className="text-sm font-medium text-chart-1">FAQ</p>
-        <h2 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">Questions, answered.</h2>
+        <p className="text-sm font-medium text-chart-1">{eyebrow}</p>
+        <h2 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
         <p className="mt-3 text-muted-foreground">{description}</p>
         {action && (
           <motion.a
@@ -110,7 +120,10 @@ function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, description = DEFAULT_
                     }
                     className="relative overflow-hidden"
                   >
-                    <p className="px-5 pb-5 text-muted-foreground">{item.answer}</p>
+                    <div className="px-5 pb-5">
+                      <p className="text-muted-foreground">{item.answer}</p>
+                      {item.extra && <div className="mt-3">{item.extra}</div>}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>

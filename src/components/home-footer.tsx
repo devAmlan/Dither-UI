@@ -27,6 +27,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Docs", to: "/docs" },
       { label: "Free tools", to: "/tools" },
+      { label: "FAQ", to: "/faq" },
       ...(PreLaunch ? [] : [{ label: "Pricing", to: "/pricing" }]),
     ],
   },

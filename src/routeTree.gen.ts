@@ -16,6 +16,7 @@ import { Route as BlocksRouteImport } from './routes/blocks'
 import { Route as ComponentsRouteImport } from './routes/components'
 import { Route as DitherStackRouteImport } from './routes/dither-stack'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as IsometricIllustrationsRouteImport } from './routes/isometric-illustrations'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -181,6 +182,11 @@ const DitherStackRoute = DitherStackRouteImport.update({
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IsometricIllustrationsRoute = IsometricIllustrationsRouteImport.update({
@@ -897,6 +903,7 @@ export interface FileRoutesByFullPath {
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
+  '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
@@ -1035,6 +1042,7 @@ export interface FileRoutesByTo {
   '/blocks': typeof BlocksRoute
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
+  '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
@@ -1176,6 +1184,7 @@ export interface FileRoutesById {
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
+  '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
@@ -1318,6 +1327,7 @@ export interface FileRouteTypes {
     | '/components'
     | '/dither-stack'
     | '/docs'
+    | '/faq'
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
@@ -1456,6 +1466,7 @@ export interface FileRouteTypes {
     | '/blocks'
     | '/components'
     | '/dither-stack'
+    | '/faq'
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
@@ -1596,6 +1607,7 @@ export interface FileRouteTypes {
     | '/components'
     | '/dither-stack'
     | '/docs'
+    | '/faq'
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
@@ -1737,6 +1749,7 @@ export interface RootRouteChildren {
   ComponentsRoute: typeof ComponentsRoute
   DitherStackRoute: typeof DitherStackRoute
   DocsRoute: typeof DocsRouteWithChildren
+  FaqRoute: typeof FaqRoute
   IsometricIllustrationsRoute: typeof IsometricIllustrationsRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
@@ -1807,6 +1820,13 @@ declare module '@tanstack/react-router' {
       path: '/docs'
       fullPath: '/docs'
       preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/isometric-illustrations': {
@@ -2979,6 +2999,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsRoute: ComponentsRoute,
   DitherStackRoute: DitherStackRoute,
   DocsRoute: DocsRouteWithChildren,
+  FaqRoute: FaqRoute,
   IsometricIllustrationsRoute: IsometricIllustrationsRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,

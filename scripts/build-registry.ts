@@ -300,7 +300,7 @@ const llms = [
 fs.writeFileSync(path.join(ROOT, "public", "llms.txt"), llms)
 
 // Marketing pages, tools and every docs page; sign-in, welcome and API routes stay out.
-const StaticPaths = ["/", "/pricing", "/docs/components", "/docs/blocks", "/docs/agents", "/dither-stack", "/tools", "/tools/ascii-halftone", "/tools/dither-art", "/tools/dither-avatar", "/tools/dither-gradient", "/tools/spring-easing", "/terms", "/privacy", "/refunds"]
+const StaticPaths = ["/", "/pricing", "/docs/components", "/docs/blocks", "/docs/agents", "/dither-stack", "/faq", "/tools", "/tools/ascii-halftone", "/tools/dither-art", "/tools/dither-avatar", "/tools/dither-gradient", "/tools/spring-easing", "/terms", "/privacy", "/refunds"]
 // PRE-LAUNCH: the registry is built from the full nav (premium source must still be blanked from the bundle); the sitemap drops hidden pages here. See LAUNCH-LOG.md.
 const isVisible = (p: string) => !PreLaunch || !isHiddenPreLaunch(p)
 const docPaths = docsNav.navMain.flatMap((group) => group.items.map((entry) => entry.url))
