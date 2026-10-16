@@ -4,6 +4,7 @@ import { ArrowUpRightIcon, ClockIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ditherui/motion-tabs"
+import { Select } from "@/components/ditherui/motion-select"
 
 const Category = {
   All: "All",
@@ -115,15 +116,22 @@ function BlogSection({ className, ...props }: BlogSectionProps) {
   const visible = category === Category.All ? POSTS : POSTS.filter((post) => post.category === category)
 
   return (
-    <section data-slot="blog-section" className={cn("w-full max-w-4xl space-y-8", className)} {...props}>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <section data-slot="blog-section" className={cn("@container w-full max-w-4xl space-y-8", className)} {...props}>
+      <div className="flex flex-col gap-4 @xl:flex-row @xl:items-end @xl:justify-between">
         <div className="space-y-1">
           <h2 className="text-2xl font-semibold tracking-tight">From the blog</h2>
           <p className="text-sm text-muted-foreground">Notes on design, engineering and shipping.</p>
         </div>
 
-        <Tabs value={category} onValueChange={(next) => setCategory(next as Category)}>
-          <TabsList className="h-auto max-w-full flex-wrap rounded-full">
+        <Select
+          value={category}
+          onValueChange={(next) => setCategory(next as Category)}
+          options={CATEGORIES.map((item) => ({ value: item, label: item }))}
+          className="w-full @xl:hidden"
+        />
+
+        <Tabs value={category} onValueChange={(next) => setCategory(next as Category)} className="hidden @xl:flex">
+          <TabsList className="rounded-full">
             {CATEGORIES.map((item) => (
               <TabsTrigger key={item} value={item} className="rounded-full px-4 [&>span:first-child]:rounded-full">
                 {item}
@@ -133,7 +141,7 @@ function BlogSection({ className, ...props }: BlogSectionProps) {
         </Tabs>
       </div>
 
-      <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid gap-5 @xl:grid-cols-2 @3xl:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visible.map((post, index) => (
             <motion.article

@@ -68,14 +68,13 @@ const SECTIONS: BentoSection[] = [
     to: SectionPath.Components,
     eyebrowNoun: "Feedback and overlays",
     heading: "Overlays that land softly.",
-    blurb: "Toasts, sheets, menus and tooltips that ease in and out instead of popping.",
+    blurb: "Toasts, menus, pickers and tooltips that ease in and out instead of popping.",
     tiles: [
       { title: "Toast", url: "/docs/components/toast", className: Wide },
-      { title: "Sheet", url: "/docs/components/sheet", className: Tall },
       { title: "Tooltip", url: "/docs/components/tooltip" },
-      { title: "Popover", url: "/docs/components/popover" },
-      { title: "Skeleton", url: "/docs/components/skeleton" },
+      { title: "Skeleton", url: "/docs/components/skeleton", className: Tall },
       { title: "Dropdown Menu", url: "/docs/components/dropdown-menu" },
+      { title: "Color Picker", url: "/docs/components/color-picker", className: Wide },
     ],
   },
   {
