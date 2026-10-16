@@ -13,6 +13,8 @@ import {
 } from "@/components/ditherui/motion-dialog"
 import { MotionButton } from "@/components/ditherui/motion-button"
 import { Bezel } from "@/components/bezel"
+import { DitherSpotlight } from "@/components/dither-spotlight"
+import { DitherWaves } from "@/components/dither-waves"
 import { Input } from "@/components/ui/input"
 
 const AuthMode = { SignUp: "signup", LogIn: "login" } as const
@@ -218,8 +220,11 @@ function SplitAuthContent({
         initial={skipEntrance ? false : "hidden"}
         animate="visible"
         transition={{ staggerChildren: 0.07, delayChildren: 0.2 }}
-        className="flex flex-col gap-6 p-6 sm:p-10"
+        className="relative isolate flex flex-col gap-6 p-6 sm:p-10"
       >
+        {/* Dither behind the copy: dots drifting up from the bottom, and a spotlight with a fading tail under the pointer. */}
+        <DitherWaves className="-z-10 text-chart-1 opacity-25 [mask-image:linear-gradient(to_bottom,transparent,black_70%)]" />
+        <DitherSpotlight className="-z-10 text-chart-1 opacity-60" />
         <motion.span variants={itemVariants} className="w-fit rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground">
           {copy.badge}
         </motion.span>

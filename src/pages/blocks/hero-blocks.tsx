@@ -98,7 +98,7 @@ export function HeroBlocksPage() {
 
       <ComponentDocSection
         title="Hero Dither"
-        description="A centered hero with an interactive dither backdrop: move the pointer over the section and a faint violet dithered spotlight springs up under it, follows it around, and shrinks away when it leaves — the same effect as Feature Dither's cards, just larger. The badge, headline, copy and buttons blur into focus with a stagger. Sample copy is for Muse, a fictional reasoning AI — swap in your own."
+        description="A centered hero with an interactive dither backdrop: soft violet blobs of fine dots sit on the side edges and ripple on their own, and a spotlight glides under the pointer, drags a fading tail behind it, and fades out when it leaves. The headline, copy and buttons blur into focus with a stagger. Sample copy is for Muse, a fictional reasoning AI — swap in your own."
         component="hero-dither"
         fullWidth
         code={heroDitherCode}

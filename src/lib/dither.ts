@@ -1,5 +1,17 @@
 const BAYER_ORDER = 3
 
+/** The fine dot screen shared by the hero backdrop and the card spotlight: a dot is smaller than its cell, so a gap keeps each one a separate square, and dense areas sit dimmer than the sparse dots around them. */
+export const HalftoneDot = { cellPx: 4, dotPx: 2, denseAlpha: 0.55 } as const
+
+/** Pure: opacity (0–1) of a halftone dot at dither `level`. */
+export function getHalftoneAlpha(level: number) {
+  return 1 - (1 - HalftoneDot.denseAlpha) * Math.min(1, level)
+}
+
+/** Looks of the full-bleed `DitherWaves` backdrop. */
+export const DitherVariant = { Waves: "waves", Halftone: "halftone" } as const
+export type DitherVariant = (typeof DitherVariant)[keyof typeof DitherVariant]
+
 /** Recursive Bayer matrix, flattened and normalized to (0, 1). */
 function buildBayer(order: number) {
   let matrix = [[0]]

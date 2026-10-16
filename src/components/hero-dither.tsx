@@ -1,15 +1,13 @@
 import * as React from "react"
 import { motion } from "motion/react"
-import { ArrowRightIcon, SparklesIcon } from "lucide-react"
+import { ArrowRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { useDitherSpot } from "@/lib/use-dither-spot"
+import { DitherVariant } from "@/lib/dither"
+import { DitherSpotlight } from "@/components/dither-spotlight"
+import { DitherWaves } from "@/components/dither-waves"
 import { BevelButton } from "@/components/ditherui/bevel-button"
 import { MotionButton } from "@/components/ditherui/motion-button"
-
-const CELL_PX = 5
-const SPOT_RADIUS = 0.3 // of the hero width
-const SPOT_DENSITY = 0.7
 
 const containerVariants = {
   hidden: {},
@@ -29,30 +27,17 @@ const itemVariants = {
 export type HeroDitherProps = React.ComponentProps<"section">
 
 function HeroDither({ className, ...props }: HeroDitherProps) {
-  const { canvasRef, handlers } = useDitherSpot({ cellPx: CELL_PX, radius: SPOT_RADIUS, density: SPOT_DENSITY })
-
   return (
     <section
       data-slot="hero-dither"
       className={cn("@container relative flex min-h-[max(36rem,85svh)] w-full flex-col items-center justify-center gap-8 overflow-hidden px-4 @md:px-6 py-16 text-center", className)}
-      {...handlers}
       {...props}
     >
-      <canvas
-        ref={canvasRef}
-        aria-hidden
-        className="pointer-events-none absolute inset-0 size-full text-violet-500 opacity-40 [image-rendering:pixelated]"
-      />
+      {/* Two layers of the same fine dot screen: soft blobs on the side edges that ripple on their own, and a spotlight that glides under the pointer with a fading tail. */}
+      <DitherWaves variant={DitherVariant.Halftone} className="text-violet-500 opacity-50" />
+      <DitherSpotlight className="text-violet-500 opacity-70" />
 
       <motion.div variants={containerVariants} initial="hidden" animate="visible" className="relative flex max-w-3xl flex-col items-center gap-6">
-        <motion.span
-          variants={itemVariants}
-          className="inline-flex items-center gap-1.5 rounded-full border bg-muted/50 px-3 py-1 text-[clamp(0.6875rem,3.2cqw,0.75rem)] text-muted-foreground"
-        >
-          <SparklesIcon className="size-3.5 text-violet-500" />
-          Muse 2 is thinking in pixels
-        </motion.span>
-
         <motion.h1 variants={itemVariants} className="font-park text-[clamp(2rem,8cqw,4rem)] leading-[0.98] font-bold tracking-tight text-balance">
           An AI that thinks before it speaks
         </motion.h1>
