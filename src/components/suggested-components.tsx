@@ -24,8 +24,8 @@ function SuggestedComponents({ pageUrl }: { pageUrl: string }) {
   if (suggestions.length === 0) return null
 
   return (
-    <section className="space-y-3">
-      <h3 className="text-lg font-semibold">Suggested components</h3>
+    <section className="space-y-6 pb-6">
+      <h2 className="text-lg font-semibold">Suggested components</h2>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {suggestions.map((entry, i) => (
           <motion.li

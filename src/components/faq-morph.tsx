@@ -24,6 +24,10 @@ export type FaqMorphProps = {
   description?: string
   /** Link under the description; pass `null` to hide it. */
   action?: { label: string; href: string } | null
+  /** Replaces the default eyebrow/heading/description column. */
+  header?: React.ReactNode
+  /** Smaller question and answer text, for docs pages. */
+  compact?: boolean
   className?: string
 }
 
@@ -43,13 +47,14 @@ const SurfaceSpring = { type: "spring", stiffness: 380, damping: 36 } as const
 const Instant = { duration: 0 } as const
 
 /** An FAQ in a rounded tray of filled question pills. The open answer sits on a lighter card that morphs from question to question: one surface slides and resizes to whichever is open, the answer unblurs into view, and the plus turns into a cross. */
-function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, eyebrow = "FAQ", title = "Questions, answered.", description = DEFAULT_DESCRIPTION, action = DEFAULT_ACTION, className }: FaqMorphProps) {
+function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, eyebrow = "FAQ", title = "Questions, answered.", description = DEFAULT_DESCRIPTION, action = DEFAULT_ACTION, header, compact = false, className }: FaqMorphProps) {
   const reduceMotion = useReducedMotion()
   const surfaceId = React.useId()
   const [openId, setOpenId] = React.useState<string | undefined>(defaultOpenId)
 
   return (
     <div className={cn("grid w-full gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16", className)}>
+      {header ?? (
       <div className="max-w-sm">
         <p className="text-sm font-medium text-chart-1">{eyebrow}</p>
         <h2 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
@@ -65,6 +70,7 @@ function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, eyebrow = "FAQ", title
           </motion.a>
         )}
       </div>
+      )}
 
       <ul className="grid content-start gap-1.5">
         {items.map((item) => {
@@ -88,7 +94,7 @@ function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, eyebrow = "FAQ", title
                   !open && "hover:bg-foreground/5"
                 )}
               >
-                <span className={cn("font-medium transition-colors", !open && "text-foreground/80")}>{item.question}</span>
+                <span className={cn("font-medium transition-colors", compact && "text-sm", !open && "text-foreground/80")}>{item.question}</span>
                 <span
                   className={cn(
                     "flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors",
@@ -121,7 +127,7 @@ function FaqMorph({ items = DEFAULT_ITEMS, defaultOpenId, eyebrow = "FAQ", title
                     className="relative overflow-hidden"
                   >
                     <div className="px-5 pb-5">
-                      <p className="text-muted-foreground">{item.answer}</p>
+                      <p className={cn("text-muted-foreground", compact && "text-sm")}>{item.answer}</p>
                       {item.extra && <div className="mt-3">{item.extra}</div>}
                     </div>
                   </motion.div>
