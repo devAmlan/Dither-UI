@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { ThinkingText } from "@/components/ditherui/thinking-text"
 import thinkingTextCode from "@/components/ditherui/thinking-text.tsx?raw"
@@ -52,6 +53,7 @@ export function ThinkingTextPage() {
         props={thinkingTextProps}
         renderPreview={() => <ThinkingText className="text-base" />}
       />
+      <ComponentGuide slug="thinking-text" />
     </div>
   )
 }

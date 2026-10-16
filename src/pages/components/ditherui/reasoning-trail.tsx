@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { ReasoningTrail } from "@/components/ditherui/reasoning-trail"
 import reasoningTrailCode from "@/components/ditherui/reasoning-trail.tsx?raw"
@@ -62,6 +63,7 @@ export function ReasoningTrailPage() {
         props={reasoningTrailProps}
         renderPreview={() => <ReasoningTrail />}
       />
+      <ComponentGuide slug="reasoning-trail" />
     </div>
   )
 }

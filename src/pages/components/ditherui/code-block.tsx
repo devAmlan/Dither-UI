@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { AgentCodeBlock } from "@/components/ditherui/agent-code-block"
 import agentCodeBlockCode from "@/components/ditherui/agent-code-block.tsx?raw"
@@ -107,6 +108,7 @@ export function CodeBlockPage() {
         props={agentCodeBlockProps}
         renderPreview={() => <CodeBlockDemo />}
       />
+      <ComponentGuide slug="code-block" />
     </div>
   )
 }

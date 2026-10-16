@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { AvatarStack } from "@/components/ditherui/avatar-stack"
 import avatarStackCode from "@/components/ditherui/avatar-stack.tsx?raw"
@@ -72,6 +73,7 @@ export function AvatarPage() {
           />
         )}
       />
+      <ComponentGuide slug="avatar" />
     </div>
   )
 }

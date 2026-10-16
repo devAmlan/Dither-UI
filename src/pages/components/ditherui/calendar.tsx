@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { MotionCalendar } from "@/components/ditherui/motion-calendar"
 import calendarCode from "@/components/ditherui/motion-calendar.tsx?raw"
@@ -63,6 +64,7 @@ export function CalendarPage() {
         props={calendarProps}
         renderPreview={() => <CalendarPreview />}
       />
+      <ComponentGuide slug="calendar" />
     </div>
   )
 }

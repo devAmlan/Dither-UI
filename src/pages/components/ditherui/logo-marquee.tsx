@@ -19,6 +19,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { LogoMarquee, type LogoMarqueeItem } from "@/components/ditherui/logo-marquee"
 import logoMarqueeCode from "@/components/ditherui/logo-marquee.tsx?raw"
@@ -93,6 +94,7 @@ export function LogoMarqueePage() {
           </div>
         )}
       />
+      <ComponentGuide slug="logo-marquee" />
     </div>
   )
 }

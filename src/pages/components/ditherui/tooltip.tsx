@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ditherui/motion-tooltip"
 import { MotionButton } from "@/components/ditherui/motion-button"
@@ -78,6 +79,7 @@ export function TooltipPage() {
           </TooltipProvider>
         )}
       />
+      <ComponentGuide slug="tooltip" />
     </div>
   )
 }

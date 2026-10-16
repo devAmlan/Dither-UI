@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { DitherAvatar } from "@/components/ditherui/dither-avatar"
 import ditherAvatarCode from "@/components/ditherui/dither-avatar.tsx?raw"
@@ -59,6 +60,7 @@ export function DitherAvatarPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="dither-avatar" />
     </div>
   )
 }

@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Progress } from "@/components/ditherui/motion-progress"
 import { MotionButton } from "@/components/ditherui/motion-button"
@@ -95,6 +96,7 @@ export function ProgressPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="progress" />
     </div>
   )
 }

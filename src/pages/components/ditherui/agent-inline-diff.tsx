@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { AgentInlineDiff, type DiffLine } from "@/components/ditherui/agent-inline-diff"
 import agentInlineDiffCode from "@/components/ditherui/agent-inline-diff.tsx?raw"
@@ -73,6 +74,7 @@ export function AgentInlineDiffPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="agent-inline-diff" />
     </div>
   )
 }

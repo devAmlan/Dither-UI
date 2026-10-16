@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { Citations } from "@/components/ditherui/citations"
@@ -98,6 +99,7 @@ export function CitationsPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="citations" />
     </div>
   )
 }

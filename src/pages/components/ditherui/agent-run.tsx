@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { AgentRun, type AgentRunStep } from "@/components/ditherui/agent-run"
 import { AgentRunApproval, type ApprovalDiffLine, type ApprovalStep } from "@/components/ditherui/agent-run-approval"
@@ -185,6 +186,7 @@ export function AgentRunPage() {
           <AgentRunApproval prompt={approvalPrompt} steps={approvalSteps} filename="src/payments/retry.ts" diff={approvalDiff} />
         )}
       />
+      <ComponentGuide slug="agent-run" />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Slider } from "@/components/ditherui/motion-slider"
 
@@ -200,6 +201,7 @@ export function SliderPage() {
           <Slider variant="slosh" defaultValue={[55]} max={100} className="max-w-sm" />
         )}
       />
+      <ComponentGuide slug="slider" />
     </div>
   )
 }

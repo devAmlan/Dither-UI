@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { TimePicker, type TimeValue } from "@/components/ditherui/motion-time-picker"
 import timePickerCode from "@/components/ditherui/motion-time-picker.tsx?raw"
@@ -67,6 +68,7 @@ export function TimePickerPage() {
         props={timePickerProps}
         renderPreview={() => <TimePickerPreview />}
       />
+      <ComponentGuide slug="time-picker" />
     </div>
   )
 }

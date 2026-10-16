@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Badge } from "@/components/ditherui/motion-badge"
 import badgeCode from "@/components/ditherui/motion-badge.tsx?raw"
@@ -102,6 +103,7 @@ export function BadgePage() {
           </div>
         )}
       />
+      <ComponentGuide slug="badge" />
     </div>
   )
 }

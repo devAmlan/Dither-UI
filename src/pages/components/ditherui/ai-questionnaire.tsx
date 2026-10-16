@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { AIQuestionnaire } from "@/components/ditherui/ai-questionnaire"
 import aiQuestionnaireCode from "@/components/ditherui/ai-questionnaire.tsx?raw"
@@ -78,6 +79,7 @@ export function AIQuestionnairePage() {
         props={aiQuestionnaireProps}
         renderPreview={() => <AIQuestionnaire />}
       />
+      <ComponentGuide slug="ai-questionnaire" />
     </div>
   )
 }

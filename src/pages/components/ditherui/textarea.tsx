@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Textarea } from "@/components/ditherui/motion-textarea"
 import { Label } from "@/components/ui/label"
@@ -62,6 +63,7 @@ export function TextareaPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="textarea" />
     </div>
   )
 }

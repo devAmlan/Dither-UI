@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Toaster } from "@/components/ui/sonner"
 import { MotionButton } from "@/components/ditherui/motion-button"
@@ -130,6 +131,7 @@ export function ToastPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="toast" />
     </div>
   )
 }

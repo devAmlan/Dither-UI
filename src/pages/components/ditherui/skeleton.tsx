@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Skeleton } from "@/components/ditherui/motion-skeleton"
 import { SkeletonReloadCard } from "@/components/ditherui/skeleton-reload-card"
@@ -82,6 +83,7 @@ export function SkeletonPage() {
         props={[]}
         renderPreview={() => <SkeletonReloadCard />}
       />
+      <ComponentGuide slug="skeleton" />
     </div>
   )
 }

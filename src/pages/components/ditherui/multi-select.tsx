@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { MultiSelect, type MultiSelectOption } from "@/components/ditherui/multi-select"
 import multiSelectCode from "@/components/ditherui/multi-select.tsx?raw"
@@ -127,6 +128,7 @@ export function MultiSelectPage() {
         props={multiSelectProps}
         renderPreview={() => <MultiSelectBlurDemo />}
       />
+      <ComponentGuide slug="multi-select" />
     </div>
   )
 }

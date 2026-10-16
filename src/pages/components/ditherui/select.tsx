@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Select } from "@/components/ditherui/motion-select"
 import { Separator } from "@/components/ui/separator"
@@ -76,6 +77,7 @@ export function SelectPage() {
 
       <Separator />
       <MorphSelectSections />
+      <ComponentGuide slug="select" />
     </div>
   )
 }

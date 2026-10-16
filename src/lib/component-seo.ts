@@ -1,4 +1,5 @@
 import { buildPageHead } from "./page-head"
+import { ComponentGuides, buildGuideJsonLd, type ComponentGuideSlug } from "./component-guides"
 
 type ComponentSeo = { readonly title: string; readonly description: string }
 
@@ -68,5 +69,7 @@ export type ComponentSeoSlug = keyof typeof ComponentSeo
 /** Pure: title, description and canonical for one component's docs page. */
 export function buildComponentHead(slug: ComponentSeoSlug) {
   const { title, description } = ComponentSeo[slug]
-  return buildPageHead(`${DocsComponentsPath}/${slug}`, title, description)
+  const head = buildPageHead(`${DocsComponentsPath}/${slug}`, title, description)
+  if (!(slug in ComponentGuides)) return head
+  return { ...head, scripts: [{ type: "application/ld+json", children: JSON.stringify(buildGuideJsonLd(slug as ComponentGuideSlug)) }] }
 }

@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { MentionInput, type MentionSource } from "@/components/ditherui/motion-mention-input"
 import mentionInputCode from "@/components/ditherui/motion-mention-input.tsx?raw"
@@ -98,6 +99,7 @@ export function MentionInputPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="mention-input" />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { MorphSelect } from "@/components/ditherui/morph-select"
 import morphSelectCode from "@/components/ditherui/morph-select.tsx?raw"
@@ -80,6 +81,7 @@ export function MorphSelectPage() {
         </BreadcrumbList>
       </Breadcrumb>
       <MorphSelectSections />
+      <ComponentGuide slug="morph-select" />
     </div>
   )
 }
