@@ -59,6 +59,7 @@ export const pageAccess: Record<string, Access> = {
   "agent-run": Access.Premium,
   "agent-flow": Access.Premium,
   "dither-loader": Access.Mixed,
+  "dither-voice-orb": Access.Free,
   loading: Access.Premium,
   citations: Access.Mixed,
   "model-selector": Access.Mixed,

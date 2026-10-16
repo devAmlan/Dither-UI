@@ -94,6 +94,7 @@ import { Route as DocsComponentsDialogRouteImport } from './routes/docs.componen
 import { Route as DocsComponentsDitherAvatarRouteImport } from './routes/docs.components.dither-avatar'
 import { Route as DocsComponentsDitherButtonRouteImport } from './routes/docs.components.dither-button'
 import { Route as DocsComponentsDitherLoaderRouteImport } from './routes/docs.components.dither-loader'
+import { Route as DocsComponentsDitherVoiceOrbRouteImport } from './routes/docs.components.dither-voice-orb'
 import { Route as DocsComponentsDropdownMenuRouteImport } from './routes/docs.components.dropdown-menu'
 import { Route as DocsComponentsIconTransitionRouteImport } from './routes/docs.components.icon-transition'
 import { Route as DocsComponentsImageGenerationRouteImport } from './routes/docs.components.image-generation'
@@ -589,6 +590,12 @@ const DocsComponentsDitherLoaderRoute =
     path: '/components/dither-loader',
     getParentRoute: () => DocsRoute,
   } as any)
+const DocsComponentsDitherVoiceOrbRoute =
+  DocsComponentsDitherVoiceOrbRouteImport.update({
+    id: '/components/dither-voice-orb',
+    path: '/components/dither-voice-orb',
+    getParentRoute: () => DocsRoute,
+  } as any)
 const DocsComponentsDropdownMenuRoute =
   DocsComponentsDropdownMenuRouteImport.update({
     id: '/components/dropdown-menu',
@@ -966,6 +973,7 @@ export interface FileRoutesByFullPath {
   '/docs/components/dither-avatar': typeof DocsComponentsDitherAvatarRoute
   '/docs/components/dither-button': typeof DocsComponentsDitherButtonRoute
   '/docs/components/dither-loader': typeof DocsComponentsDitherLoaderRoute
+  '/docs/components/dither-voice-orb': typeof DocsComponentsDitherVoiceOrbRoute
   '/docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/docs/components/icon-transition': typeof DocsComponentsIconTransitionRoute
   '/docs/components/image-generation': typeof DocsComponentsImageGenerationRoute
@@ -1103,6 +1111,7 @@ export interface FileRoutesByTo {
   '/docs/components/dither-avatar': typeof DocsComponentsDitherAvatarRoute
   '/docs/components/dither-button': typeof DocsComponentsDitherButtonRoute
   '/docs/components/dither-loader': typeof DocsComponentsDitherLoaderRoute
+  '/docs/components/dither-voice-orb': typeof DocsComponentsDitherVoiceOrbRoute
   '/docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/docs/components/icon-transition': typeof DocsComponentsIconTransitionRoute
   '/docs/components/image-generation': typeof DocsComponentsImageGenerationRoute
@@ -1243,6 +1252,7 @@ export interface FileRoutesById {
   '/docs/components/dither-avatar': typeof DocsComponentsDitherAvatarRoute
   '/docs/components/dither-button': typeof DocsComponentsDitherButtonRoute
   '/docs/components/dither-loader': typeof DocsComponentsDitherLoaderRoute
+  '/docs/components/dither-voice-orb': typeof DocsComponentsDitherVoiceOrbRoute
   '/docs/components/dropdown-menu': typeof DocsComponentsDropdownMenuRoute
   '/docs/components/icon-transition': typeof DocsComponentsIconTransitionRoute
   '/docs/components/image-generation': typeof DocsComponentsImageGenerationRoute
@@ -1384,6 +1394,7 @@ export interface FileRouteTypes {
     | '/docs/components/dither-avatar'
     | '/docs/components/dither-button'
     | '/docs/components/dither-loader'
+    | '/docs/components/dither-voice-orb'
     | '/docs/components/dropdown-menu'
     | '/docs/components/icon-transition'
     | '/docs/components/image-generation'
@@ -1521,6 +1532,7 @@ export interface FileRouteTypes {
     | '/docs/components/dither-avatar'
     | '/docs/components/dither-button'
     | '/docs/components/dither-loader'
+    | '/docs/components/dither-voice-orb'
     | '/docs/components/dropdown-menu'
     | '/docs/components/icon-transition'
     | '/docs/components/image-generation'
@@ -1660,6 +1672,7 @@ export interface FileRouteTypes {
     | '/docs/components/dither-avatar'
     | '/docs/components/dither-button'
     | '/docs/components/dither-loader'
+    | '/docs/components/dither-voice-orb'
     | '/docs/components/dropdown-menu'
     | '/docs/components/icon-transition'
     | '/docs/components/image-generation'
@@ -2342,6 +2355,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsComponentsDitherLoaderRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/components/dither-voice-orb': {
+      id: '/docs/components/dither-voice-orb'
+      path: '/components/dither-voice-orb'
+      fullPath: '/docs/components/dither-voice-orb'
+      preLoaderRoute: typeof DocsComponentsDitherVoiceOrbRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/components/dropdown-menu': {
       id: '/docs/components/dropdown-menu'
       path: '/components/dropdown-menu'
@@ -2788,6 +2808,7 @@ interface DocsRouteChildren {
   DocsComponentsDitherAvatarRoute: typeof DocsComponentsDitherAvatarRoute
   DocsComponentsDitherButtonRoute: typeof DocsComponentsDitherButtonRoute
   DocsComponentsDitherLoaderRoute: typeof DocsComponentsDitherLoaderRoute
+  DocsComponentsDitherVoiceOrbRoute: typeof DocsComponentsDitherVoiceOrbRoute
   DocsComponentsDropdownMenuRoute: typeof DocsComponentsDropdownMenuRoute
   DocsComponentsIconTransitionRoute: typeof DocsComponentsIconTransitionRoute
   DocsComponentsImageGenerationRoute: typeof DocsComponentsImageGenerationRoute
@@ -2891,6 +2912,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsComponentsDitherAvatarRoute: DocsComponentsDitherAvatarRoute,
   DocsComponentsDitherButtonRoute: DocsComponentsDitherButtonRoute,
   DocsComponentsDitherLoaderRoute: DocsComponentsDitherLoaderRoute,
+  DocsComponentsDitherVoiceOrbRoute: DocsComponentsDitherVoiceOrbRoute,
   DocsComponentsDropdownMenuRoute: DocsComponentsDropdownMenuRoute,
   DocsComponentsIconTransitionRoute: DocsComponentsIconTransitionRoute,
   DocsComponentsImageGenerationRoute: DocsComponentsImageGenerationRoute,

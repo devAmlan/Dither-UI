@@ -15,6 +15,8 @@ import { AskInput } from "@/components/ask-input"
 import { Citations } from "@/components/ditherui/citations"
 import { FeedbackCard } from "@/components/feedback-card"
 import { DitherLoader } from "@/components/ditherui/dither-loader"
+import { DitherVoiceOrb } from "@/components/ditherui/dither-voice-orb"
+import { useVoiceDemo } from "@/lib/use-voice-demo"
 import { ImageGeneration } from "@/components/ditherui/image-generation"
 import { ModelSelector } from "@/components/ditherui/model-selector"
 import { PromptInput } from "@/components/ditherui/prompt-input"
@@ -80,6 +82,11 @@ const options = [
   { value: "vue", label: "Vue" },
   { value: "svelte", label: "Svelte" },
 ]
+
+function DitherVoiceOrbPreview() {
+  const { state, level, advance } = useVoiceDemo("speaking")
+  return <DitherVoiceOrb state={state} level={level} size={80} labels={null} onClick={advance} />
+}
 
 function IconTransitionPreview() {
   const [on, setOn] = React.useState(false)
@@ -343,6 +350,7 @@ const previews: Record<string, () => React.ReactNode> = {
   "agent-run": () => <Scaled zoom={0.8}><AgentRun name="Refactor agent" steps={runSteps} /></Scaled>,
   "agent-flow": () => <Scaled zoom={0.4}><AgentFlow /></Scaled>,
   "dither-loader": () => <DitherLoader className="justify-center" />,
+  "dither-voice-orb": () => <DitherVoiceOrbPreview />,
   citations: () => <Scaled zoom={0.6}><Citations /></Scaled>,
   "model-selector": () => <ModelSelector />,
   "reasoning-trail": () => <Scaled zoom={0.7}><ReasoningTrail /></Scaled>,

@@ -72,6 +72,41 @@ export function drawDitherRipple(ctx: CanvasRenderingContext2D, cells: number, s
   })
 }
 
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
+
+/** Pure: paints one frame of a dithered globe: a rim, a pale lower half and a cloudy dark upper half. The disc swells with `level` (0 to 1) and breathes on its own. */
+export function drawDitherGlobe(ctx: CanvasRenderingContext2D, cells: number, seconds: number, level: number) {
+  ctx.clearRect(0, 0, cells, cells)
+  ctx.fillStyle = getComputedStyle(ctx.canvas).color
+  const center = (cells - 1) / 2
+  const radius = 0.62 + 0.3 * level + 0.025 * Math.sin(seconds * 0.9)
+  const drift = seconds * (0.3 + level * 0.8)
+  for (let y = 0; y < cells; y += 1) {
+    for (let x = 0; x < cells; x += 1) {
+      const dx = (x - center) / center
+      const dy = (y - center) / center
+      const distance = Math.hypot(dx, dy) / radius
+      if (distance > 1) continue
+      const cloud =
+        0.05 +
+        0.2 * Math.sin((dx / radius) * 3.2 + drift * 0.8) +
+        0.1 * Math.sin((dx / radius) * 7 - drift * 1.3) +
+        level * 0.1 * Math.sin((dx / radius) * 9 + drift * 2)
+      const dark = clamp01(0.5 + (cloud - dy / radius) * 2.4 - distance * 0.15)
+      const threshold = getBayerThreshold(x, y)
+      if (distance > 0.9) {
+        ctx.globalAlpha = 0.95
+      } else if (threshold < dark) {
+        ctx.globalAlpha = 1
+      } else if (threshold < 0.9) {
+        ctx.globalAlpha = 0.38
+      } else continue
+      ctx.fillRect(x, y, 1, 1)
+    }
+  }
+  ctx.globalAlpha = 1
+}
+
 /** Pure: paints a dithered spotlight at (originX, originY); density fades from `maxLevel` at the center to 0 at `radius`. */
 export function drawDitherSpot(
   ctx: CanvasRenderingContext2D,

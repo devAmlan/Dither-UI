@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Link, useLocation } from "@tanstack/react-router"
-import { animate, motion, useMotionValue } from "motion/react"
+import { AnimatePresence, animate, motion, useMotionValue } from "motion/react"
+import { ChevronRight } from "lucide-react"
 
 import {
   Sidebar,
@@ -15,8 +16,9 @@ import {
   SidebarMenuSubItem,
   SidebarRail,
 } from "@/components/ui/sidebar"
+import { NewBadge } from "@/components/new-badge"
 import { DitherLogo } from "@/components/dither-logo"
-import { GUIDES_TITLE, docsNav as data } from "@/lib/docs-nav"
+import { GUIDES_TITLE, docsNav as data, type NavItem } from "@/lib/docs-nav"
 
 // The pill slides straight to the new item on a critically damped spring: no stretch, no overshoot, same height as the item.
 // Each active item mounts its own branch, so it always grows fresh from the main line.
@@ -30,7 +32,7 @@ function NavGroupIndicator({
   items,
   pathname,
 }: {
-  items: { title: string; url: string }[]
+  items: NavItem[]
   pathname: string
 }) {
   const containerRef = React.useRef<HTMLUListElement>(null)
@@ -128,12 +130,79 @@ function NavGroupIndicator({
                 >
                   {item.title}
                 </motion.span>
+                {item.isNew && <NewBadge className="ml-auto" />}
               </Link>
             </SidebarMenuSubButton>
           </SidebarMenuSubItem>
         )
       })}
     </SidebarMenuSub>
+  )
+}
+
+/** Items sharing a `category`, in first-seen order. */
+function groupByCategory(items: NavItem[]) {
+  const groups = new Map<string, NavItem[]>()
+  for (const item of items) {
+    const key = item.category ?? ""
+    groups.set(key, [...(groups.get(key) ?? []), item])
+  }
+  return [...groups]
+}
+
+function NavCategory({ title, items, pathname }: { title: string; items: NavItem[]; pathname: string }) {
+  const hasActive = items.some((item) => item.url === pathname)
+  const [open, setOpen] = React.useState(hasActive)
+
+  // Navigating into a collapsed category (search, pager) opens it.
+  const [prevHasActive, setPrevHasActive] = React.useState(hasActive)
+  if (hasActive !== prevHasActive) {
+    setPrevHasActive(hasActive)
+    if (hasActive) setOpen(true)
+  }
+
+  return (
+    <div>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent"
+      >
+        <motion.span animate={{ rotate: open ? 90 : 0 }} transition={PILL_SPRING} className="flex">
+          <ChevronRight className="size-3.5 text-muted-foreground" />
+        </motion.span>
+        {title}
+        <span className="bezel-chip rounded-full! px-1.5 py-0.5 text-[10px] tabular-nums text-muted-foreground">
+          {items.length}
+        </span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="overflow-hidden"
+          >
+            <NavGroupIndicator items={items} pathname={pathname} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+function NavGroupItems({ items, pathname }: { items: NavItem[]; pathname: string }) {
+  const groups = groupByCategory(items)
+  if (groups.length === 1 && groups[0][0] === "") return <NavGroupIndicator items={items} pathname={pathname} />
+  return (
+    <div className="space-y-0.5">
+      {groups.map(([title, list]) => (
+        <NavCategory key={title} title={title} items={list} pathname={pathname} />
+      ))}
+    </div>
   )
 }
 
@@ -175,7 +244,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   )}
                 </motion.div>
                 {item.items?.length ? (
-                  <NavGroupIndicator items={item.items} pathname={pathname} />
+                  <NavGroupItems items={item.items} pathname={pathname} />
                 ) : null}
               </SidebarMenuItem>
             ))}

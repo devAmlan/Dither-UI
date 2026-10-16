@@ -188,6 +188,7 @@ export function AccordionPage() {
 
       <ComponentDocSection
         title="Bouncy Accordion"
+        isNew
         description="Separate cards instead of one connected list, the round chevron flips with a bounce and squishes on press, while the height uses a softer spring so the answer glides open without jitter."
         component="bouncy-accordion"
         code={bouncyAccordionCode}
