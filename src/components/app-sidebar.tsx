@@ -17,8 +17,13 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar"
 import { NewBadge } from "@/components/new-badge"
+import { ProBadge } from "@/components/pro-badge"
+import { Access, getPageAccess } from "@/lib/access-tiers"
 import { DitherLogo } from "@/components/dither-logo"
 import { GUIDES_TITLE, docsNav as data, type NavItem } from "@/lib/docs-nav"
+
+/** Guides (Introduction, Installation, AI Agents) have no tier entry and would default to Premium, so only component and block pages get the badge. */
+const isPremiumItem = (url: string) => /^\/docs\/(components|blocks)\//.test(url) && getPageAccess(url) === Access.Premium
 
 // The pill slides straight to the new item on a critically damped spring: no stretch, no overshoot, same height as the item.
 // Each active item mounts its own branch, so it always grows fresh from the main line.
@@ -130,7 +135,7 @@ function NavGroupIndicator({
                 >
                   {item.title}
                 </motion.span>
-                {item.isNew && <NewBadge className="ml-auto" />}
+                {item.isNew ? <NewBadge className="ml-auto" /> : isPremiumItem(item.url) && <ProBadge className="ml-auto" />}
               </Link>
             </SidebarMenuSubButton>
           </SidebarMenuSubItem>

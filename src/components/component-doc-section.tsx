@@ -17,6 +17,7 @@ import { PreLaunch } from "@/lib/launch-flags"
 import { PlanId } from "@/lib/plan-id"
 import { useCurrentUser } from "@/lib/use-current-user"
 import { LockedPanel } from "@/components/locked-panel"
+import { ProBadge } from "@/components/pro-badge"
 import { getPremiumSource } from "@/server/premium-source"
 import { SUB_PAGE_PARENTS, SubPageGroup, docsNav } from "@/lib/docs-nav"
 import {
@@ -126,6 +127,7 @@ export function ComponentDocSection({
           <div className="flex min-w-0 items-center gap-3">
             <Heading className="text-2xl font-semibold tracking-tight">{title}</Heading>
             {isNew && <NewBadge />}
+            {premium && <ProBadge />}
             {hasSubPages && !sub && (
               <Link
                 to={ownUrl}
