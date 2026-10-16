@@ -87,6 +87,8 @@ export function ComponentDocSection({
   }, [needsFetch, component])
   const source = locked ? "" : code || fetchedSource || ""
 
+  // One <h1> per component page: the section that names the page (or the single matching sub-page section); the rest stay <h2>.
+  const Heading = group === SubPageGroup.Components && (!hasSubPages || sub !== undefined || parent === ownSlug) ? "h1" : "h2"
   // On /components/<parent>/<slug> only the matching section renders.
   if (hasSubPages && sub && sub !== ownSlug) return null
   // PRE-LAUNCH: premium sections are hidden, not locked. See LAUNCH-LOG.md.
@@ -122,7 +124,7 @@ export function ComponentDocSection({
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
-            <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+            <Heading className="text-2xl font-semibold tracking-tight">{title}</Heading>
             {isNew && <NewBadge />}
             {hasSubPages && !sub && (
               <Link

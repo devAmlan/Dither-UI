@@ -81,7 +81,7 @@ export const fullDocsNav: { navMain: NavGroup[] } = {
       title: "AI Agents",
       url: "#",
       items: [
-        { title: "Prompt Input", url: "/docs/components/prompt-input", category: Category.Prompting },
+        { title: "Prompt Input", url: "/docs/components/prompt-input", isNew: true, category: Category.Prompting },
         { title: "Agent Task List", url: "/docs/components/agent-task-list", category: Category.AgentRuns },
         { title: "Code Block", url: "/docs/components/code-block", category: Category.AgentRuns },
         { title: "Inline Diff", url: "/docs/components/agent-inline-diff", category: Category.AgentRuns },

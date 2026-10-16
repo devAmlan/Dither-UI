@@ -13,6 +13,18 @@
       "skillPath": "skills/better-ui/SKILL.md",
       "computedHash": "6f69968c0d1ed034753d64aa22f2bf4332f1471164f110db720d05faf76c3551"
     },
+    "framer-motion": {
+      "source": "mindrally/skills",
+      "sourceType": "github",
+      "skillPath": "framer-motion/SKILL.md",
+      "computedHash": "7931b8e08b1d3553587cdadf034e561e5b15641be048ee7ff88dfef2d76c2cba"
+    },
+    "launch-post": {
+      "source": "jackneil/claude-jacked",
+      "sourceType": "github",
+      "skillPath": "jacked/data/skills/launch-post/SKILL.md",
+      "computedHash": "6b313d5dce3efb50a608e1bb587f9fc54f18065b1adaf090f027e689f0e0fb13"
+    },
     "seo-audit": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
