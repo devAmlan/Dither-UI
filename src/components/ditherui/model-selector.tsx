@@ -10,7 +10,8 @@ import { DEFAULT_MODELS, LEVEL_ORDER, type ModelLevel, type ModelOption } from "
 const SPRING = { type: "spring", stiffness: 500, damping: 34 } as const
 const SURFACE_SPRING = { type: "spring", stiffness: 260, damping: 30, mass: 0.9 } as const
 const OPEN_WIDTH = 320
-const CHEVRON_INSET = 24 // icon width plus its edge padding
+const EDGE_GAP = 8 // space kept between the open panel and the right edge of its clipping container
+const CHEVRON_INSET = 30 // icon width plus its edge padding
 
 export function ModelLogo({ model, className }: { model: ModelOption; className?: string }) {
   if (model.monoLogo) {
@@ -23,6 +24,14 @@ export function ModelLogo({ model, className }: { model: ModelOption; className?
     )
   }
   return <img src={model.logo} alt="" className={cn("shrink-0", className)} />
+}
+
+/** Right edge of the nearest ancestor that clips its content (the phone frame in docs, a card, the viewport otherwise). */
+function getClipRight(el: HTMLElement): number {
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    if (getComputedStyle(node).overflowX !== "visible") return node.getBoundingClientRect().right
+  }
+  return window.innerWidth
 }
 
 /** Four bars that fill up to the chosen level — a quick read on how much effort is selected. */
@@ -117,7 +126,14 @@ function ModelSelector({ models = DEFAULT_MODELS, modelId: modelIdProp, defaultM
     }
   }, [open, setOpen])
 
-  const surfaceWidth = open ? Math.max(OPEN_WIDTH, slot.width) : slot.width
+  const [room, setRoom] = React.useState(OPEN_WIDTH)
+
+  // Measured on open so a narrow container (a phone) gets a narrower panel instead of a clipped one.
+  React.useLayoutEffect(() => {
+    if (open && slotRef.current) setRoom(getClipRight(slotRef.current) - slotRef.current.getBoundingClientRect().left - EDGE_GAP)
+  }, [open])
+
+  const surfaceWidth = open ? Math.max(slot.width, Math.min(OPEN_WIDTH, room)) : slot.width
 
   function selectModel(next: ModelOption) {
     // Keep the current level when the new model supports it, otherwise fall back to its default.
@@ -154,7 +170,7 @@ function ModelSelector({ models = DEFAULT_MODELS, modelId: modelIdProp, defaultM
           transition={{ duration: 0.18, delay: open ? 0.12 : 0 }}
           style={{ paddingTop: slot.height }}
         >
-          <Command className="p-0">
+          <Command className="p-1">
           <CommandInput placeholder="Search models..." />
           <CommandList className="max-h-72">
             <CommandEmpty>No models found.</CommandEmpty>
@@ -193,8 +209,8 @@ function ModelSelector({ models = DEFAULT_MODELS, modelId: modelIdProp, defaultM
           </CommandList>
         </Command>
 
-        <div className="space-y-2 border-t p-3">
-          <div className="flex items-center justify-between text-xs">
+        <div className="space-y-2 border-t p-2 pb-3">
+          <div className="flex items-center justify-between px-2 pt-1.5 text-xs">
             <span className="font-medium">Reasoning effort</span>
             <span className="text-muted-foreground">{level ? `${model.name}` : "Not adjustable"}</span>
           </div>
@@ -233,7 +249,7 @@ function ModelSelector({ models = DEFAULT_MODELS, modelId: modelIdProp, defaultM
         onClick={() => setOpen((o) => !o)}
         whileTap={{ scale: 0.97 }}
         transition={SPRING}
-        className="relative z-10 inline-flex h-9 items-center gap-2 rounded-full pr-8 pl-2.5 text-sm outline-none transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/50"
+        className="relative z-10 inline-flex h-9 items-center gap-2 rounded-full pr-8 pl-4 text-sm outline-none transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/50"
       >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span

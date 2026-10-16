@@ -134,11 +134,11 @@ function ImageGeneration({
   return (
     <div
       data-slot="image-generation"
-      className={cn("w-full max-w-md space-y-3 rounded-2xl border bg-card p-3 text-card-foreground shadow-sm", className)}
+      className={cn("@container w-full max-w-md space-y-3 rounded-2xl border bg-card p-3 text-card-foreground shadow-sm", className)}
       {...props}
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-1">
+      <div className="flex items-center justify-between gap-x-3 gap-y-1">
+        <div className="flex flex-wrap items-center gap-0.5 @sm:gap-1">
           {STEPS.map((step, i) => {
             const isActive = i === activeStep
             const isComplete = i < activeStep
@@ -146,7 +146,7 @@ function ImageGeneration({
               <span
                 key={step.label}
                 className={cn(
-                  "relative flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors",
+                  "relative flex items-center gap-1.5 rounded-full px-2 py-1 text-xs @sm:px-3 font-medium transition-colors",
                   isActive ? "text-foreground" : isComplete ? "text-foreground/70" : "text-muted-foreground/60"
                 )}
               >
@@ -199,9 +199,9 @@ function ImageGeneration({
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
-        <p className="min-w-0 flex-1 truncate text-sm text-muted-foreground">&ldquo;{prompt}&rdquo;</p>
-        <span className="shrink-0 rounded-md border px-2 py-1 font-mono text-xs text-muted-foreground">{size}</span>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <p className="min-w-0 basis-full truncate @sm:basis-0 @sm:flex-1 text-sm text-muted-foreground">&ldquo;{prompt}&rdquo;</p>
+        <span className="mr-auto shrink-0 rounded-md border px-2 py-1 font-mono text-xs text-muted-foreground @sm:mr-0">{size}</span>
         <MotionButton size="sm" variant="outline" onClick={handleReplay}>
           <RotateCcwIcon /> Replay
         </MotionButton>

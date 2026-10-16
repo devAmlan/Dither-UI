@@ -1,15 +1,11 @@
 import { motion } from "motion/react"
-import { PreLaunch } from "@/lib/launch-flags"
-import { CopyIcon, EyeIcon, KeyRoundIcon } from "lucide-react"
+import { CopyIcon, EyeIcon, RocketIcon } from "lucide-react"
 
 const STEPS = [
   { icon: EyeIcon, title: "Browse and preview", body: "Every component and block has a live preview, its props table and the full source." },
   { icon: CopyIcon, title: "Copy it in", body: "Paste the source into your project or add it with the shadcn CLI. React, TypeScript and Tailwind, and the code is yours." },
-  { icon: KeyRoundIcon, title: "Own it for good", body: "One payment, no subscription. Edit it, restyle it and ship it in unlimited projects, now and for everything we add later." },
+  { icon: RocketIcon, title: "Make it yours and ship", body: "Change the colors, copy and motion until it fits your product. No package to upgrade, nothing to fight, just your code going live." },
 ] as const
-
-// PRE-LAUNCH: the last step talks about payment. See LAUNCH-LOG.md.
-const VisibleSteps = PreLaunch ? STEPS.slice(0, 2) : STEPS
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } }
 const item = {
@@ -17,7 +13,7 @@ const item = {
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 240, damping: 26 } },
 } as const
 
-/** Three steps from landing to shipping: browse, copy, own. */
+/** Three steps from landing to shipping: browse, copy, ship. */
 export function HomeHowItWorks() {
   return (
     <section className="mx-auto max-w-screen-2xl px-4 py-20">
@@ -39,7 +35,7 @@ export function HomeHowItWorks() {
         viewport={{ once: true, margin: "-80px" }}
         className="mt-10 grid gap-4 md:grid-cols-3"
       >
-        {VisibleSteps.map(({ icon: Icon, title, body }, i) => (
+        {STEPS.map(({ icon: Icon, title, body }, i) => (
           <motion.li
             key={title}
             variants={item}
