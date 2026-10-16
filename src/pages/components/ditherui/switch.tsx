@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Switch } from "@/components/ditherui/motion-switch"
 import { Label } from "@/components/ui/label"
@@ -78,6 +79,7 @@ export function SwitchPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="switch" />
     </div>
   )
 }

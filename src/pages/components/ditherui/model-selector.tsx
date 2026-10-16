@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { ModelSelector } from "@/components/ditherui/model-selector"
 import modelSelectorCode from "@/components/ditherui/model-selector.tsx?raw"
@@ -87,6 +88,7 @@ export function ModelSelectorPage() {
         props={modelSelectorProps}
         renderPreview={() => <ModelSelectorDialog />}
       />
+      <ComponentGuide slug="model-selector" />
     </div>
   )
 }

@@ -15,6 +15,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { CommandMenu } from "@/components/ditherui/motion-command"
 import commandCode from "@/components/ditherui/motion-command.tsx?raw"
@@ -97,6 +98,7 @@ export function CommandMenuPage() {
           />
         )}
       />
+      <ComponentGuide slug="command-menu" />
     </div>
   )
 }

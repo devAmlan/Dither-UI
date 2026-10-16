@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { DitherOrb, DitherLoader, type DitherColor, type DitherPattern } from "@/components/ditherui/dither-loader"
 import ditherLoaderCode from "@/components/ditherui/dither-loader.tsx?raw"
@@ -105,6 +106,7 @@ export function DitherLoaderPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="dither-loader" />
     </div>
   )
 }

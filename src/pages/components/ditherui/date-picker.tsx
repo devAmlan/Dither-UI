@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { DatePicker } from "@/components/ditherui/motion-date-picker"
 import datePickerCode from "@/components/ditherui/motion-date-picker.tsx?raw"
@@ -67,6 +68,7 @@ export function DatePickerPage() {
         props={datePickerProps}
         renderPreview={() => <DatePickerPreview />}
       />
+      <ComponentGuide slug="date-picker" />
     </div>
   )
 }

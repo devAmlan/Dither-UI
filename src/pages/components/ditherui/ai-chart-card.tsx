@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { AiChartCard } from "@/components/ditherui/ai-chart-card"
 import aiChartCardCode from "@/components/ditherui/ai-chart-card.tsx?raw"
@@ -53,6 +54,7 @@ export function AiChartCardPage() {
         props={aiChartCardProps}
         renderPreview={() => <AiChartCard />}
       />
+      <ComponentGuide slug="ai-chart-card" />
     </div>
   )
 }

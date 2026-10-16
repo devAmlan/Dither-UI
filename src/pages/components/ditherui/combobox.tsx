@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Combobox } from "@/components/ditherui/combobox"
 import comboboxCode from "@/components/ditherui/combobox.tsx?raw"
@@ -81,6 +82,7 @@ export function ComboboxPage() {
           <Combobox options={timezones} value={value} onValueChange={setValue} placeholder="Select timezone..." searchPlaceholder="Search timezone..." />
         )}
       />
+      <ComponentGuide slug="combobox" />
     </div>
   )
 }

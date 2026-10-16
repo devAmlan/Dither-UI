@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ditherui/motion-tabs"
 import tabsCode from "@/components/ditherui/motion-tabs.tsx?raw"
@@ -159,6 +160,7 @@ export function TabsPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="tabs" />
     </div>
   )
 }

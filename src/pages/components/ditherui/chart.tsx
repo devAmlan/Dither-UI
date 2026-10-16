@@ -1,4 +1,5 @@
 import type * as React from "react"
+import { ComponentGuide } from "@/components/component-guide"
 import { Link } from "@tanstack/react-router"
 import { ArrowUpRightIcon } from "lucide-react"
 import {
@@ -275,6 +276,7 @@ export function ChartPage() {
         <SectionHeading title="Pie charts" description={PieChartsIntro} to="/docs/components/pie-chart" />
         <PieChartsGallery />
       </section>
+      <ComponentGuide slug="chart" />
     </div>
   )
 }

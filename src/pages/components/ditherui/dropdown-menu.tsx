@@ -17,6 +17,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import {
   DropdownMenu,
@@ -195,6 +196,7 @@ export function DropdownMenuPage() {
         props={morphDropdownMenuProps}
         renderPreview={() => <AccountMenuPreview />}
       />
+      <ComponentGuide slug="dropdown-menu" />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { RadioGroup, RadioGroupItem } from "@/components/ditherui/motion-radio-group"
 import { Label } from "@/components/ui/label"
@@ -83,6 +84,7 @@ export function RadioGroupPage() {
           </RadioGroup>
         )}
       />
+      <ComponentGuide slug="radio-group" />
     </div>
   )
 }

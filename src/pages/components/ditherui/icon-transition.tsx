@@ -10,6 +10,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { IconTransition, type IconTransitionVariant } from "@/components/ditherui/motion-icon-transition"
 import iconTransitionCode from "@/components/ditherui/motion-icon-transition.tsx?raw"
@@ -101,6 +102,7 @@ export function IconTransitionPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="icon-transition" />
     </div>
   )
 }

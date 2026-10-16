@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { ColorPicker } from "@/components/ditherui/motion-color-picker"
 import colorPickerCode from "@/components/ditherui/motion-color-picker.tsx?raw"
@@ -66,6 +67,7 @@ export function ColorPickerPage() {
         props={colorPickerProps}
         renderPreview={() => <ColorPickerPreview />}
       />
+      <ComponentGuide slug="color-picker" />
     </div>
   )
 }

@@ -13,9 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiAgentsRouteImport } from './routes/ai-agents'
 import { Route as ArchieveRouteImport } from './routes/archieve'
 import { Route as BlocksRouteImport } from './routes/blocks'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ComponentsRouteImport } from './routes/components'
 import { Route as DitherStackRouteImport } from './routes/dither-stack'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as IsometricIllustrationsRouteImport } from './routes/isometric-illustrations'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -168,6 +170,11 @@ const BlocksRoute = BlocksRouteImport.update({
   path: '/blocks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ComponentsRoute = ComponentsRouteImport.update({
   id: '/components',
   path: '/components',
@@ -181,6 +188,11 @@ const DitherStackRoute = DitherStackRouteImport.update({
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IsometricIllustrationsRoute = IsometricIllustrationsRouteImport.update({
@@ -894,9 +906,11 @@ export interface FileRoutesByFullPath {
   '/ai-agents': typeof AiAgentsRoute
   '/archieve': typeof ArchieveRouteWithChildren
   '/blocks': typeof BlocksRoute
+  '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
+  '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
@@ -1033,8 +1047,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-agents': typeof AiAgentsRoute
   '/blocks': typeof BlocksRoute
+  '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
+  '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
@@ -1173,9 +1189,11 @@ export interface FileRoutesById {
   '/ai-agents': typeof AiAgentsRoute
   '/archieve': typeof ArchieveRouteWithChildren
   '/blocks': typeof BlocksRoute
+  '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
+  '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
@@ -1315,9 +1333,11 @@ export interface FileRouteTypes {
     | '/ai-agents'
     | '/archieve'
     | '/blocks'
+    | '/compare'
     | '/components'
     | '/dither-stack'
     | '/docs'
+    | '/faq'
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
@@ -1454,8 +1474,10 @@ export interface FileRouteTypes {
     | '/'
     | '/ai-agents'
     | '/blocks'
+    | '/compare'
     | '/components'
     | '/dither-stack'
+    | '/faq'
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
@@ -1593,9 +1615,11 @@ export interface FileRouteTypes {
     | '/ai-agents'
     | '/archieve'
     | '/blocks'
+    | '/compare'
     | '/components'
     | '/dither-stack'
     | '/docs'
+    | '/faq'
     | '/isometric-illustrations'
     | '/login'
     | '/pricing'
@@ -1734,9 +1758,11 @@ export interface RootRouteChildren {
   AiAgentsRoute: typeof AiAgentsRoute
   ArchieveRoute: typeof ArchieveRouteWithChildren
   BlocksRoute: typeof BlocksRoute
+  CompareRoute: typeof CompareRoute
   ComponentsRoute: typeof ComponentsRoute
   DitherStackRoute: typeof DitherStackRoute
   DocsRoute: typeof DocsRouteWithChildren
+  FaqRoute: typeof FaqRoute
   IsometricIllustrationsRoute: typeof IsometricIllustrationsRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
@@ -1788,6 +1814,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlocksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/components': {
       id: '/components'
       path: '/components'
@@ -1807,6 +1840,13 @@ declare module '@tanstack/react-router' {
       path: '/docs'
       fullPath: '/docs'
       preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/isometric-illustrations': {
@@ -2976,9 +3016,11 @@ const rootRouteChildren: RootRouteChildren = {
   AiAgentsRoute: AiAgentsRoute,
   ArchieveRoute: ArchieveRouteWithChildren,
   BlocksRoute: BlocksRoute,
+  CompareRoute: CompareRoute,
   ComponentsRoute: ComponentsRoute,
   DitherStackRoute: DitherStackRoute,
   DocsRoute: DocsRouteWithChildren,
+  FaqRoute: FaqRoute,
   IsometricIllustrationsRoute: IsometricIllustrationsRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,

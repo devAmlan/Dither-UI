@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { ImageGeneration } from "@/components/ditherui/image-generation"
 import imageGenerationCode from "@/components/ditherui/image-generation.tsx?raw"
@@ -51,6 +52,7 @@ export function ImageGenerationPage() {
         props={imageGenerationProps}
         renderPreview={() => <ImageGeneration />}
       />
+      <ComponentGuide slug="image-generation" />
     </div>
   )
 }

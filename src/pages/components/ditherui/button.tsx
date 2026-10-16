@@ -10,6 +10,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { MotionButton } from "@/components/ditherui/motion-button"
@@ -814,6 +815,7 @@ export function ButtonPage() {
         )}
       />
       */}
+      <ComponentGuide slug="button" />
     </div>
   )
 }

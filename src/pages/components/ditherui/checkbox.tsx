@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Checkbox } from "@/components/ditherui/motion-checkbox"
 import { Label } from "@/components/ui/label"
@@ -144,6 +145,7 @@ export function CheckboxPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="checkbox" />
     </div>
   )
 }

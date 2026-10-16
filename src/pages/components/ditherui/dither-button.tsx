@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { DitherButton } from "@/components/ditherui/dither-button"
 import ditherButtonCode from "@/components/ditherui/dither-button.tsx?raw"
@@ -61,6 +62,7 @@ export function DitherButtonPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="dither-button" />
     </div>
   )
 }

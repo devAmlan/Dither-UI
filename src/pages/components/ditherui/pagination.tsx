@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Pagination } from "@/components/ditherui/motion-pagination"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ditherui/motion-table"
@@ -92,6 +93,7 @@ export function PaginationPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="pagination" />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { DitherVoiceOrb, type VoiceColor } from "@/components/ditherui/dither-voice-orb"
 import voiceOrbCode from "@/components/ditherui/dither-voice-orb.tsx?raw"
@@ -72,6 +73,7 @@ export function DitherVoiceOrbPage() {
         props={voiceOrbProps}
         renderPreview={() => <DitherVoiceOrbDemo />}
       />
+      <ComponentGuide slug="dither-voice-orb" />
     </div>
   )
 }

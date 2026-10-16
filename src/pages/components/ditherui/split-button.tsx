@@ -8,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { SplitButton, type SplitButtonOption } from "@/components/ditherui/motion-split-button"
 import splitButtonCode from "@/components/ditherui/motion-split-button.tsx?raw"
@@ -89,6 +90,7 @@ export function SplitButtonPage() {
         props={splitButtonProps}
         renderPreview={() => <SplitButtonPreview />}
       />
+      <ComponentGuide slug="split-button" />
     </div>
   )
 }

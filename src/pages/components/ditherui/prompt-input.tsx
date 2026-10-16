@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { PromptInput } from "@/components/ditherui/prompt-input"
@@ -140,6 +141,7 @@ export function PromptInputPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="prompt-input" />
     </div>
   )
 }

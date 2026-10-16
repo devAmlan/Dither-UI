@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { PixelBurst } from "@/components/ditherui/pixel-burst"
 import pixelBurstCode from "@/components/ditherui/pixel-burst.tsx?raw"
@@ -61,6 +62,7 @@ export function PixelBurstPage() {
           </PixelBurst>
         )}
       />
+      <ComponentGuide slug="pixel-burst" />
     </div>
   )
 }

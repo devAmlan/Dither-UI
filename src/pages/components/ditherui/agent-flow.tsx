@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { AgentFlow } from "@/components/ditherui/agent-flow"
 import { TicketFlowBuilder } from "@/components/ditherui/ticket-flow-builder"
@@ -73,6 +74,7 @@ export function AgentFlowPage() {
         props={agentFlowProps}
         renderPreview={() => <TicketFlowBuilder />}
       />
+      <ComponentGuide slug="agent-flow" />
     </div>
   )
 }

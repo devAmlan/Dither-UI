@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { AgentThinking } from "@/components/ditherui/agent-thinking"
 import agentThinkingCode from "@/components/ditherui/agent-thinking.tsx?raw"
@@ -69,6 +70,7 @@ export function AgentThinkingPage() {
           </div>
         )}
       />
+      <ComponentGuide slug="agent-thinking" />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { MorphPeoplePicker } from "@/components/ditherui/morph-people-picker"
 import morphPeoplePickerCode from "@/components/ditherui/morph-people-picker.tsx?raw"
@@ -65,6 +66,7 @@ export function PeoplePickerPage() {
         props={morphPeoplePickerProps}
         renderPreview={() => <MorphPeoplePicker />}
       />
+      <ComponentGuide slug="people-picker" />
     </div>
   )
 }

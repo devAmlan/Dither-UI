@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { ComponentGuide } from "@/components/component-guide"
 import { ComponentDocSection } from "@/components/component-doc-section"
 import { Separator } from "@/components/ui/separator"
 import { AgentTaskList, type AgentTask } from "@/components/ditherui/agent-task-list"
@@ -101,6 +102,7 @@ export function AgentTaskListPage() {
           <TextShimmer className="text-lg">Generating response…</TextShimmer>
         )}
       />
+      <ComponentGuide slug="agent-task-list" />
     </div>
   )
 }
