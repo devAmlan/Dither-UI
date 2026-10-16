@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiAgentsRouteImport } from './routes/ai-agents'
 import { Route as ArchieveRouteImport } from './routes/archieve'
 import { Route as BlocksRouteImport } from './routes/blocks'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ComponentsRouteImport } from './routes/components'
 import { Route as DitherStackRouteImport } from './routes/dither-stack'
 import { Route as DocsRouteImport } from './routes/docs'
@@ -167,6 +168,11 @@ const ArchieveRoute = ArchieveRouteImport.update({
 const BlocksRoute = BlocksRouteImport.update({
   id: '/blocks',
   path: '/blocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComponentsRoute = ComponentsRouteImport.update({
@@ -900,6 +906,7 @@ export interface FileRoutesByFullPath {
   '/ai-agents': typeof AiAgentsRoute
   '/archieve': typeof ArchieveRouteWithChildren
   '/blocks': typeof BlocksRoute
+  '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
@@ -1040,6 +1047,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-agents': typeof AiAgentsRoute
   '/blocks': typeof BlocksRoute
+  '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
   '/faq': typeof FaqRoute
@@ -1181,6 +1189,7 @@ export interface FileRoutesById {
   '/ai-agents': typeof AiAgentsRoute
   '/archieve': typeof ArchieveRouteWithChildren
   '/blocks': typeof BlocksRoute
+  '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
@@ -1324,6 +1333,7 @@ export interface FileRouteTypes {
     | '/ai-agents'
     | '/archieve'
     | '/blocks'
+    | '/compare'
     | '/components'
     | '/dither-stack'
     | '/docs'
@@ -1464,6 +1474,7 @@ export interface FileRouteTypes {
     | '/'
     | '/ai-agents'
     | '/blocks'
+    | '/compare'
     | '/components'
     | '/dither-stack'
     | '/faq'
@@ -1604,6 +1615,7 @@ export interface FileRouteTypes {
     | '/ai-agents'
     | '/archieve'
     | '/blocks'
+    | '/compare'
     | '/components'
     | '/dither-stack'
     | '/docs'
@@ -1746,6 +1758,7 @@ export interface RootRouteChildren {
   AiAgentsRoute: typeof AiAgentsRoute
   ArchieveRoute: typeof ArchieveRouteWithChildren
   BlocksRoute: typeof BlocksRoute
+  CompareRoute: typeof CompareRoute
   ComponentsRoute: typeof ComponentsRoute
   DitherStackRoute: typeof DitherStackRoute
   DocsRoute: typeof DocsRouteWithChildren
@@ -1799,6 +1812,13 @@ declare module '@tanstack/react-router' {
       path: '/blocks'
       fullPath: '/blocks'
       preLoaderRoute: typeof BlocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/components': {
@@ -2996,6 +3016,7 @@ const rootRouteChildren: RootRouteChildren = {
   AiAgentsRoute: AiAgentsRoute,
   ArchieveRoute: ArchieveRouteWithChildren,
   BlocksRoute: BlocksRoute,
+  CompareRoute: CompareRoute,
   ComponentsRoute: ComponentsRoute,
   DitherStackRoute: DitherStackRoute,
   DocsRoute: DocsRouteWithChildren,
