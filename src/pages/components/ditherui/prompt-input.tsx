@@ -27,12 +27,8 @@ const promptInputProps = [
   { name: "value", type: "string", default: "—" },
   { name: "defaultValue", type: "string", default: '""' },
   { name: "onValueChange", type: "(value: string) => void", default: "—" },
-  { name: "placeholder", type: "string", default: '"Ask anything"' },
-  { name: "models", type: "string[]", default: '["Opus 4.8", "Sonnet 5", "Haiku 4.5"]' },
-  { name: "model", type: "string", default: "—" },
-  { name: "defaultModel", type: "string", default: "first model" },
-  { name: "onModelChange", type: "(model: string) => void", default: "—" },
-  { name: "onSend", type: "(text: string) => void", default: "—" },
+  { name: "placeholder", type: "string", default: '"Start by typing…"' },
+  { name: "onSend", type: "(text: string, files: File[]) => void", default: "—" },
 ]
 
 const promptComposerUsageCode = `import { PromptComposer } from "@/components/ditherui/prompt-composer"
@@ -99,7 +95,7 @@ export function PromptInputPage() {
 
       <ComponentDocSection
         title="Prompt Input"
-        description="The composer agents and chat UIs use to receive a message: an attach button, a model picker, a mic toggle, and a send button, all in one pill."
+        description="A layered composer: a card with the field, a '+' button that opens the file picker and the first attached file inside the card with an underlined '+N more' that opens a modal listing all files, think / research / web-search toggles, a mic that pulses while listening, and a square send button, and a Connect your stack tray below that swaps to a shimmering thinking line while it syncs."
         component="prompt-input"
         slug="prompt-input-basic"
         code={promptInputCode}

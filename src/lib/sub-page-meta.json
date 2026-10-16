@@ -85,7 +85,7 @@
   },
   "/docs/components/prompt-input/prompt-input-basic": {
     "title": "Prompt Input",
-    "description": "The composer agents and chat UIs use to receive a message: an attach button, a model picker, a mic toggle, and a send button, all in one pill."
+    "description": "A layered composer: a card with the field, a '+' button that opens the file picker and the first attached file inside the card with an underlined '+N more' that opens a modal listing all files, think / research / web-search toggles, a mic that pulses while listening, and a square send button, and a Connect your stack tray below that swaps to a shimmering thinking line while it syncs."
   },
   "/docs/components/prompt-input/prompt-composer": {
     "title": "Prompt Composer",

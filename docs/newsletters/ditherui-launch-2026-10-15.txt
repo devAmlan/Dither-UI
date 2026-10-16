@@ -1,0 +1,24 @@
+DITHERUI | Issue #1 | Oct 15, 2026
+
+THE UI KIT I WISHED EXISTED.
+
+Every project started the same way: rebuild the same dropdown, the same dialog, the same loading state. So I stopped.
+
+It started as an itch. I kept spending the first weekend of every project making components feel alive. A spring on open. A stagger on the list. A press state that actually presses.
+
+Then AI made it worse. Everything generated looked the same. Same cards, same gradients, same stiff transitions. Fast to ship, easy to spot.
+
+So I built DitherUI. Animated React components, blocks and AI-agent pieces, with motion built in from the first commit. Install one with the shadcn CLI, or let your coding agent pull it over MCP.
+
+"The code lands in your repo. The source is yours."
+
+This is issue one. Every week I'll send one component, how it's built, and what I learned making it move right.
+
+SEE IT MOVE.
+Browse the components, copy what you like, ship it this weekend.
+Browse the components: https://ditherui.dev
+
+--
+DitherUI | [CITY, COUNTRY]
+See you next week.
+Unsubscribe: [UNSUBSCRIBE_URL]
