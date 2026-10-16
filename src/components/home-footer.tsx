@@ -125,6 +125,9 @@ export function HomeFooter() {
             >
               <SiX className="size-3.5" /> @{XProfile.handle}
             </a>
+            <a href="https://domainrating.lol" target="_blank" rel="noopener noreferrer" className="block w-fit">
+              <img src="https://domainrating.lol/badge.svg" width={160} height={40} alt="Listed on domainrating.lol" />
+            </a>
           </div>
           <nav className="grid grid-cols-2 gap-x-8 gap-y-8 sm:flex sm:gap-16">
             {FOOTER_COLUMNS.map((column) => (
