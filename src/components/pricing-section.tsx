@@ -12,7 +12,9 @@ import { DitherWaves } from "@/components/dither-waves"
 import { Button } from "@/components/ui/button"
 import { MotionButton } from "@/components/ditherui/motion-button"
 
-// The $50 All-Access price must match the Dodo product. Hire me has no fixed price.
+// The $50 All-Access price must match the Dodo product (list price $100, 50% off). Hire me has no fixed price.
+const AllAccessList = { price: "$100", discount: "50% off" } as const
+
 const Plan = {
   Free: {
     name: "Free",
@@ -58,7 +60,7 @@ function PerkList({ perks }: { perks: readonly string[] }) {
   )
 }
 
-function PlanCard({ plan, featured, current, children }: { plan: (typeof Plan)[keyof typeof Plan]; featured?: boolean; current?: boolean; children: React.ReactNode }) {
+function PlanCard({ plan, featured, current, list, children }: { plan: (typeof Plan)[keyof typeof Plan]; featured?: boolean; list?: typeof AllAccessList; current?: boolean; children: React.ReactNode }) {
   return (
     <motion.div
       variants={item}
@@ -85,6 +87,12 @@ function PlanCard({ plan, featured, current, children }: { plan: (typeof Plan)[k
         <p className="flex items-end gap-2">
           <span className="text-5xl font-semibold tracking-tight">{plan.price}</span>
           <span className="pb-1.5 text-sm text-muted-foreground">{plan.note}</span>
+          {list && (
+            <span className="ml-auto flex flex-col items-end gap-1 pb-1.5">
+              <span className="rounded-full bg-chart-1/15 px-2 py-0.5 text-xs font-medium text-chart-1">{list.discount}</span>
+              <span className="text-sm text-muted-foreground line-through">{list.price}</span>
+            </span>
+          )}
         </p>
         {children}
         <PerkList perks={plan.perks} />
@@ -189,7 +197,7 @@ export function PricingSection() {
             <Link to={SectionPath.Components}>Browse components</Link>
           </Button>
         </PlanCard>
-        <PlanCard plan={Plan.AllAccess} featured current={owned}>
+        <PlanCard plan={Plan.AllAccess} featured current={owned} list={AllAccessList}>
           <MotionButton ripple className="h-10 w-full bg-chart-1 text-black hover:bg-chart-1/85" disabled={owned || !isCheckoutConfigured} onClick={startCheckout}>
             {owned ? "You own All-Access" : "Get All-Access"}
           </MotionButton>
