@@ -86,33 +86,31 @@ export function drawDitherRipple(ctx: CanvasRenderingContext2D, cells: number, s
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 
-/** Pure: paints one frame of a dithered globe: a rim, a pale lower half and a cloudy dark upper half. The disc swells with `level` (0 to 1) and breathes on its own. */
+/** Pure: paints one frame of a dithered 3D sphere, lit from the upper left by a light that slowly circles it, with drifting clouds bending the surface. The disc swells with `level` (0 to 1) and breathes on its own. */
 export function drawDitherGlobe(ctx: CanvasRenderingContext2D, cells: number, seconds: number, level: number) {
   ctx.clearRect(0, 0, cells, cells)
   ctx.fillStyle = getComputedStyle(ctx.canvas).color
   const center = (cells - 1) / 2
   const radius = 0.62 + 0.3 * level + 0.025 * Math.sin(seconds * 0.9)
   const drift = seconds * (0.3 + level * 0.8)
+  const lightAngle = -2.3 + 0.35 * Math.sin(seconds * 0.5)
+  const lx = Math.cos(lightAngle) * 0.6
+  const ly = Math.sin(lightAngle) * 0.6
+  const lz = 0.8
   for (let y = 0; y < cells; y += 1) {
     for (let x = 0; x < cells; x += 1) {
-      const dx = (x - center) / center
-      const dy = (y - center) / center
-      const distance = Math.hypot(dx, dy) / radius
-      if (distance > 1) continue
-      const cloud =
-        0.05 +
-        0.2 * Math.sin((dx / radius) * 3.2 + drift * 0.8) +
-        0.1 * Math.sin((dx / radius) * 7 - drift * 1.3) +
-        level * 0.1 * Math.sin((dx / radius) * 9 + drift * 2)
-      const dark = clamp01(0.5 + (cloud - dy / radius) * 2.4 - distance * 0.15)
+      const nx = (x - center) / center / radius
+      const ny = (y - center) / center / radius
+      const flat = nx * nx + ny * ny
+      if (flat > 1) continue
+      const nz = Math.sqrt(1 - flat)
+      const cloud = 0.12 * Math.sin(nx * 4 + ny * 2 + drift) + 0.08 * Math.sin(ny * 6 - nx * 3 - drift * 1.4) + level * 0.08 * Math.sin(nx * 9 + drift * 2)
+      const light = clamp01(nx * lx + ny * ly + nz * lz)
+      const brightness = clamp01(0.12 + 0.95 * light * light + cloud * nz)
       const threshold = getBayerThreshold(x, y)
-      if (distance > 0.9) {
-        ctx.globalAlpha = 0.95
-      } else if (threshold < dark) {
-        ctx.globalAlpha = 1
-      } else if (threshold < 0.9) {
-        ctx.globalAlpha = 0.38
-      } else continue
+      if (threshold < brightness) ctx.globalAlpha = 0.55 + 0.45 * brightness
+      else if (threshold < brightness + 0.3) ctx.globalAlpha = 0.22
+      else continue
       ctx.fillRect(x, y, 1, 1)
     }
   }
