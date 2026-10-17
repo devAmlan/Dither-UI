@@ -3,7 +3,7 @@ import { Access, getPageAccess, isSectionFree } from "./access-tiers.ts"
 // Relative imports with extensions: scripts/build-registry.ts runs this file under plain Node.
 
 /** Flip to false on launch day to bring back auth, payments, pricing and premium content. See LAUNCH-LOG.md for the full checklist. */
-export const PreLaunch: boolean = true
+export const PreLaunch: boolean = false
 
 /** Auth and payment pages that don't exist before launch. */
 export const PreLaunchHiddenPaths = ["/login", "/signup", "/profile", "/welcome", "/pricing"] as const
