@@ -7,7 +7,7 @@ import { CheckIcon, ClockIcon, LoaderCircleIcon, MailIcon } from "lucide-react"
 import { WelcomePath } from "@/lib/dodo-checkout"
 import { PlanId } from "@/lib/plan-id"
 import { useCurrentUser } from "@/lib/use-current-user"
-import { getMyPlan } from "@/server/session"
+import { getMyPlan, simulatePayment } from "@/server/session"
 import { SiteHeader } from "@/components/site-header"
 import { Button } from "@/components/ui/button"
 import { MotionButton } from "@/components/ditherui/motion-button"
@@ -109,6 +109,11 @@ export function WelcomePage() {
             {status === WelcomeStatus.Delayed && (
               <MotionButton ripple onClick={() => setAttempt(0)}>
                 Check again
+              </MotionButton>
+            )}
+            {import.meta.env.DEV && status !== WelcomeStatus.Ready && (
+              <MotionButton ripple variant="outline" onClick={() => void simulatePayment().then(() => setAttempt(0))}>
+                Simulate webhook (dev only)
               </MotionButton>
             )}
           </motion.div>

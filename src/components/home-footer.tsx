@@ -1,13 +1,12 @@
-import * as React from "react"
 import { motion } from "motion/react"
 import { Link } from "@tanstack/react-router"
 import { SiX } from "@icons-pack/react-simple-icons"
 
-import { cn } from "@/lib/utils"
 import { PreLaunch } from "@/lib/launch-flags"
 import { isCheckoutConfigured } from "@/lib/dodo-checkout"
 import { useCheckout } from "@/lib/use-checkout"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
+import { FooterWordmark } from "@/components/footer-wordmark"
 import { LegalPath } from "@/lib/legal"
 import { SectionPath } from "@/lib/docs-nav"
 import { MotionButton } from "@/components/ditherui/motion-button"
@@ -41,21 +40,6 @@ const FOOTER_COLUMNS = [
     ],
   },
 ] as const
-
-const WordmarkClassName =
-  "select-none bg-clip-text text-center text-[clamp(4rem,19vw,16rem)] leading-none font-bold tracking-tighter text-transparent [background-size:7px_7px]"
-
-/** Pointer position inside the wordmark, handed to CSS so no re-render happens while moving. */
-function handleWordmarkMove(event: React.PointerEvent<HTMLElement>) {
-  const rect = event.currentTarget.getBoundingClientRect()
-  event.currentTarget.style.setProperty("--x", `${event.clientX - rect.left}px`)
-  event.currentTarget.style.setProperty("--y", `${event.clientY - rect.top}px`)
-  event.currentTarget.style.setProperty("--on", "1")
-}
-
-function handleWordmarkLeave(event: React.PointerEvent<HTMLElement>) {
-  event.currentTarget.style.setProperty("--on", "0")
-}
 
 const TAGLINE = "Animated React components, blocks and AI-agent UI. Install with the shadcn CLI and own the source."
 
@@ -150,25 +134,7 @@ export function HomeFooter() {
           </nav>
         </motion.div>
 
-        {/* Halftone wordmark: dots clipped to the letters, fading out toward the bottom. A green spotlight of bigger dots follows the pointer. */}
-        <div
-          onPointerMove={handleWordmarkMove}
-          onPointerLeave={handleWordmarkLeave}
-          className="relative mt-10 -mb-[0.18em] [--on:0] [--x:50%] [--y:50%] [mask-image:linear-gradient(to_bottom,black_20%,transparent_95%)]"
-        >
-          <p aria-hidden className={cn(WordmarkClassName, "bg-[radial-gradient(circle,var(--foreground)_1.2px,transparent_1.8px)] opacity-40")}>
-            DitherUI
-          </p>
-          <p
-            aria-hidden
-            className={cn(
-              WordmarkClassName,
-              "absolute inset-0 bg-[radial-gradient(circle,var(--chart-1)_2px,transparent_2.6px)] opacity-[var(--on)] transition-opacity duration-300 [mask-image:radial-gradient(circle_14rem_at_var(--x)_var(--y),black,transparent)]"
-            )}
-          >
-            DitherUI
-          </p>
-        </div>
+        <FooterWordmark>DitherUI</FooterWordmark>
       </footer>
     </>
   )

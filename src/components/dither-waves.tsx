@@ -2,9 +2,8 @@ import * as React from "react"
 import { useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
-import { getBayerThreshold } from "@/lib/dither"
+import { DitherVariant, getBayerThreshold, getHalftoneAlpha, HalftoneDot } from "@/lib/dither"
 
-const CELL_PX = 6
 const FRAME_MS = 50
 const WAVE_SPEED = 0.0006
 const POINTER_RADIUS = 14 // in cells
@@ -19,8 +18,29 @@ function getWaveLevel(col: number, row: number, rows: number, time: number, poin
   return rise + waves + bump
 }
 
-/** A full-bleed dithered backdrop: crests of pixels drift across the bottom of its parent and swell toward the pointer. Colored by the text color. */
-export function DitherWaves({ className }: { className?: string }) {
+const HALFTONE_FADE = 0.25 // share of the parent height over which the top and bottom edges fade out
+
+/** Pure: soft elliptical blob of density centered at (cx, cy), in 0–1 of the parent; 1 at the center, 0 at the rim, fading with `falloff`. */
+function getBlobLevel(x: number, y: number, cx: number, cy: number, rx: number, ry: number, falloff: number) {
+  return Math.pow(Math.max(0, 1 - Math.hypot((x - cx) / rx, (y - cy) / ry)), falloff)
+}
+
+/** Pure: dither level (0–1) of the cell at (col, row) at `time` ms. Two soft blobs sit on the side edges, a larger one low on the left and a smaller one higher on the right, each fading out above and below; the tails break into lone dots and the middle of the hero stays clear. Slow ripples rough up the boundary; it ignores the pointer. */
+function getHalftoneLevel(col: number, row: number, cols: number, rows: number, time: number) {
+  const x = col / cols
+  const y = row / rows
+  const t = time * WAVE_SPEED
+  const ripple = 0.02 * Math.sin(row * 0.09 + t * 3) + 0.015 * Math.sin(col * 0.13 - t * 4 + row * 0.05)
+  const left = getBlobLevel(x, y, 0, 0.52, 0.26, 0.42, 1.7) * 0.9
+  const right = getBlobLevel(x, y, 1, 0.46, 0.2, 0.4, 1.8) * 0.75
+  const blobs = Math.max(left, right)
+  // Ease to nothing before the parent's top and bottom edges so the dots never end in a hard line.
+  const fade = Math.min(1, y / HALFTONE_FADE, (1 - y) / HALFTONE_FADE)
+  return (blobs + (blobs > 0 ? ripple : 0)) * fade
+}
+
+/** A full-bleed dithered backdrop, colored by the text color. `waves` (default): crests of dots drift across the bottom of its parent and swell toward the pointer. `halftone`: an ordered-dither screen of square dots, two soft blobs on the side edges, breaking into lone dots. */
+export function DitherWaves({ className, variant = DitherVariant.Waves }: { className?: string; variant?: DitherVariant }) {
   const reduceMotion = useReducedMotion()
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const pointer = React.useRef<{ x: number; y: number } | null>(null)
@@ -31,22 +51,31 @@ export function DitherWaves({ className }: { className?: string }) {
     const ctx = canvas?.getContext("2d")
     if (!canvas || !parent || !ctx) return
 
+    const halftone = variant === DitherVariant.Halftone
+    const cell = HalftoneDot.cellPx
     const resize = () => {
-      canvas.width = Math.ceil(parent.clientWidth / CELL_PX)
-      canvas.height = Math.ceil(parent.clientHeight / CELL_PX)
+      // Dots are sub-cell, so the canvas is one pixel per CSS pixel.
+      canvas.width = parent.clientWidth
+      canvas.height = parent.clientHeight
     }
     const draw = (time: number) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.fillStyle = getComputedStyle(canvas).color
-      for (let row = 0; row < canvas.height; row += 1) {
-        for (let col = 0; col < canvas.width; col += 1) {
-          if (getBayerThreshold(col, row) < getWaveLevel(col, row, canvas.height, time, pointer.current)) ctx.fillRect(col, row, 1, 1)
+      const cols = Math.ceil(canvas.width / cell)
+      const rows = Math.ceil(canvas.height / cell)
+      for (let row = 0; row < rows; row += 1) {
+        for (let col = 0; col < cols; col += 1) {
+          const level = halftone ? getHalftoneLevel(col, row, cols, rows, time) : getWaveLevel(col, row, rows, time, pointer.current)
+          if (getBayerThreshold(col, row) >= level) continue
+          ctx.globalAlpha = getHalftoneAlpha(level)
+          ctx.fillRect(col * cell, row * cell, HalftoneDot.dotPx, HalftoneDot.dotPx)
         }
       }
+      ctx.globalAlpha = 1
     }
     const track = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect()
-      pointer.current = { x: (event.clientX - rect.left) / CELL_PX, y: (event.clientY - rect.top) / CELL_PX }
+      pointer.current = { x: (event.clientX - rect.left) / cell, y: (event.clientY - rect.top) / cell }
     }
     const leave = () => {
       pointer.current = null
@@ -63,8 +92,10 @@ export function DitherWaves({ className }: { className?: string }) {
       return () => observer.disconnect()
     }
 
-    parent.addEventListener("pointermove", track)
-    parent.addEventListener("pointerleave", leave)
+    if (!halftone) {
+      parent.addEventListener("pointermove", track)
+      parent.addEventListener("pointerleave", leave)
+    }
     let frame = 0
     let last = 0
     const tick = (now: number) => {
@@ -82,7 +113,7 @@ export function DitherWaves({ className }: { className?: string }) {
       parent.removeEventListener("pointermove", track)
       parent.removeEventListener("pointerleave", leave)
     }
-  }, [reduceMotion])
+  }, [reduceMotion, variant])
 
   return (
     <canvas

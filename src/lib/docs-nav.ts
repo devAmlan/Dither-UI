@@ -174,7 +174,7 @@ export const fullDocsNav: { navMain: NavGroup[] } = {
         { title: "Image Generation", url: "/docs/components/image-generation", description: "Prompt-to-image cards that dither away to reveal the picture." },
         { title: "Reasoning Trail", url: "/docs/components/reasoning-trail", description: "A collapsible trail of the reasoning steps behind a response, with a dithered thinking orb." },
         { title: "Dither Voice Orb", url: "/docs/components/dither-voice-orb", isNew: true, description: "A dithered globe that swells and shrinks smoothly with the voice level." },
-        { title: "Hero Dither", url: "/docs/blocks/hero-blocks/hero-dither", description: "A centered hero whose backdrop dithers in under the pointer." },
+        { title: "Hero Dither", url: "/docs/blocks/hero-blocks/hero-dither", description: "A centered hero with a fine-dot dither backdrop and a pointer spotlight with a tail." },
         { title: "Feature Dither", url: "/docs/blocks/feature-blocks/feature-dither", description: "Square feature cards with an accent-colored dither spotlight on hover." },
       ],
     },

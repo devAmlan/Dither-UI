@@ -14,6 +14,7 @@ import { HomeHowItWorks } from "@/components/home-how-it-works"
 import { HomeFaq } from "@/components/home-faq"
 import { HomeFooter } from "@/components/home-footer"
 import { DitherWaves } from "@/components/dither-waves"
+import { DitherVariant } from "@/lib/dither"
 import { SiteHeader } from "@/components/site-header"
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } } }
@@ -28,7 +29,7 @@ export function HomeHero() {
   return (
     <div className="bg-background">
       <div className="relative min-h-svh overflow-hidden">
-      <DitherWaves className="text-chart-1 opacity-35 [mask-image:linear-gradient(to_bottom,transparent,black_30%)]" />
+      <DitherWaves variant={DitherVariant.Halftone} className="text-chart-1 opacity-60" />
 
       <SiteHeader />
 

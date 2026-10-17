@@ -10,7 +10,7 @@ async function sendEmail(to: string, subject: string, html: string) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from: env.EMAIL_FROM, to, subject, html }),
   })
-  if (!response.ok) throw new Error(`Could not send the email (${response.status})`)
+  if (!response.ok) throw new Error(`Could not send the email (${response.status}): ${await response.text()}`)
 }
 
 /** Sends a magic-link email through Resend; throws when email isn't configured so the sign-in form can say so. */

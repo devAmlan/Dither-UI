@@ -10,7 +10,7 @@ export function GetProButton() {
   const startCheckout = useCheckout()
   if (useCurrentUser()?.plan === PlanId.AllAccess) return null
   return (
-    <Button size="sm" variant="ghost" onClick={startCheckout} className="hidden cursor-pointer gap-1.5 bg-chart-1/15 text-chart-1 hover:bg-chart-1/25 hover:text-chart-1 sm:inline-flex">
+    <Button size="sm" onClick={startCheckout} className="hidden cursor-pointer gap-1.5 bg-chart-1 font-semibold text-black hover:bg-chart-1/85 sm:inline-flex">
       <ZapIcon className="size-3.5" />
       Get All-Access
     </Button>
