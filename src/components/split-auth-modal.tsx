@@ -352,10 +352,12 @@ function SplitAuthContent({
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={Spring}
-                className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-status-good/10 px-3 text-center text-sm font-medium text-status-good"
+                className="flex items-center gap-3 rounded-lg border border-status-good/40 bg-card p-3.5 text-left text-sm font-medium text-balance break-words text-foreground shadow-sm"
               >
-                <CheckIcon className="size-4 shrink-0" />
-                {copy.success(email)}
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-status-good text-background">
+                  <CheckIcon className="size-4" strokeWidth={3} />
+                </span>
+                <span className="min-w-0">{copy.success(email)}</span>
               </motion.p>
             )}
           </AnimatePresence>

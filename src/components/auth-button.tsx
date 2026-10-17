@@ -5,12 +5,14 @@ import { LogOutIcon, UserIcon } from "lucide-react"
 import { useSignOut } from "@/lib/use-sign-out"
 import { PlanId } from "@/lib/plan-id"
 import { useCurrentUser } from "@/lib/use-current-user"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { SignOutDialog } from "@/components/sign-out-dialog"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ditherui/motion-dropdown-menu"
 
@@ -30,6 +32,8 @@ export function AuthButton() {
     )
   }
 
+  const initial = (user.name || user.email).charAt(0).toUpperCase()
+
   return (
     <>
       <DropdownMenu>
@@ -37,12 +41,20 @@ export function AuthButton() {
           aria-label="Account menu"
           className="flex size-7 items-center justify-center rounded-full bg-chart-1/20 text-xs font-medium text-chart-1 outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
         >
-          {(user.name || user.email).charAt(0).toUpperCase()}
+          {initial}
         </DropdownMenuTrigger>
         {/* The base content is as wide as its trigger, which is a 28px avatar here. */}
-        <DropdownMenuContent align="end" style={{ width: "max-content", minWidth: "12rem" }}>
-          <div className="max-w-64 truncate px-1.5 pt-1 text-xs text-muted-foreground">{user.email}</div>
-          <div className="px-1.5 pb-1 text-xs font-medium">{user.plan === PlanId.AllAccess ? "All-Access" : "Free plan"}</div>
+        <DropdownMenuContent align="end" style={{ width: "max-content", minWidth: "13rem" }}>
+          <div className="flex items-center gap-2 px-2 py-1.5">
+            <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-chart-1/20 text-xs font-medium text-chart-1">
+              {initial}
+            </div>
+            <span className="text-sm font-medium">{user.name || user.email.split("@")[0]}</span>
+            <Badge variant="secondary" className="ml-auto">
+              {user.plan === PlanId.AllAccess ? "All-Access" : "Free"}
+            </Badge>
+          </div>
+          <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => void router.navigate({ to: "/profile" })}>
             <UserIcon />
             Profile
