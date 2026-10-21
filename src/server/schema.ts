@@ -80,3 +80,17 @@ export const apiKey = sqliteTable('api_key', {
   keyHash: text('key_hash').notNull().unique(),
   createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
 })
+
+/** Better Auth's device-authorization table (RFC 8628): a coding agent asks for a code, the user approves it on /device. */
+export const deviceCode = sqliteTable('device_code', {
+  id: text('id').primaryKey(),
+  deviceCode: text('device_code').notNull().unique(),
+  userCode: text('user_code').notNull().unique(),
+  userId: text('user_id').references(() => user.id, { onDelete: 'cascade' }),
+  expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
+  status: text('status').notNull(),
+  lastPolledAt: integer('last_polled_at', { mode: 'timestamp_ms' }),
+  pollingInterval: integer('polling_interval'),
+  clientId: text('client_id'),
+  scope: text('scope'),
+})

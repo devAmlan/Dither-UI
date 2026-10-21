@@ -2,7 +2,6 @@ import { motion } from "motion/react"
 import { Link } from "@tanstack/react-router"
 import { SiX } from "@icons-pack/react-simple-icons"
 
-import { PreLaunch } from "@/lib/launch-flags"
 import { isCheckoutConfigured } from "@/lib/dodo-checkout"
 import { useCheckout } from "@/lib/use-checkout"
 import { FutureIncluded, XProfile } from "@/lib/site-links"
@@ -28,7 +27,7 @@ const FOOTER_COLUMNS = [
       { label: "Free tools", to: "/tools" },
       { label: "FAQ", to: "/faq" },
       { label: "Compare", to: "/compare" },
-      ...(PreLaunch ? [] : [{ label: "Pricing", to: "/pricing" }]),
+      { label: "Pricing", to: "/pricing" },
     ],
   },
   {
@@ -48,43 +47,40 @@ export function HomeFooter() {
   const startCheckout = useCheckout()
   return (
     <>
-      {/* PRE-LAUNCH: no pay CTA. See LAUNCH-LOG.md. */}
-      {!PreLaunch && (
-        <section className="mx-auto max-w-screen-2xl px-4 py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ type: "spring", stiffness: 200, damping: 26 }}
-            className="bezel-frame"
-          >
-            <div className="bezel-surface px-6 py-14 text-center">
-            <h2 className="mx-auto max-w-2xl text-3xl font-semibold sm:text-5xl">
-              Pay once. <span className="text-chart-1">Get every drop.</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{FutureIncluded}</p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <MotionButton
-                ripple
-                className="h-12 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85"
-                disabled={!isCheckoutConfigured}
-                onClick={startCheckout}
-              >
-                Get All-Access
-              </MotionButton>
-              <MotionButton
-                ripple
-                variant="outline"
-                className="h-12 gap-2.5 rounded-xl px-6 text-base [&_svg]:size-4"
-                onClick={() => window.open(XProfile.url, "_blank", "noopener,noreferrer")}
-              >
-                <SiX /> Follow on X
-              </MotionButton>
-            </div>
-            </div>
-          </motion.div>
-        </section>
-      )}
+      <section className="mx-auto max-w-screen-2xl px-4 py-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ type: "spring", stiffness: 200, damping: 26 }}
+          className="bezel-frame"
+        >
+          <div className="bezel-surface px-6 py-14 text-center">
+          <h2 className="mx-auto max-w-2xl text-3xl font-semibold sm:text-5xl">
+            Pay once. <span className="text-chart-1">Get every drop.</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{FutureIncluded}</p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <MotionButton
+              ripple
+              className="h-12 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85"
+              disabled={!isCheckoutConfigured}
+              onClick={startCheckout}
+            >
+              Get All-Access
+            </MotionButton>
+            <MotionButton
+              ripple
+              variant="outline"
+              className="h-12 gap-2.5 rounded-xl px-6 text-base [&_svg]:size-4"
+              onClick={() => window.open(XProfile.url, "_blank", "noopener,noreferrer")}
+            >
+              <SiX /> Follow on X
+            </MotionButton>
+          </div>
+          </div>
+        </motion.div>
+      </section>
 
       <footer className="mx-auto max-w-screen-2xl overflow-hidden border-t px-4 pt-10 text-sm sm:pt-12 text-muted-foreground">
         <motion.div

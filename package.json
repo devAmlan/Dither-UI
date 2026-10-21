@@ -10,6 +10,7 @@
     "registry": "tsx scripts/build-registry.ts",
     "build": "pnpm registry && tsc -b && vite build",
     "lint": "eslint .",
+    "test": "node --import tsx --test tests/*.test.ts",
     "preview": "vite preview",
     "db:migrate": "wrangler d1 migrations apply ditherui --local",
     "db:migrate:remote": "wrangler d1 migrations apply ditherui --remote",

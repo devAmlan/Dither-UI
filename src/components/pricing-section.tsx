@@ -7,13 +7,13 @@ import { isCheckoutConfigured } from "@/lib/dodo-checkout"
 import { useCheckout } from "@/lib/use-checkout"
 import { useCurrentUser } from "@/lib/use-current-user"
 import { PlanId } from "@/lib/plan-id"
-import { FutureIncluded, XProfile } from "@/lib/site-links"
+import { AllAccessPrice, FutureIncluded, XProfile } from "@/lib/site-links"
 import { DitherWaves } from "@/components/dither-waves"
 import { Button } from "@/components/ui/button"
 import { MotionButton } from "@/components/ditherui/motion-button"
 
 // The $50 All-Access price must match the Dodo product (list price $100, 50% off). Hire me has no fixed price.
-const AllAccessList = { price: "$100", discount: "50% off" } as const
+const AllAccessList = { price: AllAccessPrice.list, discount: AllAccessPrice.discount } as const
 
 const Plan = {
   Free: {

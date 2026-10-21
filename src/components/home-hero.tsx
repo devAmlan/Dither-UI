@@ -4,12 +4,12 @@ import { ArrowRightIcon } from "lucide-react"
 
 import { MotionButton } from "@/components/ditherui/motion-button"
 import { Bezel } from "@/components/bezel"
-import { PreLaunch } from "@/lib/launch-flags"
 import { PricingSection } from "@/components/pricing-section"
 import { HomeInside } from "@/components/home-inside"
 import { HomeHowItWorks } from "@/components/home-how-it-works"
 import { HomeFaq } from "@/components/home-faq"
 import { HomeFooter } from "@/components/home-footer"
+import { HomeCatalog } from "@/components/home-catalog"
 import { DitherWaves } from "@/components/dither-waves"
 import { DitherVariant } from "@/lib/dither"
 import { SiteHeader } from "@/components/site-header"
@@ -74,19 +74,14 @@ export function HomeHero() {
             <MotionButton ripple className="h-12 gap-2.5 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85 [&_svg]:size-5" onClick={() => navigate({ to: "/docs" })}>
               Browse free components <ArrowRightIcon />
             </MotionButton>
-            {/* PRE-LAUNCH: no pricing to point at. See LAUNCH-LOG.md. */}
-            {!PreLaunch && (
-              <MotionButton ripple variant="outline" className="h-12 rounded-xl px-8 text-base font-semibold" onClick={scrollToPricing}>
-                See pricing
-              </MotionButton>
-            )}
+            <MotionButton ripple variant="outline" className="h-12 rounded-xl px-8 text-base font-semibold" onClick={scrollToPricing}>
+              See pricing
+            </MotionButton>
           </motion.div>
 
-          {!PreLaunch && (
-            <motion.p variants={item} className="mt-4 text-sm text-muted-foreground">
-              {TrustLine}
-            </motion.p>
-          )}
+          <motion.p variants={item} className="mt-4 text-sm text-muted-foreground">
+            {TrustLine}
+          </motion.p>
 
         </motion.div>
 
@@ -96,9 +91,9 @@ export function HomeHero() {
       {/* One story, top to bottom: what you get, how it works, what it costs, questions, close. */}
       <HomeInside />
       <HomeHowItWorks />
-      {/* PRE-LAUNCH: no pricing. See LAUNCH-LOG.md. */}
-      {!PreLaunch && <PricingSection />}
+      <PricingSection />
       <HomeFaq />
+      <HomeCatalog />
       <HomeFooter />
     </div>
   )

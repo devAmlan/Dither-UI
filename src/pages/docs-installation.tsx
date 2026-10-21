@@ -7,7 +7,6 @@ import { GuidePager } from "@/components/guide-pager"
 import { CodeBlock } from "@/components/code-block"
 import { PackageManagerCommand } from "@/components/package-manager-command"
 import { ApiKeyEnv, registryConfig } from "@/lib/registry-snippets"
-import { PreLaunch } from "@/lib/launch-flags"
 import { RegistryNamespace, RegistryPath, SiteUrl } from "@/lib/site-links"
 
 const ShadcnInit = "shadcn@latest init"
@@ -23,17 +22,12 @@ export function Example() {
   return <Switch defaultChecked />
 }`
 
-// API keys only matter once premium items can be bought. See LAUNCH-LOG.md.
-const KeysEnabled = !PreLaunch
-
-// Entries marked `needsKey` are hidden while there are no API keys.
-const allProblems: ReadonlyArray<{ error: string; fix: string; needsKey?: true }> = [
-  { error: "401 Unauthorized", fix: `The item is premium. Create an API key on your profile page and set ${ApiKeyEnv} before running the command. Free items never need it.`, needsKey: true },
+const problems: ReadonlyArray<{ error: string; fix: string }> = [
+  { error: "401 Unauthorized", fix: `The item is premium. Create an API key on your profile page and set ${ApiKeyEnv} before running the command. Free items never need it.` },
   { error: `Unknown registry "${RegistryNamespace}"`, fix: "The registries entry is missing from components.json, or it is not valid JSON." },
   { error: "404 Not found", fix: "The item name is wrong. Copy the command from the component's page, or browse the names in the registry index." },
-  { error: "Missing environment variable", fix: `The CLI could not see ${ApiKeyEnv}. Export it in your shell or put it in .env.local in the project root.`, needsKey: true },
+  { error: "Missing environment variable", fix: `The CLI could not see ${ApiKeyEnv}. Export it in your shell or put it in .env.local in the project root.` },
 ]
-const problems = !KeysEnabled ? allProblems.filter((problem) => !problem.needsKey) : allProblems
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } }
 const item = {
@@ -63,7 +57,7 @@ function Step({ number, title, children }: { number: number; title: string; chil
 
 /** Docs page for getting DitherUI into a project: registering the registry with the shadcn CLI and installing items. */
 export function InstallationPage() {
-  const installStep = KeysEnabled ? 4 : 3
+  const installStep = 4
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="space-y-10">
       <motion.div variants={item}>
@@ -85,20 +79,17 @@ export function InstallationPage() {
 
       <Step number={2} title="Register DitherUI">
         <p className="text-sm text-muted-foreground">
-          Add the <code>{RegistryNamespace}</code> namespace to <code>components.json</code>. The CLI replaces <code>{"{name}"}</code> with the item you ask for{KeysEnabled ? " and sends your key as a header" : ""}.
+          Add the <code>{RegistryNamespace}</code> namespace to <code>components.json</code>. The CLI replaces <code>{"{name}"}</code> with the item you ask for and sends your key as a header.
         </p>
         <BezelCode code={registryConfig} lang="json" filename="components.json" />
       </Step>
 
-      {/* No API keys while everything is free or pre-launch. See LAUNCH-LOG.md. */}
-      {KeysEnabled && (
-        <Step number={3} title="Add your API key">
-          <p className="text-sm text-muted-foreground">
-            Free items install without one. For All-Access items, create a key on your <Link to="/profile" className="underline underline-offset-4">profile page</Link> and make it available to the CLI as <code>{ApiKeyEnv}</code>.
-          </p>
-          <BezelCode code={envFile} lang="bash" filename=".env.local" />
-        </Step>
-      )}
+      <Step number={3} title="Add your API key">
+        <p className="text-sm text-muted-foreground">
+          Free items install without one. For All-Access items, create a key on your <Link to="/profile" className="underline underline-offset-4">profile page</Link> and make it available to the CLI as <code>{ApiKeyEnv}</code>.
+        </p>
+        <BezelCode code={envFile} lang="bash" filename=".env.local" />
+      </Step>
 
       <Step number={installStep} title="Install a component">
         <p className="text-sm text-muted-foreground">
