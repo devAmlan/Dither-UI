@@ -39,6 +39,8 @@ const Plan = {
   },
 } as const
 
+export const PricingAnchorId = "pricing"
+
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } }
 const item = {
   hidden: { opacity: 0, y: 24 },
@@ -171,7 +173,7 @@ export function PricingSection() {
   const plan = useCurrentUser()?.plan
   const owned = plan === PlanId.AllAccess
   return (
-    <section id="pricing" className="mx-auto max-w-screen-2xl px-4 py-20">
+    <section id={PricingAnchorId} className="mx-auto max-w-screen-2xl px-4 py-20">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
