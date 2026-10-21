@@ -9,7 +9,7 @@ export function getHalftoneAlpha(level: number) {
 }
 
 /** Looks of the full-bleed `DitherWaves` backdrop. */
-export const DitherVariant = { Waves: "waves", Halftone: "halftone" } as const
+export const DitherVariant = { Waves: "waves", Halftone: "halftone", Aurora: "aurora" } as const
 export type DitherVariant = (typeof DitherVariant)[keyof typeof DitherVariant]
 
 /** Recursive Bayer matrix, flattened and normalized to (0, 1). */

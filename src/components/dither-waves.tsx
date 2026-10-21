@@ -39,7 +39,23 @@ function getHalftoneLevel(col: number, row: number, cols: number, rows: number, 
   return (blobs + (blobs > 0 ? ripple : 0)) * fade
 }
 
-/** A full-bleed dithered backdrop, colored by the text color. `waves` (default): crests of dots drift across the bottom of its parent and swell toward the pointer. `halftone`: an ordered-dither screen of square dots, two soft blobs on the side edges, breaking into lone dots. */
+const AURORA_REACH = 0.34 // share of the parent width each side's aurora reaches in from its edge
+const AURORA_SLANT = 0.55 // how far the ribbons lean: cells of sideways travel per row
+
+/** Pure: dither level (0–1) of the cell at (col, row) at `time` ms. Mirrored on both sides, slanted ribbons of dots flow down and inward from the edges; the ribbons wobble as they go and the whole effect thins out toward the middle of the hero and before the top and bottom edges. It ignores the pointer. */
+function getAuroraLevel(col: number, row: number, cols: number, rows: number, time: number) {
+  const x = col / cols
+  const y = row / rows
+  const t = time * WAVE_SPEED
+  const edge = Math.min(col, cols - 1 - col)
+  const reach = Math.max(0, 1 - Math.min(x, 1 - x) / AURORA_REACH)
+  const phase = (edge + row * AURORA_SLANT) * 0.085 - t * 2.4 + 0.9 * Math.sin(row * 0.035 + t * 1.6)
+  const ribbon = Math.pow(0.5 + 0.5 * Math.sin(phase), 2.2)
+  const fade = Math.min(1, y / HALFTONE_FADE, (1 - y) / HALFTONE_FADE)
+  return Math.pow(reach, 1.3) * (0.12 + 0.88 * ribbon) * fade
+}
+
+/** A full-bleed dithered backdrop, colored by the text color. `waves` (default): crests of dots drift across the bottom of its parent and swell toward the pointer. `halftone`: an ordered-dither screen of square dots, two soft blobs on the side edges, breaking into lone dots. `aurora`: slanted ribbons of dots flow down and inward from both side edges. */
 export function DitherWaves({ className, variant = DitherVariant.Waves }: { className?: string; variant?: DitherVariant }) {
   const reduceMotion = useReducedMotion()
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
@@ -51,12 +67,16 @@ export function DitherWaves({ className, variant = DitherVariant.Waves }: { clas
     const ctx = canvas?.getContext("2d")
     if (!canvas || !parent || !ctx) return
 
-    const halftone = variant === DitherVariant.Halftone
     const cell = HalftoneDot.cellPx
     const resize = () => {
       // Dots are sub-cell, so the canvas is one pixel per CSS pixel.
       canvas.width = parent.clientWidth
       canvas.height = parent.clientHeight
+    }
+    const getLevel = (col: number, row: number, cols: number, rows: number, time: number) => {
+      if (variant === DitherVariant.Halftone) return getHalftoneLevel(col, row, cols, rows, time)
+      if (variant === DitherVariant.Aurora) return getAuroraLevel(col, row, cols, rows, time)
+      return getWaveLevel(col, row, rows, time, pointer.current)
     }
     const draw = (time: number) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -65,7 +85,7 @@ export function DitherWaves({ className, variant = DitherVariant.Waves }: { clas
       const rows = Math.ceil(canvas.height / cell)
       for (let row = 0; row < rows; row += 1) {
         for (let col = 0; col < cols; col += 1) {
-          const level = halftone ? getHalftoneLevel(col, row, cols, rows, time) : getWaveLevel(col, row, rows, time, pointer.current)
+          const level = getLevel(col, row, cols, rows, time)
           if (getBayerThreshold(col, row) >= level) continue
           ctx.globalAlpha = getHalftoneAlpha(level)
           ctx.fillRect(col * cell, row * cell, HalftoneDot.dotPx, HalftoneDot.dotPx)
@@ -92,7 +112,7 @@ export function DitherWaves({ className, variant = DitherVariant.Waves }: { clas
       return () => observer.disconnect()
     }
 
-    if (!halftone) {
+    if (variant === DitherVariant.Waves) {
       parent.addEventListener("pointermove", track)
       parent.addEventListener("pointerleave", leave)
     }
