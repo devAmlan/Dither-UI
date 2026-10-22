@@ -41,3 +41,6 @@ public/sitemap.xml
 # agent skills
 .agents/skills/
 .claude/skills/
+
+
+/demo

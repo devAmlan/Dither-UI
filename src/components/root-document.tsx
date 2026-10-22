@@ -2,6 +2,7 @@ import type * as React from 'react'
 import { MotionConfig } from 'motion/react'
 import { HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 
+import { PostHogTracker } from '@/components/posthog-tracker'
 import { PromoBanner } from '@/components/promo-banner'
 import { PlanId } from '@/lib/plan-id'
 import { useCurrentUser } from '@/lib/use-current-user'
@@ -40,6 +41,7 @@ export function RootLayout() {
       <div data-no-banner={showBanner ? undefined : ""}>
         {showBanner && <PromoBanner />}
         <Outlet />
+        <PostHogTracker />
       </div>
     </MotionConfig>
   )

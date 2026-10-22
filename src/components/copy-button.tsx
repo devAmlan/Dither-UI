@@ -2,6 +2,8 @@ import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
+import { AnalyticsEvent, trackEvent } from "@/lib/posthog"
+
 export function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = React.useState(false)
 
@@ -10,6 +12,7 @@ export function CopyButton({ text }: { text: string }) {
       aria-label="Copy code"
       onClick={async () => {
         await navigator.clipboard.writeText(text)
+        trackEvent(AnalyticsEvent.CodeCopied, { path: window.location.pathname })
         setCopied(true)
         setTimeout(() => setCopied(false), 1500)
       }}
