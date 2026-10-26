@@ -105,8 +105,21 @@ export function HomeFooter() {
             >
               <SiX className="size-3.5" /> @{XProfile.handle}
             </a>
-            <a href="https://domainrating.lol" target="_blank" rel="noopener noreferrer" className="block w-fit">
-              <img src="https://domainrating.lol/badge.svg" width={160} height={40} alt="Listed on domainrating.lol" />
+            <a
+              href="https://www.codehype.ai/product/ditherui?utm_source=codehype_badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-fit"
+            >
+              <img
+                src="https://www.codehype.ai/badges/ditherui.svg?variant=find-us&v=20"
+                alt="Featured on CodeHype"
+                width={180}
+                height={65}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full max-w-45 border-0"
+              />
             </a>
           </div>
           <nav className="grid grid-cols-2 gap-x-8 gap-y-8 sm:flex sm:gap-16">
