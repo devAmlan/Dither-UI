@@ -5,7 +5,6 @@ import { SiX } from "@icons-pack/react-simple-icons"
 import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { PreLaunch } from "@/lib/launch-flags"
 import { XProfile } from "@/lib/site-links"
 import { SectionPath } from "@/lib/docs-nav"
 import { DitherLogo } from "@/components/dither-logo"
@@ -24,11 +23,10 @@ const libraryLinks = [
   { label: "Dither Stack", to: "/dither-stack", description: "The signature dithered pieces.", tag: LibraryTag },
 ] as const
 
-// PRE-LAUNCH: no Pricing link. See LAUNCH-LOG.md.
 const navLinks = [
   { label: "Docs", to: "/docs" },
   { label: "Free Tools", to: "/tools" },
-  ...(PreLaunch ? [] : [{ label: "Pricing", to: "/pricing" }]),
+  { label: "Pricing", to: "/pricing" },
 ] as ReadonlyArray<{ label: string; to: string }>
 
 /** Flat list for the mobile menu: the Library entries sit inline, in the same order as the desktop dropdown. */
@@ -146,12 +144,10 @@ export function SiteHeader() {
           <SiX className="size-3.5" />
         </motion.a>
         <ThemeToggle />
-        {!PreLaunch && (
-          <>
-            <GetProButton />
-            <AuthButton />
-          </>
-        )}
+        <>
+          <GetProButton />
+          <AuthButton />
+        </>
 
         <motion.button
           type="button"

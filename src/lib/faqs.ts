@@ -1,4 +1,3 @@
-import { PreLaunch } from "./launch-flags"
 import { FutureIncluded, SiteUrl } from "./site-links"
 
 export type Faq = { id: string; question: string; answer: string; code?: string; paid?: boolean }
@@ -6,7 +5,7 @@ export type FaqGroup = { id: string; title: string; description: string; faqs: R
 
 export const FaqPath = "/faq"
 
-const AllFaqGroups: ReadonlyArray<FaqGroup> = [
+export const FaqGroups: ReadonlyArray<FaqGroup> = [
   {
     id: "getting-started",
     title: "Getting started",
@@ -36,7 +35,7 @@ const AllFaqGroups: ReadonlyArray<FaqGroup> = [
     description: "Chat UI and working with coding agents.",
     faqs: [
       { id: "ai-ui", question: "Does it include UI for AI chat and agents?", answer: "Yes. There are prompt inputs, model selectors, thinking indicators, reasoning trails, tool-call and agent-run views, citations and more, all animated." },
-      { id: "agents", question: "Does it work with my coding agent?", answer: "Yes. Any agent can install components with the shadcn CLI, and llms.txt lists every item. All-Access members also get an MCP server for Claude Code and other clients that support HTTP MCP.", paid: true },
+      { id: "agents", question: "Does it work with my coding agent?", answer: "Yes. Any agent can install components with the shadcn CLI, and llms.txt lists every item. All-Access members also get an MCP server for Claude Code and other clients that support HTTP MCP." },
     ],
   },
   {
@@ -44,19 +43,14 @@ const AllFaqGroups: ReadonlyArray<FaqGroup> = [
     title: "Pricing and licence",
     description: "What's free, what's paid, and where you can use it.",
     faqs: [
-      { id: "future", question: "Do future components, blocks and templates cost extra?", answer: `No. ${FutureIncluded} There are no upgrade fees and no subscription.`, paid: true },
-      { id: "projects", question: "Can I use it in client and commercial projects?", answer: "Yes. All-Access can be used in unlimited projects, and the code is yours to edit and restyle.", paid: true },
-      { id: "free", question: "What do I get on the free plan?", answer: "The source of every free component, live previews and props tables, usable in personal projects.", paid: true },
+      { id: "future", question: "Do future components, blocks and templates cost extra?", answer: `No. ${FutureIncluded} There are no upgrade fees and no subscription.` },
+      { id: "projects", question: "Can I use it in client and commercial projects?", answer: "Yes. All-Access can be used in unlimited projects, and the code is yours to edit and restyle." },
+      { id: "free", question: "What do I get on the free plan?", answer: "The source of every free component, live previews and props tables, usable in personal projects." },
       { id: "cadence", question: "How often do you ship new things?", answer: "New drops every week: a fresh component and a fresh block, built in public. Follow along on X to see each one the moment it lands." },
     ],
   },
 ]
 
-// PRE-LAUNCH: answers that talk about All-Access or the free plan stay hidden. See LAUNCH-LOG.md.
-export const FaqGroups: ReadonlyArray<FaqGroup> = AllFaqGroups.map((group) => ({
-  ...group,
-  faqs: group.faqs.filter((faq) => !(PreLaunch && faq.paid)),
-})).filter((group) => group.faqs.length > 0)
 
 /** The five answers shown on the landing page, in order. */
 const HomeFaqIds = ["install", "shadcn", "frameworks", "compare", "ai-ui"] as const

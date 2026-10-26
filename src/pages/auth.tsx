@@ -2,6 +2,7 @@ import * as React from "react"
 import { getRouteApi, useNavigate } from "@tanstack/react-router"
 
 import { authClient } from "@/lib/auth-client"
+import { AnalyticsEvent, trackEvent } from "@/lib/posthog"
 import { SplitAuthModal, type AuthCopy, type AuthMode } from "@/components/split-auth-modal"
 import { SiteHeader } from "@/components/site-header"
 import sunriseImage from "@/assets/lake-sunrise.png"
@@ -48,13 +49,16 @@ const AuthCopies: Record<AuthMode, Partial<AuthCopy>> = {
 
 function signInWith(provider: SocialProvider, callbackURL: string) {
   return () => {
+    trackEvent(AnalyticsEvent.SignInStarted, { method: provider })
     void authClient.signIn.social({ provider, callbackURL })
   }
 }
 
 async function sendMagicLink(email: string, callbackURL: string) {
   const { error } = await authClient.signIn.magicLink({ email, callbackURL })
-  return error ? (error.message ?? SEND_FAILED) : null
+  if (error) return error.message ?? SEND_FAILED
+  trackEvent(AnalyticsEvent.MagicLinkSent)
+  return null
 }
 
 /**

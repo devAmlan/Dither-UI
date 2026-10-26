@@ -1,5 +1,4 @@
 // Single source of truth for sidebar + command search.
-import { isHiddenPreLaunch, PreLaunch } from "./launch-flags.ts"
 
 /** Sidebar sub-groups inside a nav group. Items with no category render flat. */
 export const Category = {
@@ -66,7 +65,7 @@ export type SubPageGroup = (typeof SubPageGroup)[keyof typeof SubPageGroup]
 export const DITHER_STACK_TITLE = "Dither Stack"
 export const GUIDES_TITLE = "Guides"
 
-export const fullDocsNav: { navMain: NavGroup[] } = {
+export const docsNav: { navMain: NavGroup[] } = {
   navMain: [
     {
       title: GUIDES_TITLE,
@@ -180,14 +179,3 @@ export const fullDocsNav: { navMain: NavGroup[] } = {
     },
   ],
 }
-
-/** Pure: `nav` without the pages hidden before launch (every premium page); groups left empty are dropped. */
-function filterHiddenPages(nav: { navMain: NavGroup[] }) {
-  const navMain = nav.navMain
-    .map((group) => ({ ...group, items: group.items.filter((item) => !isHiddenPreLaunch(item.url)) }))
-    .filter((group) => group.items.length > 0)
-  return { navMain }
-}
-
-// PRE-LAUNCH: premium pages are left out of the sidebar, search and galleries. See LAUNCH-LOG.md.
-export const docsNav: { navMain: NavGroup[] } = PreLaunch ? filterHiddenPages(fullDocsNav) : fullDocsNav

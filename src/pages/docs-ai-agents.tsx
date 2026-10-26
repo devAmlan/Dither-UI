@@ -4,9 +4,9 @@ import { motion } from "motion/react"
 import { Bezel } from "@/components/bezel"
 import { GuidePager } from "@/components/guide-pager"
 import { CodeBlock } from "@/components/code-block"
-import { PreLaunch } from "@/lib/launch-flags"
 import { RegistryNamespace, RegistryPath } from "@/lib/site-links"
 import { registryConfig } from "@/lib/registry-snippets"
+import { DeviceGrant, OAuthPath } from "@/server/oauth-metadata"
 
 const McpUrl = "https://mcp.ditherui.dev/mcp"
 
@@ -27,6 +27,14 @@ const mcpConfig = `{
     }
   }
 }`
+
+const deviceCodeRequest = `curl -X POST https://ditherui.dev${OAuthPath.DeviceCode} \\
+  -H "content-type: application/json" \\
+  -d '{"client_id":"my-agent"}'`
+
+const deviceTokenRequest = `curl -X POST https://ditherui.dev${OAuthPath.DeviceToken} \\
+  -H "content-type: application/json" \\
+  -d '{"grant_type":"${DeviceGrant}","device_code":"<device_code>","client_id":"my-agent"}'`
 
 const installCommand = `pnpm dlx shadcn@latest add ${RegistryNamespace}/switch`
 
@@ -94,27 +102,38 @@ export function AiAgentsPage() {
         </p>
       </motion.div>
 
-      {/* PRE-LAUNCH: the MCP server is for All-Access members. See LAUNCH-LOG.md. */}
-      {!PreLaunch && (
-        <motion.section variants={item} className="space-y-4">
-          <Heading note="Coming soon">MCP server</Heading>
-          <p className="text-sm text-muted-foreground">
-            A remote MCP server for All-Access members. Create an API key on your profile page, then add the server to Claude Code with one command, or to any client that supports HTTP MCP servers.
-          </p>
-          <BezelCode code={claudeCodeCommand} lang="bash" />
-          <BezelCode code={mcpConfig} lang="json" filename="mcp.json" />
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {tools.map(({ name, body }) => (
-              <li key={name}>
-                <BezelCard>
-                  <code className="font-medium">{name}</code>
-                  <p className="mt-1 text-muted-foreground">{body}</p>
-                </BezelCard>
-              </li>
-            ))}
-          </ul>
-        </motion.section>
-      )}
+      <motion.section variants={item} className="space-y-4">
+        <Heading note="Coming soon">MCP server</Heading>
+        <p className="text-sm text-muted-foreground">
+          A remote MCP server for All-Access members. Create an API key on your profile page, then add the server to Claude Code with one command, or to any client that supports HTTP MCP servers.
+        </p>
+        <BezelCode code={claudeCodeCommand} lang="bash" />
+        <BezelCode code={mcpConfig} lang="json" filename="mcp.json" />
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {tools.map(({ name, body }) => (
+            <li key={name}>
+              <BezelCard>
+                <code className="font-medium">{name}</code>
+                <p className="mt-1 text-muted-foreground">{body}</p>
+              </BezelCard>
+            </li>
+          ))}
+        </ul>
+      </motion.section>
+
+      <motion.section variants={item} className="space-y-4">
+        <Heading>Agent sign-in</Heading>
+        <p className="text-sm text-muted-foreground">
+          An agent can sign in on its own with the OAuth 2.0 device flow (RFC 8628), no API key to copy. Discovery documents live at <code>{OAuthPath.AuthorizationServer}</code> and <code>{OAuthPath.ProtectedResource}</code>. Request a code, show the user the
+          link, and poll until they approve it on <code>{OAuthPath.DeviceVerify}</code>.
+        </p>
+        <BezelCode code={deviceCodeRequest} lang="bash" />
+        <p className="text-sm text-muted-foreground">
+          The response holds a <code>user_code</code>, a <code>verification_uri_complete</code> to show the user and an <code>interval</code> in seconds. Poll the token endpoint no faster than that. It answers <code>authorization_pending</code> until the user approves, then returns an
+          <code>access_token</code> to send as <code>Authorization: Bearer</code> to the registry.
+        </p>
+        <BezelCode code={deviceTokenRequest} lang="bash" />
+      </motion.section>
 
       <motion.section variants={item} className="space-y-4">
         <Heading>Registry</Heading>

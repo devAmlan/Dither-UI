@@ -15,6 +15,7 @@ import { Route as ArchieveRouteImport } from './routes/archieve'
 import { Route as BlocksRouteImport } from './routes/blocks'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ComponentsRouteImport } from './routes/components'
+import { Route as DeviceRouteImport } from './routes/device'
 import { Route as DitherStackRouteImport } from './routes/dither-stack'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -178,6 +179,11 @@ const CompareRoute = CompareRouteImport.update({
 const ComponentsRoute = ComponentsRouteImport.update({
   id: '/components',
   path: '/components',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeviceRoute = DeviceRouteImport.update({
+  id: '/device',
+  path: '/device',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DitherStackRoute = DitherStackRouteImport.update({
@@ -908,6 +914,7 @@ export interface FileRoutesByFullPath {
   '/blocks': typeof BlocksRoute
   '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
+  '/device': typeof DeviceRoute
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
   '/faq': typeof FaqRoute
@@ -1049,6 +1056,7 @@ export interface FileRoutesByTo {
   '/blocks': typeof BlocksRoute
   '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
+  '/device': typeof DeviceRoute
   '/dither-stack': typeof DitherStackRoute
   '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
@@ -1191,6 +1199,7 @@ export interface FileRoutesById {
   '/blocks': typeof BlocksRoute
   '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
+  '/device': typeof DeviceRoute
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
   '/faq': typeof FaqRoute
@@ -1335,6 +1344,7 @@ export interface FileRouteTypes {
     | '/blocks'
     | '/compare'
     | '/components'
+    | '/device'
     | '/dither-stack'
     | '/docs'
     | '/faq'
@@ -1476,6 +1486,7 @@ export interface FileRouteTypes {
     | '/blocks'
     | '/compare'
     | '/components'
+    | '/device'
     | '/dither-stack'
     | '/faq'
     | '/isometric-illustrations'
@@ -1617,6 +1628,7 @@ export interface FileRouteTypes {
     | '/blocks'
     | '/compare'
     | '/components'
+    | '/device'
     | '/dither-stack'
     | '/docs'
     | '/faq'
@@ -1760,6 +1772,7 @@ export interface RootRouteChildren {
   BlocksRoute: typeof BlocksRoute
   CompareRoute: typeof CompareRoute
   ComponentsRoute: typeof ComponentsRoute
+  DeviceRoute: typeof DeviceRoute
   DitherStackRoute: typeof DitherStackRoute
   DocsRoute: typeof DocsRouteWithChildren
   FaqRoute: typeof FaqRoute
@@ -1826,6 +1839,13 @@ declare module '@tanstack/react-router' {
       path: '/components'
       fullPath: '/components'
       preLoaderRoute: typeof ComponentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device': {
+      id: '/device'
+      path: '/device'
+      fullPath: '/device'
+      preLoaderRoute: typeof DeviceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dither-stack': {
@@ -3018,6 +3038,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlocksRoute: BlocksRoute,
   CompareRoute: CompareRoute,
   ComponentsRoute: ComponentsRoute,
+  DeviceRoute: DeviceRoute,
   DitherStackRoute: DitherStackRoute,
   DocsRoute: DocsRouteWithChildren,
   FaqRoute: FaqRoute,
