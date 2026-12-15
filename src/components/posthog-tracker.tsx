@@ -19,10 +19,9 @@ export function PostHogTracker() {
 
   const userId = user?.id
   const email = user?.email
-  const plan = user?.plan
   React.useEffect(() => {
-    if (userId && email) identifyUser({ id: userId, email, plan })
-  }, [userId, email, plan])
+    if (userId && email) identifyUser({ id: userId, email })
+  }, [userId, email])
 
   return null
 }

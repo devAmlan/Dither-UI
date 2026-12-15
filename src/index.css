@@ -294,12 +294,9 @@
     --sidebar-ring: oklch(0.72 0.15 160);
 }
 
-/* Height of the sticky promo banner; 0 when it is hidden so sticky headers and the sidebar sit flush at the top. */
+/* Height of the sticky promo banner, which sticky headers and the sidebar offset themselves by. */
 :root {
   --banner-h: 2.5rem;
-}
-[data-no-banner] {
-  --banner-h: 0px;
 }
 
 @layer base {

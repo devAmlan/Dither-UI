@@ -1,10 +1,7 @@
 import * as React from "react"
-import { Link, useRouter } from "@tanstack/react-router"
-import { KeyRoundIcon, LogOutIcon } from "lucide-react"
+import { useRouter } from "@tanstack/react-router"
+import { LogOutIcon } from "lucide-react"
 
-import { createApiKey } from "@/server/api-key-fn"
-import { PlanId } from "@/lib/plan-id"
-import { CopyButton } from "@/components/copy-button"
 import { authClient } from "@/lib/auth-client"
 import { useCurrentUser } from "@/lib/use-current-user"
 import { useSignOut } from "@/lib/use-sign-out"
@@ -24,8 +21,6 @@ export function ProfilePage() {
   const [name, setName] = React.useState(user?.name ?? "")
   const [signOutOpen, setSignOutOpen] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
-  const [apiKey, setApiKey] = React.useState<string | null>(null)
-  const [keyError, setKeyError] = React.useState<string | null>(null)
 
   if (!user) return null
 
@@ -40,15 +35,6 @@ export function ProfilePage() {
       return
     }
     await router.invalidate()
-  }
-
-  async function generateKey() {
-    setKeyError(null)
-    try {
-      setApiKey(await createApiKey())
-    } catch (caught) {
-      setKeyError(caught instanceof Error ? caught.message : "Couldn't create a key.")
-    }
   }
 
   return (
@@ -92,37 +78,6 @@ export function ProfilePage() {
             className="self-start"
           />
         </form>
-
-        <Separator />
-
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-medium">API key</p>
-              <p className="text-sm text-muted-foreground">For the MCP server and installing premium items with the CLI. Creating a new key replaces the old one.</p>
-            </div>
-            {user.plan === PlanId.AllAccess ? (
-              <Button variant="outline" onClick={() => void generateKey()}>
-                <KeyRoundIcon />
-                {apiKey ? "Regenerate" : "Create key"}
-              </Button>
-            ) : (
-              <Button asChild variant="outline">
-                <Link to="/pricing">Get All-Access</Link>
-              </Button>
-            )}
-          </div>
-          {apiKey && (
-            <div className="bezel-frame">
-              <div className="bezel-surface flex items-center justify-between gap-2 px-3 py-2">
-                <code className="min-w-0 truncate text-sm">{apiKey}</code>
-                <CopyButton text={apiKey} />
-              </div>
-              <p className="px-3 pb-2 text-xs text-muted-foreground">Copy it now. It is shown only once.</p>
-            </div>
-          )}
-          {keyError && <p className="text-sm text-destructive">{keyError}</p>}
-        </div>
 
         <Separator />
 

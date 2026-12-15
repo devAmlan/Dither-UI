@@ -21,12 +21,3 @@ export async function sendMagicLinkEmail(to: string, url: string) {
     `<p>Click to sign in to DitherUI:</p><p><a href="${url}">Sign in</a></p><p>This link expires in 5 minutes. If you didn't ask for it, ignore this email.</p>`,
   )
 }
-
-/** Tells a guest buyer their payment went through and how to reach it: sign in with the email they paid with. No token, so it never expires. */
-export async function sendPurchaseEmail(to: string, signInUrl: string) {
-  await sendEmail(
-    to,
-    'Your DitherUI All-Access is ready',
-    `<p>Thanks for your purchase. Your payment went through and All-Access is waiting on your account.</p><p><a href="${signInUrl}">Sign in to unlock it</a></p><p>Sign in with this email address (<b>${to}</b>), by emailed link, Google or GitHub, and everything unlocks automatically.</p>`,
-  )
-}

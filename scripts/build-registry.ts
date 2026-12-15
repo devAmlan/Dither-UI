@@ -6,8 +6,7 @@ import path from "node:path"
 import vm from "node:vm"
 import ts from "typescript"
 import { docsNav, SUB_PAGE_PARENTS } from "../src/lib/docs-nav.ts"
-import { Access, isSectionFree } from "../src/lib/access-tiers.ts"
-import { SiteUrl as DefaultSiteUrl, RegistryPath } from "../src/lib/site-links.ts"
+import { GithubUrl, SiteUrl as DefaultSiteUrl, RegistryPath } from "../src/lib/site-links.ts"
 
 // Override for local installs: SITE_URL=http://localhost:8765 pnpm registry
 const SiteUrl = process.env.SITE_URL ?? DefaultSiteUrl
@@ -15,10 +14,6 @@ const SiteUrl = process.env.SITE_URL ?? DefaultSiteUrl
 const ROOT = path.resolve(import.meta.dirname, "..")
 const SRC = path.join(ROOT, "src")
 const OUT = path.join(ROOT, "public", "r")
-// Premium items must not be static files (those are public); the Worker serves them from here to All-Access keys only.
-const PRIVATE_OUT = path.join(ROOT, "registry-private")
-// Source files the Vite client build blanks out of `?raw` imports, so premium source never ships in the docs bundle.
-const PREMIUM_RAW_FILE = path.join(ROOT, ".generated", "premium-raw.json")
 
 const Kind = { Component: "component", Agent: "agent", Block: "block" } as const
 type Kind = (typeof Kind)[keyof typeof Kind]
@@ -45,7 +40,6 @@ type Section = {
   /** Set when the section has no real source file: the docs page's own code string is the source. */
   inlineCode?: string
   kind: Kind
-  tier: Access
   pageUrl: string
 }
 
@@ -162,7 +156,6 @@ function extractSections(pageFile: string, group: string): Section[] {
           mainFile,
           inlineCode: resolveFromFilename(filename) ? undefined : inlineCode,
           kind,
-          tier: isSectionFree(pageUrl, slug) ? Access.Free : Access.Premium,
           pageUrl,
         })
       }
@@ -246,7 +239,6 @@ function buildItem(section: Section) {
     files,
     meta: {
       kind: section.kind,
-      tier: section.tier,
       docs: `${SiteUrl}${section.pageUrl}`,
       filename: section.filename,
       usage: section.usage,
@@ -257,28 +249,14 @@ function buildItem(section: Section) {
 
 fs.rmSync(OUT, { recursive: true, force: true })
 fs.mkdirSync(OUT, { recursive: true })
-fs.rmSync(PRIVATE_OUT, { recursive: true, force: true })
-fs.mkdirSync(PRIVATE_OUT, { recursive: true })
 
 const index = []
 for (const section of byName.values()) {
   const item = buildItem(section)
-  fs.writeFileSync(path.join(section.tier === Access.Free ? OUT : PRIVATE_OUT, `${item.name}.json`), JSON.stringify(item, null, 2))
-  index.push({ name: item.name, title: item.title, description: item.description, kind: section.kind, tier: section.tier, docs: item.meta.docs })
+  fs.writeFileSync(path.join(OUT, `${item.name}.json`), JSON.stringify(item, null, 2))
+  index.push({ name: item.name, title: item.title, description: item.description, kind: section.kind, docs: item.meta.docs })
 }
 fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "ditherui", homepage: SiteUrl, items: index }, null, 2))
-
-// A file is blanked only when every section that shows it as its main source is premium.
-const rawByFile = new Map<string, boolean>()
-for (const section of sections) {
-  if (section.inlineCode) continue
-  const r = rel(section.mainFile)
-  rawByFile.set(r, (rawByFile.get(r) ?? true) && section.tier !== Access.Free)
-}
-fs.mkdirSync(path.dirname(PREMIUM_RAW_FILE), { recursive: true })
-fs.writeFileSync(PREMIUM_RAW_FILE, JSON.stringify([...rawByFile].filter(([, premium]) => premium).map(([file]) => file).sort(), null, 2))
-const inlinePremium = sections.filter((s) => s.inlineCode && s.tier !== Access.Free)
-if (inlinePremium.length > 0) console.warn(`registry: ${inlinePremium.length} premium sections keep their source inline in the page, so it still ships in the docs bundle: ${inlinePremium.map((s) => `${s.name} (${s.pageUrl})`).join(", ")}`)
 
 const firstSentence = (text: string) => text.split(/(?<=[.!?])\s/)[0]
 const llms = [
@@ -289,7 +267,7 @@ const llms = [
   `Install any item: \`pnpm dlx shadcn@latest add ${SiteUrl}${RegistryPath}/<name>.json\``,
   `Index: ${SiteUrl}${RegistryPath}/index.json`,
   `API spec: ${SiteUrl}/openapi.json`,
-  `Agent sign-in (OAuth device flow, RFC 8628): ${SiteUrl}/.well-known/oauth-authorization-server`,
+  `License: MIT. Source: ${GithubUrl}`,
   "",
   ...(Object.values(Kind) as Kind[]).flatMap((kind) => [
     `## ${KindLabels[kind]}s`,
@@ -301,7 +279,7 @@ const llms = [
 fs.writeFileSync(path.join(ROOT, "public", "llms.txt"), llms)
 
 // Marketing pages, tools and every docs page; sign-in, welcome and API routes stay out.
-const StaticPaths = ["/", "/pricing", "/docs/components", "/docs/blocks", "/docs/agents", "/dither-stack", "/faq", "/compare", "/tools", "/tools/ascii-halftone", "/tools/dither-art", "/tools/dither-avatar", "/tools/dither-gradient", "/tools/spring-easing", "/terms", "/privacy", "/refunds"]
+const StaticPaths = ["/", "/docs/components", "/docs/blocks", "/docs/agents", "/dither-stack", "/faq", "/compare", "/tools", "/tools/ascii-halftone", "/tools/dither-art", "/tools/dither-avatar", "/tools/dither-gradient", "/tools/spring-easing", "/terms", "/privacy"]
 const docPaths = docsNav.navMain.flatMap((group) => group.items.map((entry) => entry.url))
 // Parent pages that hold several items also serve each one at /docs/<group>/<parent>/<slug>.
 const subPaths = sections.filter((s) => (SUB_PAGE_PARENTS[s.pageUrl.split("/")[2] as keyof typeof SUB_PAGE_PARENTS] as readonly string[] | undefined)?.includes(s.pageUrl.split("/")[3] ?? "")).map((s) => `${s.pageUrl}/${s.slug}`)
@@ -311,4 +289,4 @@ fs.writeFileSync(path.join(ROOT, "src", "lib", "sub-page-meta.json"), `${JSON.st
 const sitemapUrls = [...new Set([...StaticPaths, ...docPaths, ...subPaths])].map((p) => `  <url><loc>${SiteUrl}${p === "/" ? "" : p}</loc></url>`)
 fs.writeFileSync(path.join(ROOT, "public", "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join("\n")}\n</urlset>\n`)
 
-console.log(`registry: ${index.length} items -> public/r (premium go to registry-private; free ${index.filter((i) => i.tier === Access.Free).length}, premium ${index.filter((i) => i.tier !== Access.Free).length})`)
+console.log(`registry: ${index.length} items -> public/r`)

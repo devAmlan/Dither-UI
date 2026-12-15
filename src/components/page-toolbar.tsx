@@ -4,7 +4,6 @@ import {
   CheckIcon,
   ChevronsUpDownIcon,
   CopyIcon,
-  LockIcon,
   MonitorIcon,
   SmartphoneIcon,
 } from "lucide-react"
@@ -72,15 +71,12 @@ export function PageToolbar({
   onTabChange,
   device,
   onDeviceChange,
-  codeLocked = false,
 }: {
   component: string
   tab?: PageToolbarTab
   onTabChange?: (tab: PageToolbarTab) => void
   device?: PreviewDevice
   onDeviceChange?: (device: PreviewDevice) => void
-  /** Shows a lock on the Code tab, for premium source the visitor doesn't own. */
-  codeLocked?: boolean
 }) {
   const [internalTab, setInternalTab] = React.useState<PageToolbarTab>("preview")
   const activeTab = tab ?? internalTab
@@ -186,7 +182,6 @@ export function PageToolbar({
                   )}
                 >
                   {label}
-                  {id === "code" && codeLocked && <LockIcon className="size-3" />}
                 </span>
               </button>
             </React.Fragment>

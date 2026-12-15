@@ -3,7 +3,11 @@
   "info": {
     "title": "DitherUI API",
     "version": "1.0.0",
-    "description": "Read-only HTTP API behind the DitherUI shadcn registry. Free registry items are public static JSON files; premium items need an All-Access credential: an API key, or a session token an agent obtains through the OAuth 2.0 device flow (RFC 8628). Every error response is JSON with a code, message and resolution hint."
+    "description": "Read-only HTTP API behind the DitherUI shadcn registry. Every registry item is a public static JSON file under the MIT license; no account or key is needed. Every error response is JSON with a code, message and resolution hint.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
   },
   "servers": [
     {
@@ -34,13 +38,7 @@
       "get": {
         "operationId": "getRegistryItem",
         "summary": "Get one registry item",
-        "description": "A shadcn registry item (source files, dependencies). `name` is the file name, e.g. `badge.json`. Free items are public; premium items require `Authorization: Bearer <API key>` from an All-Access account.",
-        "security": [
-          {},
-          {
-            "bearerAuth": []
-          }
-        ],
+        "description": "A shadcn registry item (source files, dependencies). `name` is the file name, e.g. `badge.json`.",
         "parameters": [
           {
             "name": "name",
@@ -65,174 +63,14 @@
               }
             }
           },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
           "404": {
             "$ref": "#/components/responses/NotFound"
-          }
-        }
-      }
-    },
-    "/api/access": {
-      "get": {
-        "operationId": "checkAccess",
-        "summary": "Check an API key",
-        "description": "Returns 200 when the Bearer key belongs to an All-Access account.",
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The key has All-Access.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "access"
-                  ],
-                  "properties": {
-                    "access": {
-                      "type": "boolean",
-                      "const": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          }
-        }
-      }
-    },
-    "/.well-known/oauth-authorization-server": {
-      "get": {
-        "operationId": "getAuthorizationServerMetadata",
-        "summary": "OAuth authorization server metadata (RFC 8414)",
-        "responses": {
-          "200": {
-            "description": "Endpoints and grants supported.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/.well-known/oauth-protected-resource": {
-      "get": {
-        "operationId": "getProtectedResourceMetadata",
-        "summary": "OAuth protected resource metadata (RFC 9728)",
-        "responses": {
-          "200": {
-            "description": "Which authorization server issues tokens for this API.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/auth/device/code": {
-      "post": {
-        "operationId": "requestDeviceCode",
-        "summary": "Start a device sign-in (RFC 8628 section 3.1)",
-        "description": "An agent calls this first, shows `verification_uri_complete` to the user, then polls `/api/auth/device/token`. `client_id` is any short name for your agent (letters, digits, `._:-`, up to 64 characters); no registration is needed and the user sees it before approving.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DeviceCodeRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "A device code to poll with and a user code to show.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeviceCodeResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid client id.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OAuthError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/auth/device/token": {
-      "post": {
-        "operationId": "pollDeviceToken",
-        "summary": "Exchange an approved device code for a token (RFC 8628 section 3.4)",
-        "description": "Poll no faster than the `interval` from the code response. While waiting, the response is 400 with `authorization_pending`; on `slow_down`, wait longer. The returned `access_token` is sent as `Authorization: Bearer <token>` to `/r/{name}` and `/api/access` and expires after `expires_in` seconds.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DeviceTokenRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The agent is signed in.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeviceTokenResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "`authorization_pending`, `slow_down`, `access_denied`, `expired_token` or `invalid_grant`.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OAuthError"
-                }
-              }
-            }
           }
         }
       }
     }
   },
   "components": {
-    "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer",
-        "description": "An All-Access API key (prefix `dui_`, created on the profile page) or a session token from the device flow. Discovery: /.well-known/oauth-protected-resource."
-      }
-    },
     "schemas": {
       "Error": {
         "type": "object",
@@ -277,133 +115,9 @@
             }
           }
         }
-      },
-      "DeviceCodeRequest": {
-        "type": "object",
-        "required": [
-          "client_id"
-        ],
-        "properties": {
-          "client_id": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9._:-]{1,64}$",
-            "examples": [
-              "claude-code"
-            ]
-          },
-          "scope": {
-            "type": "string"
-          }
-        }
-      },
-      "DeviceCodeResponse": {
-        "type": "object",
-        "required": [
-          "device_code",
-          "user_code",
-          "verification_uri",
-          "expires_in",
-          "interval"
-        ],
-        "properties": {
-          "device_code": {
-            "type": "string"
-          },
-          "user_code": {
-            "type": "string"
-          },
-          "verification_uri": {
-            "type": "string",
-            "format": "uri"
-          },
-          "verification_uri_complete": {
-            "type": "string",
-            "format": "uri"
-          },
-          "expires_in": {
-            "type": "integer"
-          },
-          "interval": {
-            "type": "integer"
-          }
-        }
-      },
-      "DeviceTokenRequest": {
-        "type": "object",
-        "required": [
-          "grant_type",
-          "device_code",
-          "client_id"
-        ],
-        "properties": {
-          "grant_type": {
-            "type": "string",
-            "const": "urn:ietf:params:oauth:grant-type:device_code"
-          },
-          "device_code": {
-            "type": "string"
-          },
-          "client_id": {
-            "type": "string"
-          }
-        }
-      },
-      "DeviceTokenResponse": {
-        "type": "object",
-        "required": [
-          "access_token",
-          "token_type",
-          "expires_in"
-        ],
-        "properties": {
-          "access_token": {
-            "type": "string"
-          },
-          "token_type": {
-            "type": "string",
-            "const": "Bearer"
-          },
-          "expires_in": {
-            "type": "integer"
-          },
-          "scope": {
-            "type": "string"
-          }
-        }
-      },
-      "OAuthError": {
-        "type": "object",
-        "required": [
-          "error"
-        ],
-        "properties": {
-          "error": {
-            "type": "string"
-          },
-          "error_description": {
-            "type": "string"
-          }
-        }
       }
     },
     "responses": {
-      "Unauthorized": {
-        "description": "Missing or invalid API key.",
-        "headers": {
-          "WWW-Authenticate": {
-            "schema": {
-              "type": "string"
-            }
-          }
-        },
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/Error"
-            }
-          }
-        }
-      },
       "NotFound": {
         "description": "No such resource.",
         "content": {

@@ -23,23 +23,23 @@ const AuthCopies: Record<AuthMode, Partial<AuthCopy>> = {
     badge: "Welcome back",
     title: (
       <>
-        Welcome back to DitherUI, <span className="text-muted-foreground">your library is one sign-in away.</span>
+        Welcome back to DitherUI, <span className="text-muted-foreground">good to see you again.</span>
       </>
     ),
-    description: "Log in to unlock the premium components, blocks and templates on your account.",
+    description: "Log in to your account. Every component, block and template is free, signed in or not.",
     submit: "Email me a link",
     success: sentMessage,
     switchPrompt: "New to DitherUI?",
     switchAction: "Create an account",
   },
   signup: {
-    badge: "Free to start",
+    badge: "Free and open source",
     title: (
       <>
         Join DitherUI, <span className="text-muted-foreground">and ship finished sections, not blank files.</span>
       </>
     ),
-    description: "Create an account to unlock the premium components, blocks and templates. No password needed.",
+    description: "Create an account if you'd like one. Everything is free to use without it. No password needed.",
     submit: "Email me a link",
     success: sentMessage,
     switchPrompt: "Already have an account?",

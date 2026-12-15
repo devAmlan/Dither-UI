@@ -3,9 +3,7 @@ import { Link, useRouter } from "@tanstack/react-router"
 import { LogOutIcon, UserIcon } from "lucide-react"
 
 import { useSignOut } from "@/lib/use-sign-out"
-import { PlanId } from "@/lib/plan-id"
 import { useCurrentUser } from "@/lib/use-current-user"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { SignOutDialog } from "@/components/sign-out-dialog"
 import {
@@ -50,9 +48,6 @@ export function AuthButton() {
               {initial}
             </div>
             <span className="text-sm font-medium">{user.name || user.email.split("@")[0]}</span>
-            <Badge variant="secondary" className="ml-auto">
-              {user.plan === PlanId.AllAccess ? "All-Access" : "Free"}
-            </Badge>
           </div>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => void router.navigate({ to: "/profile" })}>

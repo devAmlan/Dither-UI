@@ -5,7 +5,7 @@ import { InfinityIcon } from "lucide-react"
 
 import { docsNav } from "@/lib/docs-nav"
 import { Section, getVariantCount } from "@/lib/section-descriptions"
-import { FutureIncluded, XProfile } from "@/lib/site-links"
+import { OpenSourcePromise, XProfile } from "@/lib/site-links"
 import { DitherWaves } from "@/components/dither-waves"
 import { MotionButton } from "@/components/ditherui/motion-button"
 
@@ -40,7 +40,7 @@ function CountUp({ value }: { value: number }) {
   return <span ref={ref} className="tabular-nums">{shown}</span>
 }
 
-/** The highlighted "we ship weekly, in public" section: the reason to buy now, and to keep the one-time payment in mind. */
+/** The highlighted "we ship weekly, in public" section, with what has shipped so far. */
 export function HomeDailyDrops() {
   const itemsOf = (section: Section) => docsNav.navMain.find((group) => group.title === section)?.items ?? []
   const stats = SHIPPED_SECTIONS.map(({ section, noun, chip }) => {
@@ -109,8 +109,8 @@ export function HomeDailyDrops() {
           <motion.p variants={item} className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2.5 text-sm sm:text-base">
             <InfinityIcon className="mt-0.5 size-4 shrink-0 text-chart-1" />
             <span>
-              <span className="font-semibold">Pay once, get it all. </span>
-              {FutureIncluded}
+              <span className="font-semibold">Free forever. </span>
+              {OpenSourcePromise}
             </span>
           </motion.p>
 

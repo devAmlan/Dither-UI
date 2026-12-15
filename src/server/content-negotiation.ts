@@ -19,8 +19,8 @@ export const DocsLinks = { llms: '/llms.txt', sitemap: '/sitemap.xml', docs: '/d
 const CODE_BY_STATUS: Record<number, ErrorCode> = { 400: ErrorCode.BadRequest, 401: ErrorCode.Unauthorized, 403: ErrorCode.Forbidden, 404: ErrorCode.NotFound }
 const HINT_BY_CODE: Record<ErrorCode, string> = {
   [ErrorCode.NotFound]: 'Check the path against the registry index (/r/index.json) or the OpenAPI spec (/openapi.json).',
-  [ErrorCode.Unauthorized]: 'Send an All-Access API key as "Authorization: Bearer <key>". Keys are created on your profile page.',
-  [ErrorCode.Forbidden]: 'This account does not have access to this resource. See /pricing for plans.',
+  [ErrorCode.Unauthorized]: 'Sign in at /login and try again. Registry items never need a key.',
+  [ErrorCode.Forbidden]: 'This account does not have access to this resource.',
   [ErrorCode.BadRequest]: 'Check the request against the OpenAPI spec (/openapi.json).',
   [ErrorCode.Internal]: 'Retry shortly. If it keeps failing, email support from the footer of https://ditherui.dev.',
 }

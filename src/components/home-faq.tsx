@@ -4,7 +4,7 @@ import { FaqMorph } from "@/components/faq-morph"
 
 const ShellLang = "bash"
 
-/** Questions buyers ask before paying; the first answer is the install command. */
+/** Questions visitors ask first; the first answer is the install command. */
 export function HomeFaq() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-20">

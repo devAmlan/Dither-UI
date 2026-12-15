@@ -3,7 +3,7 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { z } from "zod"
 
 import { GUIDELINES } from "./guidelines"
-import { fetchIndex, fetchItem, hasAccess, type IndexEntry, type RegistryItem } from "./registry"
+import { fetchIndex, fetchItem, type IndexEntry, type RegistryItem } from "./registry"
 
 type Env = { REGISTRY_URL: string }
 
@@ -17,7 +17,7 @@ const notFound = (name: string) => ({ ...text(`No item named "${name}". Use sear
 const installCommand = (registryUrl: string, name: string) => `${InstallPrefix} ${registryUrl}/r/${name}.json`
 
 function formatEntry(entry: IndexEntry) {
-  return `- ${entry.name} [${entry.kind}, ${entry.tier}] ${entry.title}: ${entry.description.split(/(?<=[.!?])\s/)[0]}`
+  return `- ${entry.name} [${entry.kind}] ${entry.title}: ${entry.description.split(/(?<=[.!?])\s/)[0]}`
 }
 
 function formatItem(item: RegistryItem, registryUrl: string) {
@@ -25,7 +25,7 @@ function formatItem(item: RegistryItem, registryUrl: string) {
   const files = item.files.map((file) => `### ${file.path}\n\`\`\`tsx\n${file.content}\n\`\`\``).join("\n\n")
   return [
     `# ${item.title} (${item.name})`,
-    `${item.meta.kind}, ${item.meta.tier}. Docs: ${item.meta.docs}`,
+    `${item.meta.kind}. Docs: ${item.meta.docs}`,
     item.description,
     `## Install\n${installCommand(registryUrl, item.name)}`,
     `## npm dependencies\n${item.dependencies.join(", ") || "none"}`,
@@ -36,13 +36,13 @@ function formatItem(item: RegistryItem, registryUrl: string) {
   ].join("\n\n")
 }
 
-function createServer(registryUrl: string, token: string) {
+function createServer(registryUrl: string) {
   const server = new McpServer({ name: "ditherui", version: "1.0.0" })
 
   server.registerTool(
     "list_components",
     {
-      description: "List every DitherUI item (components, AI-agent primitives, blocks) with its kind and tier. Optionally filter by kind.",
+      description: "List every DitherUI item (components, AI-agent primitives, blocks) with its kind. Optionally filter by kind.",
       inputSchema: { kind: KindSchema.optional() },
     },
     async ({ kind }) => {
@@ -81,7 +81,7 @@ function createServer(registryUrl: string, token: string) {
       inputSchema: { name: z.string().describe("The item name from list_components or search_components, e.g. 'switch'") },
     },
     async ({ name }) => {
-      const item = await fetchItem(registryUrl, name, token)
+      const item = await fetchItem(registryUrl, name)
       return item ? text(formatItem(item, registryUrl)) : notFound(name)
     },
   )
@@ -93,7 +93,7 @@ function createServer(registryUrl: string, token: string) {
       inputSchema: { name: z.string() },
     },
     async ({ name }) => {
-      const item = await fetchItem(registryUrl, name, token)
+      const item = await fetchItem(registryUrl, name)
       return item ? text(installCommand(registryUrl, item.name)) : notFound(name)
     },
   )
@@ -111,18 +111,8 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (new URL(request.url).pathname !== McpPath) return new Response("Not found", { status: 404 })
 
-    // The whole server is All-Access only; the registry decides, so the key never needs to be checked here.
-    const [scheme, token] = (request.headers.get("authorization") ?? "").split(" ")
-    // ponytail: one registry round-trip per request, cache the verdict per key if latency matters.
-    if (scheme?.toLowerCase() !== "bearer" || !token || !(await hasAccess(env.REGISTRY_URL, token))) {
-      return new Response("The DitherUI MCP server is part of All-Access. Create an API key on your profile page and send it as a Bearer token.", {
-        status: 401,
-        headers: { "WWW-Authenticate": "Bearer" },
-      })
-    }
-
     // Stateless: a fresh server and transport per request, no sessions to store.
-    const server = createServer(env.REGISTRY_URL, token)
+    const server = createServer(env.REGISTRY_URL)
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true })
     await server.connect(transport)
     return transport.handleRequest(request)

@@ -44,8 +44,7 @@ export function SignOutDialog({ open, onOpenChange, email, onSignOut }: SignOutD
               </span>
               <DialogTitle className="mt-2">Sign out of DitherUI?</DialogTitle>
               <DialogDescription>
-                You're signed in as <span className="font-medium text-foreground">{email}</span>. Sign back in any time to
-                reach your premium components.
+                You're signed in as <span className="font-medium text-foreground">{email}</span>. You can sign back in any time.
               </DialogDescription>
             </DialogHeader>
             <div className="flex justify-end gap-2">

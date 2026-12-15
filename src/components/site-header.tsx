@@ -1,14 +1,13 @@
 import * as React from "react"
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router"
 import { AnimatePresence, motion } from "motion/react"
-import { SiX } from "@icons-pack/react-simple-icons"
+import { SiGithub, SiX } from "@icons-pack/react-simple-icons"
 import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { XProfile } from "@/lib/site-links"
+import { GithubUrl, XProfile } from "@/lib/site-links"
 import { SectionPath } from "@/lib/docs-nav"
 import { DitherLogo } from "@/components/dither-logo"
-import { GetProButton } from "@/components/get-pro-button"
 import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ditherui/motion-dropdown-menu"
@@ -26,7 +25,6 @@ const libraryLinks = [
 const navLinks = [
   { label: "Docs", to: "/docs" },
   { label: "Free Tools", to: "/tools" },
-  { label: "Pricing", to: "/pricing" },
 ] as ReadonlyArray<{ label: string; to: string }>
 
 /** Flat list for the mobile menu: the Library entries sit inline, in the same order as the desktop dropdown. */
@@ -132,6 +130,18 @@ export function SiteHeader() {
         </ul>
 
         <motion.a
+          href={GithubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="DitherUI on GitHub"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.96 }}
+          transition={Spring}
+          className="flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <SiGithub className="size-4" />
+        </motion.a>
+        <motion.a
           href={XProfile.url}
           target="_blank"
           rel="noopener noreferrer"
@@ -144,10 +154,7 @@ export function SiteHeader() {
           <SiX className="size-3.5" />
         </motion.a>
         <ThemeToggle />
-        <>
-          <GetProButton />
-          <AuthButton />
-        </>
+        <AuthButton />
 
         <motion.button
           type="button"

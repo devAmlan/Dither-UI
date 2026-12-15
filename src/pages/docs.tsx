@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils"
 import { SectionPath, SubPageGroup } from "@/lib/docs-nav"
 import { Link, Outlet, useLocation } from "@tanstack/react-router"
 import { motion } from "motion/react"
-import { GetProButton } from "@/components/get-pro-button"
 import { AppSidebar } from "@/components/app-sidebar"
 import {
   SidebarInset,
@@ -73,10 +72,7 @@ export function DocsLayout() {
           <DocsSearch />
           <SoundToggle />
           <ThemeToggle />
-          <>
-            <GetProButton />
-            <AuthButton />
-          </>
+          <AuthButton />
         </header>
         <motion.div
           key={pathname}

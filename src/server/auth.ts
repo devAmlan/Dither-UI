@@ -1,12 +1,11 @@
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
-import { deviceAuthorization, magicLink } from 'better-auth/plugins'
+import { magicLink } from 'better-auth/plugins'
 import { tanstackStartCookies } from 'better-auth/tanstack-start'
 import { env } from 'cloudflare:workers'
 
 import { getDb } from './db'
 import { sendMagicLinkEmail } from './email'
-import { DeviceCodeLifetimeSeconds, DevicePollSeconds, isValidClientId, OAuthPath } from './oauth-metadata'
 import * as schema from './schema'
 
 /** Which social providers have credentials set; the login page only offers these. */
@@ -48,13 +47,6 @@ export function getAuth() {
     },
     plugins: [
       magicLink({ sendMagicLink: async ({ email, url }) => sendMagicLinkEmail(email, url) }),
-      // RFC 8628: a coding agent asks for a code, shows the user /device, and polls for a session token once they approve.
-      deviceAuthorization({
-        verificationUri: OAuthPath.DeviceVerify,
-        expiresIn: `${DeviceCodeLifetimeSeconds}s`,
-        interval: `${DevicePollSeconds}s`,
-        validateClient: isValidClientId,
-      }),
       tanstackStartCookies(),
     ],
   })

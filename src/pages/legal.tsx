@@ -11,7 +11,6 @@ const Spring = { type: "spring", stiffness: 260, damping: 26 } as const
 const LegalLinks = [
   { label: "Terms", to: LegalPath.Terms },
   { label: "Privacy", to: LegalPath.Privacy },
-  { label: "Refunds", to: LegalPath.Refunds },
 ] as const
 
 /** One legal document: the site header, a bezel card of titled sections, a contact line and the footer. */

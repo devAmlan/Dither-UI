@@ -15,20 +15,15 @@ import { Route as ArchieveRouteImport } from './routes/archieve'
 import { Route as BlocksRouteImport } from './routes/blocks'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ComponentsRouteImport } from './routes/components'
-import { Route as DeviceRouteImport } from './routes/device'
 import { Route as DitherStackRouteImport } from './routes/dither-stack'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as IsometricIllustrationsRouteImport } from './routes/isometric-illustrations'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as WelcomeRouteImport } from './routes/welcome'
-import { Route as ApiAccessRouteImport } from './routes/api.access'
 import { Route as ArchieveIndexRouteImport } from './routes/archieve.index'
 import { Route as ArchieveAgentConsoleRouteImport } from './routes/archieve.agent-console'
 import { Route as ArchieveAskInputRouteImport } from './routes/archieve.ask-input'
@@ -45,7 +40,6 @@ import { Route as DocsAgentsRouteImport } from './routes/docs.agents'
 import { Route as DocsAiAgentsRouteImport } from './routes/docs.ai-agents'
 import { Route as DocsInstallationRouteImport } from './routes/docs.installation'
 import { Route as DocsIntroductionRouteImport } from './routes/docs.introduction'
-import { Route as RNameRouteImport } from './routes/r.$name'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsAsciiHalftoneRouteImport } from './routes/tools.ascii-halftone'
 import { Route as ToolsDitherArtRouteImport } from './routes/tools.dither-art'
@@ -53,7 +47,6 @@ import { Route as ToolsDitherAvatarRouteImport } from './routes/tools.dither-ava
 import { Route as ToolsDitherGradientRouteImport } from './routes/tools.dither-gradient'
 import { Route as ToolsSpringEasingRouteImport } from './routes/tools.spring-easing'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
-import { Route as ApiWebhooksDodoRouteImport } from './routes/api.webhooks.dodo'
 import { Route as DocsBlocksIndexRouteImport } from './routes/docs.blocks.index'
 import { Route as DocsBlocksAnalyticsBlocksRouteImport } from './routes/docs.blocks.analytics-blocks'
 import { Route as DocsBlocksAuthBlocksRouteImport } from './routes/docs.blocks.auth-blocks'
@@ -181,11 +174,6 @@ const ComponentsRoute = ComponentsRouteImport.update({
   path: '/components',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DeviceRoute = DeviceRouteImport.update({
-  id: '/device',
-  path: '/device',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DitherStackRoute = DitherStackRouteImport.update({
   id: '/dither-stack',
   path: '/dither-stack',
@@ -211,11 +199,6 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -226,11 +209,6 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RefundsRoute = RefundsRouteImport.update({
-  id: '/refunds',
-  path: '/refunds',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -239,16 +217,6 @@ const SignupRoute = SignupRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WelcomeRoute = WelcomeRouteImport.update({
-  id: '/welcome',
-  path: '/welcome',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAccessRoute = ApiAccessRouteImport.update({
-  id: '/api/access',
-  path: '/api/access',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArchieveIndexRoute = ArchieveIndexRouteImport.update({
@@ -331,11 +299,6 @@ const DocsIntroductionRoute = DocsIntroductionRouteImport.update({
   path: '/introduction',
   getParentRoute: () => DocsRoute,
 } as any)
-const RNameRoute = RNameRouteImport.update({
-  id: '/r/$name',
-  path: '/r/$name',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ToolsIndexRoute = ToolsIndexRouteImport.update({
   id: '/tools/',
   path: '/tools/',
@@ -369,11 +332,6 @@ const ToolsSpringEasingRoute = ToolsSpringEasingRouteImport.update({
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiWebhooksDodoRoute = ApiWebhooksDodoRouteImport.update({
-  id: '/api/webhooks/dodo',
-  path: '/api/webhooks/dodo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsBlocksIndexRoute = DocsBlocksIndexRouteImport.update({
@@ -914,20 +872,15 @@ export interface FileRoutesByFullPath {
   '/blocks': typeof BlocksRoute
   '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
-  '/device': typeof DeviceRoute
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
   '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
-  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
-  '/refunds': typeof RefundsRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
-  '/welcome': typeof WelcomeRoute
-  '/api/access': typeof ApiAccessRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
@@ -942,7 +895,6 @@ export interface FileRoutesByFullPath {
   '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/docs/installation': typeof DocsInstallationRoute
   '/docs/introduction': typeof DocsIntroductionRoute
-  '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
@@ -952,7 +904,6 @@ export interface FileRoutesByFullPath {
   '/docs/': typeof DocsIndexRoute
   '/tools/': typeof ToolsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
   '/docs/blocks/blog-blocks': typeof DocsBlocksBlogBlocksRoute
@@ -1056,19 +1007,14 @@ export interface FileRoutesByTo {
   '/blocks': typeof BlocksRoute
   '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
-  '/device': typeof DeviceRoute
   '/dither-stack': typeof DitherStackRoute
   '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
-  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
-  '/refunds': typeof RefundsRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
-  '/welcome': typeof WelcomeRoute
-  '/api/access': typeof ApiAccessRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
@@ -1083,7 +1029,6 @@ export interface FileRoutesByTo {
   '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/docs/installation': typeof DocsInstallationRoute
   '/docs/introduction': typeof DocsIntroductionRoute
-  '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
@@ -1093,7 +1038,6 @@ export interface FileRoutesByTo {
   '/docs': typeof DocsIndexRoute
   '/tools': typeof ToolsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
   '/docs/blocks/blog-blocks': typeof DocsBlocksBlogBlocksRoute
@@ -1199,20 +1143,15 @@ export interface FileRoutesById {
   '/blocks': typeof BlocksRoute
   '/compare': typeof CompareRoute
   '/components': typeof ComponentsRoute
-  '/device': typeof DeviceRoute
   '/dither-stack': typeof DitherStackRoute
   '/docs': typeof DocsRouteWithChildren
   '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
   '/login': typeof LoginRoute
-  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
-  '/refunds': typeof RefundsRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
-  '/welcome': typeof WelcomeRoute
-  '/api/access': typeof ApiAccessRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
   '/archieve/breadcrumb': typeof ArchieveBreadcrumbRoute
@@ -1227,7 +1166,6 @@ export interface FileRoutesById {
   '/docs/ai-agents': typeof DocsAiAgentsRoute
   '/docs/installation': typeof DocsInstallationRoute
   '/docs/introduction': typeof DocsIntroductionRoute
-  '/r/$name': typeof RNameRoute
   '/tools/ascii-halftone': typeof ToolsAsciiHalftoneRoute
   '/tools/dither-art': typeof ToolsDitherArtRoute
   '/tools/dither-avatar': typeof ToolsDitherAvatarRoute
@@ -1237,7 +1175,6 @@ export interface FileRoutesById {
   '/docs/': typeof DocsIndexRoute
   '/tools/': typeof ToolsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
   '/docs/blocks/blog-blocks': typeof DocsBlocksBlogBlocksRoute
@@ -1344,20 +1281,15 @@ export interface FileRouteTypes {
     | '/blocks'
     | '/compare'
     | '/components'
-    | '/device'
     | '/dither-stack'
     | '/docs'
     | '/faq'
     | '/isometric-illustrations'
     | '/login'
-    | '/pricing'
     | '/privacy'
     | '/profile'
-    | '/refunds'
     | '/signup'
     | '/terms'
-    | '/welcome'
-    | '/api/access'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
     | '/archieve/breadcrumb'
@@ -1372,7 +1304,6 @@ export interface FileRouteTypes {
     | '/docs/ai-agents'
     | '/docs/installation'
     | '/docs/introduction'
-    | '/r/$name'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
     | '/tools/dither-avatar'
@@ -1382,7 +1313,6 @@ export interface FileRouteTypes {
     | '/docs/'
     | '/tools/'
     | '/api/auth/$'
-    | '/api/webhooks/dodo'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
     | '/docs/blocks/blog-blocks'
@@ -1486,19 +1416,14 @@ export interface FileRouteTypes {
     | '/blocks'
     | '/compare'
     | '/components'
-    | '/device'
     | '/dither-stack'
     | '/faq'
     | '/isometric-illustrations'
     | '/login'
-    | '/pricing'
     | '/privacy'
     | '/profile'
-    | '/refunds'
     | '/signup'
     | '/terms'
-    | '/welcome'
-    | '/api/access'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
     | '/archieve/breadcrumb'
@@ -1513,7 +1438,6 @@ export interface FileRouteTypes {
     | '/docs/ai-agents'
     | '/docs/installation'
     | '/docs/introduction'
-    | '/r/$name'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
     | '/tools/dither-avatar'
@@ -1523,7 +1447,6 @@ export interface FileRouteTypes {
     | '/docs'
     | '/tools'
     | '/api/auth/$'
-    | '/api/webhooks/dodo'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
     | '/docs/blocks/blog-blocks'
@@ -1628,20 +1551,15 @@ export interface FileRouteTypes {
     | '/blocks'
     | '/compare'
     | '/components'
-    | '/device'
     | '/dither-stack'
     | '/docs'
     | '/faq'
     | '/isometric-illustrations'
     | '/login'
-    | '/pricing'
     | '/privacy'
     | '/profile'
-    | '/refunds'
     | '/signup'
     | '/terms'
-    | '/welcome'
-    | '/api/access'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
     | '/archieve/breadcrumb'
@@ -1656,7 +1574,6 @@ export interface FileRouteTypes {
     | '/docs/ai-agents'
     | '/docs/installation'
     | '/docs/introduction'
-    | '/r/$name'
     | '/tools/ascii-halftone'
     | '/tools/dither-art'
     | '/tools/dither-avatar'
@@ -1666,7 +1583,6 @@ export interface FileRouteTypes {
     | '/docs/'
     | '/tools/'
     | '/api/auth/$'
-    | '/api/webhooks/dodo'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
     | '/docs/blocks/blog-blocks'
@@ -1772,21 +1688,15 @@ export interface RootRouteChildren {
   BlocksRoute: typeof BlocksRoute
   CompareRoute: typeof CompareRoute
   ComponentsRoute: typeof ComponentsRoute
-  DeviceRoute: typeof DeviceRoute
   DitherStackRoute: typeof DitherStackRoute
   DocsRoute: typeof DocsRouteWithChildren
   FaqRoute: typeof FaqRoute
   IsometricIllustrationsRoute: typeof IsometricIllustrationsRoute
   LoginRoute: typeof LoginRoute
-  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
-  RefundsRoute: typeof RefundsRoute
   SignupRoute: typeof SignupRoute
   TermsRoute: typeof TermsRoute
-  WelcomeRoute: typeof WelcomeRoute
-  ApiAccessRoute: typeof ApiAccessRoute
-  RNameRoute: typeof RNameRoute
   ToolsAsciiHalftoneRoute: typeof ToolsAsciiHalftoneRoute
   ToolsDitherArtRoute: typeof ToolsDitherArtRoute
   ToolsDitherAvatarRoute: typeof ToolsDitherAvatarRoute
@@ -1794,7 +1704,6 @@ export interface RootRouteChildren {
   ToolsSpringEasingRoute: typeof ToolsSpringEasingRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-  ApiWebhooksDodoRoute: typeof ApiWebhooksDodoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1841,13 +1750,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/device': {
-      id: '/device'
-      path: '/device'
-      fullPath: '/device'
-      preLoaderRoute: typeof DeviceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/dither-stack': {
       id: '/dither-stack'
       path: '/dither-stack'
@@ -1883,13 +1785,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -1904,13 +1799,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/refunds': {
-      id: '/refunds'
-      path: '/refunds'
-      fullPath: '/refunds'
-      preLoaderRoute: typeof RefundsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -1923,20 +1811,6 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/welcome': {
-      id: '/welcome'
-      path: '/welcome'
-      fullPath: '/welcome'
-      preLoaderRoute: typeof WelcomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/access': {
-      id: '/api/access'
-      path: '/api/access'
-      fullPath: '/api/access'
-      preLoaderRoute: typeof ApiAccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/archieve/': {
@@ -2051,13 +1925,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsIntroductionRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/r/$name': {
-      id: '/r/$name'
-      path: '/r/$name'
-      fullPath: '/r/$name'
-      preLoaderRoute: typeof RNameRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/tools/': {
       id: '/tools/'
       path: '/tools'
@@ -2105,13 +1972,6 @@ declare module '@tanstack/react-router' {
       path: '/api/auth/$'
       fullPath: '/api/auth/$'
       preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/webhooks/dodo': {
-      id: '/api/webhooks/dodo'
-      path: '/api/webhooks/dodo'
-      fullPath: '/api/webhooks/dodo'
-      preLoaderRoute: typeof ApiWebhooksDodoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/blocks/': {
@@ -3038,21 +2898,15 @@ const rootRouteChildren: RootRouteChildren = {
   BlocksRoute: BlocksRoute,
   CompareRoute: CompareRoute,
   ComponentsRoute: ComponentsRoute,
-  DeviceRoute: DeviceRoute,
   DitherStackRoute: DitherStackRoute,
   DocsRoute: DocsRouteWithChildren,
   FaqRoute: FaqRoute,
   IsometricIllustrationsRoute: IsometricIllustrationsRoute,
   LoginRoute: LoginRoute,
-  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
-  RefundsRoute: RefundsRoute,
   SignupRoute: SignupRoute,
   TermsRoute: TermsRoute,
-  WelcomeRoute: WelcomeRoute,
-  ApiAccessRoute: ApiAccessRoute,
-  RNameRoute: RNameRoute,
   ToolsAsciiHalftoneRoute: ToolsAsciiHalftoneRoute,
   ToolsDitherArtRoute: ToolsDitherArtRoute,
   ToolsDitherAvatarRoute: ToolsDitherAvatarRoute,
@@ -3060,7 +2914,6 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsSpringEasingRoute: ToolsSpringEasingRoute,
   ToolsIndexRoute: ToolsIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
-  ApiWebhooksDodoRoute: ApiWebhooksDodoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
