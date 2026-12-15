@@ -35,7 +35,7 @@ export const FaqGroups: ReadonlyArray<FaqGroup> = [
     description: "Chat UI and working with coding agents.",
     faqs: [
       { id: "ai-ui", question: "Does it include UI for AI chat and agents?", answer: "Yes. There are prompt inputs, model selectors, thinking indicators, reasoning trails, tool-call and agent-run views, citations and more, all animated." },
-      { id: "agents", question: "Does it work with my coding agent?", answer: "Yes. Any agent can install components with the shadcn CLI, and llms.txt lists every item. There is also an MCP server for Claude Code and other clients that support HTTP MCP." },
+      { id: "agents", question: "Does it work with my coding agent?", answer: "Yes. Any agent can install components with the shadcn CLI, and llms.txt lists every item. An MCP server is coming soon." },
     ],
   },
   {

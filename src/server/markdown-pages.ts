@@ -32,7 +32,7 @@ function buildAgentSection(origin: string) {
     `- ${link(origin, 'llms.txt', '/llms.txt')}: every item in one index`,
     `- ${link(origin, 'OpenAPI spec', '/openapi.json')}: the HTTP API`,
     '- Every item is public: no account or API key needed.',
-    `- ${link(origin, 'Agent guide', '/docs/ai-agents')}: MCP server, registry and llms.txt`,
+    `- ${link(origin, 'Agent guide', '/docs/ai-agents')}: coming soon, with an MCP server`,
     '- Send `Accept: text/markdown` to any page to get Markdown instead of HTML.',
   ]
 }

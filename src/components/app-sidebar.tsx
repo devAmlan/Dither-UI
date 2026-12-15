@@ -16,7 +16,7 @@ import {
   SidebarMenuSubItem,
   SidebarRail,
 } from "@/components/ui/sidebar"
-import { NewBadge } from "@/components/new-badge"
+import { NewBadge, SoonBadge } from "@/components/new-badge"
 import { DitherLogo } from "@/components/dither-logo"
 import { GUIDES_TITLE, docsNav as data, type NavItem } from "@/lib/docs-nav"
 
@@ -131,6 +131,7 @@ function NavGroupIndicator({
                   {item.title}
                 </motion.span>
                 {item.isNew && <NewBadge className="ml-auto" />}
+                {item.isComingSoon && <SoonBadge className="ml-auto shrink-0" />}
               </Link>
             </SidebarMenuSubButton>
           </SidebarMenuSubItem>

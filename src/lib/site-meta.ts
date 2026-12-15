@@ -3,7 +3,7 @@ import { SiteUrl, XProfile } from "./site-links"
 export const SiteName = "DitherUI"
 export const SiteTitle = "DitherUI: animated React components and blocks"
 export const SiteDescription =
-  "Animated React components, blocks and AI-agent UI for Tailwind and Motion. Install with the shadcn CLI or MCP, and own the source."
+  "Animated React components, blocks and AI-agent UI for Tailwind and Motion. Install with the shadcn CLI and own the source."
 
 /** Landing-page search copy: leads with the head terms people search ("shadcn components", "shadcn blocks", "shadcn templates"). */
 export const LandingSeo = {

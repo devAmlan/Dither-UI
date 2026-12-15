@@ -12,7 +12,7 @@ Everything is free and open source under the MIT license. No account or API key 
 pnpm dlx shadcn@latest add https://ditherui.dev/r/<name>.json
 ```
 
-Coding agents can use the MCP server at `https://mcp.ditherui.dev/mcp`. See `/docs/ai-agents` on the site.
+An MCP server for coding agents is coming soon.
 
 ## Develop
 
@@ -24,7 +24,7 @@ pnpm lint && pnpm build
 ```
 
 - `pnpm build` first runs `pnpm registry`, which builds the shadcn registry (`public/r`), `llms.txt` and `sitemap.xml`.
-- `pnpm deploy` builds and runs `wrangler deploy`. The MCP worker deploys separately with `pnpm mcp:deploy`.
+- `pnpm deploy` builds and runs `wrangler deploy`.
 
 ### Environment
 

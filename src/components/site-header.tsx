@@ -18,7 +18,7 @@ const LibraryTag = "New"
 const libraryLinks = [
   { label: "Components", to: SectionPath.Components, description: "Animated primitives you copy and own.", tag: undefined },
   { label: "Blocks", to: SectionPath.Blocks, description: "Finished sections, ready to drop in.", tag: undefined },
-  { label: "AI Agents", to: SectionPath.Agents, description: "Agent UI pieces and the MCP server.", tag: undefined },
+  { label: "AI Agents", to: SectionPath.Agents, description: "Chat, tool-call and reasoning UI.", tag: undefined },
   { label: "Dither Stack", to: "/dither-stack", description: "The signature dithered pieces.", tag: LibraryTag },
 ] as const
 
