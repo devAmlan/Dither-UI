@@ -5,7 +5,7 @@ import { ArrowRightIcon } from "lucide-react"
 
 import { MotionButton } from "@/components/ditherui/motion-button"
 import { Bezel } from "@/components/bezel"
-import { HireSection } from "@/components/hire-section"
+// HIRE DISABLED: import { HireSection } from "@/components/hire-section"
 import { HomeInside } from "@/components/home-inside"
 import { HomeHowItWorks } from "@/components/home-how-it-works"
 import { HomeFaq } from "@/components/home-faq"
@@ -85,10 +85,10 @@ export function HomeHero() {
       </main>
       </div>
 
-      {/* One story, top to bottom: what you get, how it works, hire me, questions, close. */}
+      {/* One story, top to bottom: what you get, how it works, questions, close. */}
       <HomeInside />
       <HomeHowItWorks />
-      <HireSection />
+      {/* HIRE DISABLED: <HireSection /> */}
       <HomeFaq />
       <HomeCatalog />
       <HomeFooter />
