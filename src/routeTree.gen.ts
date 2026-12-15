@@ -19,10 +19,7 @@ import { Route as DitherStackRouteImport } from './routes/dither-stack'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as IsometricIllustrationsRouteImport } from './routes/isometric-illustrations'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ArchieveIndexRouteImport } from './routes/archieve.index'
 import { Route as ArchieveAgentConsoleRouteImport } from './routes/archieve.agent-console'
@@ -46,7 +43,6 @@ import { Route as ToolsDitherArtRouteImport } from './routes/tools.dither-art'
 import { Route as ToolsDitherAvatarRouteImport } from './routes/tools.dither-avatar'
 import { Route as ToolsDitherGradientRouteImport } from './routes/tools.dither-gradient'
 import { Route as ToolsSpringEasingRouteImport } from './routes/tools.spring-easing'
-import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as DocsBlocksIndexRouteImport } from './routes/docs.blocks.index'
 import { Route as DocsBlocksAnalyticsBlocksRouteImport } from './routes/docs.blocks.analytics-blocks'
 import { Route as DocsBlocksAuthBlocksRouteImport } from './routes/docs.blocks.auth-blocks'
@@ -194,24 +190,9 @@ const IsometricIllustrationsRoute = IsometricIllustrationsRouteImport.update({
   path: '/isometric-illustrations',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -327,11 +308,6 @@ const ToolsDitherGradientRoute = ToolsDitherGradientRouteImport.update({
 const ToolsSpringEasingRoute = ToolsSpringEasingRouteImport.update({
   id: '/tools/spring-easing',
   path: '/tools/spring-easing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsBlocksIndexRoute = DocsBlocksIndexRouteImport.update({
@@ -876,10 +852,7 @@ export interface FileRoutesByFullPath {
   '/docs': typeof DocsRouteWithChildren
   '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
-  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/profile': typeof ProfileRoute
-  '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
@@ -903,7 +876,6 @@ export interface FileRoutesByFullPath {
   '/archieve/': typeof ArchieveIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/tools/': typeof ToolsIndexRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
   '/docs/blocks/blog-blocks': typeof DocsBlocksBlogBlocksRoute
@@ -1010,10 +982,7 @@ export interface FileRoutesByTo {
   '/dither-stack': typeof DitherStackRoute
   '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
-  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/profile': typeof ProfileRoute
-  '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
@@ -1037,7 +1006,6 @@ export interface FileRoutesByTo {
   '/archieve': typeof ArchieveIndexRoute
   '/docs': typeof DocsIndexRoute
   '/tools': typeof ToolsIndexRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
   '/docs/blocks/blog-blocks': typeof DocsBlocksBlogBlocksRoute
@@ -1147,10 +1115,7 @@ export interface FileRoutesById {
   '/docs': typeof DocsRouteWithChildren
   '/faq': typeof FaqRoute
   '/isometric-illustrations': typeof IsometricIllustrationsRoute
-  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/profile': typeof ProfileRoute
-  '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/archieve/agent-console': typeof ArchieveAgentConsoleRoute
   '/archieve/ask-input': typeof ArchieveAskInputRoute
@@ -1174,7 +1139,6 @@ export interface FileRoutesById {
   '/archieve/': typeof ArchieveIndexRoute
   '/docs/': typeof DocsIndexRoute
   '/tools/': typeof ToolsIndexRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/docs/blocks/analytics-blocks': typeof DocsBlocksAnalyticsBlocksRoute
   '/docs/blocks/auth-blocks': typeof DocsBlocksAuthBlocksRoute
   '/docs/blocks/blog-blocks': typeof DocsBlocksBlogBlocksRoute
@@ -1285,10 +1249,7 @@ export interface FileRouteTypes {
     | '/docs'
     | '/faq'
     | '/isometric-illustrations'
-    | '/login'
     | '/privacy'
-    | '/profile'
-    | '/signup'
     | '/terms'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
@@ -1312,7 +1273,6 @@ export interface FileRouteTypes {
     | '/archieve/'
     | '/docs/'
     | '/tools/'
-    | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
     | '/docs/blocks/blog-blocks'
@@ -1419,10 +1379,7 @@ export interface FileRouteTypes {
     | '/dither-stack'
     | '/faq'
     | '/isometric-illustrations'
-    | '/login'
     | '/privacy'
-    | '/profile'
-    | '/signup'
     | '/terms'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
@@ -1446,7 +1403,6 @@ export interface FileRouteTypes {
     | '/archieve'
     | '/docs'
     | '/tools'
-    | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
     | '/docs/blocks/blog-blocks'
@@ -1555,10 +1511,7 @@ export interface FileRouteTypes {
     | '/docs'
     | '/faq'
     | '/isometric-illustrations'
-    | '/login'
     | '/privacy'
-    | '/profile'
-    | '/signup'
     | '/terms'
     | '/archieve/agent-console'
     | '/archieve/ask-input'
@@ -1582,7 +1535,6 @@ export interface FileRouteTypes {
     | '/archieve/'
     | '/docs/'
     | '/tools/'
-    | '/api/auth/$'
     | '/docs/blocks/analytics-blocks'
     | '/docs/blocks/auth-blocks'
     | '/docs/blocks/blog-blocks'
@@ -1692,10 +1644,7 @@ export interface RootRouteChildren {
   DocsRoute: typeof DocsRouteWithChildren
   FaqRoute: typeof FaqRoute
   IsometricIllustrationsRoute: typeof IsometricIllustrationsRoute
-  LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
-  ProfileRoute: typeof ProfileRoute
-  SignupRoute: typeof SignupRoute
   TermsRoute: typeof TermsRoute
   ToolsAsciiHalftoneRoute: typeof ToolsAsciiHalftoneRoute
   ToolsDitherArtRoute: typeof ToolsDitherArtRoute
@@ -1703,7 +1652,6 @@ export interface RootRouteChildren {
   ToolsDitherGradientRoute: typeof ToolsDitherGradientRoute
   ToolsSpringEasingRoute: typeof ToolsSpringEasingRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1778,32 +1726,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IsometricIllustrationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -1965,13 +1892,6 @@ declare module '@tanstack/react-router' {
       path: '/tools/spring-easing'
       fullPath: '/tools/spring-easing'
       preLoaderRoute: typeof ToolsSpringEasingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/blocks/': {
@@ -2902,10 +2822,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsRoute: DocsRouteWithChildren,
   FaqRoute: FaqRoute,
   IsometricIllustrationsRoute: IsometricIllustrationsRoute,
-  LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
-  ProfileRoute: ProfileRoute,
-  SignupRoute: SignupRoute,
   TermsRoute: TermsRoute,
   ToolsAsciiHalftoneRoute: ToolsAsciiHalftoneRoute,
   ToolsDitherArtRoute: ToolsDitherArtRoute,
@@ -2913,7 +2830,6 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsDitherGradientRoute: ToolsDitherGradientRoute,
   ToolsSpringEasingRoute: ToolsSpringEasingRoute,
   ToolsIndexRoute: ToolsIndexRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

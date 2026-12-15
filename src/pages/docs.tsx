@@ -11,7 +11,7 @@ import {
 import { SuggestedComponents } from "@/components/suggested-components"
 import { DocsSearch } from "@/components/docs-search"
 import { SoundToggle } from "@/components/sound-toggle"
-import { AuthButton } from "@/components/auth-button"
+// AUTH DISABLED: import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Separator } from "@/components/ui/separator"
 
@@ -72,7 +72,7 @@ export function DocsLayout() {
           <DocsSearch />
           <SoundToggle />
           <ThemeToggle />
-          <AuthButton />
+          {/* AUTH DISABLED: <AuthButton /> */}
         </header>
         <motion.div
           key={pathname}

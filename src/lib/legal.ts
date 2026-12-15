@@ -26,7 +26,7 @@ export const TermsSections: LegalSection[] = [
   {
     heading: "Accounts",
     body: [
-      "An account is optional. You can browse, copy and install everything without one. If you create one, you sign in with Google, GitHub or an emailed link, and you are responsible for activity on it.",
+      "DitherUI has no sign-in. You can browse, copy and install everything without an account. Accounts created earlier can no longer be used.",
     ],
   },
   {
@@ -47,34 +47,34 @@ export const PrivacySections: LegalSection[] = [
   {
     heading: "What we collect",
     body: [
-      "Account data: your name, email address and profile image, from Google or GitHub, or just your email if you use an emailed link.",
+      "Past accounts: sign-in is switched off and we no longer collect account data. If you created an account earlier, we still hold your name, email address, profile image and sign-in records, from Google or GitHub, or just your email if you used an emailed link.",
       "Past purchases: DitherUI used to sell an All-Access plan. If you bought it, we still hold the payment id, the product and the payment status. We never received your card details. We no longer take payments.",
       "Past API keys: if you created one, we hold only a one-way hash of it, never the key itself. Keys are no longer used.",
-      "Technical data: sign-in sessions, the request logs our host (Cloudflare) keeps to run and secure the service, and anonymous page-view statistics (page, referrer, country, device type) from Cloudflare Web Analytics.",
+      "Technical data: the request logs our host (Cloudflare) keeps to run and secure the service, and anonymous page-view statistics (page, referrer, country, device type) from Cloudflare Web Analytics.",
     ],
   },
   {
     heading: "How we use it",
     body: [
-      "To sign you in, to send your sign-in links, and to keep the service secure. We do not sell your data and do not use advertising trackers. We measure traffic with Cloudflare Web Analytics, which is cookieless and does not track you across sites.",
+      "To run the service and keep it secure. We do not sell your data and do not use advertising trackers. We measure traffic with Cloudflare Web Analytics, which is cookieless and does not track you across sites.",
     ],
   },
   {
     heading: "Who processes it",
     body: [
-      "Cloudflare (hosting and database), Resend (sign-in emails), and Google or GitHub if you choose them to sign in. Each processes data only to provide its service.",
+      "Cloudflare (hosting and database). It processes data only to provide its service.",
     ],
   },
   {
     heading: "Cookies and storage",
     body: [
-      "One session cookie keeps you signed in. Your light or dark theme choice is saved in your browser's local storage. Neither is used for tracking.",
+      "We no longer set a sign-in cookie. Your light or dark theme choice is saved in your browser's local storage and is not used for tracking.",
     ],
   },
   {
     heading: "Your choices",
     body: [
-      "You can ask us to export or delete your account and data at any time, using the contact below. Purchase records may be kept as long as tax and accounting rules require.",
+      "You can ask us to export or delete your past account and data at any time, using the contact below. Purchase records may be kept as long as tax and accounting rules require.",
     ],
   },
 ]

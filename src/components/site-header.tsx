@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import { GithubUrl, XProfile } from "@/lib/site-links"
 import { SectionPath } from "@/lib/docs-nav"
 import { DitherLogo } from "@/components/dither-logo"
-import { AuthButton } from "@/components/auth-button"
+// AUTH DISABLED: import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ditherui/motion-dropdown-menu"
 
@@ -154,7 +154,7 @@ export function SiteHeader() {
           <SiX className="size-3.5" />
         </motion.a>
         <ThemeToggle />
-        <AuthButton />
+        {/* AUTH DISABLED: <AuthButton /> */}
 
         <motion.button
           type="button"
