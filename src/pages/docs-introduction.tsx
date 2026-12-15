@@ -7,7 +7,7 @@ import { Bezel } from "@/components/bezel"
 import { GuidePager } from "@/components/guide-pager"
 import { docsNav } from "@/lib/docs-nav"
 import { Section, sectionBlurbs } from "@/lib/section-descriptions"
-import { FutureIncluded, XProfile } from "@/lib/site-links"
+import { OpenSourcePromise, XProfile } from "@/lib/site-links"
 
 const SECTIONS = [Section.Components, Section.Agents, Section.Blocks, Section.Dither] as const
 
@@ -62,7 +62,7 @@ export function IntroductionPage() {
           </span>
           <div>
             <p className="font-medium">New component and block drops, every week, in public</p>
-            <p className="mt-1 text-sm text-muted-foreground">{FutureIncluded}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{OpenSourcePromise}</p>
           </div>
         </div>
         <motion.a

@@ -1,6 +1,5 @@
 import handler, { createServerEntry } from '@tanstack/react-start/server-entry'
 
-import { buildAuthorizationServerMetadata, buildProtectedResourceMetadata, OAuthPath } from '@/server/oauth-metadata'
 import { HomeFaqs } from '@/lib/faqs'
 import { RegistryCatalog } from '@/lib/registry-catalog'
 import { LandingSeo } from '@/lib/site-meta'
@@ -19,23 +18,8 @@ function withVaryAccept(headers: Headers) {
   else if (!vary.split(',').some((v) => v.trim().toLowerCase() === 'accept' || v.trim() === '*')) headers.set('vary', `${vary}, ${VARY_ACCEPT}`)
 }
 
-/** RFC 8414 / RFC 9728 discovery documents, public and cross-origin readable. */
-function serveDiscovery(url: URL): Response | null {
-  const body =
-    url.pathname === OAuthPath.AuthorizationServer
-      ? buildAuthorizationServerMetadata(url.origin)
-      : url.pathname === OAuthPath.ProtectedResource
-        ? buildProtectedResourceMetadata(url.origin)
-        : null
-  return body ? Response.json(body, { headers: { 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } }) : null
-}
-
 async function respond(request: Request): Promise<Response> {
   const url = new URL(request.url)
-  if (request.method === 'GET') {
-    const discovery = serveDiscovery(url)
-    if (discovery) return discovery
-  }
   const readOnly = READ_METHODS.has(request.method)
   const wantsMarkdown = readOnly && prefersMarkdown(request.headers.get('accept'))
 

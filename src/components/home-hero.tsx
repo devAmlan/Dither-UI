@@ -1,10 +1,11 @@
 import { motion } from "motion/react"
 import { Link, useNavigate } from "@tanstack/react-router"
+import { SiGithub } from "@icons-pack/react-simple-icons"
 import { ArrowRightIcon } from "lucide-react"
 
 import { MotionButton } from "@/components/ditherui/motion-button"
 import { Bezel } from "@/components/bezel"
-import { PricingSection } from "@/components/pricing-section"
+// HIRE DISABLED: import { HireSection } from "@/components/hire-section"
 import { HomeInside } from "@/components/home-inside"
 import { HomeHowItWorks } from "@/components/home-how-it-works"
 import { HomeFaq } from "@/components/home-faq"
@@ -13,13 +14,9 @@ import { HomeCatalog } from "@/components/home-catalog"
 import { DitherWaves } from "@/components/dither-waves"
 import { DitherVariant } from "@/lib/dither"
 import { SiteHeader } from "@/components/site-header"
-import { PricingAnchorId } from "@/components/pricing-section"
+import { GithubUrl } from "@/lib/site-links"
 
-const TrustLine = "Free to copy · $50 once for everything · New drops every week"
-
-function scrollToPricing() {
-  document.getElementById(PricingAnchorId)?.scrollIntoView({ behavior: "smooth" })
-}
+const TrustLine = "Free and open source · MIT license · New drops every week"
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } } }
 const item = {
@@ -67,15 +64,15 @@ export function HomeHero() {
           </motion.h1>
 
           <motion.p variants={item} className="mt-5 max-w-2xl text-xl text-foreground/75 sm:text-2xl">
-            Install with the shadcn CLI or let your coding agent pull them over MCP. React, Tailwind and Motion, with the source in your repo.
+            Install with the shadcn CLI. React, Tailwind and Motion, with the source in your repo.
           </motion.p>
 
           <motion.div variants={item} className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <MotionButton ripple className="h-12 gap-2.5 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85 [&_svg]:size-5" onClick={() => navigate({ to: "/docs" })}>
-              Browse free components <ArrowRightIcon />
+              Browse components <ArrowRightIcon />
             </MotionButton>
-            <MotionButton ripple variant="outline" className="h-12 rounded-xl px-8 text-base font-semibold" onClick={scrollToPricing}>
-              See pricing
+            <MotionButton ripple variant="outline" className="h-12 gap-2.5 rounded-xl px-8 text-base font-semibold [&_svg]:size-5" onClick={() => window.open(GithubUrl, "_blank", "noopener,noreferrer")}>
+              <SiGithub /> Star on GitHub
             </MotionButton>
           </motion.div>
 
@@ -88,10 +85,10 @@ export function HomeHero() {
       </main>
       </div>
 
-      {/* One story, top to bottom: what you get, how it works, what it costs, questions, close. */}
+      {/* One story, top to bottom: what you get, how it works, questions, close. */}
       <HomeInside />
       <HomeHowItWorks />
-      <PricingSection />
+      {/* HIRE DISABLED: <HireSection /> */}
       <HomeFaq />
       <HomeCatalog />
       <HomeFooter />

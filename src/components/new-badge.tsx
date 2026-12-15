@@ -2,7 +2,11 @@ import { cn } from "@/lib/utils"
 
 export const NewBadgeLabel = "New"
 
-export function NewBadge({ className }: { className?: string }) {
+export const SoonBadgeLabel = "Coming soon"
+
+type BadgeProps = { className?: string }
+
+function LabelBadge({ className, label }: BadgeProps & { label: string }) {
   return (
     <span
       className={cn(
@@ -10,7 +14,15 @@ export function NewBadge({ className }: { className?: string }) {
         className,
       )}
     >
-      {NewBadgeLabel}
+      {label}
     </span>
   )
+}
+
+export function NewBadge({ className }: BadgeProps) {
+  return <LabelBadge className={className} label={NewBadgeLabel} />
+}
+
+export function SoonBadge({ className }: BadgeProps) {
+  return <LabelBadge className={className} label={SoonBadgeLabel} />
 }

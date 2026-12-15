@@ -1,6 +1,6 @@
-import { FutureIncluded, SiteUrl } from "./site-links"
+import { OpenSourcePromise, SiteUrl } from "./site-links"
 
-export type Faq = { id: string; question: string; answer: string; code?: string; paid?: boolean }
+export type Faq = { id: string; question: string; answer: string; code?: string }
 export type FaqGroup = { id: string; title: string; description: string; faqs: ReadonlyArray<Faq> }
 
 export const FaqPath = "/faq"
@@ -35,17 +35,17 @@ export const FaqGroups: ReadonlyArray<FaqGroup> = [
     description: "Chat UI and working with coding agents.",
     faqs: [
       { id: "ai-ui", question: "Does it include UI for AI chat and agents?", answer: "Yes. There are prompt inputs, model selectors, thinking indicators, reasoning trails, tool-call and agent-run views, citations and more, all animated." },
-      { id: "agents", question: "Does it work with my coding agent?", answer: "Yes. Any agent can install components with the shadcn CLI, and llms.txt lists every item. All-Access members also get an MCP server for Claude Code and other clients that support HTTP MCP." },
+      { id: "agents", question: "Does it work with my coding agent?", answer: "Yes. Any agent can install components with the shadcn CLI, and llms.txt lists every item. An MCP server is coming soon." },
     ],
   },
   {
-    id: "pricing",
-    title: "Pricing and licence",
-    description: "What's free, what's paid, and where you can use it.",
+    id: "license",
+    title: "License",
+    description: "What it costs and where you can use it.",
     faqs: [
-      { id: "future", question: "Do future components, blocks and templates cost extra?", answer: `No. ${FutureIncluded} There are no upgrade fees and no subscription.` },
-      { id: "projects", question: "Can I use it in client and commercial projects?", answer: "Yes. All-Access can be used in unlimited projects, and the code is yours to edit and restyle." },
-      { id: "free", question: "What do I get on the free plan?", answer: "The source of every free component, live previews and props tables, usable in personal projects." },
+      { id: "free", question: "Is DitherUI really free?", answer: `Yes. ${OpenSourcePromise} There is no paid tier, and you don't need an account to use it.` },
+      { id: "projects", question: "Can I use it in client and commercial projects?", answer: "Yes. The MIT license covers commercial and client work in any number of projects, and the code is yours to edit and restyle. Keep the license notice if you redistribute the source itself." },
+      { id: "contribute", question: "Can I contribute?", answer: "Yes. The source is on GitHub: open an issue for a bug or an idea, or send a pull request." },
       { id: "cadence", question: "How often do you ship new things?", answer: "New drops every week: a fresh component and a fresh block, built in public. Follow along on X to see each one the moment it lands." },
     ],
   },

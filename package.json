@@ -2,6 +2,7 @@
   "name": "ditherui",
   "description": "Animated React components, blocks and AI-agent pieces you copy, own and ship. Built with React 19, TanStack Start, Tailwind CSS v4 and shadcn/ui.",
   "private": true,
+  "license": "MIT",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
@@ -14,9 +15,7 @@
     "preview": "vite preview",
     "db:migrate": "wrangler d1 migrations apply ditherui --local",
     "db:migrate:remote": "wrangler d1 migrations apply ditherui --remote",
-    "deploy": "pnpm build && wrangler deploy",
-    "mcp:dev": "wrangler dev -c mcp/wrangler.jsonc",
-    "mcp:deploy": "wrangler deploy -c mcp/wrangler.jsonc"
+    "deploy": "pnpm build && wrangler deploy"
   },
   "dependencies": {
     "@fontsource-variable/caveat": "^5.3.0",

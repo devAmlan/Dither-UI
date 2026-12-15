@@ -21,7 +21,7 @@ export const Category = {
   UiPatterns: "Containers",
 } as const
 
-export type NavItem = { title: string; url: string; description?: string; category?: (typeof Category)[keyof typeof Category]; /** Shows a "New" badge in the sidebar. */ isNew?: boolean }
+export type NavItem = { title: string; url: string; description?: string; category?: (typeof Category)[keyof typeof Category]; /** Shows a "New" badge in the sidebar. */ isNew?: boolean; /** Shows a "Coming soon" badge in the sidebar. */ isComingSoon?: boolean }
 export type NavGroup = { title: string; url: string; items: NavItem[] }
 
 // Pages that hold several components or blocks: each one also gets its own page at /docs/<group>/<parent>/<slug>.
@@ -73,7 +73,7 @@ export const docsNav: { navMain: NavGroup[] } = {
       items: [
         { title: "Introduction", url: "/docs/introduction", description: "What DitherUI is, what is inside and how it works." },
         { title: "Installation", url: "/docs/installation", description: "Register the DitherUI registry with the shadcn CLI and install components." },
-        { title: "AI Agents", url: "/docs/ai-agents", description: "Use DitherUI from your coding agent: MCP server, registry and llms.txt." },
+        { title: "MCP", url: "/docs/ai-agents", description: "Coming soon: use DitherUI from your coding agent over MCP.", isComingSoon: true },
       ],
     },
     {

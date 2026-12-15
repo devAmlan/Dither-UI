@@ -1,6 +1,7 @@
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
-// The first four tables are Better Auth's core schema (SQLite flavor); `purchase` is ours.
+// The first four tables are Better Auth's core schema (SQLite flavor).
+// `purchase`, `api_key` and `device_code` are retired: nothing reads or writes them since DitherUI became free. They stay declared so `drizzle-kit generate` doesn't emit a migration that drops past payment records.
 export const user = sqliteTable('user', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
@@ -59,7 +60,7 @@ export const verification = sqliteTable(
   (table) => [index('verification_identifier_idx').on(table.identifier)],
 )
 
-/** One row per successful All-Access payment, written by the Dodo webhook (phase 3). */
+/** Retired. One row per All-Access payment from before DitherUI was free. */
 export const purchase = sqliteTable(
   'purchase',
   {
@@ -73,7 +74,7 @@ export const purchase = sqliteTable(
   (table) => [index('purchase_user_id_idx').on(table.userId)],
 )
 
-/** One API key per user, for the MCP server and premium registry installs. Only the SHA-256 hash is stored. */
+/** Retired. SHA-256 hashes of the API keys that used to unlock paid items. */
 export const apiKey = sqliteTable('api_key', {
   id: text('id').primaryKey(),
   userId: text('user_id').notNull().unique().references(() => user.id, { onDelete: 'cascade' }),
@@ -81,7 +82,7 @@ export const apiKey = sqliteTable('api_key', {
   createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
 })
 
-/** Better Auth's device-authorization table (RFC 8628): a coding agent asks for a code, the user approves it on /device. */
+/** Retired. Better Auth's device-authorization table, from when agents signed in to read paid items. */
 export const deviceCode = sqliteTable('device_code', {
   id: text('id').primaryKey(),
   deviceCode: text('device_code').notNull().unique(),

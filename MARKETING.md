@@ -29,7 +29,6 @@ Source: Nevo David's playbooks (nevos-brain MCP). DitherUI is a free, copy-paste
 
 ## 6. Project-specific
 - SEO: pages for "animated pricing section React", "shadcn animated dialog"; each docs page can rank for its component name.
-- Pricing: if charging for templates, add a pricing page early.
 
 ## Order
 README + demo video, then a week of X clips and DEV.to posts, then Show HN + Product Hunt + Reddit in the same week.

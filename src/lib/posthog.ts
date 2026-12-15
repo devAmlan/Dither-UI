@@ -2,7 +2,6 @@ import posthog from "posthog-js"
 
 /** Every event name sent to PostHog, so call sites never restate a string. */
 export const AnalyticsEvent = {
-  CheckoutStarted: "checkout_started",
   SignInStarted: "sign_in_started",
   MagicLinkSent: "magic_link_sent",
   CodeCopied: "code_copied",
@@ -43,9 +42,9 @@ export function trackPageview() {
 }
 
 /** Ties this browser's events to a signed-in account. */
-export function identifyUser(user: { id: string; email: string; plan?: string | null }) {
+export function identifyUser(user: { id: string; email: string }) {
   if (!started) return
-  posthog.identify(user.id, { email: user.email, plan: user.plan ?? null })
+  posthog.identify(user.id, { email: user.email })
 }
 
 /** Starts a fresh anonymous identity, so the next visitor on a shared browser isn't merged with the last. */

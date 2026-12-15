@@ -1,10 +1,8 @@
 import { motion } from "motion/react"
-import { Link } from "@tanstack/react-router"
-import { SiX } from "@icons-pack/react-simple-icons"
+import { Link, useNavigate } from "@tanstack/react-router"
+import { SiGithub, SiX } from "@icons-pack/react-simple-icons"
 
-import { isCheckoutConfigured } from "@/lib/dodo-checkout"
-import { useCheckout } from "@/lib/use-checkout"
-import { FutureIncluded, XProfile } from "@/lib/site-links"
+import { GithubUrl, OpenSourcePromise, XProfile } from "@/lib/site-links"
 import { FooterWordmark } from "@/components/footer-wordmark"
 import { LegalPath } from "@/lib/legal"
 import { SectionPath } from "@/lib/docs-nav"
@@ -27,7 +25,6 @@ const FOOTER_COLUMNS = [
       { label: "Free tools", to: "/tools" },
       { label: "FAQ", to: "/faq" },
       { label: "Compare", to: "/compare" },
-      { label: "Pricing", to: "/pricing" },
     ],
   },
   {
@@ -35,7 +32,6 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Terms", to: LegalPath.Terms },
       { label: "Privacy", to: LegalPath.Privacy },
-      { label: "Refunds", to: LegalPath.Refunds },
     ],
   },
 ] as const
@@ -44,7 +40,7 @@ const TAGLINE = "Animated React components, blocks and AI-agent UI. Install with
 
 /** The closing call to action, then the site footer with the X link. */
 export function HomeFooter() {
-  const startCheckout = useCheckout()
+  const navigate = useNavigate()
   return (
     <>
       <section className="mx-auto max-w-screen-2xl px-4 py-16">
@@ -57,25 +53,24 @@ export function HomeFooter() {
         >
           <div className="bezel-surface px-6 py-14 text-center">
           <h2 className="mx-auto max-w-2xl text-3xl font-semibold sm:text-5xl">
-            Pay once. <span className="text-chart-1">Get every drop.</span>
+            Free to use. <span className="text-chart-1">Yours to own.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{FutureIncluded}</p>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{OpenSourcePromise}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <MotionButton
               ripple
               className="h-12 rounded-xl bg-chart-1 px-8 text-base font-semibold text-black hover:bg-chart-1/85"
-              disabled={!isCheckoutConfigured}
-              onClick={startCheckout}
+              onClick={() => void navigate({ to: SectionPath.Components })}
             >
-              Get All-Access
+              Browse components
             </MotionButton>
             <MotionButton
               ripple
               variant="outline"
               className="h-12 gap-2.5 rounded-xl px-6 text-base [&_svg]:size-4"
-              onClick={() => window.open(XProfile.url, "_blank", "noopener,noreferrer")}
+              onClick={() => window.open(GithubUrl, "_blank", "noopener,noreferrer")}
             >
-              <SiX /> Follow on X
+              <SiGithub /> Star on GitHub
             </MotionButton>
           </div>
           </div>

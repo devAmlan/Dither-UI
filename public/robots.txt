@@ -3,8 +3,6 @@ Allow: /
 Disallow: /api/
 Disallow: /login
 Disallow: /signup
-Disallow: /welcome
-Disallow: /device
 Disallow: /profile
 Disallow: /archieve
 

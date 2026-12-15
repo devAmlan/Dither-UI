@@ -2,17 +2,18 @@ import { createRootRoute } from '@tanstack/react-router'
 import { RootDocument, RootLayout } from '@/components/root-document'
 import { buildAnalyticsScripts } from '@/lib/analytics'
 import { buildSiteMeta } from '@/lib/site-meta'
-import { getSessionUser } from '@/server/session'
+// AUTH DISABLED: import { getSessionUser } from '@/server/session'
 import appCss from '../index.css?url'
 
-type SessionUser = Awaited<ReturnType<typeof getSessionUser>>
+// AUTH DISABLED: type SessionUser = Awaited<ReturnType<typeof getSessionUser>>
 
 export const Route = createRootRoute({
-  // Cached until the router is invalidated (after sign-in or sign-out), so navigations don't re-ask the server.
-  beforeLoad: async () => {
-    const user: SessionUser = await getSessionUser()
-    return { user }
-  },
+  // AUTH DISABLED:
+  // // Cached until the router is invalidated (after sign-in or sign-out), so navigations don't re-ask the server.
+  // beforeLoad: async () => {
+    // const user: SessionUser = await getSessionUser()
+    // return { user }
+  // },
   head: () => ({
     meta: [{ charSet: 'utf-8' }, { name: 'viewport', content: 'width=device-width, initial-scale=1.0' }, ...buildSiteMeta()],
     links: [

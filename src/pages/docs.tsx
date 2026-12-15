@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils"
 import { SectionPath, SubPageGroup } from "@/lib/docs-nav"
 import { Link, Outlet, useLocation } from "@tanstack/react-router"
 import { motion } from "motion/react"
-import { GetProButton } from "@/components/get-pro-button"
 import { AppSidebar } from "@/components/app-sidebar"
 import {
   SidebarInset,
@@ -12,7 +11,7 @@ import {
 import { SuggestedComponents } from "@/components/suggested-components"
 import { DocsSearch } from "@/components/docs-search"
 import { SoundToggle } from "@/components/sound-toggle"
-import { AuthButton } from "@/components/auth-button"
+// AUTH DISABLED: import { AuthButton } from "@/components/auth-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Separator } from "@/components/ui/separator"
 
@@ -73,10 +72,7 @@ export function DocsLayout() {
           <DocsSearch />
           <SoundToggle />
           <ThemeToggle />
-          <>
-            <GetProButton />
-            <AuthButton />
-          </>
+          {/* AUTH DISABLED: <AuthButton /> */}
         </header>
         <motion.div
           key={pathname}

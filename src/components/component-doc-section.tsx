@@ -12,12 +12,6 @@ import { InstallSection } from "@/components/install-section"
 import { CopyPageMenu } from "@/components/copy-page-menu"
 import { buildSectionMarkdown } from "@/lib/section-markdown"
 import { cn } from "@/lib/utils"
-import { isSectionFree } from "@/lib/access-tiers"
-import { PlanId } from "@/lib/plan-id"
-import { useCurrentUser } from "@/lib/use-current-user"
-import { LockedPanel } from "@/components/locked-panel"
-import { ProBadge } from "@/components/pro-badge"
-import { getPremiumSource } from "@/server/premium-source"
 import { SUB_PAGE_PARENTS, SubPageGroup, docsNav } from "@/lib/docs-nav"
 import {
   Breadcrumb,
@@ -76,24 +70,13 @@ export function ComponentDocSection({
   const ownUrl: string = `${parentUrl}/${ownSlug}`
   const parentTitle = docsNav.navMain.flatMap((g) => g.items).find((item) => item.url === parentUrl)?.title ?? parentSlug
 
-  const premium = !isSectionFree(`/docs/${group}/${parent}`, ownSlug)
-  const isOwner = useCurrentUser()?.plan === PlanId.AllAccess
-  const locked = premium && !isOwner
-  // Premium source is blanked from the browser bundle, so owners load it from the server.
-  const [fetchedSource, setFetchedSource] = React.useState<string | null>(null)
-  const needsFetch = premium && !locked && code === ""
-  React.useEffect(() => {
-    if (needsFetch) void getPremiumSource({ data: component }).then(setFetchedSource)
-  }, [needsFetch, component])
-  const source = locked ? "" : code || fetchedSource || ""
-
   // One <h1> per component page: the section that names the page (or the single matching sub-page section); the rest stay <h2>.
   const Heading = group === SubPageGroup.Components && (!hasSubPages || sub !== undefined || parent === ownSlug) ? "h1" : "h2"
   // On /components/<parent>/<slug> only the matching section renders.
   if (hasSubPages && sub && sub !== ownSlug) return null
 
   const toolbar = (
-    <PageToolbar component={component} tab={tab} onTabChange={setTab} device={device} onDeviceChange={setDevice} codeLocked={locked} />
+    <PageToolbar component={component} tab={tab} onTabChange={setTab} device={device} onDeviceChange={setDevice} />
   )
 
   return (
@@ -124,7 +107,6 @@ export function ComponentDocSection({
           <div className="flex min-w-0 items-center gap-3">
             <Heading className="text-2xl font-semibold tracking-tight">{title}</Heading>
             {isNew && <NewBadge />}
-            {premium && <ProBadge />}
             {hasSubPages && !sub && (
               <Link
                 to={ownUrl}
@@ -136,7 +118,7 @@ export function ComponentDocSection({
           </div>
           {copyPage ? (
             <CopyPageMenu
-              getMarkdown={(url) => buildSectionMarkdown({ title, description, url, component, filename, code: source, usageCode, props })}
+              getMarkdown={(url) => buildSectionMarkdown({ title, description, url, component, filename, code, usageCode, props })}
             />
           ) : (
             toolbar
@@ -149,7 +131,7 @@ export function ComponentDocSection({
       <AnimatePresence mode="wait" initial={false}>
         {tab === "code" ? (
           <Bezel key="code">
-            {locked ? <LockedPanel /> : <CodeBlock code={source} filename={filename} className="bezel-surface" />}
+            <CodeBlock code={code} filename={filename} className="bezel-surface" />
           </Bezel>
         ) : tab === "preview" ? (
           <Bezel key="preview">
@@ -175,7 +157,7 @@ export function ComponentDocSection({
         )}
       </AnimatePresence>
 
-      {!locked && <InstallSection component={component} manualCode={source} manualFilename={filename} />}
+      <InstallSection component={component} manualCode={code} manualFilename={filename} />
 
       <div className="space-y-3">
         <h3 className="text-lg font-semibold">Props</h3>

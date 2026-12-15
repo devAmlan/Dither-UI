@@ -4,8 +4,6 @@ import { HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 
 import { PostHogTracker } from '@/components/posthog-tracker'
 import { PromoBanner } from '@/components/promo-banner'
-import { PlanId } from '@/lib/plan-id'
-import { useCurrentUser } from '@/lib/use-current-user'
 
 // Runs before paint so a saved light theme never flashes dark.
 const THEME_SCRIPT = `try{if(localStorage.getItem("ditherui-theme")==="light")document.documentElement.classList.remove("dark")}catch{}`
@@ -34,15 +32,11 @@ export function RootDocument({ children }: { children: React.ReactNode }) {
 }
 
 export function RootLayout() {
-  const owned = useCurrentUser()?.plan === PlanId.AllAccess
-  const showBanner = !owned
   return (
     <MotionConfig reducedMotion="user">
-      <div data-no-banner={showBanner ? undefined : ""}>
-        {showBanner && <PromoBanner />}
-        <Outlet />
-        <PostHogTracker />
-      </div>
+      <PromoBanner />
+      <Outlet />
+      <PostHogTracker />
     </MotionConfig>
   )
 }
